@@ -42,6 +42,7 @@ export default function GuiaCursoLateral({
   const lugar = iso === ISO_CHILE ? "Chile" : getPais(iso).nombre;
   const horaLocal = `de ${horario.inicio} a ${horario.fin}, hora de ${lugar}`;
   const rutaCurso = rutaFichaCurso(iso, course);
+  const rutaGuia = guiaSlug ? (iso === ISO_CHILE ? `/guias/${guiaSlug}` : `/${iso}/guias/${guiaSlug}`) : rutaCurso;
   const etiquetaDescuento = etiquetaDescuentoCurso(iso, course, promotions);
   const esVsExcel = guiaSlug === "power-bi-vs-excel";
   const cuotas = textoCuotas(iso);
@@ -128,7 +129,7 @@ export default function GuiaCursoLateral({
             Ver programa
           </Link>
           <WhatsAppCta
-            page={esVsExcel ? "/guias/power-bi-vs-excel" : rutaCurso}
+            page={rutaGuia}
             intent="curso"
             course={ficha.nombre}
             courseSlug={course}

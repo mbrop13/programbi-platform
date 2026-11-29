@@ -40,8 +40,8 @@ export function metaObservatorio(slug: string, nombre: string, esHub = false): M
   let finalTitle = fallbackTitle;
   if (!esHub) {
     if (esChile) {
-      const t1 = `Desempleo en Chile: tasa actual de ${valor} y por región (INE)`;
-      const t2 = `Desempleo en Chile: ${valor} y por región (INE)`;
+      const t1 = `Tasa de desempleo en Chile: ${valor} (${fecha})`;
+      const t2 = `Tasa de desempleo en Chile: ${valor} (INE)`;
       finalTitle = t1.length <= 60 ? t1 : t2;
     } else {
       const t1 = `Desempleo en ${nombre}: ${valor} en ${fecha} (INE)`;
@@ -52,9 +52,15 @@ export function metaObservatorio(slug: string, nombre: string, esHub = false): M
 
   let description: string;
   if (esChile && !esHub) {
-    const metaChile = `La tasa de desempleo en Chile fue ${valor} en ${fecha}, según el INE: ${personas(datos.actual.des)} personas desocupadas. Compara las 16 regiones y descarga la serie.`;
-    const metaChileCorta = `La tasa de desempleo en Chile fue ${valor} en ${fecha}, según el INE: ${personas(datos.actual.des)} personas desocupadas. Compara las 16 regiones.`;
-    description = metaChile.length <= 155 ? metaChile : metaChileCorta;
+    const metaChile = `Tasa de desempleo en Chile: ${valor} en ${fecha}, según el INE (${personas(datos.actual.des)} personas desocupadas). Compara las 16 regiones y descarga la serie oficial.`;
+    const metaChileMedia = `Tasa de desempleo en Chile: ${valor} en ${fecha}, según el INE (${personas(datos.actual.des)} personas desocupadas). Compara las 16 regiones y descarga la serie.`;
+    const metaChileCorta = `Tasa de desempleo en Chile: ${valor} en ${fecha}, según el INE (${personas(datos.actual.des)} personas desocupadas). Compara las 16 regiones.`;
+    description =
+      metaChile.length <= 155
+        ? metaChile
+        : metaChileMedia.length <= 155
+          ? metaChileMedia
+          : metaChileCorta;
   } else {
     const inicio = `Tasa de desempleo en ${principal}: ${valor} en ${fecha}, según el INE. `;
     description =

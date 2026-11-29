@@ -1,3 +1,5 @@
+import { ANO_EDICION_CARRERAS } from "./carreras-seo-mapa";
+
 /**
  * Forma natural de profesión revisada a mano para el H1 de las fichas más buscadas.
  * Si una carrera no está aquí, se usa directamente el nombre oficial de la carrera.
@@ -66,6 +68,12 @@ export function partesTituloFicha(
   slug: string,
   nombre: string
 ): { titulo: string; subtitulo: string | null } {
+  if (slug === "tecnico-en-enfermeria") {
+    return {
+      titulo: `Sueldo técnico en enfermería (TENS) en Chile ${ANO_EDICION_CARRERAS}`,
+      subtitulo: "¿Cuánto gana un TENS en Chile?",
+    };
+  }
   const prof = PROFESION_POR_SLUG[slug];
   if (prof) {
     return { titulo: `¿Cuánto gana un/a ${prof} en Chile?`, subtitulo: `Sueldo de ${nombre}` };

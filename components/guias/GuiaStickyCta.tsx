@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MessageCircle, X } from "lucide-react";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
+import { ISO_CHILE } from "@/config/paises";
 import { courses } from "@/lib/data/courses";
 import { rutaFichaCurso } from "@/lib/guias/curso";
 
@@ -72,6 +73,7 @@ export default function GuiaStickyCta({
   const visible = !cerrada && pasoUmbral && !footerVisible;
   const curso = courses.find((item) => item.slug === course);
   const ruta = rutaFichaCurso(iso, course);
+  const rutaGuia = guiaSlug ? (iso === ISO_CHILE ? `/guias/${guiaSlug}` : `/${iso}/guias/${guiaSlug}`) : ruta;
   const esVsExcel = guiaSlug === "power-bi-vs-excel";
 
   const cerrar = () => {
@@ -102,7 +104,7 @@ export default function GuiaStickyCta({
           Inscribirme
         </Link>
         <WhatsAppCta
-          page={esVsExcel ? "/guias/power-bi-vs-excel" : ruta}
+          page={rutaGuia}
           intent="curso"
           course={curso?.title || "Power BI"}
           courseSlug={course}

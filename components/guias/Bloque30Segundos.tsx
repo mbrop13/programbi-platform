@@ -35,6 +35,7 @@ export default function Bloque30Segundos({
   const esGeneral = guia.course === "general";
   const nombreCurso = esGeneral ? "Cursos de ProgramBI" : curso.nombre;
   const rutaCurso = esGeneral ? rutaLocal(iso, "/cursos") : rutaFichaCurso(iso, guia.course);
+  const rutaGuia = guia.slug ? (iso === ISO_CHILE ? `/guias/${guia.slug}` : `/${iso}/guias/${guia.slug}`) : rutaCurso;
   const rutaTemario = esGeneral ? rutaCurso : "#temario-curso";
   const etiquetaDescuento = esGeneral ? null : etiquetaDescuentoCurso(iso, guia.course, promotions);
 
@@ -135,11 +136,12 @@ export default function Bloque30Segundos({
             Ver el programa completo
           </Link>
           <WhatsAppCta
-            page={rutaCurso}
+            page={rutaGuia}
             intent="curso"
             course={nombreCurso}
             courseSlug={guia.course}
             country={iso}
+            ctaPosition="guia_resumen_30s"
             className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--g-border-strong)] bg-[var(--g-bg)] px-5 text-sm font-semibold text-[var(--g-ink)] no-underline transition-colors hover:bg-[var(--g-wash)]"
           >
             <MessageCircle size={15} aria-hidden />

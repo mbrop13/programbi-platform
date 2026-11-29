@@ -90,8 +90,28 @@ test("metadata de todas las 165 fichas cumple cobertura, unicidad, longitud y OG
   const medVet = carreras.find((c) => c.slug === "medicina-veterinaria")!;
   assert.equal(tituloFichaCarreraConFormato(medVet).title, "¿Cuánto gana un veterinario en Chile? Sueldo 2026");
   const tens = carreras.find((c) => c.slug === "tecnico-en-enfermeria")!;
-  assert.equal(tituloFichaCarreraConFormato(tens).title, "¿Cuánto gana un TENS en Chile? Sueldo técnico en enfermería");
+  assert.equal(tituloFichaCarreraConFormato(tens).title, "Sueldo técnico en enfermería (TENS) en Chile 2026");
   assert.ok(metadataFichaCarrera(tens, true).description?.includes("institutos"));
+  const med = carreras.find((c) => c.slug === "medicina")!;
+  assert.equal(tituloFichaCarreraConFormato(med).title, "¿Cuánto gana un médico en Chile? $2,8 millones");
+  const to = carreras.find((c) => c.slug === "terapia-ocupacional")!;
+  assert.equal(tituloFichaCarreraConFormato(to).title, "¿Cuánto gana un terapeuta ocupacional? Chile 2026");
+
+  // Verificar preset mas-empleabilidad y observatorio nacional
+  const presetEmp = metadataPreset("mas-empleabilidad");
+  assert.equal(extractTitle(presetEmp.title), "Carreras con mayor empleabilidad en Chile 2026");
+  assert.equal(
+    presetEmp.description,
+    "Ranking de carreras con mayor empleabilidad al 1.er año en Chile, con al menos 100 titulados (mifuturo.cl, SIES 2025-2026). Compara sueldos y aranceles."
+  );
+
+  const obsChile = metaObservatorio(NACIONAL, "Chile");
+  checkMetaLengths("observatorio:chile", obsChile);
+  assert.equal(extractTitle(obsChile.title), "Tasa de desempleo en Chile: 10,0 % (ago–oct 2026)");
+  assert.equal(
+    obsChile.description,
+    "Tasa de desempleo en Chile: 10,0 % en ago–oct 2026, según el INE (1.036.291 personas desocupadas). Compara las 16 regiones y descarga la serie oficial."
+  );
 });
 
 test("metadata de herramientas, listados e instituciones cumple longitudes", () => {

@@ -52,6 +52,7 @@ export default function GuiaCTA({
   const horario = horarioLocal(iso);
   const lugar = iso === ISO_CHILE ? "Chile" : pais.nombre;
   const rutaCurso = esGeneral ? rutaLocal(iso, "/cursos") : rutaFichaCurso(iso, course);
+  const rutaGuia = guiaSlug ? (iso === ISO_CHILE ? `/guias/${guiaSlug}` : `/${iso}/guias/${guiaSlug}`) : rutaCurso;
   const rutaTemario = esGeneral ? rutaCurso : "#temario-curso";
   const horaLocal = `de ${horario.inicio} a ${horario.fin}, hora de ${lugar}`;
   const inicioTexto = (
@@ -145,7 +146,7 @@ export default function GuiaCTA({
                 <FileText size={14} aria-hidden /> Ver programa y precios (PDF)
               </Link>
               <WhatsAppCta
-                page={rutaCurso}
+                page={rutaGuia}
                 intent="curso"
                 course={nombreCurso}
                 courseSlug={course}
@@ -186,7 +187,7 @@ export default function GuiaCTA({
           <FileText size={15} aria-hidden /> Desbloquear temario y precios
         </Link>
         <WhatsAppCta
-          page={rutaCurso}
+          page={rutaGuia}
           intent="curso"
           course={nombreCurso}
           courseSlug={course}

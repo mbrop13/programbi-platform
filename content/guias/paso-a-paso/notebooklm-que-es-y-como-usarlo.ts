@@ -5,9 +5,9 @@ const ANUNCIO =
 
 export const guia: GuiaPasoAPaso = {
   slug: "notebooklm-que-es-y-como-usarlo",
-  title: "NotebookLM (Gemini Notebook): qué es y cómo usarlo",
-  meta: "Qué es NotebookLM, ahora Gemini Notebook: si es gratis, cómo entrar y cómo usarlo con tus PDF y Docs, con citas, audio y límites al día. Guía 2026.",
-  h1: "Qué es NotebookLM (Gemini Notebook), cómo entrar y cómo usarlo",
+  title: "Qué es NotebookLM y cómo usarlo (gratis, 2026)",
+  meta: "Qué es NotebookLM (ahora Gemini Notebook), si es gratis, cómo entrar y cómo usarlo con tus PDF o Docs, con citas y audio. Guía actualizada 2026.",
+  h1: "Qué es NotebookLM y cómo usarlo con tus PDF y Docs",
   subtitle: `NotebookLM, que Google renombró Gemini Notebook en julio de 2026 ([anuncio oficial](${ANUNCIO})), es una herramienta gratis con tu cuenta de Google para preguntarle solo a tus propios documentos. Entra a [notebook.google](https://notebook.google), crea un cuaderno, sube un PDF o un Google Docs y pregunta: cada respuesta trae citas que te llevan al párrafo original.`,
   keywordPrincipal: "notebooklm",
   keywords: [

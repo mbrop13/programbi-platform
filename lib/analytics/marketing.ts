@@ -390,15 +390,26 @@ const DEFAULT_GA_MEASUREMENT_ID = "G-CSV91QJMMJ";
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || DEFAULT_GA_MEASUREMENT_ID;
 
+export const PRODUCTION_ANALYTICS_HOST = "www.programbi.com";
+
+/**
+ * Only `www.programbi.com` may load gtag.js, initialize GA4/Clarity, or send
+ * hits/beacons to the production GA4 property. Blocks localhost, 127.0.0.1,
+ * and *.vercel.app previews even when NODE_ENV === "production".
+ */
+export function isProductionAnalyticsHost(hostname?: string): boolean {
+  const host = (hostname ?? (isBrowser() ? window.location.hostname : "")).trim().toLowerCase();
+  return host === PRODUCTION_ANALYTICS_HOST;
+}
+
 /**
  * Debug eligibility for GA4 hits.
- * Only outside a production build, or when the visitor asks for it with
+ * Only active on `www.programbi.com` when the visitor asks for it with
  * ?debug_mode / ?pb_debug / ?pb_ga_debug (persisted for the tab so SPA navigation keeps it).
  * Production traffic without the flag must never receive `_dbg`/`debug_mode`.
  */
 export function analyticsDebugEnabled(): boolean {
-  if (process.env.NODE_ENV !== "production") return true;
-  if (!isBrowser()) return false;
+  if (!isBrowser() || !isProductionAnalyticsHost()) return false;
   try {
     const params = new URLSearchParams(window.location.search);
     for (const key of DEBUG_FLAGS) {
@@ -522,7 +533,9 @@ function gaSession(): { sid?: string; sct?: string } {
  */
 function sendGenerateLeadBeacon(opts: {
   method: GenerateLeadMethod;
+  form_id?: string;
   form_name?: string;
+  course?: string;
   course_slug?: string;
   page_path?: string;
   lead_type?: string;
@@ -530,6 +543,7 @@ function sendGenerateLeadBeacon(opts: {
   country?: string;
   landing_page?: string;
 }): boolean {
+  if (!isBrowser() || !isProductionAnalyticsHost()) return false;
   if (!GA_MEASUREMENT_ID || typeof navigator.sendBeacon !== "function") return false;
   if (!window.__pbGtagLoaded) return false;
   const cid = readGaClientId();
@@ -540,6 +554,8 @@ function sendGenerateLeadBeacon(opts: {
   if (!session.sid || !session.sct) return false;
   const debug = analyticsDebugEnabled();
   const landingPage = opts.landing_page || readLandingPath();
+  const resolvedPagePath = opts.page_path || window.location.pathname;
+  const { page_type } = analyticsContext(resolvedPagePath);
   const params = new URLSearchParams({
     v: "2",
     tid: GA_MEASUREMENT_ID,
@@ -551,14 +567,17 @@ function sendGenerateLeadBeacon(opts: {
     dl: buildPageViewTarget().page_location,
     dt: document.title,
     "ep.method": opts.method,
-    "ep.page_path": opts.page_path || window.location.pathname,
+    "ep.page_path": resolvedPagePath,
+    "ep.page_type": page_type,
     "ep.pb_dbg": debug ? "1" : "0",
   });
   if (debug) params.set("_dbg", "1");
   // `dr` (document.referrer): sin él el hit del beacon llega sin referrer y
   // GA4 lo agrupa como tráfico directo.
   if (document.referrer) params.set("dr", document.referrer);
+  if (opts.form_id) params.set("ep.form_id", opts.form_id);
   if (opts.form_name) params.set("ep.form_name", opts.form_name);
+  if (opts.course) params.set("ep.course", opts.course);
   if (opts.course_slug) params.set("ep.course_slug", opts.course_slug);
   if (opts.lead_type) params.set("ep.lead_type", opts.lead_type);
   if (opts.lead_source) params.set("ep.lead_source", opts.lead_source);
@@ -592,15 +611,22 @@ export function trackGenerateLead(opts: {
   landing_page?: string;
 }): void {
   if (!isBrowser()) return;
+  if (!isProductionAnalyticsHost()) {
+    gaDebug("generate_lead skipped", { reason: "non-production-host", host: window.location.hostname });
+    return;
+  }
   // Rutas internas (/admin, /login, /auth…): tampoco el beacon.
   if (isAnalyticsDisabledPath(window.location.pathname)) {
     gaDebug("generate_lead skipped", { reason: "internal", path: window.location.pathname });
     return;
   }
   const course_slug = inferCourseSlug(opts.course_slug);
+  const course = course_slug || undefined;
   const country = opts.country || analyticsContext().country;
+  const page_path = opts.page_path || window.location.pathname;
   const landing_page = opts.landing_page || readLandingPath();
   const form_name = opts.form_name || opts.lead_source || opts.lead_type || undefined;
+  const form_id = form_name || "lead_form";
   const dedupeKey = `pb_generate_lead:${form_name || "default"}:${course_slug || "general"}`;
   if (commercialLeadFiredRecently(dedupeKey)) {
     gaDebug("generate_lead skipped", {
@@ -615,9 +641,11 @@ export function trackGenerateLead(opts: {
   ensurePageViewBeforeHit();
   const transport = sendGenerateLeadBeacon({
     method: opts.method,
+    form_id,
     form_name,
+    course,
     course_slug,
-    page_path: opts.page_path,
+    page_path,
     lead_type: opts.lead_type,
     lead_source: opts.lead_source,
     country,
@@ -634,9 +662,11 @@ export function trackGenerateLead(opts: {
     const debug = analyticsDebugEnabled();
     trackEvent(GA_LEAD_EVENTS.GENERATE_LEAD, {
       method: opts.method,
+      form_id,
       form_name,
+      course,
       course_slug,
-      page_path: opts.page_path,
+      page_path,
       lead_type: opts.lead_type,
       lead_source: opts.lead_source,
       country,
@@ -651,7 +681,9 @@ export function trackGenerateLead(opts: {
   gaDebug("generate_lead", {
     transport,
     method: opts.method,
+    form_id,
     form_name: form_name || null,
+    course: course || null,
     course_slug: course_slug || null,
     lead_type: opts.lead_type || null,
     lead_source: opts.lead_source || null,
@@ -726,7 +758,7 @@ function sendPageViewHit(target: PageViewTarget): void {
 }
 
 function ensureGa4(rawPath?: string): boolean {
-  if (!isBrowser() || !GA_MEASUREMENT_ID) return false;
+  if (!isBrowser() || !isProductionAnalyticsHost() || !GA_MEASUREMENT_ID) return false;
   // Rutas internas: no se inicializa gtag (ni dataLayer) desde aquí.
   if (isAnalyticsDisabledPath(rawPath ?? window.location.pathname)) return false;
   window.dataLayer = window.dataLayer || [];
@@ -794,7 +826,7 @@ function bindSessionResumePageView(): void {
 
 /** Safe to call on every client mount. */
 export function initGa4(rawPath?: string): void {
-  if (!isBrowser()) return;
+  if (!isBrowser() || !isProductionAnalyticsHost()) return;
   // No se carga GA4 en rutas internas (/admin, /login, /auth…).
   if (isAnalyticsDisabledPath(rawPath ?? window.location.pathname)) return;
   bindSessionResumePageView();
@@ -871,7 +903,7 @@ function stripReservedCampaignParams(params?: AnalyticsParams): AnalyticsParams 
 
 /** Send event to GA4 (gtag) and tag Clarity custom event when available. */
 export function trackEvent(eventName: string, params?: AnalyticsParams): void {
-  if (!isBrowser()) return;
+  if (!isBrowser() || !isProductionAnalyticsHost()) return;
   // Rutas internas: ni un hit a GA4 ni a Clarity.
   if (isAnalyticsDisabledPath(window.location.pathname)) return;
   // Guarantees the session's first hit (and any post-30-min hit) is a page_view.
@@ -1431,6 +1463,7 @@ export function trackWhatsAppClick(opts?: {
     carrera_slug: opts?.carrera_slug || undefined,
     wa_location: pos,
     page: pagePath,
+    page_type: ctx.page_type,
     // Keep legacy params for existing GA4 reports/explorations.
     page_path: pagePath,
     curso_slug: courseSlug,

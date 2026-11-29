@@ -85,6 +85,7 @@ export default function CursoShowcaseGuia({
   const ficha = fichaCurso(curso.slug);
   const horario = horarioLocal(iso);
   const rutaCurso = rutaFichaCurso(iso, curso.slug);
+  const rutaGuia = guiaSlug ? (iso === ISO_CHILE ? `/guias/${guiaSlug}` : `/${iso}/guias/${guiaSlug}`) : rutaCurso;
   const modulos = offerSyllabusSections(curso, "publico").slice(0, 5);
   const galeria = getCourseGallery(curso.slug).slice(0, 3);
   const profesor = miembroPorCurso(curso.slug);
@@ -234,11 +235,12 @@ export default function CursoShowcaseGuia({
                 <ExternalLink size={13} aria-hidden />
               </Link>
               <WhatsAppCta
-                page={rutaCurso}
+                page={rutaGuia}
                 intent="curso"
                 course={curso.title}
                 courseSlug={curso.slug}
                 country={iso}
+                ctaPosition="guia_showcase"
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--g-border-strong)] bg-[var(--g-bg)] px-4 text-xs font-semibold text-[var(--g-ink)] no-underline transition-colors hover:bg-[var(--g-wash)] sm:min-h-[40px]"
               >
                 <MessageCircle size={13} aria-hidden />

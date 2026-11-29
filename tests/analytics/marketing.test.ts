@@ -1,0 +1,202 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  analyticsDebugEnabled,
+  isProductionAnalyticsHost,
+  trackGenerateLead,
+  trackWhatsAppClick,
+} from "../../lib/analytics/marketing";
+
+function createStorage() {
+  const store = new Map<string, string>();
+  return {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => void store.set(k, String(v)),
+    removeItem: (k: string) => void store.delete(k),
+    clear: () => void store.clear(),
+  };
+}
+
+function setupBrowserEnv(opts: { hostname: string; pathname?: string; search?: string }) {
+  const gtagCalls: unknown[][] = [];
+  const beaconCalls: string[] = [];
+  const storage = createStorage();
+  const pathname = opts.pathname ?? "/datos/desempleo";
+  const search = opts.search ?? "";
+
+  const defineGlobal = (key: string, value: unknown) =>
+    Object.defineProperty(globalThis, key, {
+      value,
+      configurable: true,
+      writable: true,
+    });
+
+  defineGlobal("sessionStorage", storage);
+  defineGlobal("localStorage", createStorage());
+  defineGlobal("navigator", {
+    sendBeacon: (url: string) => {
+      beaconCalls.push(url);
+      return true;
+    },
+  });
+  defineGlobal("document", {
+    cookie: "_ga=GA1.1.123456789.987654321; _ga_CSV91QJMMJ=GS2.1.s1700000000$o1",
+    title: "Test Page",
+    referrer: "",
+    visibilityState: "visible",
+    addEventListener: () => {},
+  });
+  defineGlobal("window", {
+    location: {
+      hostname: opts.hostname,
+      pathname,
+      search,
+      origin: `https://${opts.hostname}`,
+      href: `https://${opts.hostname}${pathname}${search}`,
+    },
+    dataLayer: [],
+    gtag: (...args: unknown[]) => {
+      gtagCalls.push(args);
+    },
+    __pbGtagLoaded: true,
+    __pbGa4Init: true,
+    __pbLastPageViewKey: `${pathname}${search}`,
+    __pbLastPageViewAt: Date.now(),
+    addEventListener: () => {},
+  });
+
+  return { gtagCalls, beaconCalls, storage };
+}
+
+test("isProductionAnalyticsHost permite solo www.programbi.com", () => {
+  assert.equal(isProductionAnalyticsHost("www.programbi.com"), true);
+  assert.equal(isProductionAnalyticsHost("WWW.PROGRAMBI.COM"), true);
+  assert.equal(isProductionAnalyticsHost("localhost"), false);
+  assert.equal(isProductionAnalyticsHost("127.0.0.1"), false);
+  assert.equal(isProductionAnalyticsHost("programbi-git-feat.vercel.app"), false);
+  assert.equal(isProductionAnalyticsHost("programbi.com"), false);
+});
+
+test("localhost y preview no disparan gtag ni sendBeacon", () => {
+  for (const host of ["localhost", "127.0.0.1", "preview-123.vercel.app"]) {
+    const { gtagCalls, beaconCalls } = setupBrowserEnv({ hostname: host, pathname: "/cursos/excel" });
+    assert.equal(analyticsDebugEnabled(), false);
+    trackGenerateLead({
+      method: "form",
+      form_name: "brochure_gate",
+      course_slug: "excel",
+      country: "cl",
+    });
+    trackWhatsAppClick({
+      page: "/cursos/excel",
+      course_slug: "excel",
+      country: "cl",
+      cta_position: "curso_hero",
+    });
+    assert.equal(gtagCalls.length, 0, `${host} no debe llamar gtag`);
+    assert.equal(beaconCalls.length, 0, `${host} no debe llamar sendBeacon`);
+  }
+});
+
+test("www.programbi.com envía generate_lead con form_id, course, country y page_path sin _dbg", () => {
+  const { gtagCalls, beaconCalls } = setupBrowserEnv({
+    hostname: "www.programbi.com",
+    pathname: "/cursos/power-bi",
+  });
+  assert.equal(analyticsDebugEnabled(), false);
+
+  trackGenerateLead({
+    method: "form",
+    form_name: "brochure_gate",
+    course_slug: "power-bi",
+    country: "co",
+    page_path: "/co/cursos/power-bi",
+    lead_type: "temario",
+    lead_source: "brochure_gate",
+  });
+
+  // Dedupe: un segundo envío inmediato del mismo formulario/curso no debe disparar otro hit
+  trackGenerateLead({
+    method: "form",
+    form_name: "brochure_gate",
+    course_slug: "power-bi",
+    country: "co",
+    page_path: "/co/cursos/power-bi",
+  });
+
+  assert.equal(beaconCalls.length, 1);
+  assert.equal(gtagCalls.length, 0);
+  const url = new URL(beaconCalls[0]);
+  assert.equal(url.searchParams.get("en"), "generate_lead");
+  assert.equal(url.searchParams.get("ep.form_id"), "brochure_gate");
+  assert.equal(url.searchParams.get("ep.form_name"), "brochure_gate");
+  assert.equal(url.searchParams.get("ep.course"), "power-bi");
+  assert.equal(url.searchParams.get("ep.course_slug"), "power-bi");
+  assert.equal(url.searchParams.get("ep.country"), "co");
+  assert.equal(url.searchParams.get("ep.page_path"), "/co/cursos/power-bi");
+  assert.equal(url.searchParams.get("_dbg"), null);
+  assert.equal(url.searchParams.get("ep.pb_dbg"), "0");
+});
+
+test("www.programbi.com envía generate_lead aunque course_slug sea undefined", () => {
+  const { beaconCalls } = setupBrowserEnv({
+    hostname: "www.programbi.com",
+    pathname: "/empresas",
+  });
+
+  trackGenerateLead({
+    method: "form",
+    form_name: "empresas_contact",
+    country: "cl",
+    page_path: "/empresas",
+  });
+
+  assert.equal(beaconCalls.length, 1);
+  const url = new URL(beaconCalls[0]);
+  assert.equal(url.searchParams.get("ep.form_id"), "empresas_contact");
+  assert.equal(url.searchParams.get("ep.page_path"), "/empresas");
+});
+
+test("www.programbi.com envía click_whatsapp con page_type explícito", () => {
+  const { gtagCalls } = setupBrowserEnv({
+    hostname: "www.programbi.com",
+    pathname: "/guias/notebooklm-que-es-y-como-usarlo",
+  });
+
+  trackWhatsAppClick({
+    page: "/guias/notebooklm-que-es-y-como-usarlo",
+    course_slug: "gemini",
+    country: "cl",
+    cta_position: "guia_end",
+  });
+
+  const eventCall = gtagCalls.find((c) => c[0] === "event" && c[1] === "click_whatsapp");
+  assert.ok(eventCall, "Debe emitir evento click_whatsapp");
+  const payload = eventCall[2] as Record<string, unknown>;
+  assert.equal(payload.page_type, "guia");
+  assert.equal(payload.course, "gemini");
+  assert.equal(payload.country, "cl");
+  assert.equal(payload.page_path, "/guias/notebooklm-que-es-y-como-usarlo");
+  assert.equal(payload.debug_mode, undefined);
+});
+
+test("www.programbi.com?pb_ga_debug=1 habilita _dbg=1", () => {
+  const { beaconCalls } = setupBrowserEnv({
+    hostname: "www.programbi.com",
+    pathname: "/cursos/sql-server",
+    search: "?pb_ga_debug=1",
+  });
+  assert.equal(analyticsDebugEnabled(), true);
+
+  trackGenerateLead({
+    method: "form",
+    form_name: "brochure_gate",
+    course_slug: "sql-server",
+    country: "cl",
+  });
+
+  assert.equal(beaconCalls.length, 1);
+  const url = new URL(beaconCalls[0]);
+  assert.equal(url.searchParams.get("_dbg"), "1");
+  assert.equal(url.searchParams.get("ep.pb_dbg"), "1");
+});

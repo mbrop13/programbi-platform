@@ -1,3 +1,4 @@
+import { ANO_EDICION_CARRERAS } from "./carreras-seo-mapa";
 import {
   getRankingCarreras,
   mediana,
@@ -63,9 +64,9 @@ export const PRESETS_MAP: Record<PresetSlug, PresetDefinicion> = {
     tituloCorto: "Más empleabilidad",
     h1: "Carreras con mayor empleabilidad en Chile al primer año",
     h1Marcador: "mayor empleabilidad",
-    titleSeo: "Carreras con más empleabilidad en Chile (≥ 100 titulados)",
+    titleSeo: `Carreras con mayor empleabilidad en Chile ${ANO_EDICION_CARRERAS}`,
     descriptionSeo:
-      "Top 25 carreras con mayor empleabilidad al 1.er año en Chile según mifuturo.cl (Mineduc), filtradas con al menos 100 titulados 2024 para evitar extremos chicos.",
+      "Ranking de carreras con mayor empleabilidad al 1.er año en Chile, con al menos 100 titulados (mifuturo.cl, SIES 2025-2026). Compara sueldos y aranceles.",
     metodologia: [
       "El Servicio de Información de Educación Superior (SIES) define la empleabilidad como el porcentaje de titulados con información tributaria que registró ingresos iguales o superiores al sueldo mínimo durante el primer año posterior a su titulación.",
       "Para evitar que carreras con muy pocos egresados dominen el primer lugar por variaciones estadísticas puntuales, esta vista filtra únicamente combinaciones carrera-tipo con al menos 100 titulados en 2024.",

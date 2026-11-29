@@ -1,23 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowUpRight,
   DollarSign,
   Download,
-  GraduationCap,
   Landmark,
-  MessageCircle,
   TrendingUp,
 } from "lucide-react";
 import { EnResumen } from "@/components/datos/EnResumen";
 import { FaqDatos } from "@/components/datos/FaqDatos";
 import { KpiCard } from "@/components/datos/KpiCard";
 import { MigasDatos } from "@/components/datos/MigasDatos";
+import { CtaDatosCo } from "@/components/datos-co/CtaDatosCo";
 import { CalculadoraIpcCo } from "@/components/datos-co/macro/CalculadoraIpcCo";
-import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import { buttonVariants } from "@/components/ui/button-variants";
-import { Card, CardContent } from "@/components/ui/card";
 import { pesosCo, tasaCo } from "@/lib/datos-co/formato";
 import { getInflacionCo } from "@/lib/datos-co/macro";
 import {
@@ -66,6 +61,28 @@ const FAQS = [
   },
 ] as const;
 
+const MESES_LARGO_CO = [
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre",
+] as const;
+
+function mesAnioLargoCo(ym: string): { mes: string; anio: string } {
+  const [anioStr = "", mesStr = ""] = ym.split("-");
+  const mesNum = Number(mesStr);
+  const mes = mesNum >= 1 && mesNum <= 12 ? MESES_LARGO_CO[mesNum - 1] : ym;
+  return { mes, anio: anioStr };
+}
+
 export async function metadataCoInflacion({
   params,
 }: {
@@ -73,16 +90,18 @@ export async function metadataCoInflacion({
 }): Promise<Metadata> {
   const { pais } = await params;
   if (pais !== "co") return {};
+  const { meta } = getInflacionCo();
+  const { mes, anio } = mesAnioLargoCo(meta.periodo_actual);
+  const tasa = tasaCo(meta.var_12m_actual_pct, 2).replace("\u00a0", " ");
   return metadataDatosCo({
-    title: "Inflación y calculadora de IPC Colombia 2026 (DANE)",
-    description:
-      "Inflación en Colombia (6,30 % oct-2026) y calculadora de IPC DANE (base dic-2018=100). Ajusta salarios y montos en COP, consulta tasa BanRep y TRM.",
+    title: `Inflación en Colombia ${mes} ${anio}: ${tasa} (DANE)`,
+    description: `Inflación en Colombia: ${tasa} en ${mes} de ${anio} y calculadora de IPC DANE (base ${meta.base}). Ajusta salarios y montos en pesos colombianos.`,
     path: PATH,
     rutaHreflang: "/datos/inflacion",
     keywords: [
       "calculadora ipc colombia",
-      "inflacion colombia 2026",
-      "ipc dane octubre 2026",
+      `inflacion colombia ${anio}`,
+      `ipc dane ${mes} ${anio}`,
       "tasa banrep colombia",
       "trm colombia",
     ],
@@ -230,60 +249,12 @@ export async function PageCoInflacion({
         fuente={`Fuentes: ${meta.fuente_ipc} | ${meta.tasa_intervencion_fuente} | ${meta.trm_fuente}`}
       />
 
-      <Card className="rounded-xl border border-border bg-card shadow-xs ring-0">
-        <CardContent className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <GraduationCap className="size-4 text-blue-600" aria-hidden="true" />
-              <span>Modelos financieros y tableros en vivo</span>
-            </div>
-            <h2 className="text-lg font-semibold text-foreground">
-              ¿Trabajas con series de IPC, presupuestos o indicadores financieros?
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              Aprende Excel aplicado y Power BI con proyectos reales. Clases en vivo, 3 cuotas sin
-              interés; cotiza por WhatsApp y averigua cómo podríamos ayudarte.
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-2.5">
-            <Link
-              href="/co/cursos/excel"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "min-h-11 gap-1.5 rounded-lg px-4 text-sm font-medium"
-              )}
-            >
-              Curso Excel
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/co/cursos/power-bi"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "min-h-11 gap-1.5 rounded-lg px-4 text-sm font-medium"
-              )}
-            >
-              Curso Power BI
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Link>
-            <WhatsAppCta
-              page={PATH}
-              country="co"
-              intent="curso"
-              course="Excel y Power BI"
-              courseSlug="excel"
-              ctaPosition="inflacion_co_cta"
-              className={cn(
-                buttonVariants({ variant: "default", size: "lg" }),
-                "min-h-11 gap-2 rounded-lg px-4 text-sm font-medium"
-              )}
-            >
-              <MessageCircle className="size-4" aria-hidden="true" />
-              WhatsApp
-            </WhatsAppCta>
-          </div>
-        </CardContent>
-      </Card>
+      <CtaDatosCo
+        pagina={PATH}
+        ctaPosition="inflacion_co_cta"
+        titulo="Aprende a analizar series del DANE, IPC y datos financieros en Colombia"
+        subtitulo="Domina Excel, Power BI, SQL Server o Análisis de Datos con clases en vivo por Zoom en horario de Colombia."
+      />
 
       <FaqDatos faqs={FAQS} />
 

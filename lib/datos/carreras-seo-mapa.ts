@@ -1,4 +1,6 @@
 import { getMetaCarreras, type CarreraRecord } from "./carreras";
+import { TIPO_ORDEN } from "./carreras-tipos";
+import { millonesCorto } from "./formato";
 
 const edicionMeta = getMetaCarreras().edicion;
 export const ANO_EDICION_CARRERAS =
@@ -10,6 +12,7 @@ export interface CarreraSeoConfig {
   articulo?: "un" | "una";
   nombreCorto?: string;
   titleOverride?: string;
+  incluirSueldoEnTitulo?: boolean;
   colaMetaOverride?: string;
 }
 
@@ -17,6 +20,7 @@ export const CARRERAS_SEO_MAPA: Record<string, CarreraSeoConfig> = {
   // === Salud y Ciencias Médicas ===
   medicina: {
     persona: "médico",
+    incluirSueldoEnTitulo: true,
   },
   enfermeria: {
     persona: "enfermero",
@@ -45,6 +49,7 @@ export const CARRERAS_SEO_MAPA: Record<string, CarreraSeoConfig> = {
   },
   "terapia-ocupacional": {
     persona: "terapeuta ocupacional",
+    titleOverride: `¿Cuánto gana un terapeuta ocupacional? Chile ${ANO_EDICION_CARRERAS}`,
   },
   psicologia: {
     persona: "psicólogo",
@@ -55,7 +60,7 @@ export const CARRERAS_SEO_MAPA: Record<string, CarreraSeoConfig> = {
   },
   "tecnico-en-enfermeria": {
     persona: "TENS",
-    titleOverride: "¿Cuánto gana un TENS en Chile? Sueldo técnico en enfermería",
+    titleOverride: `Sueldo técnico en enfermería (TENS) en Chile ${ANO_EDICION_CARRERAS}`,
     colaMetaOverride:
       " Compara institutos, aranceles y duración real de la carrera.",
   },
@@ -625,13 +630,25 @@ export function nombreCortoCarrera(carrera: Pick<CarreraRecord, "slug" | "nombre
 }
 
 export function tituloFichaCarreraConFormato(
-  carrera: Pick<CarreraRecord, "slug" | "nombre">
+  carrera: Pick<CarreraRecord, "slug" | "nombre"> & Partial<Pick<CarreraRecord, "tipos">>
 ): { title: string; formato: 1 | 2 | 3 | 4 | 5 | "override" } {
   const cfg = CARRERAS_SEO_MAPA[carrera.slug] ?? {};
   const ano = ANO_EDICION_CARRERAS;
 
   if (cfg.titleOverride && cfg.titleOverride.length <= 60) {
     return { title: cfg.titleOverride, formato: "override" };
+  }
+
+  if (cfg.incluirSueldoEnTitulo && cfg.persona && carrera.tipos) {
+    const tipoPrincipal = TIPO_ORDEN.find((t) => carrera.tipos?.[t]?.ing?.[0] != null);
+    const ing1 = tipoPrincipal ? carrera.tipos[tipoPrincipal]?.ing?.[0] : null;
+    if (ing1 != null) {
+      const art = cfg.articulo ?? "un";
+      const tituloSueldo = `¿Cuánto gana ${art} ${cfg.persona} en Chile? ${millonesCorto(ing1)}`;
+      if (tituloSueldo.length <= 60) {
+        return { title: tituloSueldo, formato: "override" };
+      }
+    }
   }
 
   if (cfg.persona) {

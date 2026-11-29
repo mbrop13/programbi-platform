@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import {
@@ -9,6 +9,7 @@ import {
   courseSlugFromLocation,
   initGa4,
   isAnalyticsDisabledPath,
+  isProductionAnalyticsHost,
   markGa4Loaded,
   trackAiReferral,
   trackEvent,
@@ -47,19 +48,27 @@ const WA_TRACKED_ATTR = "data-wa-tracked";
  * The SPA effect only calls trackPageView(): the dedupe key lives in
  * lib/analytics/marketing.ts, so mount + route changes never duplicate page_view.
  */
+const emptySubscribe = () => () => {};
+
 export default function MarketingAnalytics() {
   const pathname = usePathname();
+  const isProdHost = useSyncExternalStore(
+    emptySubscribe,
+    () => isProductionAnalyticsHost(),
+    () => false
+  );
   const analyticsDisabled = isAnalyticsDisabledPath(pathname);
+  const shouldLoadAnalytics = isProdHost && !analyticsDisabled;
 
   useEffect(() => {
-    if (analyticsDisabled) return;
+    if (!shouldLoadAnalytics) return;
     const search = typeof window !== "undefined" ? window.location.search : "";
     const fullPath = pathname ? `${pathname}${search}` : undefined;
     initGa4(fullPath);
-  }, [analyticsDisabled, pathname]);
+  }, [shouldLoadAnalytics, pathname]);
 
   useEffect(() => {
-    if (analyticsDisabled || !pathname) return;
+    if (!shouldLoadAnalytics || !pathname) return;
     captureUtmFromUrl();
     const search = typeof window !== "undefined" ? window.location.search : "";
     trackPageView(search ? `${pathname}${search}` : pathname);
@@ -67,10 +76,10 @@ export default function MarketingAnalytics() {
     // del page_view: reutiliza ese hit y deduplica por sesión dentro del helper.
     // También cubre landings internas que llegan con ?utm_source=chatgpt.
     trackAiReferral({ path: pathname });
-  }, [pathname, analyticsDisabled]);
+  }, [pathname, shouldLoadAnalytics]);
 
   useEffect(() => {
-    if (analyticsDisabled || typeof window === "undefined") return;
+    if (!shouldLoadAnalytics || typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const payment = params.get("payment");
     if (payment === "success") {
@@ -86,10 +95,10 @@ export default function MarketingAnalytics() {
         courseSlugs: courseSlugs && courseSlugs.length > 0 ? courseSlugs : undefined,
       });
     }
-  }, [pathname, analyticsDisabled]);
+  }, [pathname, shouldLoadAnalytics]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (!shouldLoadAnalytics || typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     if (params.get("reg_ok") !== "1") return;
     // Remove the one-shot OAuth flag before sending the lead so page_location
@@ -100,7 +109,7 @@ export default function MarketingAnalytics() {
     window.history.replaceState({}, "", next);
     // Google OAuth: new user only (callback sets reg_ok after session insert).
     trackSubmitRegistro({ method: "oauth", form_name: "registro_oauth" });
-  }, [pathname]);
+  }, [pathname, shouldLoadAnalytics]);
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -155,7 +164,7 @@ export default function MarketingAnalytics() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  if (analyticsDisabled) return null;
+  if (!shouldLoadAnalytics) return null;
 
   return (
     <>

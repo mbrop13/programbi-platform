@@ -8,6 +8,7 @@ import { buscarRegion, NACIONAL, REGIONES, RUTA_DESEMPLEO, rutaTerritorio } from
 import { breadcrumbs, dataset, faqSchema, metaObservatorio, MIGAS_DATOS } from "@/lib/datos/seo";
 import { diferencia, lecturaRegional, movimiento, otrasTasas, resumenTerritorio } from "@/lib/datos/textos";
 import { DatosEstructurados, Descargas, Fuente, Metodologia, Migas, MiniSerie, Preguntas, preguntasObservatorio, TablaHistorica } from "./ElementosDatos";
+import { CtaDatos } from "./CtaDatos";
 import { VistaDatos } from "./AccionesDatos";
 import { DesglosesDesempleo } from "./DesglosesDesempleo";
 import { SeguroCesantia } from "./SeguroCesantia";
@@ -71,7 +72,7 @@ export function Observatorio({ slug }: { slug: string }) {
       <VistaDatos territorio={slug} periodo={actual.p} />
       <Migas elementos={migas} />
       <header className={estilos.encabezado}>
-        <h1>{region ? `Desempleo en ${nombre}` : "Desempleo en Chile: tasa actual y por región"}</h1>
+        <h1>{region ? `Desempleo en ${nombre}` : `Tasa de desempleo en Chile: ${tasa(actual.tasa)} (${trimestre})`}</h1>
         <p>{region ? `Tasa regional, comparación con Chile y evolución desde 2010.` : "Tasa de desocupación, evolución histórica y panorama de las 16 regiones de Chile."}</p>
       </header>
       <div className={estilos.heroes}>
@@ -174,6 +175,7 @@ export function Observatorio({ slug }: { slug: string }) {
       <Descargas slug={slug} nombre={nombre} />
       <Metodologia nombre={nombre} slug={slug} actual={actual} />
       <Preguntas preguntas={preguntas} />
+      <CtaDatos pagina={rutaTerritorio(slug)} />
       <aside className={estilos.masDatos} aria-labelledby="titulo-mas-datos">
         <h2 id="titulo-mas-datos"><Database size={19} aria-hidden="true" /> Datos y guías de ProgramBI</h2>
         <a href="/datos">Datos de Chile <ChevronRight aria-hidden="true" size={16} /></a>
