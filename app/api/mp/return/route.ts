@@ -18,34 +18,56 @@ import { sendPaymentConfirmation, sendNewPurchaseNotificationToAdmin } from "@/l
  * is not `approved`, we redirect with a neutral label and let the verified
  * webhook (which checks HMAC) do the final mutation.
  */
-function leerMetaPago(raw: unknown): { pais: string; mpAccount: string; currency: string } {
+function leerMetaPago(raw: unknown): {
+  pais: string;
+  mpAccount: string;
+  currency: string;
+  courseSlugs: string[];
+} {
   try {
     const data = typeof raw === "string" ? JSON.parse(raw) : raw;
     if (data && typeof data === "object") {
-      const meta = data as { pais?: unknown; mpAccount?: unknown; currency?: unknown };
+      const meta = data as {
+        pais?: unknown;
+        mpAccount?: unknown;
+        currency?: unknown;
+        items?: Array<{ slug?: unknown }>;
+      };
+      const courseSlugs = Array.isArray(meta.items)
+        ? meta.items
+            .map((item) => (typeof item?.slug === "string" ? item.slug.trim() : ""))
+            .filter(Boolean)
+        : [];
       return {
         pais: typeof meta.pais === "string" ? meta.pais : "cl",
         mpAccount: typeof meta.mpAccount === "string" ? meta.mpAccount : "cl",
         currency: typeof meta.currency === "string" ? meta.currency : "CLP",
+        courseSlugs,
       };
     }
   } catch {
     /* el registro viejo no trae país */
   }
-  return { pais: "cl", mpAccount: "cl", currency: "CLP" };
+  return { pais: "cl", mpAccount: "cl", currency: "CLP", courseSlugs: [] };
 }
 
 function redirectConPais(
   req: NextRequest,
   estado: string,
-  meta: { pais: string; currency: string },
-  amount: number | null
+  meta: { pais: string; currency: string; courseSlugs: string[] },
+  amount: number | null,
+  extras?: { orderId?: string | null; paymentId?: string | null }
 ) {
-  const url = new URL("/comunidad/inicio", req.url);
+  const url = new URL("/pago/confirmacion", req.url);
   url.searchParams.set("payment", estado);
+  if (extras?.orderId) url.searchParams.set("order", extras.orderId);
+  if (extras?.paymentId) url.searchParams.set("payment_id", extras.paymentId);
   url.searchParams.set("pais", meta.pais || "cl");
   url.searchParams.set("moneda", meta.currency || "CLP");
   if (amount != null) url.searchParams.set("valor", String(amount));
+  if (meta.courseSlugs.length > 0) {
+    url.searchParams.set("cursos", meta.courseSlugs.join(","));
+  }
   return NextResponse.redirect(url);
 }
 
@@ -56,7 +78,7 @@ export async function GET(req: NextRequest) {
   // NOTE: collection_status is intentionally NOT trusted for state mutations.
 
   if (!externalReference) {
-    return NextResponse.redirect(new URL("/comunidad/inicio?payment=error", req.url));
+    return NextResponse.redirect(new URL("/pago/confirmacion?payment=error", req.url));
   }
 
   try {
@@ -71,13 +93,24 @@ export async function GET(req: NextRequest) {
 
     if (!payment) {
       console.error("MP Return: Payment not found for order:", externalReference);
-      return NextResponse.redirect(new URL("/comunidad/inicio?payment=error", req.url));
+      return NextResponse.redirect(new URL("/pago/confirmacion?payment=error", req.url));
     }
 
     // Already processed by the verified webhook? Just redirect to success.
     const metaPago = leerMetaPago(payment.payment_method);
+    if (metaPago.courseSlugs.length === 0 && payment.course_id) {
+      const { data: legacyCourse } = await supabase
+        .from("courses")
+        .select("slug")
+        .eq("id", payment.course_id)
+        .maybeSingle();
+      if (legacyCourse?.slug) metaPago.courseSlugs = [legacyCourse.slug];
+    }
     const destino = (estado: string) =>
-      redirectConPais(req, estado, metaPago, payment.amount);
+      redirectConPais(req, estado, metaPago, payment.amount, {
+        orderId: externalReference,
+        paymentId: collectionId,
+      });
 
     if (payment.status === "paid") {
       return destino("success");
@@ -253,6 +286,6 @@ export async function GET(req: NextRequest) {
 
   } catch (error: any) {
     console.error("❌ MP return error:", error.message);
-    return NextResponse.redirect(new URL("/comunidad/inicio?payment=error", req.url));
+    return NextResponse.redirect(new URL("/pago/confirmacion?payment=error", req.url));
   }
 }

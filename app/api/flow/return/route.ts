@@ -16,7 +16,7 @@ import { sendPaymentConfirmation, sendNewPurchaseNotificationToAdmin } from "@/l
  */
 async function handleReturn(req: NextRequest, token: string | null) {
   if (!token) {
-    return NextResponse.redirect(new URL("/comunidad/inicio?payment=error", req.url));
+    return NextResponse.redirect(new URL("/pago/confirmacion?payment=error", req.url));
   }
 
   try {
@@ -30,7 +30,10 @@ async function handleReturn(req: NextRequest, token: string | null) {
         [FLOW_STATUS.CANCELLED]: "cancelled",
       };
       const label = statusMap[flowStatus.status] || "pending";
-      return NextResponse.redirect(new URL(`/comunidad/inicio?payment=${label}`, req.url));
+      const failUrl = new URL("/pago/confirmacion", req.url);
+      failUrl.searchParams.set("payment", label);
+      if (flowStatus.commerceOrder) failUrl.searchParams.set("order", flowStatus.commerceOrder);
+      return NextResponse.redirect(failUrl);
     }
 
     // 2. Payment is PAID — create enrollment
@@ -202,11 +205,26 @@ async function handleReturn(req: NextRequest, token: string | null) {
       console.error("❌ Cannot enroll — missing userId");
     }
 
-    return NextResponse.redirect(new URL("/comunidad/inicio?payment=success", req.url));
+    const successUrl = new URL("/pago/confirmacion", req.url);
+    successUrl.searchParams.set("payment", "success");
+    if (flowStatus.commerceOrder || payment?.flow_order) {
+      successUrl.searchParams.set("order", flowStatus.commerceOrder || payment?.flow_order || "");
+    }
+    successUrl.searchParams.set("moneda", "CLP");
+    const totalAmount = payment?.amount ?? flowStatus.amount;
+    if (totalAmount != null) successUrl.searchParams.set("valor", String(totalAmount));
+    const slugs = [
+      ...cartItems.map((i: { slug?: string }) => i.slug).filter(Boolean),
+      ...(courseSlug ? [courseSlug] : []),
+    ];
+    if (slugs.length > 0) {
+      successUrl.searchParams.set("cursos", Array.from(new Set(slugs)).join(","));
+    }
+    return NextResponse.redirect(successUrl);
 
   } catch (error: any) {
     console.error("❌ Flow return error:", error.message);
-    return NextResponse.redirect(new URL("/comunidad/inicio?payment=error", req.url));
+    return NextResponse.redirect(new URL("/pago/confirmacion?payment=error", req.url));
   }
 }
 

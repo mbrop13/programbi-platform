@@ -662,8 +662,8 @@ export async function sendPaymentConfirmation(params: {
                     <div style="width:22px;height:22px;background-color:#EBEBE6;border-radius:50%;color:#171716;text-align:center;line-height:22px;font-size:11px;font-weight:800;">1</div>
                   </td>
                   <td style="padding-bottom:14px;">
-                    <h4 style="margin:0 0 2px;font-size:13.5px;font-weight:800;color:#171716;">Activación del acceso al campus</h4>
-                    <p style="margin:0;font-size:12.5px;color:#5F5E59;line-height:1.5;">Nuestro equipo activa manualmente tu acceso en el campus externo, distinto de esta plataforma.</p>
+                    <h4 style="margin:0 0 2px;font-size:13.5px;font-weight:800;color:#171716;">Contacto y notificaciones de inicio</h4>
+                    <p style="margin:0;font-size:12.5px;color:#5F5E59;line-height:1.5;">Nos pondremos en contacto contigo lo antes posible. Revisa tu correo: te enviaremos las notificaciones sobre el comienzo del curso y la activación de tu acceso al campus.</p>
                   </td>
                 </tr>
                 <tr>
@@ -671,8 +671,8 @@ export async function sendPaymentConfirmation(params: {
                     <div style="width:22px;height:22px;background-color:#EBEBE6;border-radius:50%;color:#171716;text-align:center;line-height:22px;font-size:11px;font-weight:800;">2</div>
                   </td>
                   <td style="padding-bottom:14px;">
-                    <h4 style="margin:0 0 2px;font-size:13.5px;font-weight:800;color:#171716;">Participa en vivo</h4>
-                    <p style="margin:0;font-size:12.5px;color:#5F5E59;line-height:1.5;">Interactúa en vivo con el docente, resuelve preguntas y trabaja sobre los casos prácticos.</p>
+                    <h4 style="margin:0 0 2px;font-size:13.5px;font-weight:800;color:#171716;">Recordatorio 1 hora antes de cada clase</h4>
+                    <p style="margin:0;font-size:12.5px;color:#5F5E59;line-height:1.5;">Antes de que comience cada sesión en vivo recibirás un correo de recordatorio para conectarte a tiempo por Zoom con el docente.</p>
                   </td>
                 </tr>
                 <tr>
