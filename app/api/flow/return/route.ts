@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getFlowPaymentStatus, FLOW_STATUS } from "@/lib/flow/client";
 import { createAdminClient } from "@/lib/supabase/server";
+import { mergePaymentMethodMetadata, signOrderConfirmationToken } from "@/lib/pago/confirmacion-token";
 import { sendPaymentConfirmation, sendNewPurchaseNotificationToAdmin } from "@/lib/email/mailersend";
 
 /**
@@ -42,7 +43,7 @@ async function handleReturn(req: NextRequest, token: string | null) {
     // Try to find payment record
     const { data: payment } = await supabase
       .from("payments")
-      .select("id, user_id, course_id, status, amount, flow_order")
+      .select("id, user_id, course_id, status, amount, flow_order, payment_method")
       .eq("flow_order", flowStatus.commerceOrder)
       .maybeSingle();
 
@@ -79,7 +80,10 @@ async function handleReturn(req: NextRequest, token: string | null) {
       await supabase.from("payments").update({
         status: "paid",
         flow_status: flowStatus.status,
-        payment_method: flowStatus.paymentData?.media || null,
+        payment_method: mergePaymentMethodMetadata(
+          payment.payment_method,
+          flowStatus.paymentData?.media || "Flow"
+        ),
         paid_at: new Date().toISOString(),
       }).eq("id", payment.id);
       wasUpdatedToPaid = true;
@@ -207,8 +211,10 @@ async function handleReturn(req: NextRequest, token: string | null) {
 
     const successUrl = new URL("/pago/confirmacion", req.url);
     successUrl.searchParams.set("payment", "success");
-    if (flowStatus.commerceOrder || payment?.flow_order) {
-      successUrl.searchParams.set("order", flowStatus.commerceOrder || payment?.flow_order || "");
+    const finalOrderId = flowStatus.commerceOrder || payment?.flow_order || "";
+    if (finalOrderId) {
+      successUrl.searchParams.set("order", finalOrderId);
+      successUrl.searchParams.set("sig", signOrderConfirmationToken(finalOrderId));
     }
     successUrl.searchParams.set("moneda", "CLP");
     const totalAmount = payment?.amount ?? flowStatus.amount;

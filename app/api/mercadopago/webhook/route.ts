@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { getMPSubscription, getMPPayment, MP_PLAN_MAP } from "@/lib/mercadopago/client";
 import { cuentaFirmaMercadoPago } from "@/lib/security/webhook-signature";
 import { tokenPorCuenta } from "@/lib/paises/cobro";
+import { mergePaymentMethodMetadata } from "@/lib/pago/confirmacion-token";
 
 export async function POST(req: NextRequest) {
   try {
@@ -138,7 +139,10 @@ export async function POST(req: NextRequest) {
                  await adminDb.from("payments").update({
                    status: "paid",
                    flow_status: 2,
-                   payment_method: payment.payment_method_id || "mercadopago",
+                   payment_method: mergePaymentMethodMetadata(
+                     paymentRecord.payment_method,
+                     payment.payment_method_id || "mercadopago"
+                   ),
                    paid_at: new Date().toISOString(),
                  }).eq("id", paymentRecord.id);
 

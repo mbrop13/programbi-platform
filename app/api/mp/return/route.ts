@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { getMPPayment } from "@/lib/mercadopago/client";
 import { tokenPorCuenta } from "@/lib/paises/cobro";
+import { mergePaymentMethodMetadata, signOrderConfirmationToken } from "@/lib/pago/confirmacion-token";
 import { sendPaymentConfirmation, sendNewPurchaseNotificationToAdmin } from "@/lib/email/mailersend";
 
 /**
@@ -60,7 +61,10 @@ function redirectConPais(
 ) {
   const url = new URL("/pago/confirmacion", req.url);
   url.searchParams.set("payment", estado);
-  if (extras?.orderId) url.searchParams.set("order", extras.orderId);
+  if (extras?.orderId) {
+    url.searchParams.set("order", extras.orderId);
+    url.searchParams.set("sig", signOrderConfirmationToken(extras.orderId));
+  }
   if (extras?.paymentId) url.searchParams.set("payment_id", extras.paymentId);
   url.searchParams.set("pais", meta.pais || "cl");
   url.searchParams.set("moneda", meta.currency || "CLP");
@@ -147,7 +151,10 @@ export async function GET(req: NextRequest) {
     await supabase.from("payments").update({
       status: "paid",
       flow_status: 2, // Reuse column: 2 = paid
-      payment_method: mpPayment?.payment_method_id || "mercadopago",
+      payment_method: mergePaymentMethodMetadata(
+        payment.payment_method,
+        mpPayment?.payment_method_id || "mercadopago"
+      ),
       paid_at: new Date().toISOString(),
     }).eq("id", payment.id);
 

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getFlowPaymentStatus, flowStatusToString, FLOW_STATUS } from "@/lib/flow/client";
 import { createAdminClient } from "@/lib/supabase/server";
+import { mergePaymentMethodMetadata } from "@/lib/pago/confirmacion-token";
 import { sendPaymentConfirmation, sendNewPurchaseNotificationToAdmin } from "@/lib/email/mailersend";
 import { isFlowTrustedSource } from "@/lib/security/webhook-signature";
 
@@ -52,11 +53,14 @@ export async function POST(req: NextRequest) {
 
     const newStatus = flowStatusToString(flowStatus.status);
 
-    // Update payment record (this overwrites the temporary JSON in payment_method)
+    // Update payment record (preserving cart/country/currency JSON alongside method)
     await supabase.from("payments").update({
       status: newStatus,
       flow_status: flowStatus.status,
-      payment_method: flowStatus.paymentData?.media || null,
+      payment_method: mergePaymentMethodMetadata(
+        payment.payment_method,
+        flowStatus.paymentData?.media || "Flow"
+      ),
       paid_at: flowStatus.status === FLOW_STATUS.PAID ? new Date().toISOString() : null,
     }).eq("id", payment.id);
 
