@@ -285,11 +285,11 @@ export type Pais = {
 };
 
 /**
- * Referencia para mostrar el precio en dólares: 1 USD = 900 CLP.
+ * Referencia para mostrar el precio en dólares: 1 USD = 1.040 CLP.
  * Es la misma referencia que usa el checkout (ver app/(marketing)/pago).
  * Actualízala cuando el dólar se mueva.
  */
-export const TIPO_CAMBIO_USD = 900;
+export const TIPO_CAMBIO_USD = 1040;
 
 /**
  * Cargo fijo en CLP por curso cuando un país con precio local (`pago: "mp"`)
@@ -425,8 +425,8 @@ export const PAISES: Pais[] = [
     decimales: 2,
     pago: "usd-chile",
     // Importes fijos para Costa Rica; no se derivan del precio chileno.
-    precios: preciosLatAm(199, 398, 297),
-    listas: listasLatAm(199, 437),
+    precios: preciosLatAm(169, 338, 297),
+    listas: listasLatAm(169, 437),
     dispositivo: "computadora",
     voseo: false,
     indexable: true,
@@ -605,9 +605,9 @@ export const PAISES: Pais[] = [
     locale: "es-PA",
     decimales: 2,
     pago: "usd-chile",
-    // Mismo precio que Costa Rica: USD 199 y análisis 398.
-    precios: preciosLatAm(199, 398, 297),
-    listas: listasLatAm(199, 437),
+    // Mismo precio que Costa Rica: USD 169 y análisis 338.
+    precios: preciosLatAm(169, 338, 297),
+    listas: listasLatAm(169, 437),
     dispositivo: "computadora",
     voseo: false,
     indexable: true,

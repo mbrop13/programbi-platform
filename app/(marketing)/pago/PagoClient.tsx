@@ -39,9 +39,9 @@ import { useCountry } from "@/lib/context/CountryContext";
 import { validateCouponAction } from "@/lib/supabase/comunidad-ai";
 import { trackCheckoutStart, trackLeadSubmit } from "@/lib/analytics/marketing";
 import { readClientPricingVariant } from "@/lib/experiments/cookie";
-import { getPais, muestraPrecioDirecto, normalizarPais } from "@/config/paises";
+import { getPais, muestraPrecioDirecto, normalizarPais, TIPO_CAMBIO_USD } from "@/config/paises";
 import { montoConCodigo } from "@/lib/paises/detalle-curso";
-import { formatMoneda, muestraPrecioLocal, notaCobroClp, porcentajeDescuento, precioCurso, precioLista, totalLocal, totalLocalConCupon } from "@/lib/paises/precios";
+import { formatCLP, formatMoneda, muestraPrecioLocal, notaCobroClp, porcentajeDescuento, precioCurso, precioLista, totalLocal, totalLocalConCupon } from "@/lib/paises/precios";
 import { NOTA_CUOTAS_MEDIOS } from "@/config/cuotas";
 import { resolverPrecioClp } from "@/lib/pago/precio-clp";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -1094,7 +1094,7 @@ export default function PagoClient({
                                           <div className="flex flex-col items-start sm:items-end">
                                             <span className="text-xl font-bold tabular-nums text-ink">{convertAndFormat(pricing.finalPrice, course.slug)}</span>
                                             {!mercadoLocal && country.currency.code !== "USD" && country.currency.code !== "CLP" && (
-                                              <span className="text-xs font-semibold text-faint">≈ ${Math.round(pricing.finalPrice / 900)} USD</span>
+                                              <span className="text-xs font-semibold text-faint">≈ ${Math.round(pricing.finalPrice / TIPO_CAMBIO_USD)} USD</span>
                                             )}
                                           </div>
                                         </>
@@ -1267,7 +1267,7 @@ export default function PagoClient({
                                               <span className="text-sm font-semibold tabular-nums text-ink">{convertAndFormat(item.price * item.quantity, item.slug, item.quantity)}</span>
                                               {!mercadoLocal && country.currency.code !== "USD" && country.currency.code !== "CLP" && (
                                                 <span className="mt-0.5 text-[10px] font-semibold text-faint">
-                                                  ≈ ${Math.round((item.price * item.quantity) / 900)} USD
+                                                  ≈ ${Math.round((item.price * item.quantity) / TIPO_CAMBIO_USD)} USD
                                                 </span>
                                               )}
                                             </>
@@ -1441,7 +1441,7 @@ export default function PagoClient({
                                        </span>
                                        {!mercadoLocal && country.currency.code !== "USD" && country.currency.code !== "CLP" && (
                                          <span className="text-xs font-semibold text-faint">
-                                           ≈ ${Math.round((appliedCoupon ? finalPriceWithCoupon : totalPrice) / 900)} USD
+                                           ≈ ${Math.round((appliedCoupon ? finalPriceWithCoupon : totalPrice) / TIPO_CAMBIO_USD)} USD
                                          </span>
                                        )}
                                        {notaClp(appliedCoupon ? finalPriceWithCoupon : totalPrice)}
@@ -1476,9 +1476,9 @@ export default function PagoClient({
                                             Se procesa el pago en <span className="font-semibold text-ink">{country.currency.code}</span> usando la referencia publicada.
                                           </p>
                                           <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-2 text-[11px] font-semibold text-faint">
-                                            <span>Ref. USD: $1 USD = $900 CLP</span>
+                                            <span>Ref. USD: $1 USD = {formatCLP(TIPO_CAMBIO_USD)} CLP</span>
                                             {country.currency.code !== "USD" && (
-                                              <span>$1 USD ≈ {(country.currency.rate * 900).toFixed(2)} {country.currency.code}</span>
+                                              <span>$1 USD ≈ {(country.currency.rate * TIPO_CAMBIO_USD).toFixed(2)} {country.currency.code}</span>
                                             )}
                                           </div>
                                         </div>
@@ -1789,7 +1789,7 @@ export default function PagoClient({
                                 <span className="text-[15px] font-bold tabular-nums text-ink">{convertAndFormat(item.price * item.quantity, item.slug, item.quantity)}</span>
                                 {!mercadoLocal && country.currency.code !== "USD" && country.currency.code !== "CLP" && (
                                   <span className="mt-0.5 text-[10px] font-semibold text-faint">
-                                    ≈ ${Math.round((item.price * item.quantity) / 900)} USD
+                                    ≈ ${Math.round((item.price * item.quantity) / TIPO_CAMBIO_USD)} USD
                                   </span>
                                 )}
                               </>
@@ -1928,7 +1928,7 @@ export default function PagoClient({
                   {showPrices ? (
                     <>
                       <span className="mt-1 block text-xl font-bold leading-none tabular-nums text-ink">
-                        {textoTotal(appliedCoupon ? finalPriceWithCoupon : totalPrice, cartItems)} {!mercadoLocal && country.currency.code !== "USD" && country.currency.code !== "CLP" && <span className="text-[11px] font-semibold text-mute">≈ ${Math.round((appliedCoupon ? finalPriceWithCoupon : totalPrice) / 900)} USD</span>}
+                        {textoTotal(appliedCoupon ? finalPriceWithCoupon : totalPrice, cartItems)} {!mercadoLocal && country.currency.code !== "USD" && country.currency.code !== "CLP" && <span className="text-[11px] font-semibold text-mute">≈ ${Math.round((appliedCoupon ? finalPriceWithCoupon : totalPrice) / TIPO_CAMBIO_USD)} USD</span>}
                       </span>
                       {notaClp(appliedCoupon ? finalPriceWithCoupon : totalPrice)}
                     </>
