@@ -146,7 +146,7 @@ export default function HeroSection({
             <div className="bf-on mb-6">
               <p className="inline-flex flex-wrap items-center gap-x-2 rounded-lg border border-[#1890ff]/35 bg-[#1890ff]/[0.07] px-3 py-1.5 text-[13px] font-semibold text-text-primary">
                 Black Friday
-                <span className="font-normal text-text-secondary">· del 27 al 30 de noviembre</span>
+                <span className="font-normal text-text-secondary">· hasta el viernes 4 de diciembre</span>
               </p>
               {/* Titular visual de campaña; el H1 (SEO) sigue debajo, más chico durante la campaña. */}
               <p className="mt-4 text-[clamp(2.6rem,6.5vw,4.4rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-text-primary">
@@ -165,7 +165,7 @@ export default function HeroSection({
               Black Friday:
               <span className="text-[#0b6fd6] tabular-nums">{bfSuelto.pct}&nbsp;% de descuento</span>
               <span className="font-normal text-text-secondary">
-                en {bfSueltoNombre} hasta el lunes 30 <span aria-hidden="true">→</span>
+                en {bfSueltoNombre} hasta el viernes 4 <span aria-hidden="true">→</span>
               </span>
             </Link>
           ) : null}
@@ -249,7 +249,7 @@ export default function HeroSection({
               <span className="bf-on">
                 <CuentaRegresiva
                   finMs={bfFinMs}
-                  fallback="Termina el lunes 30"
+                  fallback="Termina el viernes 4"
                   className="font-semibold text-text-primary tabular-nums"
                 />{" "}
                 ·{" "}

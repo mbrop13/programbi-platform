@@ -3,18 +3,18 @@ import { descuentoPublico, type PromocionAplicable } from "@/lib/paises/precios"
 
 /**
  * Black Friday 2026: muestra con más fuerza los descuentos que los cursos YA tienen
- * (no cambia ningún precio). Corre desde el viernes 27 hasta el lunes 30 de noviembre
- * a medianoche, en la hora de cada país.
+ * (no cambia ningún precio). Corre desde el viernes 27 de noviembre hasta el
+ * viernes 4 de diciembre a medianoche, en la hora de cada país.
  *
- * El 1 de diciembre el descuento termina de verdad (confirmado por el negocio); por
- * eso los textos pueden decir «termina el lunes 30».
+ * El 5 de diciembre la campaña termina de verdad; por eso los textos pueden decir
+ * «termina el viernes 4».
  */
 export const BLACK_FRIDAY = {
   nombre: "Black Friday",
   inicio: "2026-11-27",
   /** Último día incluido (se apaga a las 00:00 del día siguiente, hora local). */
-  fin: "2026-11-30",
-  finTexto: "el lunes 30 de noviembre",
+  fin: "2026-12-04",
+  finTexto: "el viernes 4 de diciembre",
 } as const;
 
 /**
@@ -47,7 +47,7 @@ function diaSiguiente(fecha: string): string {
 
 export interface VentanaCampana {
   inicioMs: number;
-  /** Primer instante FUERA de la campaña (00:00 del 1 de diciembre, hora local). */
+  /** Primer instante FUERA de la campaña (00:00 del 5 de diciembre, hora local). */
   finMs: number;
 }
 

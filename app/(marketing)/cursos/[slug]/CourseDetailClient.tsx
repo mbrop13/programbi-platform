@@ -688,7 +688,7 @@ export default function CourseDetailClient({
                 >
                   <span>Black Friday:</span>
                   <span className="text-[#0b6fd6] tabular-nums">{bfDescuento}&nbsp;% de descuento</span>
-                  <span className="font-normal text-mute">hasta el lunes 30</span>
+                  <span className="font-normal text-mute">hasta el viernes 4</span>
                 </a>
               ) : null}
 
@@ -785,7 +785,7 @@ export default function CourseDetailClient({
                     <p className="text-[13px] font-semibold tracking-tight text-ink">Black Friday</p>
                     <CuentaRegresiva
                       finMs={bfFinMs}
-                      fallback="Termina el lunes 30"
+                      fallback="Termina el viernes 4"
                       className="text-xs font-medium text-mute tabular-nums"
                     />
                   </div>
