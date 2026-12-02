@@ -15,7 +15,7 @@ sources:
 nota_hermes: |
   ELEMENTO VISUAL: tabla de los 5 módulos (20 horas) + protocolo de anonimización RGPD/LOPDGDD.
 ---
-El [curso de Claude de ProgramBI para España](https://www.programbi.com/es/cursos/claude) consta de **20 horas prácticas distribuidas en 5 módulos de 4 horas**, diseñadas para profesionales de finanzas, administración, control de gestión y análisis de datos que desean incorporar la inteligencia artificial de Anthropic sin escribir código. Su precio en España es **{{precio}}** (pago único con tarjeta en USD), con acceso al campus virtual con grabaciones en HD y certificado verificable.
+El [curso de Claude de ProgramBI para España](https://www.programbi.com/es/cursos/claude) consta de **20 horas prácticas organizadas en 11 módulos**, diseñadas para profesionales de finanzas, administración, control de gestión, diseño y operaciones que desean dominar el ecosistema completo de Anthropic sin escribir código. Su precio en España es **{{precio}}** (pago único con tarjeta en USD), con acceso al campus virtual con grabaciones en HD y certificado verificable.
 
 <!-- CTA-TOP -->
 
@@ -35,15 +35,21 @@ Más allá de redactar correos, Claude destaca al estructurar información admin
 - **Documentación tributaria y AEAT**: lectura de borradores, comparación de cuadros resumen de IVA o retenciones, y preparación de checklists previos al cierre trimestral (siempre bajo supervisión del asesor o responsable fiscal).
 - **Excel y reporting financiero**: generación de fórmulas complejas, diagnóstico de errores en libros de cálculo y transformación de tablas desordenadas en resúmenes ejecutivos.
 
-##### Programa en 5 módulos (20 horas totales)
+##### Programa en 11 módulos (20 horas totales)
 
-| Módulo | Duración | Contenidos clave |
-|---|---|---|
-| 1. Fundamentos y cumplimiento | 4 horas | Ecosistema Claude, configuración de cuenta, privacidad, planes Team/Enterprise y protocolos de anonimización bajo RGPD |
-| 2. Ingeniería de prompts | 4 horas | Estructura profesional (contexto, tarea, formato, restricciones), síntesis de contratos, actas y comunicaciones formales |
-| 3. Projects y Artifacts | 4 horas | Espacios de trabajo con plantillas corporativas, documentos editables, tablas comparativas y presentaciones |
-| 4. Excel, finanzas y ERPs | 4 horas | Análisis de hojas de cálculo, depuración de exportaciones Holded/Sage, control de gastos y detección de anomalías |
-| 5. Automatización y proyecto | 4 horas | Flujos repetitivos sin código, Claude Cowork, límites técnicos y proyecto aplicado a un proceso real de tu puesto |
+| Módulo | Contenidos clave |
+|---|---|
+| 1. Claude AI y Claude Chat | Ecosistema de apps, registro, Claude Desktop, Quick Entry, hilos y ramificación, multimodalidad (PDF, Excel, imágenes), búsqueda web, Prompt Engineering y perfil |
+| 2. Artefactos en Claude AI | Qué es un Artefacto, tipos, de prototipo a aplicación profesional, apps completas, «Claude en Claude», memoria persistente y publicación |
+| 3. Proyectos y Memoria | Primer proyecto profesional, instrucciones personalizadas, base de conocimiento y memoria persistente |
+| 4. Claude Cowork | Agente en tu ordenador: prompts, `CLAUDE.md`, instrucciones globales, tareas programadas, Artefactos Dinámicos y Computer Use |
+| 5. Conectores MCP | Integración con herramientas externas en Claude AI, Cowork y Live Artifacts; asistente personal, permisos y seguridad |
+| 6. Skills en Claude y Cowork | Skills por defecto, anatomía, creación personalizada, transferencia de conocimiento, marketplaces y auditoría de seguridad |
+| 7. Plugins en Claude y Cowork | Paquetes profesionales, anatomía, desarrollo de plugin propio, marketplaces y plugins de terceros |
+| 8. Investigaciones Profesionales | Modo Investigación, Pensamiento Adaptativo, Prompt Engineering para Research, Pre-Research Chat y matrices comparativas |
+| 9. Claude Design | Diseño gráfico profesional: prototipos, sistema de diseño, Landing Pages, webs, presentaciones, infografías y kit social |
+| 10. Microsoft 365 | Panel y configuración de Claude AI en Excel (limpieza y análisis masivo), PowerPoint, Word y Outlook |
+| 11. Google Chrome | Claude in Chrome: seguridad, sitios aprobados, investigación multi-pestaña, formularios, grabación de flujos y tareas programadas |
 
 <!-- CTA-MID -->
 
@@ -75,4 +81,4 @@ Las sesiones en directo son a las 23:30 CET (01:30 CEST en verano), pero todas q
 No, no es bonificable por FUNDAE. Emitimos factura internacional deducible como gasto de formación para empresas y autónomos.
 
 **¿Cuál es el precio y qué incluye?**
-El precio en España es {{precio}} en pago único con tarjeta. Incluye las 20 horas de formación en 5 módulos, acceso al campus virtual con grabaciones y plantillas, y certificado verificable de ProgramBI.
+El precio en España es {{precio}} en pago único con tarjeta. Incluye las 20 horas de formación repartidas en 11 módulos, acceso al campus virtual con grabaciones y plantillas, y certificado verificable de ProgramBI.

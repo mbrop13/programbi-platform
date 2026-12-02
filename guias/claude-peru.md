@@ -25,7 +25,7 @@ nota_hermes: |
 
 # Curso de Claude en Perú: la IA de Anthropic aplicada a tu chamba administrativa
 
-**Respuesta directa:** el [curso de Claude de ProgramBI para Perú](https://www.programbi.com/pe/cursos/claude) dura **20 horas en vivo por Zoom**, divididas en cinco módulos de cuatro horas, y enseña a usar Claude —el asistente de inteligencia artificial creado por Anthropic— en labores de oficina: correos, informes, hojas de Excel, presentaciones y pequeñas automatizaciones, **sin necesidad de programar**. Abre **nuevos grupos todos los meses** (revisa la próxima fecha en la ficha), con clases **lunes y miércoles de 17:30 a 19:30, hora de Perú**. Precio: **{precio_local}**.
+**Respuesta directa:** el [curso de Claude de ProgramBI para Perú](https://www.programbi.com/pe/cursos/claude) dura **20 horas en vivo por Zoom**, organizadas en 11 módulos prácticos, y enseña a dominar el ecosistema de Claude AI en el trabajo: Chat y Desktop, Artefactos, Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 y Chrome, **sin necesidad de programar**. Abre **nuevos grupos todos los meses** (revisa la próxima fecha en la ficha), con clases **lunes y miércoles de 17:30 a 19:30, hora de Perú**. Precio: **{precio_local}**.
 
 El programa incluye acceso al campus virtual con las clases grabadas y el material durante el curso, certificado digital y un proyecto final construido sobre un proceso de tu propia chamba. El pago se realiza con tarjeta internacional vía Mercado Pago (cobro en CLP desde Chile) o transferencia internacional. Los datos provienen de la ficha del curso, revisada el 26 de noviembre de 2026.
 
@@ -35,15 +35,21 @@ El programa incluye acceso al campus virtual con las clases grabadas y el materi
 
 Quien trabaja en administración suele tener la misma queja: demasiado tiempo en tareas que no requieren criterio, como reformatear, resumir, pasar información de un documento a otro o redactar el mismo tipo de correo diez veces. Claude puede hacerse cargo de buena parte de ese trabajo mecánico, pero solo si sabes pedírselo y si organizas tu información para que la tenga a mano. Ese es el foco de las 20 horas: menos teoría sobre inteligencia artificial y más práctica con tus propios documentos. Si buscas prompts específicos para planillas y conciliaciones, revisa también la [guía práctica de Claude para análisis de datos en Perú](/pe/guias/como-usar-claude-para-analisis-de-datos).
 
-## Contenido del programa
+## Contenido del programa (11 módulos, 20 horas)
 
-| Módulo | Duración | Temas |
-|---|---|---|
-| Introducción y primeros pasos | 4 h | Qué es Claude y qué lo distingue; uso en web, escritorio y celular; planes, privacidad para empresas y limitaciones; configuración inicial |
-| Cómo pedir bien | 4 h | Contexto, tarea, formato, tono y restricciones; roles, ejemplos y pasos; resúmenes, tablas, correos, actas y documentos extensos |
-| Projects, Artifacts, Docs y Slides | 4 h | Espacios con documentos de referencia; resultados editables; creación de documentos y presentaciones con exportación a Word, PDF, PowerPoint o Google Docs |
-| Excel y tareas administrativas | 4 h | Limpieza y análisis de hojas, fórmulas, tablas resumen, tendencias y anomalías; reportes mensuales y control de gastos; conectores con correo, Drive y calendario; Claude Cowork |
-| Automatización ligera y proyecto final | 4 h | Claude Code y Cowork explicados de forma sencilla; automatizar reportes repetitivos; límites y cuándo derivar a TI; seguridad y ética; proyecto integrador |
+| Módulo | Temas principales |
+|---|---|
+| 1. Introducción a Claude AI y Claude Chat | Ecosistema de apps, registro, Claude Desktop, Quick Entry, hilos y ramificación, multimodalidad (PDF, Excel, imágenes), búsqueda web, Prompt Engineering y perfil |
+| 2. Artefactos en Claude AI | Qué es un Artefacto, tipos, de prototipo a aplicación profesional, apps completas, «Claude en Claude», memoria persistente y publicación |
+| 3. Proyectos y Memoria Persistente | Primer proyecto profesional, instrucciones personalizadas, base de conocimiento y memoria persistente |
+| 4. Claude Cowork | Agente en tu ordenador: definición de prompts, `CLAUDE.md`, instrucciones globales, proyectos, tareas programadas, Artefactos Dinámicos y Computer Use |
+| 5. Conectores MCP | Integraciones externas en Claude AI, Cowork y Live Artifacts; asistente personal, permisos, seguridad y conectores más útiles |
+| 6. Skills en Claude y Cowork | Skills por defecto, anatomía, Skill personalizada, transferencia de conocimiento, marketplaces y revisión de seguridad |
+| 7. Plugins en Claude AI y Cowork | Paquetes profesionales, primer plugin, anatomía, plugin personalizado y marketplaces de terceros |
+| 8. Investigaciones Profesionales | Modo Investigación, Pensamiento Adaptativo, Prompt Engineering para Research, Pre-Research Chat y matrices comparativas |
+| 9. Claude Design | Prototipos visuales, sistema de diseño, Landing Pages, sitios web, presentaciones, infografías y kit para Redes Sociales |
+| 10. Claude AI en Microsoft 365 | Panel y configuración en Excel (limpieza y análisis masivo), PowerPoint (presentaciones profesionales), Word y Outlook |
+| 11. Claude AI en Google Chrome | Claude in Chrome: seguridad, sitios aprobados, investigación multi-pestaña, formularios, grabación de flujos y tareas programadas |
 
 ## Aplicaciones en una oficina peruana
 
@@ -55,11 +61,11 @@ Quien trabaja en administración suele tener la misma queja: demasiado tiempo en
 
 **Manual de procedimientos resumido.** Un procedimiento largo se transforma en una guía de una página con pasos numerados y una lista de verificación.
 
-**Presentación para gerencia.** Con Docs y Slides, el informe mensual pasa a una presentación de pocas diapositivas que exportas a PowerPoint.
+**Presentación para gerencia.** Con Claude Design o Claude AI integrado en PowerPoint (Microsoft 365), el informe mensual pasa a una presentación ejecutiva en pocos minutos.
 
 ## Excel con Claude, sin perder el control
 
-El módulo 4 es probablemente el que más se nota en el día a día, porque casi todo el trabajo administrativo termina en una hoja de cálculo. La propuesta es usar Claude como un compañero que revisa contigo, no como alguien a quien le entregas la hoja y le crees todo.
+El módulo 10 lleva esa integración directo a Microsoft 365 (Excel, PowerPoint, Outlook y Word), donde limpias y analizas datos masivos sin perder el control de los números. La propuesta es usar Claude como un compañero que revisa contigo, no como alguien a quien le entregas la hoja y le crees todo.
 
 Un flujo de trabajo prudente se ve así:
 
@@ -101,7 +107,7 @@ Ten en cuenta que Anthropic cobra en dólares estadounidenses (USD) sin incluir 
 
 ## Protección de datos: Ley 29733
 
-En Perú, el tratamiento de datos personales se rige por la [Ley 29733, Ley de Protección de Datos Personales](https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/243470-29733). Antes de cargar en Claude información de clientes, trabajadores o planillas de sueldos, revisa la política de tu empresa y el plan de Claude que utilizan: los planes empresariales tienen condiciones de privacidad diferentes a las de una cuenta personal. El módulo 1 cubre planes y privacidad, y el módulo 5 seguridad y uso responsable. Para casos concretos, consulta con el área legal.
+En Perú, el tratamiento de datos personales se rige por la [Ley 29733, Ley de Protección de Datos Personales](https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/243470-29733). Antes de cargar en Claude información de clientes, trabajadores o planillas de sueldos, revisa la política de tu empresa y el plan de Claude que utilizan: los planes empresariales tienen condiciones de privacidad diferentes a las de una cuenta personal. En el programa vemos permisos y seguridad en conectores MCP (módulo 5), revisión de seguridad de Skills de terceros (módulo 6) y sitios aprobados en Claude in Chrome (módulo 11). Para casos concretos, consulta con el área legal.
 
 ## Principios del curso
 
@@ -133,7 +139,7 @@ De acuerdo con la ficha, el curso apunta al **trabajo administrativo**, con el m
 
 - **Inicio:** cohortes cada mes con cupos abiertos; verifica la fecha en la ficha.
 - **Clases:** lunes y miércoles, de 17:30 a 19:30, hora de Perú (19:30 a 21:30 en Chile).
-- **Duración:** 20 horas en cinco módulos de cuatro horas.
+- **Duración:** 20 horas distribuidas en 11 módulos.
 - **Incluye:** acceso al campus virtual con las clases grabadas y el material durante el curso, certificado digital y proyecto final.
 - **Instructor:** Manuel Oliva, Magíster en Data Science (UAI).
 - **Precio:** {precio_local}. Puedes pagar en 3 cuotas sin interés.

@@ -76,7 +76,7 @@ Antes de adjuntar planillas reales:
 
 ## Aprende flujos reales con Claude en vivo en ProgramBI
 
-Si quieres llevar Claude del uso casual a procesos confiables en oficina, el [curso de Claude en vivo](/cursos/claude) de ProgramBI dura **20 horas en 1 solo nivel completo** (5 módulos de 4 horas). Cubre privacidad y planes empresariales, arquitectura de prompts, Projects y Artifacts, integración práctica con **Excel y tareas administrativas**, y automatización cotidiana aplicada a un caso real de tu trabajo, guiado por **Manuel Oliva** con acceso al campus virtual con las clases grabadas y el material durante el curso. Si tu equipo trabaja principalmente con OpenAI, también puedes revisar el [curso de ChatGPT en vivo](/cursos/chatgpt).
+Si quieres llevar Claude del uso casual a procesos confiables en oficina, el [curso de Claude en vivo](/cursos/claude) de ProgramBI dura **20 horas en 1 solo nivel completo (11 módulos)**. Cubre Claude Chat y Desktop, Prompt Engineering, Artefactos y «Claude en Claude», Proyectos y memoria persistente, Claude Cowork (`CLAUDE.md`, tareas programadas y Computer Use), conectores MCP, Skills, Plugins, Research Mode, Claude Design, integración con **Microsoft 365** (Excel, PowerPoint, Outlook y Word) y automatización web con **Claude in Chrome**, guiado por **Manuel Oliva** con acceso al campus virtual con las clases grabadas y el material durante el curso. Si tu equipo trabaja principalmente con OpenAI, también puedes revisar el [curso de ChatGPT en vivo](/cursos/chatgpt).
 
 <!-- CTA-END -->
 
@@ -98,4 +98,4 @@ No. Ambas actúan como aceleradores para explorar, limpiar, redactar código y s
 Sí. Muchos analistas usan ChatGPT Data Analysis para explorar rápidamente un CSV crudo con Python y luego trabajan en Claude Projects para documentar métricas, revisar lógica DAX y redactar la presentación para gerencia.
 
 **¿Cuántos niveles tiene el curso de Claude de ProgramBI?**
-Tiene **1 único nivel de 20 horas** (5 módulos de 4 horas) en vivo por Zoom, diseñado para aprender desde cero hasta automatizaciones prácticas sin necesidad de saber programar.
+Tiene **1 único nivel de 20 horas** (11 módulos prácticos) en vivo por Zoom, diseñado para dominar todo el ecosistema de Claude AI sin necesidad de saber programar.

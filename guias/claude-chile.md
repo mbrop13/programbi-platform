@@ -23,7 +23,7 @@ nota_hermes: |
 
 # Cómo elegir un curso de Claude en Chile
 
-**Respuesta corta:** al elegir un curso de Claude en Chile conviene revisar que incluya práctica **en vivo por Zoom**, temario aplicado (prompts, Projects, Docs, Slides, Excel y Cowork sin programar) y una ficha oficial transparente con horarios y valores vigentes. Si buscas un programa con esas características, la ficha oficial de inscripción del [curso de Claude de ProgramBI](/cursos/claude) detalla los **5 módulos de 4 horas (20 horas)**, horario vespertino en Chile y **$169.000 CLP**.
+**Respuesta corta:** al elegir un curso de Claude en Chile conviene revisar que incluya práctica **en vivo por Zoom**, temario actualizado (Chat, Artefactos, Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 y Chrome sin programar) y una ficha oficial transparente con horarios y valores vigentes. Si buscas un programa con esas características, la ficha oficial de inscripción del [curso de Claude de ProgramBI](/cursos/claude) detalla los **11 módulos (20 horas)**, horario vespertino en Chile y **$169.000 CLP**.
 
 Incluye acceso al campus virtual con las clases grabadas y el material durante el curso, certificado y un proyecto final integrador con un proceso real de tu pega. Datos según la ficha del curso, revisada el 4 de noviembre de 2026.
 
@@ -35,17 +35,29 @@ Porque la diferencia entre "probé Claude un par de veces" y "Claude me ahorra h
 
 Si lo que buscas es una comparación amplia entre varias herramientas de IA para informes de oficina, existe también el [curso de IA en Productividad](https://www.programbi.com/cursos/ia-productividad). Y si quieres ver de inmediato cómo se aplica Claude al análisis de planillas, la [guía práctica para usar Claude en análisis de datos](/guias/como-usar-claude-para-analisis-de-datos) tiene prompts listos para copiar.
 
-## Los 5 módulos
+## Los 11 módulos del programa (20 horas)
 
-**Módulo 1 · Introducción a Claude y primeros pasos (4 h).** Qué es Claude y en qué se diferencia de otras IA; interfaces web, de escritorio y móvil; planes y privacidad de datos para empresas; tu primera conversación; qué puede y qué no puede hacer; configuración de estilo y preferencias.
+**1 · Introducción a Claude AI y Claude Chat.** Ecosistema de aplicaciones, registro, cambio importante e instalación de Claude Desktop, Quick Entry, anatomía de una conversación (hilos, modelos, regeneración y ramificación), multimodalidad (PDF, Excel, imágenes), búsqueda en internet, Prompt Engineering e instrucciones de perfil.
 
-**Módulo 2 · El arte de pedir bien (4 h).** La estructura de un buen prompt: **contexto, tarea, formato, tono y restricciones**. Técnicas simples como asignar un rol, dar ejemplos y pedir pasos. Resúmenes, correcciones, tablas, documentos largos, correos reescritos y actas a partir de notas desordenadas. Plantillas reutilizables.
+**2 · Artefactos en Claude AI.** Qué es un Artefacto y cuándo se activa, tipos de Artefactos, paso de prototipo a aplicación profesional, aplicaciones completas, «Claude en Claude» (IA dentro del Artefacto), memoria persistente y publicación para compartir.
 
-**Módulo 3 · Projects, Artifacts, Docs y Slides (4 h).** Projects como espacios con los documentos de referencia de tu área; Artifacts para resultados que se ven y editan al lado; crear y editar documentos y presentaciones; exportar a Word, PDF, PowerPoint o Google Docs; del informe semanal a las diapositivas.
+**3 · Proyectos y Memoria Persistente.** Qué son los Proyectos, primer proyecto profesional, instrucciones personalizadas, base de conocimiento y memoria persistente en Claude AI.
 
-**Módulo 4 · Claude para Excel y tareas administrativas (4 h).** Análisis y limpieza de planillas, fórmulas, tablas resumen, tendencias y anomalías sin ser experto; control de gastos, seguimiento de tareas y reportes mensuales; conectores básicos con correo, Drive y calendario; Claude Cowork, el asistente que trabaja con tus archivos.
+**4 · Claude Cowork.** Qué es este agente que trabaja en tu ordenador, cómo definir buenos prompts, memoria persistente con `CLAUDE.md`, instrucciones globales, proyectos y memoria, tareas programadas, Artefactos Dinámicos, Computer Use (teclado y ratón) y uso de Skills, MCP y Plugins.
 
-**Módulo 5 · Automatización ligera y proyecto final (4 h).** Claude Code y Cowork explicados en lenguaje sencillo; automatizar reportes repetitivos y limpieza de datos; cuándo pedir ayuda a TI; seguridad, privacidad y verificación; ética y uso responsable; y el proyecto final con un proceso real de tu trabajo.
+**5 · Conectores MCP.** Cómo extienden Claude AI y Cowork, integración con Live Artifacts, creación de un asistente personal con MCP, permisos, seguridad y conectores más útiles.
+
+**6 · Skills en Claude y Cowork.** Qué son, Skills por defecto, anatomía de una Skill, tu primera Skill personalizada, transferencia de conocimiento, uso en Cowork, marketplaces y revisión de seguridad de Skills de terceros.
+
+**7 · Plugins en Claude AI y Cowork.** Qué son, primer plugin, anatomía, creación de un Plugin personalizado y uso de marketplaces y Plugins de terceros.
+
+**8 · Investigaciones Profesionales.** Modo Investigación y Pensamiento Adaptativo, Prompt Engineering para Research Mode, Pre-Research Chat, matrices comparativas y primera investigación profesional.
+
+**9 · Claude Design.** Qué es y cómo funciona, primer prototipo visual, sistema de diseño, Landing Page, página web profesional, presentación, infografía y kit de publicaciones para Redes Sociales.
+
+**10 · Claude AI en Microsoft 365.** Configuración y recorrido del panel en Excel, PowerPoint, Outlook y Word; limpieza y análisis masivo de datos en Excel; presentaciones profesionales en PowerPoint; redacción en Word y correo en Outlook.
+
+**11 · Claude AI en Google Chrome.** Qué es Claude in Chrome, seguridad, instalación, procesamiento de páginas web, permisos y sitios aprobados, investigación multi-pestaña, autocompletado de formularios, grabación y automatización de flujos repetitivos y tareas programadas.
 
 ## Tres tareas de oficina que cambian
 
@@ -91,7 +103,7 @@ La ficha lo define para el **trabajo administrativo**, con el mismo programa par
 | | Curso de Claude | Curso de IA en Productividad |
 |---|---|---|
 | Foco | Una herramienta, a fondo | Varias herramientas comparadas |
-| Herramientas | Claude, Projects, Docs, Slides, Cowork | ChatGPT, Claude, Gemini, Copilot y flujos sin código |
+| Herramientas | Claude Chat, Desktop, Artefactos, Proyectos, Cowork, MCP, Skills, Plugins, Design, M365 y Chrome | ChatGPT, Claude, Gemini, Copilot y flujos sin código |
 | Ideal si | Tu empresa ya usa o va a usar Claude | Aún no eliges herramienta |
 | Inicio | Inicios mensuales (ver ficha) | Cupos abiertos · consultar horario |
 
@@ -116,7 +128,7 @@ Claude no reemplaza a Power BI. Claude te ayuda a explorar, limpiar y redactar; 
 
 - **Inicio:** grupos nuevos cada mes; confirma la próxima fecha en la ficha del curso.
 - **Días y horario:** lunes y miércoles, 19:30 a 21:30, hora de Chile, en vivo por Zoom.
-- **Duración:** 20 horas en 5 módulos de 4 horas.
+- **Duración:** 20 horas organizadas en 11 módulos prácticos.
 - **Incluye:** acceso al campus virtual con las clases grabadas y el material durante el curso, certificado digital y proyecto final con un proceso real.
 - **Instructor:** Manuel Oliva, Magíster en Data Science (UAI).
 - **Valor:** $169.000 CLP. Puedes pagar en 3 cuotas sin interés.
@@ -132,7 +144,7 @@ $169.000 CLP por las 20 horas en vivo, con acceso al campus virtual con las clas
 Hay inicios nuevos todos los meses; las clases son lunes y miércoles de 19:30 a 21:30, hora de Chile (fecha vigente en la ficha).
 
 **¿Necesito saber programar?**
-No. Está pensado para trabajo administrativo sin programar; incluso Claude Code se explica en lenguaje sencillo.
+No. Está pensado para profesionales de cualquier área sin programar: desde Artefactos hasta Cowork, MCP, Skills y Plugins.
 
 **¿Es seguro subir datos de la empresa?**
 Depende del plan y de la política de tu empresa. Los planes y la privacidad se ven en el módulo 1.

@@ -67,13 +67,13 @@ Supongamos que cada mes recibes un Excel con las ventas de 40 locales en Santiag
 3. **Cálculo.** «Calcula la venta de octubre y septiembre por local y la variación porcentual. Muestra la tabla y explica cómo calculaste.» Luego verifica dos o tres locales a mano.
 4. **Hallazgos.** «¿Qué 3 locales explican la mayor parte de la caída? Separa lo que se ve en los datos de lo que es hipótesis.»
 5. **Redacción.** «Redacta un correo de 150 palabras para el gerente comercial con los hallazgos, en tono directo, sin adjetivos innecesarios.»
-6. **Presentación.** Con Artifacts o Slides, pide una presentación de 4 láminas a partir del correo.
+6. **Presentación.** Con Claude Design o la integración nativa de Claude AI en PowerPoint (Microsoft 365), genera una presentación ejecutiva de 4 láminas a partir del informe.
 
 Lo que antes tomaba una tarde puede quedar en una hora, con la verificación incluida. La clave es que **tú defines las preguntas y revisas los números**.
 
-##### Projects: que Claude conozca tu área
+##### Proyectos: que Claude conozca tu área
 
-Si haces este informe todos los meses, crea un **Project** con los documentos de referencia: el glosario de tu área (qué es «venta neta», cómo se cuenta un local nuevo), el formato del informe y un ejemplo de mes anterior. Así no explicas el contexto cada vez y las respuestas son más consistentes. En el curso, el módulo 3 está dedicado a Projects, Artifacts, Docs y Slides.
+Si haces este informe todos los meses, crea un **Proyecto** con los documentos de referencia: el glosario de tu área (qué es «venta neta», cómo se cuenta un local nuevo), el formato del informe y un ejemplo de mes anterior. Así no explicas el contexto cada vez y las respuestas son más consistentes. En el curso, el módulo 3 está dedicado a Proyectos y Memoria Persistente, luego de ver Artefactos en el módulo 2.
 
 ##### Errores típicos al usar IA con datos
 
@@ -95,7 +95,7 @@ Claude es excelente para la exploración inicial, la limpieza guiada y la redacc
 ##### El curso Claude en vivo de ProgramBI
 
 - **En vivo por Zoom**, lunes y miércoles de **19:30 a 21:30**, hora de Chile. Cupos abiertos con inicios mensuales; revisa la fecha vigente en la ficha del curso.
-- **20 horas, 5 módulos** de 4 horas: primeros pasos y privacidad; prompting práctico; Projects, Artifacts, Docs y Slides; **Claude para Excel y tareas administrativas** (limpieza, fórmulas, tendencias y anomalías, conectores, Claude Cowork); y automatización ligera con proyecto final sobre un proceso real de tu trabajo.
+- **20 horas, 11 módulos prácticos:** Claude AI, Claude Desktop y Prompt Engineering; Artefactos y «Claude en Claude»; Proyectos y Memoria Persistente; **Claude Cowork** (`CLAUDE.md`, tareas programadas y Computer Use); conectores **MCP**, **Skills** y **Plugins**; Research Mode; **Claude Design**; **Claude AI en Microsoft 365** (Excel, PowerPoint, Outlook y Word); y **Claude in Chrome**.
 - **Acceso al campus virtual con las clases grabadas y el material durante el curso** y **certificado**. Instructor: **Manuel Oliva**, Magíster en Data Science (UAI). Revisa todos los detalles en la [guía del curso de Claude en Chile](/guias/curso-claude-chile) o entra directo a la ficha del [curso de Claude](/cursos/claude).
 
 <!-- CTA-END -->
@@ -105,6 +105,6 @@ Claude es excelente para la exploración inicial, la limpieza guiada y la redacc
 **¿Claude puede leer archivos de Excel?** Sí, puedes adjuntar planillas y pedirle análisis, resúmenes o fórmulas. Verifica siempre los resultados.
 **¿Necesito saber programar?** No. El curso está pensado para trabajo administrativo y de análisis sin programar.
 **¿Claude reemplaza a Power BI?** No. Claude ayuda a explorar y redactar; Power BI publica reportes que se actualizan y se comparten.
-**¿Es seguro subir datos de la empresa?** Depende del plan y de la política de tu empresa. En el curso vemos planes y privacidad en el primer módulo.
-**¿Qué diferencia a Claude de otras IA?** En el curso lo comparamos en el módulo 1; para análisis, lo importante es aprender a pedir bien y verificar, sea cual sea la herramienta.
+**¿Es seguro subir datos de la empresa?** Depende del plan y de la política de tu empresa. En el curso revisamos configuración de cuentas, permisos en conectores MCP, seguridad en Skills de terceros y consideraciones de privacidad en Claude in Chrome.
+**¿Qué diferencia a Claude de otras IA?** En el curso recorremos todo su ecosistema desde el módulo 1; para análisis, lo importante es aprender a pedir bien y verificar, sea cual sea la herramienta.
 **¿A qué hora son las clases?** Lunes y miércoles de 19:30 a 21:30, hora de Chile, con grabaciones.

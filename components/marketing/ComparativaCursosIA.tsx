@@ -30,9 +30,9 @@ const FILAS: readonly FilaComparativa[] = [
   {
     slug: "claude",
     nombre: "Claude",
-    enfoque: "Projects, Artifacts, Docs, Slides, Excel y Cowork",
+    enfoque: "Artefactos, Proyectos, Cowork, MCP, Skills, Design, M365 y Chrome",
     eligeSi:
-      "Buscas redacción precisa, análisis de documentos largos, Artifacts interactivos, Projects de equipo y automatización ligera con Claude Cowork.",
+      "Buscas dominar Claude Chat y Desktop, crear aplicaciones con Artefactos, organizar Proyectos, automatizar con Claude Cowork, MCP, Skills y Plugins, diseñar en Claude Design e integrarlo en Microsoft 365 y Chrome.",
     path: "/cursos/claude",
   },
   {

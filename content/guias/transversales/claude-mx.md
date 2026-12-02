@@ -63,7 +63,7 @@ Un equipo de finanzas en Monterrey debe entregar cada mes el comparativo de gast
 1. **Ordenar.** Adjunta la balanza o el reporte de gastos y pide: «Agrupa estas cuentas en las categorías de este catálogo (te lo adjunto). Lista las cuentas que no sepas clasificar.» Nunca dejes que adivine una clasificación contable: que te pregunte.
 2. **Comparar.** «Calcula real contra presupuesto por centro de costos en MXN y en %. Marca las desviaciones mayores a 10 %.»
 3. **Explicar.** «Para cada desviación marcada, redacta una línea con la explicación que dan los comentarios del archivo. Si no hay comentario, escribe "pendiente de explicar".» Así no se inventan causas.
-4. **Presentar.** «Convierte esto en 3 láminas: resumen, desviaciones principales y acciones.» Con Slides o Artifacts tienes el borrador en minutos.
+4. **Presentar.** «Convierte esto en 3 láminas: resumen, desviaciones principales y acciones.» Con Claude Design o Claude AI en PowerPoint tienes el borrador en minutos.
 5. **Revisar.** Cuadra el total de gastos con la contabilidad antes de enviar.
 
 ##### Prompts listos para copiar
@@ -80,7 +80,7 @@ Si varias personas del área hacen tareas parecidas, un **Project** con el catá
 
 ##### Lo que conviene acordar con TI
 
-Antes de usar Claude con datos de la empresa, confirma con tu área de TI o de cumplimiento qué tipo de cuenta usar, qué datos se pueden subir y qué no (datos personales de clientes y empleados, por ejemplo). En el módulo 1 del curso vemos planes y privacidad para empresas, y en el módulo 5, seguridad, verificación y uso responsable.
+Antes de usar Claude con datos de la empresa, confirma con tu área de TI o de cumplimiento qué tipo de cuenta usar, qué datos se pueden subir y qué no (datos personales de clientes y empleados, por ejemplo). En el curso vemos buenas prácticas desde el módulo 1, además de permisos y seguridad en conectores MCP (módulo 5), revisión de seguridad de Skills de terceros (módulo 6) y sitios aprobados en Claude in Chrome (módulo 11).
 
 ##### Errores típicos
 
@@ -98,7 +98,7 @@ Antes de usar Claude con datos de la empresa, confirma con tu área de TI o de c
 
 - **En vivo por Zoom**, lunes y miércoles de **16:30 a 18:30, hora de México**. Abrimos grupos todos los meses; consulta la próxima fecha en la ficha del curso.
 - **Inversión local en MXN:** revisa el arancel vigente y opciones de pago descargando el PDF de temario y precios en esta página o en la [guía del curso Claude para México](/mx/guias/curso-claude-mexico).
-- **20 horas, 5 módulos**: primeros pasos y privacidad; prompting práctico; Projects, Artifacts, Docs y Slides; Claude para Excel y tareas administrativas; automatización ligera y proyecto final con un proceso real de tu trabajo.
+- **20 horas, 11 módulos**: Claude AI y Claude Desktop, multimodalidad y Prompt Engineering; Artefactos y «Claude en Claude»; Proyectos y memoria persistente; Claude Cowork (`CLAUDE.md`, tareas programadas y Computer Use); conectores MCP, Skills y Plugins; Research Mode; Claude Design; Claude AI en Microsoft 365 (Excel, PowerPoint, Outlook, Word); y Claude in Chrome.
 - **Acceso al campus virtual con las clases grabadas y el material durante el curso** y **certificado**. Instructor: **Manuel Oliva**. Revisa los detalles en la ficha del [curso Claude en vivo](/mx/cursos/claude).
 
 <!-- CTA-END -->
@@ -108,6 +108,6 @@ Antes de usar Claude con datos de la empresa, confirma con tu área de TI o de c
 **¿A qué hora son las clases en México?** Lunes y miércoles de 16:30 a 18:30, hora del centro de México.
 **¿Cómo pago desde México?** Con tarjeta internacional; el precio se muestra en MXN y el cargo final lo define tu banco.
 **¿Sirve si no sé nada de IA?** Sí. El curso parte desde crear la cuenta y la primera conversación.
-**¿Puedo usar Claude con archivos del trabajo?** Sí, con los cuidados de privacidad que defina tu empresa; lo vemos en el módulo 1.
+**¿Puedo usar Claude con archivos del trabajo?** Sí, con los cuidados de privacidad que defina tu empresa; además revisamos permisos de conectores MCP y sitios aprobados en Chrome.
 **¿Claude hace fórmulas de Excel?** Sí, y las explica. Revisa siempre el resultado con un caso conocido.
 **¿Queda grabado?** Sí, todas las clases quedan en el campus virtual con el material durante el curso.

@@ -11,6 +11,7 @@ import { iaProductividadSyllabus } from "./ia-productividad";
 import { accessSyllabus } from "./access";
 import { mercadoFinancieroSyllabus } from "./mercado-financiero";
 import { chatgptSyllabus } from "./chatgpt";
+import { claudeSyllabus } from "./claude";
 import { geminiSyllabus } from "./gemini";
 
 const dedicatedSyllabuses: Record<string, CourseSyllabusData> = {
@@ -24,6 +25,7 @@ const dedicatedSyllabuses: Record<string, CourseSyllabusData> = {
   "ia-productividad": iaProductividadSyllabus,
   access: accessSyllabus,
   "mercado-financiero": mercadoFinancieroSyllabus,
+  claude: claudeSyllabus,
   chatgpt: chatgptSyllabus,
   gemini: geminiSyllabus,
 };

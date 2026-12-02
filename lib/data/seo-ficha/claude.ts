@@ -7,23 +7,23 @@ const HORARIO = `${HORA_CLASE_CHILE.inicio} a ${HORA_CLASE_CHILE.fin}`;
 
 /**
  * Bloques extra de la ficha de Claude (Chile).
- * Cada afirmación sale de lib/data/courses.ts, config/pricing.ts,
- * config/cuotas.ts o de las guías ya publicadas. Claude es un único nivel
- * Completo de 20 horas (5 módulos de 4 h), sin programar.
+ * Cada afirmación sale de lib/data/courses.ts, lib/data/syllabuses/claude.ts,
+ * config/pricing.ts, config/cuotas.ts o de las guías ya publicadas. Claude es
+ * un único nivel Completo de 20 horas (11 módulos), sin programar.
  */
 export const BLOQUES_CLAUDE: readonly BloqueSeoFicha[] = [
   {
     eyebrow: "Qué se ve en cada módulo",
-    titulo: "Temario completo de 20 horas, sin programar",
+    titulo: "Temario completo de 20 horas para profesionales",
     parrafos: [
-      "El curso de Claude tiene un único nivel Completo de 20 horas en vivo por Zoom, dividido en 5 módulos de 4 horas cada uno. Parte desde cero y está diseñado para trabajo de oficina, administración y análisis cotidiano sin escribir código.",
+      "El curso de Claude tiene un único nivel Completo de 20 horas en vivo por Zoom, organizado en 11 módulos prácticos. Parte desde el ecosistema inicial de Claude AI y Claude Chat hasta automatización agéntica, conectores MCP, diseño y suite de oficina, sin escribir código.",
     ],
     bullets: [
-      "Módulo 1 (4 h) · Introducción a Claude y primeros pasos: interfaces web, escritorio y móvil; planes y privacidad de datos para empresas; configuración de estilo y límites reales de la herramienta.",
-      "Módulo 2 (4 h) · Prompting práctico: estructura de contexto, tarea, formato, tono y restricciones; técnicas de rol, ejemplos y pasos; resúmenes de documentos largos, correos, actas y plantillas reutilizables.",
-      "Módulo 3 (4 h) · Projects, Artifacts, Docs y Slides: espacios con documentos de referencia del área, Artifacts interactivos para editar al lado, creación de informes y exportación a Word, PDF, PowerPoint o Google Docs.",
-      "Módulo 4 (4 h) · Claude para Excel y tareas administrativas: limpieza y análisis de planillas, fórmulas, tablas resumen, tendencias y anomalías sin ser experto en datos; conectores básicos (correo, Drive y calendario) y Claude Cowork sobre tus archivos.",
-      "Módulo 5 (4 h) · Automatización ligera y proyecto final: Claude Code y Cowork explicados en lenguaje sencillo (sin programar), automatización de reportes repetitivos, seguridad, verificación para evitar errores y proyecto final sobre un proceso real de tu trabajo.",
+      "Módulos 1 al 3 · Chat, Artefactos y Proyectos: ecosistema y registro en Claude AI, Claude Desktop, Quick Entry, multimodalidad (PDF, Excel, imágenes), búsqueda web, Prompt Engineering, instrucciones de perfil, Artefactos completos, \"Claude en Claude\", Proyectos y memoria persistente.",
+      "Módulos 4 al 7 · Claude Cowork, MCP, Skills y Plugins: agente en tu ordenador con CLAUDE.md, instrucciones globales, tareas programadas, Artefactos Dinámicos y Computer Use; conectores MCP y permisos; creación y seguridad de Skills y Plugins personalizados y de terceros.",
+      "Módulo 8 · Investigaciones Profesionales: Modo Investigación (Research Mode) y Pensamiento Adaptativo, Prompt Engineering para Research, Pre-Research Chat y matrices comparativas.",
+      "Módulo 9 · Claude Design: prototipos visuales, sistema de diseño y creación de Landing Pages, páginas web, presentaciones, infografías y kits de publicaciones para Redes Sociales.",
+      "Módulos 10 y 11 · Microsoft 365 y Google Chrome: configuración y panel de Claude AI en Excel (limpieza y análisis masivo), PowerPoint, Word y Outlook, más Claude in Chrome para procesamiento web, formularios, grabación de flujos y tareas programadas.",
     ],
   },
   {

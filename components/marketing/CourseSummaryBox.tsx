@@ -34,7 +34,7 @@ const REQUISITOS_POR_CURSO: Record<string, string> = {
   "power-automate":
     "No necesitas saber programar: es automatización sin código (no-code) con flujos de Microsoft 365, RPA de escritorio y Copilot.",
   claude:
-    "No necesitas saber programar; está enfocado en uso práctico de Claude (Anthropic) para documentos, Excel y tareas diarias.",
+    "No necesitas saber programar; cubre Claude Chat y Desktop, Artefactos, Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 y Chrome.",
   chatgpt:
     "No necesitas saber programar; está enfocado en uso práctico de ChatGPT para trabajo administrativo, análisis en Excel/Google Sheets, informes y automatización ligera.",
   gemini:

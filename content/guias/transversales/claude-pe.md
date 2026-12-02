@@ -80,7 +80,7 @@ Claude destaca en la exploración inicial, la escritura de fórmulas, la creaci�
 
 ## Formación en vivo para equipos de Perú en ProgramBI
 
-El [curso de Claude en vivo](/pe/cursos/claude) de ProgramBI tiene **20 horas prácticas en 1 solo nivel completo** (5 módulos de 4 horas): arranque seguro y privacidad, diseño de prompts profesionales, Projects y Artifacts, **Claude aplicado a Excel y flujos administrativos**, y automatización cotidiana con proyecto final sobre un archivo real de tu área.
+El [curso de Claude en vivo](/pe/cursos/claude) de ProgramBI tiene **20 horas prácticas en 1 solo nivel completo (11 módulos)**: Claude Chat, Claude Desktop y Prompt Engineering; Artefactos y «Claude en Claude»; Proyectos y memoria persistente; Claude Cowork (`CLAUDE.md`, tareas programadas y Computer Use); conectores MCP, Skills y Plugins; Investigaciones Profesionales con Research Mode; Claude Design; **Claude AI en Microsoft 365** (Excel, PowerPoint, Outlook, Word); y automatización en **Google Chrome**.
 
 Las sesiones son **lunes y miércoles de 17:30 a 19:30, hora de Perú**, por Zoom con **Manuel Oliva** (Magíster en Data Science), acceso al campus virtual con las clases grabadas y el material durante el curso y certificado digital. Puedes revisar la fecha mensual vigente, el temario completo y el arancel en soles (pagable con Yape, Plin, Mercado Pago Perú o transferencia) en la [guía del curso Claude en Perú](/pe/guias/curso-claude-peru) o descargando el PDF oficial en la ficha del curso.
 
@@ -92,7 +92,7 @@ Las sesiones son **lunes y miércoles de 17:30 a 19:30, hora de Perú**, por Zoo
 Sí. Acepta archivos `.xlsx` y `.csv` para inspeccionar columnas, detectar duplicados y generar fórmulas; recuerda retirar datos personales según la Ley 29733 y validar siempre los totales finales en tu hoja original.
 
 **¿El curso de Claude de ProgramBI tiene varios niveles o es un programa único?**
-Es un programa único de **20 horas** dividido en 5 módulos de 4 horas, diseñado para avanzar desde cero hasta automatizaciones prácticas sin conocimientos de programación.
+Es un programa único de **20 horas** organizado en 11 módulos prácticos, diseñado para avanzar desde cero hasta automatizaciones con Cowork, MCP, Skills, Plugins, Microsoft 365 y Chrome sin conocimientos de programación.
 
 **¿En qué horario se dictan las clases para Perú?**
 Se dictan en vivo por Zoom los lunes y miércoles de **17:30 a 19:30 (hora de Perú)**, con inicios todos los meses y acceso permanente a todas las grabaciones.

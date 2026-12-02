@@ -23,7 +23,7 @@ nota_hermes: |
 
 # Curso de Claude en Uruguay: IA de Anthropic para quien trabaja en administración
 
-**Para ir al grano:** el [curso de Claude de ProgramBI en Uruguay](https://www.programbi.com/uy/cursos/claude) es una formación **en vivo por Zoom de 20 horas**, organizada en cinco módulos de cuatro horas, donde aprendés a trabajar con Claude —la inteligencia artificial de Anthropic— en lo administrativo: redacción, resúmenes, planillas, presentaciones y automatizaciones livianas, **sin programar**. Se abren **cohortes todos los meses** (próxima fecha en la ficha) y las clases son **lunes y miércoles de 19:30 a 21:30, hora de Uruguay**. Cuesta **{precio_local}**.
+**Para ir al grano:** el [curso de Claude de ProgramBI en Uruguay](https://www.programbi.com/uy/cursos/claude) es una formación **en vivo por Zoom de 20 horas**, organizada en 11 módulos prácticos, donde aprendés a dominar el ecosistema de Claude AI: Chat y Desktop, Artefactos y «Claude en Claude», Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 y Chrome, **sin programar**. Se abren **cohortes todos los meses** (próxima fecha en la ficha) y las clases son **lunes y miércoles de 19:30 a 21:30, hora de Uruguay**. Cuesta **{precio_local}**.
 
 Quedan las clases grabadas y el material en el campus virtual durante el curso, recibís certificado digital y terminás con un proyecto armado sobre una tarea real de tu oficina. Se paga en pesos uruguayos con Mercado Pago Uruguay o transferencia. Fuente: la ficha del curso, consultada el 4 de noviembre de 2026.
 
@@ -33,19 +33,25 @@ Quedan las clases grabadas y el material en el campus virtual durante el curso, 
 
 **¿Ya usás alguna IA en el trabajo?** Si la respuesta es "a veces, para algún mail", este curso te lleva de ese uso ocasional a un método: pedidos estructurados, documentos de referencia cargados una sola vez y plantillas que reutilizás.
 
-**¿Tu organización eligió Claude?** Si es así, conviene conocer a fondo sus funciones propias —Projects, Artifacts, Docs, Slides, Cowork— en lugar de aprender IA "en general". Si todavía no eligieron, quizá te sirva más el [curso de IA en Productividad](https://www.programbi.com/uy/cursos/ia-productividad), que compara ChatGPT, Claude, Gemini y Copilot.
+**¿Tu organización eligió Claude?** Si es así, conviene dominar sus herramientas propias —Artefactos, Proyectos, Claude Cowork, MCP, Skills, Plugins, Claude Design, Microsoft 365 y Chrome— en lugar de aprender IA "en general". Si todavía no eligieron, quizá te sirva más el [curso de IA en Productividad](https://www.programbi.com/uy/cursos/ia-productividad), que compara ChatGPT, Claude, Gemini y Copilot.
 
 **¿Cuánto de tu semana se va en tareas que se repiten?** Cuanto más alto el número, más rápido se nota el retorno de las 20 horas.
 
-## Qué incluye cada módulo
+## Qué incluye cada módulo (11 módulos, 20 horas)
 
-| Módulo | Horas | En la práctica |
-|---|---|---|
-| 1. Introducción y primeros pasos | 4 | Conocés Claude frente a otras IA, lo usás en web, escritorio y celular, revisás planes y privacidad para empresas, sus límites, y lo dejás configurado |
-| 2. El arte de pedir | 4 | Trabajás la estructura contexto, tarea, formato, tono y restricciones; usás roles, ejemplos y pasos; generás resúmenes, tablas, correos, actas y análisis de textos largos |
-| 3. Projects, Artifacts, Docs y Slides | 4 | Armás espacios con tus documentos de referencia, editás resultados en Artifacts y creás documentos y presentaciones exportables a Word, PDF, PowerPoint o Google Docs |
-| 4. Excel y tareas administrativas | 4 | Limpiás y analizás planillas, pedís fórmulas y tablas resumen, detectás tendencias y anomalías, preparás reportes mensuales y control de gastos, conectás correo, Drive y calendario y conocés Claude Cowork |
-| 5. Automatización ligera y proyecto final | 4 | Entendés Claude Code y Cowork sin tecnicismos, automatizás reportes repetitivos, sabés cuándo derivar a sistemas, repasás seguridad y ética y presentás tu proyecto |
+| Módulo | En la práctica |
+|---|---|
+| 1. Introducción a Claude AI y Claude Chat | Conocés el ecosistema de apps, registrás tu cuenta, instalás Claude Desktop, usás Quick Entry, dominás hilos y ramificación, multimodalidad (PDF, Excel, imágenes), búsqueda web, Prompt Engineering y perfil |
+| 2. Artefactos en Claude AI | Activás distintos tipos de Artefactos, pasás de prototipo a aplicación profesional, creás apps completas con «Claude en Claude», memoria persistente y publicación |
+| 3. Proyectos y Memoria Persistente | Armás tu primer proyecto profesional con instrucciones personalizadas, base de conocimiento y memoria persistente |
+| 4. Claude Cowork | Usás el agente en tu compu con buenos prompts, `CLAUDE.md`, instrucciones globales, proyectos, tareas programadas, Artefactos Dinámicos y Computer Use (teclado y ratón) |
+| 5. Conectores MCP | Conectás Claude AI, Cowork y Live Artifacts con herramientas externas, creás un asistente personal y configurás permisos y seguridad |
+| 6. Skills en Claude y Cowork | Usás Skills por defecto, armás tu primera Skill personalizada, transferís conocimiento, explorás marketplaces y revisás seguridad de terceros |
+| 7. Plugins en Claude AI y Cowork | Creás tu primer plugin y plugins personalizados, entendés su anatomía y aprovechás marketplaces de terceros |
+| 8. Investigaciones Profesionales | Aplicás Modo Investigación, Pensamiento Adaptativo, Pre-Research Chat y matrices comparativas profesionales |
+| 9. Claude Design | Creás prototipos visuales, sistemas de diseño, Landing Pages, sitios web, presentaciones, infografías y kits para Redes Sociales |
+| 10. Claude AI en Microsoft 365 | Configurás el panel de Claude en Excel (limpieza y análisis masivo), PowerPoint (presentaciones), Word y Outlook |
+| 11. Claude AI en Google Chrome | Configurás Claude in Chrome con sitios aprobados, investigás multi-pestaña, completás formularios, grabás flujos y programás tareas |
 
 ## Situaciones de oficina donde Claude rinde
 
@@ -71,7 +77,7 @@ Son las cinco piezas del módulo 2. Lo que funcione queda guardado como plantill
 
 ## Datos personales en Uruguay: Ley 18.331
 
-La [Ley 18.331 de Protección de Datos Personales](https://www.impo.com.uy/bases/leyes/18331-2008) regula cómo se tratan los datos de las personas. Antes de cargar en Claude información de socios, clientes, funcionarios o sueldos, revisá la política de tu organización y el plan de Claude que tienen: los planes empresariales vienen con condiciones de privacidad distintas a las de una cuenta personal. El curso trata planes y privacidad en el módulo 1 y seguridad y uso responsable en el módulo 5. Esto es orientación general, no asesoramiento jurídico.
+La [Ley 18.331 de Protección de Datos Personales](https://www.impo.com.uy/bases/leyes/18331-2008) regula cómo se tratan los datos de las personas. Antes de cargar en Claude información de socios, clientes, funcionarios o sueldos, revisá la política de tu organización y el plan de Claude que tienen: los planes empresariales vienen con condiciones de privacidad distintas a las de una cuenta personal. El curso trabaja permisos y seguridad de conectores MCP (módulo 5), revisión de Skills de terceros (módulo 6) y consideraciones de seguridad en Claude in Chrome (módulo 11). Esto es orientación general, no asesoramiento jurídico.
 
 ## Las reglas de la casa
 
@@ -92,7 +98,7 @@ Claude no reemplaza a Power BI. Sirve para explorar una planilla, ordenarla y re
 
 **Confiar en la memoria de la IA.** Si una política cambió, hay que actualizar el documento cargado en el Project; Claude no se entera solo.
 
-**Querer automatizar antes de dominar lo manual.** El módulo 5 llega al final por algo: primero conviene que el pedido funcione bien a mano varias veces y recién después pensar en repetirlo de forma automática.
+**Querer automatizar antes de dominar lo manual.** Claude Cowork, los conectores MCP y Claude in Chrome rinden mucho más cuando primero probaste el pedido manualmente varias veces y después lo convertís en una tarea programada o flujo reutilizable.
 
 **No medir.** Si no anotás cuánto tardabas antes, después no vas a poder mostrar el ahorro a tu jefatura ni justificar que el equipo entero lo adopte.
 
@@ -106,7 +112,7 @@ La ficha lo enfoca en **trabajo administrativo**, con el mismo temario para part
 
 - **Arranque:** todos los meses comienza una edición nueva (consultá la fecha en la ficha).
 - **Clases:** lunes y miércoles, 19:30 a 21:30, hora de Uruguay.
-- **Carga horaria:** 20 horas, cinco módulos de cuatro.
+- **Carga horaria:** 20 horas distribuidas en 11 módulos.
 - **Incluye:** acceso al campus virtual con las clases grabadas y el material durante el curso, certificado digital y proyecto final.
 - **Docente:** Manuel Oliva, Magíster en Data Science (UAI).
 - **Precio:** {precio_local}. Puedes pagar en 3 cuotas sin interés.
@@ -126,7 +132,7 @@ Elegí un proceso concreto de tu oficina —el control mensual, una respuesta qu
 Hay arranques mensuales; las clases son lunes y miércoles de 19:30 a 21:30, hora de Uruguay (ver próxima fecha en la ficha).
 
 **¿Hace falta saber programar?**
-No. Ni Claude Code requiere escribir código en este curso: se explica en lenguaje simple.
+No. Todo el temario —incluidos Artefactos, Claude Cowork, conectores MCP, Skills y Plugins— se trabaja sin escribir código.
 
 **¿Puedo trabajar con datos de mi organización?**
 Dentro de lo que permitan la Ley 18.331, tu política interna y el plan de Claude.
@@ -138,4 +144,4 @@ No. Aquel compara varias herramientas entre sí; este profundiza en Claude y sus
 Queda la grabación, en el campus virtual durante el curso, y podés verla antes de la clase siguiente.
 
 **¿Sirve si en mi oficina usamos Google Workspace o Microsoft 365?**
-Sí. Los resultados se exportan a Word, PowerPoint, PDF o Google Docs, y el módulo 4 muestra conectores con correo, Drive y calendario.
+Sí. El módulo 10 integra Claude AI directamente en Microsoft 365 (Excel, PowerPoint, Outlook y Word), y además podés automatizar flujos en Chrome y conectar herramientas mediante MCP.

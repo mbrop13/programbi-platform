@@ -23,7 +23,7 @@ nota_hermes: |
 
 # Curso de Claude en Colombia: IA de Anthropic para el trabajo de oficina, en vivo
 
-**En resumen:** el [curso de Claude de ProgramBI para Colombia](https://www.programbi.com/co/cursos/claude) es un programa **en vivo por Zoom de 20 horas** —cinco módulos de cuatro horas— para incorporar Claude, el asistente de inteligencia artificial de Anthropic, en las labores administrativas: redactar, resumir, ordenar hojas de cálculo, preparar presentaciones y automatizar tareas sencillas **sin escribir código**. Abre **cohortes nuevas cada mes** (próxima fecha en la ficha) y las sesiones son **lunes y miércoles, de 17:30 a 19:30, hora de Colombia**. Valor: **{precio_local}**.
+**En resumen:** el [curso de Claude de ProgramBI para Colombia](https://www.programbi.com/co/cursos/claude) es un programa **en vivo por Zoom de 20 horas** —11 módulos prácticos— para dominar Claude AI en el trabajo profesional: Chat y Desktop, Artefactos, Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 y Chrome, **sin escribir código**. Abre **cohortes nuevas cada mes** (próxima fecha en la ficha) y las sesiones son **lunes y miércoles, de 17:30 a 19:30, hora de Colombia**. Valor: **{precio_local}**.
 
 Cada clase queda grabada con acceso al campus virtual y el material durante el curso, hay certificado digital al finalizar y se cierra con un proyecto aplicado a un proceso de su propia empresa. Se paga en pesos colombianos con Mercado Pago Colombia, PSE, Nequi o transferencia. Información tomada de la ficha del curso, consultada el 4 de noviembre de 2026.
 
@@ -33,15 +33,21 @@ Cada clase queda grabada con acceso al campus virtual y el material durante el c
 
 Muchas personas ya abrieron Claude alguna vez, le hicieron dos preguntas y lo cerraron con la sensación de que "responde bonito, pero no sirve para mi trabajo". El problema casi nunca es la herramienta: es que nadie les mostró cómo darle contexto, cómo organizar sus documentos en Projects o cómo convertir una respuesta en un entregable. Este curso parte justamente de ahí, con ejercicios sobre tareas que un equipo administrativo colombiano hace todas las semanas; para profundizar en planillas y cruces contables en COP, consulte además nuestra [guía de Claude para análisis de datos en Colombia](/co/guias/como-usar-claude-para-analisis-de-datos).
 
-## Programa por módulos
+## Programa en 11 módulos
 
 | # | Módulo | Contenido principal |
 |---|---|---|
-| 1 | Introducción y primeros pasos (4 h) | Qué es Claude frente a otras IA; versiones web, escritorio y móvil; planes, privacidad empresarial y limitaciones; configuración inicial |
-| 2 | Cómo pedirle bien a Claude (4 h) | Contexto, tarea, formato, tono y restricciones; asignar un rol, dar ejemplos, dividir en pasos; correos, actas, tablas y documentos extensos |
-| 3 | Projects, Artifacts, Docs y Slides (4 h) | Espacios con documentos de referencia; resultados editables; documentos y presentaciones exportables a Word, PDF, PowerPoint y Google Docs |
-| 4 | Excel y tareas administrativas (4 h) | Limpieza y análisis de hojas, fórmulas, tablas resumen, tendencias y valores atípicos; informes mensuales y control de gastos; conectores de correo, Drive y calendario; Claude Cowork |
-| 5 | Automatización ligera y proyecto final (4 h) | Claude Code y Cowork explicados sin tecnicismos; informes repetitivos; cuándo escalar a TI; seguridad y ética; proyecto integrador |
+| 1 | Claude AI y Claude Chat | Ecosistema de apps, registro, Claude Desktop, Quick Entry, hilos y ramificación, multimodalidad (PDF, Excel, imágenes), búsqueda web, Prompt Engineering e instrucciones de perfil |
+| 2 | Artefactos en Claude AI | Activación y tipos, paso de prototipo a aplicación profesional, apps completas, «Claude en Claude», memoria persistente y publicación |
+| 3 | Proyectos y Memoria | Primer proyecto profesional, instrucciones personalizadas, base de conocimiento y memoria persistente |
+| 4 | Claude Cowork | Agente en su equipo: prompts efectivos, `CLAUDE.md`, instrucciones globales, proyectos, tareas programadas, Artefactos Dinámicos y Computer Use |
+| 5 | Conectores MCP | Conexión con herramientas externas, MCP en Cowork y Live Artifacts, asistente personal, permisos y seguridad |
+| 6 | Skills en Claude y Cowork | Skills por defecto, anatomía, Skill personalizada, transferencia de conocimiento, marketplaces y revisión de seguridad |
+| 7 | Plugins en Claude y Cowork | Qué son los Plugins, anatomía, creación de un Plugin personalizado y uso de marketplaces de terceros |
+| 8 | Investigaciones Profesionales | Modo Investigación, Pensamiento Adaptativo, Prompt Engineering para Research, Pre-Research Chat y matrices comparativas |
+| 9 | Claude Design | Prototipos visuales, sistema de diseño, Landing Pages, sitios web, presentaciones, infografías y kit para Redes Sociales |
+| 10 | Claude AI en Microsoft 365 | Panel y configuración en Excel (limpieza y análisis masivo), PowerPoint (presentaciones), Word y Outlook |
+| 11 | Claude AI en Google Chrome | Claude in Chrome: seguridad, sitios aprobados, investigación multi-pestaña, formularios, grabación de flujos y tareas programadas |
 
 ## Casos de una oficina en Colombia
 
@@ -49,7 +55,7 @@ Muchas personas ya abrieron Claude alguna vez, le hicieron dos preguntas y lo ce
 
 **Respuesta a PQRS.** Las peticiones, quejas, reclamos y sugerencias exigen respuestas claras y respetuosas. Claude puede proponer un borrador a partir del caso y de la política interna cargada en un Project; la revisión final y los plazos de respuesta siguen siendo responsabilidad del área.
 
-**Informe de gestión mensual.** Con el informe en Word como insumo, Claude arma con Slides una presentación de seis diapositivas para la junta, que luego exporta a PowerPoint y ajusta a la plantilla corporativa.
+**Informe de gestión mensual.** Con el informe en Word como insumo, Claude arma con Claude Design o directamente en PowerPoint (Microsoft 365) una presentación ejecutiva de seis diapositivas para la junta.
 
 **Control de caja menor.** Suba la hoja de reembolsos del mes y pida el total por centro de costos, los gastos sin soporte y los que superan el tope definido por la empresa. Después compruebe el total contra la hoja original.
 
@@ -67,7 +73,7 @@ En el módulo 2 se practican las cinco partes —contexto, tarea, formato, tono 
 
 ## Datos personales: la Ley 1581 de 2012
 
-En Colombia, el tratamiento de datos personales está regulado por la [Ley Estatutaria 1581 de 2012](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981), y la Superintendencia de Industria y Comercio es la autoridad de vigilancia. Antes de cargar en Claude bases con nombres, cédulas o datos de contacto de clientes y colaboradores, consulte la política de tratamiento de su empresa y el plan de Claude contratado: los planes empresariales tienen condiciones de privacidad diferentes a las de una cuenta personal. Planes y privacidad se tratan en el módulo 1; seguridad y uso responsable, en el módulo 5. Esto no reemplaza la asesoría jurídica de su organización.
+En Colombia, el tratamiento de datos personales está regulado por la [Ley Estatutaria 1581 de 2012](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981), y la Superintendencia de Industria y Comercio es la autoridad de vigilancia. Antes de cargar en Claude bases con nombres, cédulas o datos de contacto de clientes y colaboradores, consulte la política de tratamiento de su empresa y el plan de Claude contratado: los planes empresariales tienen condiciones de privacidad diferentes a las de una cuenta personal. Permisos y seguridad se revisan a lo largo del programa en conectores MCP (módulo 5), revisión de Skills de terceros (módulo 6) y Claude in Chrome (módulo 11). Esto no reemplaza la asesoría jurídica de su organización.
 
 ## Tres reglas que se repiten en todo el curso
 
@@ -93,9 +99,9 @@ Según la ficha, el curso se orienta a **trabajo administrativo** y tiene el mis
 - No guardar los prompts que funcionaron y empezar de cero cada semana.
 - Confiar en un total sin compararlo con el sistema contable.
 
-## Cómo puede verse su proyecto final
+## Cómo se ve aplicado a un proceso real
 
-El módulo 5 cierra con un proyecto integrador sobre un proceso real. Un ejemplo posible para una coordinadora de compras en Bogotá: un Project con el manual de compras, la lista de proveedores homologados y tres órdenes de compra anteriores como modelo. Sobre esa base, una plantilla de prompt que recibe la solicitud de un área, revisa si cumple el procedimiento, señala qué documentos faltan y redacta la solicitud de cotización para tres proveedores. Al final del mes, otra plantilla toma la hoja de órdenes emitidas y prepara el resumen para la gerencia administrativa, con una nota de qué cifras se verificaron a mano.
+Un ejemplo posible para una coordinadora de compras en Bogotá: un Proyecto en Claude con el manual de compras, la lista de proveedores homologados y órdenes de compra anteriores como base de conocimiento; una Skill personalizada para revisar solicitudes, señalar documentos faltantes y redactar cotizaciones; y Claude AI en Excel (módulo 10) o Claude Cowork (módulo 4) para consolidar y automatizar el reporte mensual.
 
 El valor no está en que Claude "haga" el proceso, sino en que la persona sale con un sistema documentado que puede mostrar a su jefe y replicar en su equipo.
 
@@ -103,7 +109,7 @@ El valor no está en que Claude "haga" el proceso, sino en que la persona sale c
 
 - **Inicio:** inscripciones mensuales abiertas; consulte la siguiente fecha en la ficha.
 - **Sesiones:** lunes y miércoles, de 17:30 a 19:30, hora de Colombia (19:30 a 21:30 en Chile).
-- **Intensidad:** 20 horas en 5 módulos de 4 horas.
+- **Intensidad:** 20 horas distribuidas en 11 módulos.
 - **Incluye:** acceso al campus virtual con las clases grabadas y el material durante el curso, certificado digital, proyecto final.
 - **Docente:** Manuel Oliva, Magíster en Data Science (UAI).
 - **Valor:** {precio_local}. Puedes pagar en 3 cuotas sin interés.
@@ -112,7 +118,7 @@ El valor no está en que Claude "haga" el proceso, sino en que la persona sale c
 
 ## Antes de la primera clase
 
-Haga una lista de las cinco tareas que más tiempo le quitan cada semana. Para cada una, anote qué documentos usa y qué entrega al final. Esa lista se convierte en el material de trabajo de los módulos 2 a 4 y, probablemente, en la base de su proyecto final.
+Haga una lista de las cinco tareas que más tiempo le quitan cada semana. Para cada una, anote qué documentos usa y qué entrega al final. Esa lista se convierte en el insumo práctico para trabajar Artefactos, Proyectos, Claude Cowork, Skills y Microsoft 365 durante el curso.
 
 **[CTA-END]** — {precio_local} · Próxima cohorte mensual · «Inscribirme» · «Escribir por WhatsApp».
 
@@ -125,7 +131,7 @@ Haga una lista de las cinco tareas que más tiempo le quitan cada semana. Para c
 Comienza un grupo nuevo cada mes; las sesiones son lunes y miércoles de 17:30 a 19:30, hora de Colombia (fecha disponible en la ficha).
 
 **¿Hay que saber programar?**
-No. Todo se trabaja sin código; Claude Code se explica en lenguaje sencillo.
+No. Todo el temario —desde Artefactos y Cowork hasta MCP, Skills, Plugins y Microsoft 365— se trabaja sin código.
 
 **¿Puedo usar Claude con datos de clientes?**
 Solo dentro de lo que permitan la Ley 1581 de 2012, la política de su empresa y el plan de Claude contratado.

@@ -22,7 +22,7 @@ nota_hermes: |
 
 # Curso de Claude en México: aprende a usar la IA de Anthropic en tu chamba diaria
 
-**Respuesta corta:** el [curso de Claude de ProgramBI para México](https://www.programbi.com/mx/cursos/claude) son **20 horas en vivo por Zoom**, en 5 módulos de 4 horas, para usar Claude —el asistente de IA de Anthropic— en el trabajo administrativo: prompts efectivos, Projects, Docs y Slides, Excel y automatización ligera, **sin programar**. Cuenta con **inicios cada mes** (fecha actualizada en la ficha), con clases **lunes y miércoles de 16:30 a 18:30, hora del centro de México**. El precio es **{precio_local}**.
+**Respuesta corta:** el [curso de Claude de ProgramBI para México](https://www.programbi.com/mx/cursos/claude) son **20 horas en vivo por Zoom**, en 11 módulos prácticos, para dominar Claude AI en tu trabajo: Claude Chat y Desktop, Artefactos, Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 y Chrome, **sin programar**. Cuenta con **inicios cada mes** (fecha actualizada en la ficha), con clases **lunes y miércoles de 16:30 a 18:30, hora del centro de México**. El precio es **{precio_local}**.
 
 Incluye acceso al campus virtual con las clases grabadas y el material durante el curso, certificado digital y un proyecto final con un proceso real de tu trabajo. El pago es en pesos mexicanos con Mercado Pago México: tarjeta, SPEI u OXXO. Datos según la ficha, revisada el 4 de noviembre de 2026.
 
@@ -32,23 +32,29 @@ Incluye acceso al campus virtual con las clases grabadas y el material durante e
 
 Más que "saber usar Claude", el objetivo es que cambie tu semana. Al cerrar el curso deberías poder:
 
-- Escribir pedidos claros que den buenos resultados a la primera.
-- Tener un Project por cada tipo de trabajo que haces, con tus formatos y ejemplos cargados.
-- Pasar de un informe a una presentación en minutos con Docs, Slides y Artifacts.
-- Revisar una planilla de gastos o de seguimiento y obtener un resumen confiable, verificado por ti.
-- Identificar qué tareas repetitivas se pueden automatizar y cuáles conviene pasar a TI.
+- Escribir pedidos claros que den buenos resultados a la primera con Prompt Engineering.
+- Tener Proyectos con memoria persistente, formatos y ejemplos de tu área cargados.
+- Construir aplicaciones interactivas con Artefactos y «Claude en Claude».
+- Automatizar tareas en tu computadora con Claude Cowork, conectores MCP, Skills y Plugins.
+- Investigar con Research Mode, diseñar en Claude Design y trabajar directo en Excel, PowerPoint, Outlook, Word y Chrome.
 
 Si buscas ejemplos inmediatos de análisis de datos —conciliaciones, bases de clientes, cierres de mes—, la [guía práctica de Claude para análisis de datos en México](/mx/guias/como-usar-claude-para-analisis-de-datos) los tiene listos para copiar. Esta guía, en cambio, te cuenta qué cubre el curso completo.
 
-## Temario en cinco módulos
+## Temario en 11 módulos (20 horas)
 
-| Módulo | Horas | Qué aprendes |
-|---|---|---|
-| 1. Introducción y primeros pasos | 4 | Qué es Claude y cómo se diferencia de otras IA; web, escritorio y móvil; planes y privacidad para empresas; limitaciones reales; configuración |
-| 2. El arte de pedir bien | 4 | Contexto, tarea, formato, tono y restricciones; rol, ejemplos y pasos; resúmenes, tablas, documentos largos, correos y minutas |
-| 3. Projects, Artifacts, Docs y Slides | 4 | Espacios con documentos de referencia; resultados editables; documentos y presentaciones; exportar a Word, PDF, PowerPoint o Google Docs |
-| 4. Excel y tareas administrativas | 4 | Limpieza y análisis de hojas, fórmulas, tablas resumen, tendencias y anomalías; control de gastos y reportes mensuales; conectores de correo, Drive y calendario; Claude Cowork |
-| 5. Automatización ligera y proyecto final | 4 | Claude Code y Cowork en lenguaje sencillo; reportes repetitivos; límites y cuándo pedir apoyo a TI; seguridad, ética; proyecto integrador |
+| Módulo | Qué aprendes |
+|---|---|
+| 1. Introducción a Claude AI y Claude Chat | Ecosistema de apps, registro, Claude Desktop, Quick Entry, hilos y ramificación, multimodalidad (PDF, Excel, imágenes), búsqueda web, Prompt Engineering y perfil |
+| 2. Artefactos en Claude AI | Qué es un Artefacto, tipos, paso de prototipo a app profesional, aplicaciones completas, «Claude en Claude», memoria persistente y publicación |
+| 3. Proyectos y Memoria Persistente | Primer proyecto profesional, instrucciones personalizadas, base de conocimiento y memoria persistente |
+| 4. Claude Cowork | Agente en tu computadora: prompts efectivos, `CLAUDE.md`, instrucciones globales, proyectos, tareas programadas, Artefactos Dinámicos y Computer Use |
+| 5. Conectores MCP | Integración con herramientas externas en Claude AI, Cowork y Live Artifacts; asistente personal, permisos y seguridad |
+| 6. Skills en Claude y Cowork | Skills por defecto, anatomía, Skill personalizada, transferencia de conocimiento, marketplaces y revisión de seguridad de terceros |
+| 7. Plugins en Claude AI y Cowork | Paquetes profesionales: primer plugin, anatomía, plugin personalizado y marketplaces de terceros |
+| 8. Investigaciones Profesionales | Modo Investigación, Pensamiento Adaptativo, Prompt Engineering para Research, Pre-Research Chat y matrices comparativas |
+| 9. Claude Design | Prototipos visuales, sistema de diseño, Landing Pages, páginas web, presentaciones, infografías y kit para Redes Sociales |
+| 10. Microsoft 365 | Panel y configuración de Claude AI en Excel (limpieza y análisis masivo), PowerPoint, Word y Outlook |
+| 11. Google Chrome | Claude in Chrome: seguridad, sitios aprobados, investigación multi-pestaña, formularios, grabación de flujos y tareas programadas |
 
 ## Usos que se notan desde la primera semana
 
@@ -60,7 +66,7 @@ Si buscas ejemplos inmediatos de análisis de datos —conciliaciones, bases de 
 
 **Seguimiento de pendientes.** Subes la planilla de tareas del equipo y pides un resumen de lo vencido, lo que vence esta semana y quién tiene más carga.
 
-**Del reporte a la presentación.** Con Docs y Slides, el reporte mensual se convierte en cinco láminas para dirección, que luego exportas a PowerPoint.
+**Del reporte a la presentación.** Con Claude Design o la integración nativa de Claude AI en PowerPoint (Microsoft 365), el reporte mensual se convierte en cinco láminas ejecutivas para dirección.
 
 ## Una semana de oficina con Claude
 
@@ -68,7 +74,7 @@ Si buscas ejemplos inmediatos de análisis de datos —conciliaciones, bases de 
 **Martes:** preparas dos cotizaciones con la plantilla guardada; solo revisas precios, vigencias y condiciones de pago antes de enviarlas.
 **Miércoles:** después de la junta semanal, conviertes tus notas en minuta con acuerdos, responsables y fechas, y la mandas al equipo antes de comer.
 **Jueves:** respondes un reclamo delicado de un cliente pidiendo tres versiones del correo y eligiendo la más adecuada para la relación.
-**Viernes:** pasas el reporte semanal a cinco láminas con Slides y lo exportas a PowerPoint para la reunión con dirección del lunes.
+**Viernes:** pasas el reporte semanal a cinco láminas con Claude Design o directo en PowerPoint con Claude AI para la reunión con dirección del lunes.
 
 Nada de esto exige programar; exige saber pedir, revisar y guardar lo que funciona, que es justo lo que se practica en las 20 horas.
 
@@ -86,12 +92,12 @@ Es la misma estructura de cinco partes que se practica en el módulo 2. Cuando f
 
 - **Projects:** un espacio donde cargas los documentos de referencia de tu área —formatos, políticas, ejemplos— para que Claude los tenga presentes siempre.
 - **Artifacts:** resultados que aparecen al lado de la conversación y que puedes ver y editar, como una tabla o un documento.
-- **Docs y Slides:** creación y edición de documentos y presentaciones, exportables a Word, PDF, PowerPoint o Google Docs.
-- **Claude Cowork:** el asistente que trabaja con tus archivos, explicado en el módulo 4.
+- **Artefactos:** resultados interactivos y aplicaciones completas (incluso con «Claude en Claude» y memoria persistente) que puedes publicar y compartir.
+- **Claude Cowork:** el agente que trabaja en tu computadora con `CLAUDE.md`, tareas programadas y Computer Use, ampliado con MCP, Skills y Plugins.
 
 ## Privacidad: lo que sí y lo que no
 
-Antes de subir información de clientes, colaboradores o remuneraciones, revisa la política de tu empresa y el plan de Claude que utilizan; los planes empresariales tienen condiciones de privacidad distintas a las de una cuenta personal. El módulo 1 aborda planes y privacidad, y el módulo 5 profundiza en seguridad, verificación y uso responsable. La regla de oro del curso: **no prometer resultados de la IA y verificar siempre**.
+Antes de subir información de clientes, colaboradores o remuneraciones, revisa la política de tu empresa y el plan de Claude que utilizan; los planes empresariales tienen condiciones de privacidad distintas a las de una cuenta personal. El curso aborda permisos y seguridad en conectores MCP (módulo 5), revisión de seguridad en Skills de terceros (módulo 6) y consideraciones de seguridad en Claude in Chrome (módulo 11). La regla de oro del curso: **no prometer resultados de la IA y verificar siempre**.
 
 ## Lo que nunca conviene delegar
 
@@ -125,7 +131,7 @@ Claude no reemplaza a Power BI: ayuda a explorar, limpiar y redactar, mientras P
 - **Inicio:** nuevas ediciones todos los meses; revisa la fecha en la ficha del curso.
 - **Días:** lunes y miércoles.
 - **Horario:** 16:30 a 18:30, hora del centro de México. Confirma la hora exacta en la ficha de la cohorte antes de inscribirte.
-- **Duración:** 20 horas en 5 módulos de 4 horas.
+- **Duración:** 20 horas en 11 módulos prácticos.
 - **Incluye:** acceso al campus virtual con las clases grabadas y el material durante el curso, certificado digital y proyecto final.
 - **Instructor:** Manuel Oliva, Magíster en Data Science (UAI).
 - **Precio:** {precio_local}. Puedes pagar en 3 cuotas sin interés.
