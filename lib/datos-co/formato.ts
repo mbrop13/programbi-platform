@@ -16,9 +16,12 @@ const fmt2Decimales = new Intl.NumberFormat("es-CO", {
 const PALABRAS_MENORES = new Set([
   "de",
   "del",
+  "el",
   "la",
   "las",
   "los",
+  "su",
+  "como",
   "y",
   "e",
   "en",
@@ -181,9 +184,21 @@ export function enteroCo(valor: number | null | undefined): string {
   return fmtEntero.format(Math.round(valor));
 }
 
+function formatearTokenCo(token: string, puedeSerMenor: boolean): string {
+  if (!token) return "";
+  const upper = token.toUpperCase();
+  if (SIGLAS.has(upper)) return upper;
+  const lower = token.toLowerCase();
+  if (puedeSerMenor && PALABRAS_MENORES.has(lower)) return lower;
+  const conTilde = TILDES[lower] ?? lower;
+  return conTilde.charAt(0).toUpperCase() + conTilde.slice(1);
+}
+
 /** Convierte nombres en MAYÚSCULAS del OLE/SNIES a formato legible en español. */
 export function nombreProgramaCo(nombre: string): string {
   const limpio = (nombre || "")
+    .replace(/[\s-]+$/, "")
+    .replace(/,([^\s])/g, ", $1")
     .replace(/\s+/g, " ")
     .trim()
     .split(" ")
@@ -197,12 +212,16 @@ export function nombreProgramaCo(nombre: string): string {
       const m = palabra.match(/^(.*?)([,:;.)]*)$/);
       const nucleo = m?.[1] ?? palabra;
       const cola = m?.[2] ?? "";
-      const upper = nucleo.toUpperCase();
-      if (SIGLAS.has(upper)) return upper + cola;
-      const lower = nucleo.toLowerCase();
-      if (idx > 0 && PALABRAS_MENORES.has(lower)) return lower + cola;
-      const conTilde = TILDES[lower] ?? lower;
-      return conTilde.charAt(0).toUpperCase() + conTilde.slice(1) + cola;
+      if (nucleo === "-") return "-" + cola;
+      if (nucleo.includes("-")) {
+        return (
+          nucleo
+            .split("-")
+            .map((parte, subIdx) => formatearTokenCo(parte, idx > 0 || subIdx > 0))
+            .join("-") + cola
+        );
+      }
+      return formatearTokenCo(nucleo, idx > 0) + cola;
     })
     .join(" ");
 }

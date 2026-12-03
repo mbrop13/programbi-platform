@@ -198,10 +198,10 @@ export function CourseSyllabusAndFormat({
 }
 
 const INTERNAL_ROUTE_RE =
-  /(\/(?:[a-z]{2}\/)?cursos\/[a-z0-9-]+\?para=empresas|\/(?:[a-z]{2}\/)?cursos\/[a-z0-9-]+|\/(?:[a-z]{2}\/)?empresas|\/(?:[a-z]{2}\/)?cursos|\/power-bi-mineria-chile)/g;
+  /(\/(?:[a-z]{2}\/)?cursos\/[a-z0-9-]+(?:\?para=empresas|#empresas)|\/(?:[a-z]{2}\/)?cursos\/[a-z0-9-]+|\/(?:[a-z]{2}\/)?empresas|\/(?:[a-z]{2}\/)?cursos|\/power-bi-mineria-chile)/g;
 
 function labelForInternalRoute(route: string): string {
-  if (route.includes("?para=empresas")) return "cotizar para empresas";
+  if (route.includes("?para=empresas") || route.includes("#empresas")) return "cotizar para empresas";
   if (route === "/power-bi-mineria-chile") return "Power BI para minería en Chile";
   if (/^\/(?:[a-z]{2}\/)?empresas$/.test(route)) return "capacitación para empresas";
   if (/^\/(?:[a-z]{2}\/)?cursos$/.test(route)) return "catálogo de cursos";
@@ -210,10 +210,11 @@ function labelForInternalRoute(route: string): string {
 }
 
 function hrefForInternalRoute(route: string, pais?: string): string {
-  if (route === "/power-bi-mineria-chile") return route;
-  if (/^\/[a-z]{2}\//.test(route)) return route;
-  if (!pais || normalizarPais(pais) === ISO_CHILE) return route;
-  return rutaLocal(pais, route);
+  const cleanRoute = route.replace(/\?para=empresas$/, "#empresas");
+  if (cleanRoute === "/power-bi-mineria-chile") return cleanRoute;
+  if (/^\/[a-z]{2}\//.test(cleanRoute)) return cleanRoute;
+  if (!pais || normalizarPais(pais) === ISO_CHILE) return cleanRoute;
+  return rutaLocal(pais, cleanRoute);
 }
 
 export function renderInternalLinks(text: string, pais?: string) {

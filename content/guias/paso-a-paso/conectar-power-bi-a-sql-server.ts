@@ -331,7 +331,7 @@ in
     },
   ],
   relacionadas: [
-    "automatizar-reportes-con-power-bi",
+    "curso-analitica-mineria-chile",
     "dashboard-de-ventas-en-power-bi-paso-a-paso",
     "tabla-calendario-power-bi-dax",
   ],

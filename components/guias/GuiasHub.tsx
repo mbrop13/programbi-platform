@@ -233,6 +233,19 @@ export default function GuiasHub({
   );
   const grupos = useMemo(() => agruparPorCurso(visibles, cursos), [visibles, cursos]);
 
+  const indiceCompletoGuias = useMemo(() => {
+    const base =
+      iso === ISO_CHILE
+        ? guias.filter((g) => g.path.startsWith("/guias/"))
+        : guias.filter((g) => g.path.startsWith(`/${iso}/guias/`));
+    return base.length > 0 ? base : guias;
+  }, [guias, iso]);
+
+  const indiceCompletoGrupos = useMemo(
+    () => agruparPorCurso(indiceCompletoGuias, cursos),
+    [indiceCompletoGuias, cursos]
+  );
+
   const conteoSelectsActivos =
     (mostrarPais && pais !== TODOS ? 1 : 0) +
     (curso !== TODOS ? 1 : 0) +
@@ -906,6 +919,47 @@ export default function GuiasHub({
           </div>
         )}
       </div>
+
+      {indiceCompletoGrupos.length > 0 ? (
+        <section
+          aria-labelledby="indice-completo-guias"
+          className="mt-16 border-t border-[var(--g-border)] pt-10"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2
+              id="indice-completo-guias"
+              className="text-xl font-bold tracking-tight text-[var(--g-ink)]"
+            >
+              Índice completo de guías
+            </h2>
+            <p className="text-xs text-[var(--g-subtle)]">
+              Acceso directo por tema a las {indiceCompletoGuias.length} guías publicadas
+            </p>
+          </div>
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {indiceCompletoGrupos.map((grupo) => (
+              <div key={`indice-${grupo.curso}`} className="space-y-2.5">
+                <h3 className="border-b border-[var(--g-border)] pb-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--g-muted)]">
+                  {grupo.nombre} ({grupo.guias.length})
+                </h3>
+                <ul className="space-y-1.5 text-sm">
+                  {grupo.guias.map((guia) => (
+                    <li key={`indice-${guia.path}`}>
+                      <Link
+                        href={guia.path}
+                        prefetch={false}
+                        className="inline-block py-0.5 text-[var(--g-ink)] underline-offset-4 hover:text-[var(--g-accent)] hover:underline"
+                      >
+                        {guia.h1}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

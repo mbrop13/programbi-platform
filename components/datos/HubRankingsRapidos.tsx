@@ -103,7 +103,7 @@ export function HubRankingsRapidos({ grupos }: { grupos: GrupoMiniRanking[] }) {
                       </span>
                       <div className="min-w-0">
                         <Link
-                          href={`/datos/carreras/${r.slug}?tipo=${r.tipo}`}
+                          href={`/datos/carreras/${r.slug}${r.tipo !== "u" ? `#tipo-${r.tipo}` : ""}`}
                           prefetch={false}
                           className="block truncate text-sm font-medium text-foreground hover:text-blue-700 hover:underline"
                         >

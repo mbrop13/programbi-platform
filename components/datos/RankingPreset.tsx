@@ -382,7 +382,7 @@ export function RankingPreset({
                   <div className="min-w-0 lg:contents">
                     <div className="min-w-0">
                       <Link
-                        href={`/datos/carreras/${f.slug}?tipo=${f.tipo}`}
+                        href={`/datos/carreras/${f.slug}${f.tipo !== "u" ? `#tipo-${f.tipo}` : ""}`}
                         className="font-semibold text-foreground decoration-blue-700 underline-offset-4 after:absolute after:inset-0 after:rounded-[inherit] group-hover:underline focus-visible:outline-none! focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
                       >
                         {f.nombre}

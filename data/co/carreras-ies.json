@@ -4,7 +4,7 @@
     "anio_seguimiento": 2023,
     "smmlv_2026_cop": 1750905,
     "umbral_min_cotizantes": 30,
-    "total_registros": 2407,
+    "total_registros": 2403,
     "fuente_ole": "Ministerio de Educación Nacional — OLE, Base IBC, cohorte 2020–2022, seguimiento 2023.",
     "fuente_ole_url": "https://ole.mineducacion.gov.co"
   },
@@ -6901,24 +6901,6 @@
         "mediana_cop_2026": 3190538
       }
     ],
-    "licenciatura-en-lenguas-extranjeras-ingles-frances": [
-      {
-        "ies": "UNIVERSIDAD DEL VALLE",
-        "sector_ies": "Oficial",
-        "graduados_cotizantes": 84,
-        "pct_4plus_smmlv": 6,
-        "mediana_smmlv": 2.29,
-        "mediana_cop_2026": 4012491
-      },
-      {
-        "ies": "UNIVERSIDAD DE PAMPLONA",
-        "sector_ies": "Oficial",
-        "graduados_cotizantes": 173,
-        "pct_4plus_smmlv": 1.7,
-        "mediana_smmlv": 2.08,
-        "mediana_cop_2026": 3637297
-      }
-    ],
     "administracion-logistica": [
       {
         "ies": "FUNDACION UNIVERSITARIA ESUMER",
@@ -7559,6 +7541,32 @@
         "mediana_cop_2026": 2531714
       }
     ],
+    "licenciatura-en-lenguas-extranjeras-ingles-frances": [
+      {
+        "ies": "UNIVERSIDAD DEL VALLE",
+        "sector_ies": "Oficial",
+        "graduados_cotizantes": 84,
+        "pct_4plus_smmlv": 6,
+        "mediana_smmlv": 2.29,
+        "mediana_cop_2026": 4012491
+      },
+      {
+        "ies": "UNIVERSIDAD DE PAMPLONA",
+        "sector_ies": "Oficial",
+        "graduados_cotizantes": 173,
+        "pct_4plus_smmlv": 1.7,
+        "mediana_smmlv": 2.08,
+        "mediana_cop_2026": 3637297
+      },
+      {
+        "ies": "UNIVERSIDAD SANTIAGO DE CALI",
+        "sector_ies": "Privado",
+        "graduados_cotizantes": 317,
+        "pct_4plus_smmlv": 2.8,
+        "mediana_smmlv": 1.93,
+        "mediana_cop_2026": 3386787
+      }
+    ],
     "antropologia": [
       {
         "ies": "UNIVERSIDAD DE LOS ANDES",
@@ -7939,72 +7947,6 @@
         "pct_4plus_smmlv": 12.6,
         "mediana_smmlv": 1.91,
         "mediana_cop_2026": 3342637
-      }
-    ],
-    "comunicacion-social-y-periodismo": [
-      {
-        "ies": "UNIVERSIDAD DE LA SABANA",
-        "sector_ies": "Privado",
-        "graduados_cotizantes": 417,
-        "pct_4plus_smmlv": 16.3,
-        "mediana_smmlv": 2.58,
-        "mediana_cop_2026": 4510355
-      },
-      {
-        "ies": "UNIVERSIDAD DEL NORTE",
-        "sector_ies": "Privado",
-        "graduados_cotizantes": 273,
-        "pct_4plus_smmlv": 5.9,
-        "mediana_smmlv": 1.94,
-        "mediana_cop_2026": 3390233
-      },
-      {
-        "ies": "UNIVERSIDAD SERGIO ARBOLEDA",
-        "sector_ies": "Privado",
-        "graduados_cotizantes": 279,
-        "pct_4plus_smmlv": 6.5,
-        "mediana_smmlv": 1.88,
-        "mediana_cop_2026": 3282947
-      },
-      {
-        "ies": "UNIVERSIDAD DE MANIZALES",
-        "sector_ies": "Privado",
-        "graduados_cotizantes": 57,
-        "pct_4plus_smmlv": 1.8,
-        "mediana_smmlv": 1.67,
-        "mediana_cop_2026": 2929399
-      },
-      {
-        "ies": "UNIVERSIDAD PONTIFICIA BOLIVARIANA",
-        "sector_ies": "Privado",
-        "graduados_cotizantes": 73,
-        "pct_4plus_smmlv": 9.6,
-        "mediana_smmlv": 1.52,
-        "mediana_cop_2026": 2660029
-      },
-      {
-        "ies": "UNIVERSIDAD DE IBAGUE",
-        "sector_ies": "Privado",
-        "graduados_cotizantes": 39,
-        "pct_4plus_smmlv": 2.6,
-        "mediana_smmlv": 1.46,
-        "mediana_cop_2026": 2549112
-      },
-      {
-        "ies": "UNIVERSIDAD SURCOLOMBIANA",
-        "sector_ies": "Oficial",
-        "graduados_cotizantes": 39,
-        "pct_4plus_smmlv": 2.6,
-        "mediana_smmlv": 1.45,
-        "mediana_cop_2026": 2544284
-      },
-      {
-        "ies": "CORPORACION UNIVERSITARIA MINUTO DE DIOS -UNIMINUTO-",
-        "sector_ies": "Privado",
-        "graduados_cotizantes": 33,
-        "pct_4plus_smmlv": 0,
-        "mediana_smmlv": 1.32,
-        "mediana_cop_2026": 2313696
       }
     ],
     "publicidad-y-mercadeo": [
@@ -9203,16 +9145,6 @@
         "mediana_cop_2026": 3103877
       }
     ],
-    "licenciatura-en-lenguas-extranjeras-con-nfasis-en-ingl-s-franc-s": [
-      {
-        "ies": "UNIVERSIDAD SANTIAGO DE CALI",
-        "sector_ies": "Privado",
-        "graduados_cotizantes": 317,
-        "pct_4plus_smmlv": 2.8,
-        "mediana_smmlv": 1.93,
-        "mediana_cop_2026": 3386787
-      }
-    ],
     "administracion-de-negocios-internacionales": [
       {
         "ies": "UNIVERSIDAD DE LA SABANA",
@@ -9489,6 +9421,80 @@
         "pct_4plus_smmlv": 6.5,
         "mediana_smmlv": 1.88,
         "mediana_cop_2026": 3294076
+      }
+    ],
+    "comunicacion-social-y-periodismo": [
+      {
+        "ies": "UNIVERSIDAD DE LA SABANA",
+        "sector_ies": "Privado",
+        "graduados_cotizantes": 417,
+        "pct_4plus_smmlv": 16.3,
+        "mediana_smmlv": 2.58,
+        "mediana_cop_2026": 4510355
+      },
+      {
+        "ies": "UNIVERSIDAD DEL NORTE",
+        "sector_ies": "Privado",
+        "graduados_cotizantes": 273,
+        "pct_4plus_smmlv": 5.9,
+        "mediana_smmlv": 1.94,
+        "mediana_cop_2026": 3390233
+      },
+      {
+        "ies": "UNIVERSIDAD SERGIO ARBOLEDA",
+        "sector_ies": "Privado",
+        "graduados_cotizantes": 279,
+        "pct_4plus_smmlv": 6.5,
+        "mediana_smmlv": 1.88,
+        "mediana_cop_2026": 3282947
+      },
+      {
+        "ies": "UNIVERSIDAD CENTRAL",
+        "sector_ies": "Privado",
+        "graduados_cotizantes": 565,
+        "pct_4plus_smmlv": 5.5,
+        "mediana_smmlv": 1.71,
+        "mediana_cop_2026": 3001551
+      },
+      {
+        "ies": "UNIVERSIDAD DE MANIZALES",
+        "sector_ies": "Privado",
+        "graduados_cotizantes": 57,
+        "pct_4plus_smmlv": 1.8,
+        "mediana_smmlv": 1.67,
+        "mediana_cop_2026": 2929399
+      },
+      {
+        "ies": "UNIVERSIDAD PONTIFICIA BOLIVARIANA",
+        "sector_ies": "Privado",
+        "graduados_cotizantes": 73,
+        "pct_4plus_smmlv": 9.6,
+        "mediana_smmlv": 1.52,
+        "mediana_cop_2026": 2660029
+      },
+      {
+        "ies": "UNIVERSIDAD DE IBAGUE",
+        "sector_ies": "Privado",
+        "graduados_cotizantes": 39,
+        "pct_4plus_smmlv": 2.6,
+        "mediana_smmlv": 1.46,
+        "mediana_cop_2026": 2549112
+      },
+      {
+        "ies": "UNIVERSIDAD SURCOLOMBIANA",
+        "sector_ies": "Oficial",
+        "graduados_cotizantes": 39,
+        "pct_4plus_smmlv": 2.6,
+        "mediana_smmlv": 1.45,
+        "mediana_cop_2026": 2544284
+      },
+      {
+        "ies": "CORPORACION UNIVERSITARIA MINUTO DE DIOS -UNIMINUTO-",
+        "sector_ies": "Privado",
+        "graduados_cotizantes": 33,
+        "pct_4plus_smmlv": 0,
+        "mediana_smmlv": 1.32,
+        "mediana_cop_2026": 2313696
       }
     ],
     "ingenieria-agropecuaria": [
@@ -10031,32 +10037,6 @@
         "pct_4plus_smmlv": 6.7,
         "mediana_smmlv": 1.78,
         "mediana_cop_2026": 3120731
-      }
-    ],
-    "licenciatura-en-educacion-basica-con-enfasis-en-humanidades-lengua-castellana": [
-      {
-        "ies": "UNIVERSIDAD DEL MAGDALENA - UNIMAGDALENA",
-        "sector_ies": "Oficial",
-        "graduados_cotizantes": 387,
-        "pct_4plus_smmlv": 0.8,
-        "mediana_smmlv": 1.96,
-        "mediana_cop_2026": 3437908
-      },
-      {
-        "ies": "UNIVERSIDAD DE ANTIOQUIA",
-        "sector_ies": "Oficial",
-        "graduados_cotizantes": 70,
-        "pct_4plus_smmlv": 1.4,
-        "mediana_smmlv": 1.68,
-        "mediana_cop_2026": 2939019
-      },
-      {
-        "ies": "UNIVERSIDAD DE CORDOBA",
-        "sector_ies": "Oficial",
-        "graduados_cotizantes": 58,
-        "pct_4plus_smmlv": 0,
-        "mediana_smmlv": 1.31,
-        "mediana_cop_2026": 2295105
       }
     ],
     "profesional-en-negocios-internacionales": [
@@ -10967,6 +10947,56 @@
         "mediana_cop_2026": 3228231
       }
     ],
+    "licenciatura-en-educacion-basica-con-enfasis-en-humanidades-lengua-castellana": [
+      {
+        "ies": "UNIVERSIDAD DEL MAGDALENA - UNIMAGDALENA",
+        "sector_ies": "Oficial",
+        "graduados_cotizantes": 387,
+        "pct_4plus_smmlv": 0.8,
+        "mediana_smmlv": 1.96,
+        "mediana_cop_2026": 3437908
+      },
+      {
+        "ies": "UNIVERSIDAD DISTRITAL-FRANCISCO JOSE DE CALDAS",
+        "sector_ies": "Oficial",
+        "graduados_cotizantes": 30,
+        "pct_4plus_smmlv": 0,
+        "mediana_smmlv": 1.83,
+        "mediana_cop_2026": 3209992
+      },
+      {
+        "ies": "TECNOLOGICO DE ANTIOQUIA",
+        "sector_ies": "Oficial",
+        "graduados_cotizantes": 86,
+        "pct_4plus_smmlv": 0,
+        "mediana_smmlv": 1.82,
+        "mediana_cop_2026": 3185157
+      },
+      {
+        "ies": "UNIVERSIDAD DE ANTIOQUIA",
+        "sector_ies": "Oficial",
+        "graduados_cotizantes": 70,
+        "pct_4plus_smmlv": 1.4,
+        "mediana_smmlv": 1.68,
+        "mediana_cop_2026": 2939019
+      },
+      {
+        "ies": "CORPORACION UNIVERSITARIA MINUTO DE DIOS -UNIMINUTO-",
+        "sector_ies": "Privado",
+        "graduados_cotizantes": 102,
+        "pct_4plus_smmlv": 0,
+        "mediana_smmlv": 1.48,
+        "mediana_cop_2026": 2588294
+      },
+      {
+        "ies": "UNIVERSIDAD DE CORDOBA",
+        "sector_ies": "Oficial",
+        "graduados_cotizantes": 58,
+        "pct_4plus_smmlv": 0,
+        "mediana_smmlv": 1.31,
+        "mediana_cop_2026": 2295105
+      }
+    ],
     "tecnologia-en-analisis-de-costos-y-presupuestos": [
       {
         "ies": "INSTITUTO TECNOLOGICO METROPOLITANO",
@@ -11719,16 +11749,6 @@
         "mediana_cop_2026": 2091359
       }
     ],
-    "comunicacion-socialy-periodismo": [
-      {
-        "ies": "UNIVERSIDAD CENTRAL",
-        "sector_ies": "Privado",
-        "graduados_cotizantes": 565,
-        "pct_4plus_smmlv": 5.5,
-        "mediana_smmlv": 1.71,
-        "mediana_cop_2026": 3001551
-      }
-    ],
     "tecnologia-en-gestion-de-procesos-industriales": [
       {
         "ies": "UNIVERSIDAD ECCI",
@@ -11849,32 +11869,6 @@
         "pct_4plus_smmlv": 0,
         "mediana_smmlv": 1.31,
         "mediana_cop_2026": 2288114
-      }
-    ],
-    "licenciatura-en-educacion-basica-con-enfasis-en-humanidades-y-lengua-castellana": [
-      {
-        "ies": "UNIVERSIDAD DISTRITAL-FRANCISCO JOSE DE CALDAS",
-        "sector_ies": "Oficial",
-        "graduados_cotizantes": 30,
-        "pct_4plus_smmlv": 0,
-        "mediana_smmlv": 1.83,
-        "mediana_cop_2026": 3209992
-      },
-      {
-        "ies": "TECNOLOGICO DE ANTIOQUIA",
-        "sector_ies": "Oficial",
-        "graduados_cotizantes": 86,
-        "pct_4plus_smmlv": 0,
-        "mediana_smmlv": 1.82,
-        "mediana_cop_2026": 3185157
-      },
-      {
-        "ies": "CORPORACION UNIVERSITARIA MINUTO DE DIOS -UNIMINUTO-",
-        "sector_ies": "Privado",
-        "graduados_cotizantes": 102,
-        "pct_4plus_smmlv": 0,
-        "mediana_smmlv": 1.48,
-        "mediana_cop_2026": 2588294
       }
     ],
     "administracion-de-la-seguridad-y-salud-en-el-trabajo": [
@@ -15585,10 +15579,10 @@
       {
         "ies": "SERVICIO NACIONAL DE APRENDIZAJE-SENA-",
         "sector_ies": "Oficial",
-        "graduados_cotizantes": 1196,
-        "pct_4plus_smmlv": 3.1,
-        "mediana_smmlv": 1.49,
-        "mediana_cop_2026": 2616984
+        "graduados_cotizantes": 1300,
+        "pct_4plus_smmlv": 3,
+        "mediana_smmlv": 1.48,
+        "mediana_cop_2026": 2605127
       }
     ],
     "administracion-en-seguridad-y-salud-en-el-trabajo": [
@@ -17139,16 +17133,6 @@
         "pct_4plus_smmlv": 2.7,
         "mediana_smmlv": 1.41,
         "mediana_cop_2026": 2462210
-      }
-    ],
-    "tecnologia-en-mantenimiento-mecanico-insustrial": [
-      {
-        "ies": "SERVICIO NACIONAL DE APRENDIZAJE-SENA-",
-        "sector_ies": "Oficial",
-        "graduados_cotizantes": 104,
-        "pct_4plus_smmlv": 1.9,
-        "mediana_smmlv": 1.41,
-        "mediana_cop_2026": 2468776
       }
     ],
     "tecnologia-en-regencia-de-farmacia": [
@@ -19405,10 +19389,10 @@
       {
         "ies": "SERVICIO NACIONAL DE APRENDIZAJE-SENA-",
         "sector_ies": "Oficial",
-        "graduados_cotizantes": 4340,
+        "graduados_cotizantes": 4482,
         "pct_4plus_smmlv": 0.3,
         "mediana_smmlv": 1.28,
-        "mediana_cop_2026": 2246335
+        "mediana_cop_2026": 2243365
       },
       {
         "ies": "CORPORACION INSTITUTO DE ADMINISTRACION Y FINANZAS - CIAF",
@@ -19665,16 +19649,6 @@
         "mediana_cop_2026": 2220817
       }
     ],
-    "tecnonologia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional": [
-      {
-        "ies": "SERVICIO NACIONAL DE APRENDIZAJE-SENA-",
-        "sector_ies": "Oficial",
-        "graduados_cotizantes": 283,
-        "pct_4plus_smmlv": 2.5,
-        "mediana_smmlv": 1.27,
-        "mediana_cop_2026": 2220466
-      }
-    ],
     "tecnologia-en-gestion-de-servicios-gastronomicos": [
       {
         "ies": "COLEGIO MAYOR DE ANTIOQUIA",
@@ -19781,10 +19755,10 @@
       {
         "ies": "SERVICIO NACIONAL DE APRENDIZAJE-SENA-",
         "sector_ies": "Oficial",
-        "graduados_cotizantes": 6195,
-        "pct_4plus_smmlv": 0.3,
+        "graduados_cotizantes": 6776,
+        "pct_4plus_smmlv": 0.4,
         "mediana_smmlv": 1.26,
-        "mediana_cop_2026": 2205816
+        "mediana_cop_2026": 2203304
       }
     ],
     "tecnologia-en-gestion-contable-y-de-informacion-financiera": [
@@ -20003,16 +19977,6 @@
         "mediana_cop_2026": 2159888
       }
     ],
-    "tecnologia-en-gestion-de-la-seguridad-y-salud-en-eltrabajo": [
-      {
-        "ies": "SERVICIO NACIONAL DE APRENDIZAJE-SENA-",
-        "sector_ies": "Oficial",
-        "graduados_cotizantes": 142,
-        "pct_4plus_smmlv": 0,
-        "mediana_smmlv": 1.23,
-        "mediana_cop_2026": 2152583
-      }
-    ],
     "tecnologia-en-promocion-social": [
       {
         "ies": "UNIVERSIDAD DE LA GUAJIRA",
@@ -20083,16 +20047,6 @@
         "pct_4plus_smmlv": 0.3,
         "mediana_smmlv": 1.22,
         "mediana_cop_2026": 2143130
-      }
-    ],
-    "tecnolgia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional": [
-      {
-        "ies": "SERVICIO NACIONAL DE APRENDIZAJE-SENA-",
-        "sector_ies": "Oficial",
-        "graduados_cotizantes": 298,
-        "pct_4plus_smmlv": 0,
-        "mediana_smmlv": 1.22,
-        "mediana_cop_2026": 2134793
       }
     ],
     "tecnologia-en-produccion-de-especies-menores": [

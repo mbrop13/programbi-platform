@@ -59,7 +59,7 @@ export default async function Page({
         "@type": "Article",
         headline: L(copy.h1),
         description: L(copy.description),
-        url: absoluteUrl(href(copy.path)),
+        url: absoluteUrl(copy.path),
         inLanguage: "es-CL",
         author: { "@type": "Organization", name: "ProgramBI", url: SITE_URL },
       },
@@ -75,8 +75,8 @@ export default async function Page({
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Inicio", item: absoluteUrl(href("/")) },
-          { "@type": "ListItem", position: 2, name: "Empresas", item: absoluteUrl(href("/empresas")) },
-          { "@type": "ListItem", position: 3, name: L(copy.h1), item: absoluteUrl(href(copy.path)) },
+          { "@type": "ListItem", position: 2, name: "Empresas", item: absoluteUrl("/empresas") },
+          { "@type": "ListItem", position: 3, name: L(copy.h1), item: absoluteUrl(copy.path) },
         ],
       },
     ],
@@ -89,13 +89,13 @@ export default async function Page({
         kicker={L("Adopción Power BI · Chile")}
         h1={L(copy.h1)}
         lead="El .pbix se ve bien en la demo. A las tres semanas el área volvió a Excel. Eso no es un problema de DAX: es un problema de adopción."
-        pagePath={href(copy.path)}
-        empresasHref={href("/empresas")}
+        pagePath={copy.path}
+        empresasHref="/empresas"
         nota={pais === "cl" ? undefined : contenido?.mercado.facturacion}
         crumbs={[
           { href: href("/"), label: "Inicio" },
-          { href: href("/empresas"), label: "Empresas" },
-          { href: href(copy.path), label: "Proyectos Power BI" },
+          { href: "/empresas", label: "Empresas" },
+          { href: copy.path, label: "Proyectos Power BI" },
         ]}
         sections={[
           {
@@ -121,10 +121,10 @@ export default async function Page({
         ]}
         faqs={faqs}
         related={[
-          { href: href("/empresas"), label: "Soluciones para empresas" },
+          { href: "/empresas", label: "Soluciones para empresas" },
           { href: href("/cursos/power-bi#plantilla-power-bi"), label: "Plantilla de ventas gratis para Power BI" },
-          { href: href("/curso-power-bi-vs-pack-adopcion"), label: "Curso Power BI vs Pack Adopción" },
-          { href: href("/migrar-excel-a-power-bi"), label: "Migrar Excel a Power BI en control de gestión" },
+          { href: "/curso-power-bi-vs-pack-adopcion", label: "Curso Power BI vs Pack Adopción" },
+          { href: "/migrar-excel-a-power-bi", label: "Migrar Excel a Power BI en control de gestión" },
           { href: href("/cursos/power-bi"), label: "Curso Power BI en vivo (particulares)" },
         ]}
       />

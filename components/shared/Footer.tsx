@@ -129,6 +129,12 @@ export default function Footer({ compact: _compact = false }: { compact?: boolea
               {item.label === "Registrarse" ? etiquetaBoton(pais, item.label) : item.label}
             </Link>
           ))}
+          <Link href="/nosotros" className="no-underline transition-colors hover:text-text-secondary">
+            Nosotros
+          </Link>
+          <Link href="/empleos" className="no-underline transition-colors hover:text-text-secondary">
+            Empleos en datos
+          </Link>
           {pais === ISO_CHILE ? (
             <Link href="/datos" className="no-underline transition-colors hover:text-text-secondary">
               Datos de Chile

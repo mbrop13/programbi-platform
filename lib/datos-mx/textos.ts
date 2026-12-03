@@ -9,6 +9,26 @@ function limpiarEspacios(texto: string): string {
   return texto.replace(/\s+/g, " ").trim();
 }
 
+const PALABRAS_COLGANTES_MX = new Set([
+  "en",
+  "de",
+  "del",
+  "la",
+  "el",
+  "los",
+  "las",
+  "y",
+  "e",
+  "o",
+  "a",
+  "para",
+  "por",
+  "con",
+  "su",
+  "al",
+  "nivel",
+]);
+
 function acortarEnPalabra(texto: string, max: number): string {
   const limpio = limpiarEspacios(texto);
   if (limpio.length <= max) return limpio;
@@ -17,11 +37,36 @@ function acortarEnPalabra(texto: string, max: number): string {
   if (ultimoEspacio >= Math.floor(max * 0.55)) {
     corte = corte.slice(0, ultimoEspacio);
   }
-  return corte.replace(/[\s:;,.\-–—|]+$/, "");
+  corte = corte.replace(/[\s:;,.\-–—|]+$/, "");
+  const palabras = corte.split(" ");
+  while (palabras.length > 2 && PALABRAS_COLGANTES_MX.has(palabras[palabras.length - 1].toLowerCase())) {
+    palabras.pop();
+  }
+  return palabras.join(" ").replace(/[\s:;,.\-–—|]+$/, "");
 }
 
 function nombreSinPrefijoTsu(nombre: string): string {
   return nombre.replace(/^TSU\.\s+/i, "TSU en ");
+}
+
+function abreviarNombreTituloMx(nombre: string): string {
+  return nombre
+    .replace(
+      /^Planes multidisciplinarios o generales del campo de\s+/i,
+      "Planes multidisciplinarios: "
+    )
+    .replace(
+      /ciencias sociales y estudios del comportamiento/i,
+      "Ciencias Sociales"
+    )
+    .replace(
+      /^Formaci[oó]n docente en educaci[oó]n b[aá]sica nivel\s+/i,
+      "Docencia en educación básica "
+    )
+    .replace(
+      /^Formaci[oó]n docente en (?:otros servicios educativos|educaci[oó]n)/i,
+      "Docencia en educación"
+    );
 }
 
 /**
@@ -48,8 +93,25 @@ export function tituloFichaMx(carrera: CarreraMxRecord): string {
     }
   }
 
+  const corto = abreviarNombreTituloMx(nombre);
+  const candidatosCortos = [
+    `${corto}: sueldo en México`,
+    `${corto} en México`,
+    corto,
+  ];
+  for (const base of candidatosCortos) {
+    if (base.length + SUFIJO_MARCA.length <= MAX_TITULO) {
+      return `${base}${SUFIJO_MARCA}`;
+    }
+  }
+  for (const base of candidatosCortos) {
+    if (base.length <= MAX_TITULO) {
+      return base;
+    }
+  }
+
   const disponible = MAX_TITULO - SUFIJO_MARCA.length;
-  return `${acortarEnPalabra(nombre, disponible)}${SUFIJO_MARCA}`;
+  return `${acortarEnPalabra(corto, disponible)}${SUFIJO_MARCA}`;
 }
 
 export function h1FichaMx(carrera: CarreraMxRecord): string {

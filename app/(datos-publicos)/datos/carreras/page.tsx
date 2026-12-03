@@ -445,16 +445,22 @@ export default function CarrerasHubPage() {
         </ol>
       </section>
 
-      {/* Bloque de conocimiento agrupado (SSR keepMounted para 0 links huérfanos y SEO) */}
-      <section aria-label="Información, directorio completo y metodología">
+      {/* Directorio completo visible en SSR por área del conocimiento */}
+      <section aria-label="Directorio completo de carreras">
+        <HubDirectorioAreas
+          grupos={gruposDirectorio}
+          totalCarreras={meta.conteos.genericas_unicas}
+          edicion={meta.edicion}
+        />
+      </section>
+
+      {/* Bloque de conocimiento agrupado */}
+      <section aria-label="Información y metodología">
         <Tabs defaultValue="resumen" className="flex flex-col gap-4">
           <div className="-mx-1 overflow-x-auto px-1 pb-1">
             <TabsList className="inline-flex h-10 w-max flex-nowrap gap-1 bg-muted p-1">
               <TabsTrigger value="resumen" className="px-3.5 text-xs font-medium sm:text-sm">
                 Resumen ejecutivo
-              </TabsTrigger>
-              <TabsTrigger value="directorio" className="px-3.5 text-xs font-medium sm:text-sm">
-                Directorio completo ({meta.conteos.genericas_unicas})
               </TabsTrigger>
               <TabsTrigger value="metodologia" className="px-3.5 text-xs font-medium sm:text-sm">
                 Metodología y cita
@@ -466,14 +472,6 @@ export default function CarrerasHubPage() {
             <EnResumen
               frases={resumen}
               fuente={`Fuente: www.mifuturo.cl (SIES, Mineduc), edición ${meta.edicion}.`}
-            />
-          </TabsContent>
-
-          <TabsContent value="directorio" keepMounted className="mt-0 data-[hidden]:hidden">
-            <HubDirectorioAreas
-              grupos={gruposDirectorio}
-              totalCarreras={meta.conteos.genericas_unicas}
-              edicion={meta.edicion}
             />
           </TabsContent>
 

@@ -238,7 +238,7 @@ export default function IndicePais({ pais }: { pais: string }) {
               Cursos de datos en español en Miami
             </Link>
             {" · "}
-            <Link href="/us/empresas" className="font-semibold text-ink underline underline-offset-4">
+            <Link href="/empresas" className="font-semibold text-ink underline underline-offset-4">
               Capacitación para empresas
             </Link>
             .

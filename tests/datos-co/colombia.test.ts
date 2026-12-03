@@ -3,7 +3,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { esFichaIndexable, getCarrera } from "../../lib/datos/carreras";
-import { getFichaPorSlugCo, getFichasCarrerasCo, getRankingCarrerasCo } from "../../lib/datos-co/carreras";
+import {
+  getCarreraPorSlugCo,
+  getFichaPorSlugCo,
+  getFichasCarrerasCo,
+  getRankingCarrerasCo,
+} from "../../lib/datos-co/carreras";
+import { nombreProgramaCo } from "../../lib/datos-co/formato";
 import {
   getDesempleoCiudadesCo,
   getDesempleoCo,
@@ -12,6 +18,8 @@ import {
   getSalarioMinimoCo,
 } from "../../lib/datos-co/macro";
 import { canonicalCo, datasetJsonLdCo, metadataDatosCo } from "../../lib/datos-co/seo";
+import { tituloFichaCo } from "../../lib/datos-co/textos";
+import { ORG_ID } from "../../lib/seo";
 import { hreflangDatosDe, PARES_HREFLANG_DATOS } from "../../lib/seo/datos-hreflang";
 
 const ROOT = process.cwd();
@@ -29,11 +37,76 @@ function collectFiles(dir: string, ext: string): string[] {
   return out;
 }
 
-test("Colombia carreras: exactamente 354 fichas y 335 rankings", () => {
+test("Colombia carreras: exactamente 349 fichas, 330 rankings y 0 slugs erróneos eliminados", () => {
   const fichas = getFichasCarrerasCo();
   const rankings = getRankingCarrerasCo();
-  assert.equal(fichas.length, 354, `Esperadas 354 fichas, encontradas ${fichas.length}`);
-  assert.equal(rankings.length, 335, `Esperados 335 rankings, encontrados ${rankings.length}`);
+  assert.equal(fichas.length, 349, `Esperadas 349 fichas, encontradas ${fichas.length}`);
+  assert.equal(rankings.length, 330, `Esperados 330 rankings, encontrados ${rankings.length}`);
+
+  const eliminados = [
+    "comunicacion-socialy-periodismo",
+    "tecnolgia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional",
+    "tecnonologia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional",
+    "licenciatura-en-lenguas-extranjeras-con-nfasis-en-ingl-s-franc-s",
+    "licenciatura-en-educacion-basica-con-enfasis-en-humanidades-y-lengua-castellana",
+    "tecnologia-en-mantenimiento-mecanico-insustrial",
+    "tecnologia-en-gestion-de-la-seguridad-y-salud-en-eltrabajo",
+  ];
+  for (const slug of eliminados) {
+    assert.equal(getCarreraPorSlugCo(slug), undefined, `Slug eliminado aún presente: ${slug}`);
+  }
+});
+
+test("Colombia títulos SEO y formato: 0 duplicados, <= 60 caracteres y 0 cortes colgantes", () => {
+  const fichas = getFichasCarrerasCo();
+  const vistos = new Map<string, string>();
+  const palabrasColgantes = new Set([
+    "en", "de", "del", "la", "el", "los", "las", "y", "e", "o", "a",
+    "para", "por", "con", "su", "al",
+  ]);
+
+  for (const ficha of fichas) {
+    const titulo = tituloFichaCo(ficha);
+    assert.ok(titulo.length > 0 && titulo.length <= 60, `Título > 60 (${titulo.length}): ${titulo}`);
+    assert.equal(
+      /[\-–—,;:]$/.test(titulo),
+      false,
+      `Título con puntuación colgante (${ficha.slug}): ${titulo}`
+    );
+    const ultimaPalabra = (titulo.split(" ").at(-1) ?? "").toLowerCase();
+    assert.equal(
+      palabrasColgantes.has(ultimaPalabra),
+      false,
+      `Título termina en palabra colgante '${ultimaPalabra}' (${ficha.slug}): ${titulo}`
+    );
+    assert.equal(
+      vistos.has(titulo),
+      false,
+      `Título duplicado '${titulo}' entre ${vistos.get(titulo)} y ${ficha.slug}`
+    );
+    vistos.set(titulo, ficha.slug);
+  }
+
+  assert.equal(
+    nombreProgramaCo("ADMINISTRACION DE LA SEGURIDAD Y SALUD OCUPACIONAL-"),
+    "Administración de la Seguridad y Salud Ocupacional"
+  );
+  assert.equal(
+    nombreProgramaCo("LICENCIATURA EN LENGUA CASTELLANA,INGLES Y FRANCES"),
+    "Licenciatura en Lengua Castellana, Inglés y Francés"
+  );
+  assert.equal(
+    nombreProgramaCo("TECNOLOGIA EN GESTION DE LA SEGURIDAD Y SALUD EN EL TRABAJO"),
+    "Tecnología en Gestión de la Seguridad y Salud en el Trabajo"
+  );
+  assert.equal(
+    nombreProgramaCo("TECNOLOGIA EN DISEÑO DE ELEMENTOS MECANICOS PARA SU FABRICACION CON MAQUINAS HERRAMIENTAS CNC"),
+    "Tecnología en Diseño de Elementos Mecánicos para su Fabricación con Máquinas Herramientas CNC"
+  );
+  assert.equal(
+    nombreProgramaCo("LICENCIATURA EN LENGUAS EXTRANJERAS: INGLES-FRANCES"),
+    "Licenciatura en Lenguas Extranjeras: Inglés-Francés"
+  );
 });
 
 test("Colombia valores de control sección 4 (macro, salarios y carreras)", () => {
@@ -191,6 +264,10 @@ test("Colombia SEO: canonicales absolutos /co/... y ausencia de license en OLE/S
     variableMeasured: ["Mediana salarial"],
   });
   assert.equal("license" in dsOle, false, "Dataset OLE/SNIES/DANE no debe incluir 'license'");
+  assert.equal(dsOle.isBasedOn, "https://ole.mineducacion.gov.co");
+  assert.equal(dsOle.creditText, "OLE");
+  assert.deepEqual(dsOle.spatialCoverage, { "@type": "Place", name: "Colombia" });
+  assert.deepEqual(dsOle.creator, { "@type": "Organization", "@id": ORG_ID, name: "ProgramBI" });
 });
 
 test("datos-hreflang: reciprocidad 100%, slugs CL/CO válidos y exclusiones respetadas", () => {

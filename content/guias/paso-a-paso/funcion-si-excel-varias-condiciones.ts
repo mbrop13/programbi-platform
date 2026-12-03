@@ -361,7 +361,7 @@ export const guia: GuiaPasoAPaso = {
   relacionadas: [
     "formulas-de-excel-mas-usadas",
     "buscarv-y-buscarx-en-excel",
-    "como-hacer-presupuesto-en-excel",
+    "calcular-finiquito-chile-excel",
   ],
   enlacesExternos: [
     {

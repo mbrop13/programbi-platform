@@ -243,7 +243,7 @@ export function TablaRankingCarreras({
           return (
             <div className="min-w-[165px] max-w-[220px]">
               <a
-                href={`/datos/carreras/${item.slug}?tipo=${item.tipo}`}
+                href={`/datos/carreras/${item.slug}${item.tipo !== "u" ? `#tipo-${item.tipo}` : ""}`}
                 className="line-clamp-2 text-sm font-semibold text-foreground transition-colors hover:text-blue-700 hover:underline"
               >
                 {item.nombre}
@@ -638,7 +638,7 @@ export function TablaRankingCarreras({
                   <div>
                     <h3 className="text-base font-semibold leading-snug text-foreground">
                       <a
-                        href={`/datos/carreras/${row.slug}?tipo=${row.tipo}`}
+                        href={`/datos/carreras/${row.slug}${row.tipo !== "u" ? `#tipo-${row.tipo}` : ""}`}
                         className="inline-flex items-start gap-1 transition-colors hover:text-blue-700"
                       >
                         <span>{row.nombre}</span>
@@ -690,7 +690,7 @@ export function TablaRankingCarreras({
 
                   <div className="flex items-center justify-between gap-2 border-t border-border/70 pt-3">
                     <a
-                      href={`/datos/carreras/${row.slug}?tipo=${row.tipo}`}
+                      href={`/datos/carreras/${row.slug}${row.tipo !== "u" ? `#tipo-${row.tipo}` : ""}`}
                       className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:underline"
                     >
                       Ver ficha completa

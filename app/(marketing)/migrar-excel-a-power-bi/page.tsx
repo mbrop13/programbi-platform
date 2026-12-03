@@ -95,13 +95,13 @@ export default async function Page({
   const related = esUy
     ? [
         { href: href("/cursos/power-bi"), label: "Curso Power BI en vivo Uruguay" },
-        { href: href("/empresas"), label: "Capacitación in-company Uruguay" },
-        { href: href("/implementacion-power-bi"), label: "Implementación Power BI en Uruguay" },
+        { href: "/empresas", label: "Capacitación in-company Uruguay" },
+        { href: "/implementacion-power-bi", label: "Implementación Power BI" },
       ]
     : [
         { href: href("/cursos/power-bi"), label: L("Curso Power BI en vivo Chile") },
-        { href: href("/empresas"), label: "Soluciones para empresas" },
-        { href: href("/implementacion-power-bi"), label: "Implementación Power BI" },
+        { href: "/empresas", label: "Soluciones para empresas" },
+        { href: "/implementacion-power-bi", label: "Implementación Power BI" },
       ];
 
   const jsonLd = {
@@ -110,7 +110,7 @@ export default async function Page({
       {
         "@type": "Article",
         headline,
-        url: absoluteUrl(href(path)),
+        url: absoluteUrl(path),
         inLanguage: paisInfo.idioma,
         author: { "@type": "Organization", name: "ProgramBI", url: SITE_URL },
       },
@@ -124,8 +124,8 @@ export default async function Page({
       },
       breadcrumbJsonLd([
         { name: "Inicio", path: href("/") },
-        { name: "Empresas", path: href("/empresas") },
-        { name: "Migrar Excel a Power BI", path: href(path) },
+        { name: "Empresas", path: "/empresas" },
+        { name: "Migrar Excel a Power BI", path },
       ]),
     ],
   };
@@ -137,13 +137,13 @@ export default async function Page({
         kicker={L("Excel → Power BI · Chile")}
         h1={headline}
         lead={lead}
-        pagePath={href(path)}
-        empresasHref={href("/empresas")}
+        pagePath={path}
+        empresasHref="/empresas"
         nota={pais === "cl" ? undefined : contenido?.mercado.facturacion}
         crumbs={[
           { href: href("/"), label: "Inicio" },
-          { href: href("/empresas"), label: "Empresas" },
-          { href: href(path), label: "Migrar Excel a Power BI" },
+          { href: "/empresas", label: "Empresas" },
+          { href: path, label: "Migrar Excel a Power BI" },
         ]}
         sections={sections}
         faqs={faqs}

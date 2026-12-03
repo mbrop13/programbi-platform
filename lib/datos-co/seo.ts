@@ -94,7 +94,7 @@ export interface DatasetJsonLdCoOpts {
   name: string;
   description: string;
   path: string;
-  isBasedOn: { name: string; url: string };
+  isBasedOn: { name: string; url: string | string[] };
   variableMeasured: string[];
   temporalCoverage?: string;
   dateModified?: string;
@@ -121,15 +121,12 @@ export function datasetJsonLdCo(opts: DatasetJsonLdCoOpts) {
     url,
     inLanguage: "es-CO",
     creator: { "@type": "Organization", "@id": ORG_ID, name: "ProgramBI" },
-    isBasedOn: {
-      "@type": "Dataset",
-      name: opts.isBasedOn.name,
-      url: opts.isBasedOn.url,
-    },
+    isBasedOn: opts.isBasedOn.url,
+    creditText: opts.isBasedOn.name,
     ...(opts.licenseUrl ? { license: opts.licenseUrl } : {}),
     ...(opts.temporalCoverage ? { temporalCoverage: opts.temporalCoverage } : {}),
     ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
-    spatialCoverage: { "@type": "Country", name: "Colombia" },
+    spatialCoverage: { "@type": "Place", name: "Colombia" },
     variableMeasured: opts.variableMeasured,
     ...(opts.distributions?.length
       ? {

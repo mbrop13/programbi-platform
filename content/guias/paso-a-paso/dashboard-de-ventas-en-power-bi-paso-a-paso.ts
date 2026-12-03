@@ -471,7 +471,7 @@ RANKX ( ALLSELECTED ( Productos[NombreProducto] ), [Ventas], , DESC, Dense )`,
   ],
   relacionadas: [
     "tabla-calendario-power-bi-dax",
-    "automatizar-reportes-con-power-bi",
+    "power-bi-vs-looker-studio",
     "control-de-ventas-en-excel",
   ],
   enlacesExternos: [

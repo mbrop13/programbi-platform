@@ -118,7 +118,7 @@ export function getCourseJsonLd(
   const baseName = localizarMercado(h1Base, pais);
   const name = view === "avanzado" ? advancedHeading(baseName) : baseName;
   const hours = offerHours(course, view);
-  const path = rutaLocal(pais, coursePath(course.slug, view));
+  const path = rutaLocal(pais, coursePath(course.slug, "publico"));
   const courseUrl = absoluteUrl(path);
   // Chile publica en español neutro; los demás mercados, en su idioma.
   const idioma = pais === ISO_CHILE ? "es" : getPais(pais).idioma;

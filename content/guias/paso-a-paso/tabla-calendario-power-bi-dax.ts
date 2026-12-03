@@ -383,7 +383,7 @@ Dias Habiles = SUM ( Calendario[EsDiaHabil] )`,
   relacionadas: [
     "dashboard-de-ventas-en-power-bi-paso-a-paso",
     "conectar-power-bi-api-banco-central",
-    "automatizar-reportes-con-power-bi",
+    "power-bi-vs-tableau",
   ],
   enlacesExternos: [
     {

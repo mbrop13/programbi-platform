@@ -106,6 +106,14 @@ const TABLA = [
   },
   { url: "/es/curso-power-bi", destino: "/es/cursos/power-bi", origen: "ES" },
   { url: "/es/faq", destino: "/es/preguntas-frecuentes", origen: "ES" },
+  { url: "/gt/empresas", destino: "/empresas", origen: "SEO-dic26" },
+  { url: "/mx/nosotros", destino: "/nosotros", origen: "SEO-dic26" },
+  { url: "/pe/implementacion-power-bi", destino: "/implementacion-power-bi", origen: "SEO-dic26" },
+  {
+    url: "/co/datos/carreras/comunicacion-socialy-periodismo",
+    destino: "/co/datos/carreras/comunicacion-social-y-periodismo",
+    origen: "SEO-dic26",
+  },
 ];
 
 /**

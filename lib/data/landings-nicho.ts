@@ -253,7 +253,7 @@ const FINANZAS: NicheLanding = {
   ],
   related: [
     { href: "/cursos/power-bi", label: "Ficha del curso Power BI" },
-    { href: "/cursos/power-bi?nivel=Avanzado", label: "Nivel avanzado de Power BI" },
+    { href: "/cursos/power-bi#nivel-avanzado", label: "Nivel avanzado de Power BI" },
     { href: "/power-bi-sql-server-python", label: "Ruta Power BI, SQL Server y Python" },
     { href: "/capacitacion-empresas", label: "Capacitación para empresas" },
     { href: "/precios", label: "Precios y medios de pago" },

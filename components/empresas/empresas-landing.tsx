@@ -378,7 +378,7 @@ function Necesidades({ href }: { href: (destino: string) => string }) {
                 {n.cursos.map((c) => (
                   <Link
                     key={c.slug}
-                    href={href(`/cursos/${c.slug}?para=empresas`)}
+                    href={href(`/cursos/${c.slug}#empresas`)}
                     className="inline-flex items-center gap-1 rounded-full border border-line bg-canvas px-3 py-1.5 text-[13px] font-semibold text-ink no-underline transition-colors hover:border-[#1890ff] hover:text-[#0958d9]"
                   >
                     {c.label} <ArrowRight size={12} aria-hidden />
@@ -515,7 +515,7 @@ function Topics({
         {list.map((course) => (
           <Link
             key={course.slug}
-            href={href(`/cursos/${course.slug}?para=empresas`)}
+            href={href(`/cursos/${course.slug}#empresas`)}
             className="group flex items-center gap-4 rounded-[20px] border border-line bg-paper p-3 pr-4 no-underline transition-colors hover:border-[#1890ff]/50"
           >
             <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-2xl bg-wash">

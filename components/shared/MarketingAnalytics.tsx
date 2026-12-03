@@ -9,6 +9,7 @@ import {
   courseSlugFromLocation,
   initGa4,
   isAnalyticsDisabledPath,
+  isInternalTraffic,
   isProductionAnalyticsHost,
   markGa4Loaded,
   trackAiReferral,
@@ -57,8 +58,13 @@ export default function MarketingAnalytics() {
     () => isProductionAnalyticsHost(),
     () => false
   );
+  const isInternal = useSyncExternalStore(
+    emptySubscribe,
+    () => isInternalTraffic(),
+    () => false
+  );
   const analyticsDisabled = isAnalyticsDisabledPath(pathname);
-  const shouldLoadAnalytics = isProdHost && !analyticsDisabled;
+  const shouldLoadAnalytics = isProdHost && !analyticsDisabled && !isInternal;
 
   useEffect(() => {
     if (!shouldLoadAnalytics) return;
@@ -88,7 +94,11 @@ export default function MarketingAnalytics() {
         ? rawCursos.split(",").map((s) => s.trim()).filter(Boolean)
         : undefined;
       trackPurchase({
-        transactionId: params.get("payment_id") || params.get("collection_id") || undefined,
+        transactionId:
+          params.get("payment_id") ||
+          params.get("collection_id") ||
+          params.get("order") ||
+          undefined,
         pais: params.get("pais") || undefined,
         currency: params.get("moneda") || undefined,
         value: params.get("valor") ? Number(params.get("valor")) : undefined,
@@ -112,6 +122,7 @@ export default function MarketingAnalytics() {
   }, [pathname, shouldLoadAnalytics]);
 
   useEffect(() => {
+    if (!shouldLoadAnalytics) return;
     const onClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
@@ -162,7 +173,7 @@ export default function MarketingAnalytics() {
 
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, []);
+  }, [shouldLoadAnalytics]);
 
   if (!shouldLoadAnalytics) return null;
 

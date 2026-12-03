@@ -70,7 +70,7 @@ export const COURSE_SEO: Record<
     audience:
       "Para analistas, control de gestión y finanzas que hoy reportan en Excel y quieren armar dashboards propios en Power BI.",
     intro:
-      `Este es un curso Power BI en Chile, en vivo por Zoom, para analistas, control de gestión y finanzas que hoy consolidan cifras en Excel y necesitan un dashboard que ellos mismos puedan mantener.\n\nEl curso abierto es básico-intermedio, ${courseDurationHours("power-bi")} horas (horario vespertino, hora de Chile, con grabaciones en el campus). Une Power Query (ETL) con el modelo estrella y DAX (CALCULATE, FILTER, time intelligence). El curso avanzado, también de ${courseDurationHours("power-bi")} horas, cubre publicación en Power BI Service y seguridad a nivel de fila. El objetivo es un tablero usable en el trabajo, no una captura de pantalla.\n\nSi buscas cursos de Power BI en Chile para formarte como persona, este es el camino. Si tu empresa necesita capacitar a un equipo en los dos niveles de ${courseDurationHours("power-bi")} horas (básico-intermedio y avanzado), cotiza en /cursos/power-bi?para=empresas. Un tablero en producción con datos propios vive en /empresas. El siguiente paso es usar el botón «Ver temario y precios» en esta página: tras dejar tus datos descargas al instante el PDF con temario, fechas y valores vigentes.`,
+      `Este es un curso Power BI en Chile, en vivo por Zoom, para analistas, control de gestión y finanzas que hoy consolidan cifras en Excel y necesitan un dashboard que ellos mismos puedan mantener.\n\nEl curso abierto es básico-intermedio, ${courseDurationHours("power-bi")} horas (horario vespertino, hora de Chile, con grabaciones en el campus). Une Power Query (ETL) con el modelo estrella y DAX (CALCULATE, FILTER, time intelligence). El curso avanzado, también de ${courseDurationHours("power-bi")} horas, cubre publicación en Power BI Service y seguridad a nivel de fila. El objetivo es un tablero usable en el trabajo, no una captura de pantalla.\n\nSi buscas cursos de Power BI en Chile para formarte como persona, este es el camino. Si tu empresa necesita capacitar a un equipo en los dos niveles de ${courseDurationHours("power-bi")} horas (básico-intermedio y avanzado), cotiza en /cursos/power-bi#empresas. Un tablero en producción con datos propios vive en /empresas. El siguiente paso es usar el botón «Ver temario y precios» en esta página: tras dejar tus datos descargas al instante el PDF con temario, fechas y valores vigentes.`,
     faqs: [
       {
         q: "¿Hay un curso Power BI en Chile, en vivo?",
@@ -82,7 +82,7 @@ export const COURSE_SEO: Record<
       },
       {
         q: "¿El curso Power BI es para empresas o para personas?",
-        a: `Esta página es el curso básico-intermedio. Los dos niveles de ${courseDurationHours("power-bi")} horas (básico-intermedio y avanzado) para un equipo se cotizan desde la pestaña Empresas en /cursos/power-bi?para=empresas. Un tablero en producción con datos propios se cotiza en /empresas.`,
+        a: `Esta página es el curso básico-intermedio. Los dos niveles de ${courseDurationHours("power-bi")} horas (básico-intermedio y avanzado) para un equipo se cotizan desde la pestaña Empresas en /cursos/power-bi#empresas. Un tablero en producción con datos propios se cotiza en /empresas.`,
       },
       {
         q: "¿Necesito saber DAX antes de inscribirme?",
@@ -138,7 +138,7 @@ export const COURSE_SEO: Record<
       },
       {
         q: "¿Cómo me inscribo al curso de análisis de datos?",
-        a: "Usa el formulario «Ver temario y precios» en esta página para descargar el PDF inmediato con fechas y arancel vigente, y luego reserva tu cupo o coordina por WhatsApp. Para cotizar para una empresa, entra a la pestaña Empresas en /cursos/analisis-de-datos?para=empresas o revisa /empresas.",
+        a: "Usa el formulario «Ver temario y precios» en esta página para descargar el PDF inmediato con fechas y arancel vigente, y luego reserva tu cupo o coordina por WhatsApp. Para cotizar para una empresa, entra a la pestaña Empresas en /cursos/analisis-de-datos#empresas o revisa /empresas.",
       },
       {
         q: "¿Cuánto cuesta el curso de análisis de datos y cómo se paga?",
@@ -244,7 +244,7 @@ export const COURSE_SEO: Record<
       },
       {
         q: "¿Y si somos una empresa?",
-        a: "El curso abierto es cupo individual. Para cotizar los niveles de un equipo, entra a la pestaña Empresas en /cursos/python?para=empresas. Un proyecto in-company se cotiza en /empresas.",
+        a: "El curso abierto es cupo individual. Para cotizar los niveles de un equipo, entra a la pestaña Empresas en /cursos/python#empresas. Un proyecto in-company se cotiza en /empresas.",
       },
     ],
   },
@@ -269,7 +269,7 @@ export const COURSE_SEO: Record<
       },
       {
         q: "¿Y si somos una empresa?",
-        a: "El curso abierto es cupo individual. Para cotizar los niveles de un equipo, entra a la pestaña Empresas en /cursos/sql-server?para=empresas. Un proyecto in-company se cotiza en /empresas.",
+        a: "El curso abierto es cupo individual. Para cotizar los niveles de un equipo, entra a la pestaña Empresas en /cursos/sql-server#empresas. Un proyecto in-company se cotiza en /empresas.",
       },
     ],
   },
@@ -296,9 +296,9 @@ export const COURSE_SEO: Record<
     ],
   },
   "power-automate": {
-    title: "Curso de Power Automate en vivo: flujos y RPA | ProgramBI",
+    title: "Curso de Power Automate en Chile: flujos y RPA | ProgramBI",
     description:
-      "Curso de Power Automate en vivo y sin código: automatiza correos, aprobaciones y tareas con flujos, RPA y Microsoft 365. Certificado.",
+      "Curso de Power Automate en vivo en Chile: automatiza correos, aprobaciones y tareas sin código con flujos, RPA y Microsoft 365. Certificado.",
     h1: "Curso Power Automate y RPA en vivo en Chile",
     audience:
       "Para analistas y operaciones que pierden horas en correos, aprobaciones y copiar datos entre Excel, Outlook y Teams.",

@@ -249,33 +249,65 @@ function LevelOvals({
   );
 }
 
+function normalizeLevelSlug(name: string): string {
+  return name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 function levelIndex(course: Course, audience: CourseOfferView, levelName?: string) {
   const levels = levelsForView(course, audience);
   if (!levelName) return 0;
-  const index = levels.findIndex((level) => level.name === levelName);
+  const normalizedTarget = normalizeLevelSlug(levelName);
+  const index = levels.findIndex(
+    (level) =>
+      level.name === levelName ||
+      (normalizedTarget.length > 0 && normalizeLevelSlug(level.name) === normalizedTarget)
+  );
   return index >= 0 ? index : 0;
 }
 
 /**
- * Vista que pide la URL (`?para=empresas`, `?nivel=Intermedio`).
+ * Vista que pide la URL (`#empresas`, `#nivel-avanzado`, o fallback `?para=empresas`, `?nivel=Intermedio`).
  *
  * La ficha se sirve como HTML estático cacheado, así que `page.tsx` ya no lee
  * `searchParams`: estos parámetros se aplican acá, una vez hidratada, con el
  * mismo resultado visible que tenían cuando los resolvía el servidor.
  *
- * Se lee `window.location.search` a propósito: `useSearchParams()` obligaría a
- * un bail-out del contenido SEO a render en cliente. El mapeo de `para` es el
- * mismo que hacía `page.tsx`: solo `empresas` cambia la audiencia.
+ * Se lee `window.location.hash` y `window.location.search` a propósito:
+ * `useSearchParams()` obligaría a un bail-out del contenido SEO a render en cliente.
  */
 function readOfferFromUrl(): { para: CourseOfferView | null; nivel: string | null } {
   if (typeof window === "undefined") return { para: null, nivel: null };
+  const hash = window.location.hash.trim();
   const params = new URLSearchParams(window.location.search);
-  const para = params.get("para");
-  const nivel = params.get("nivel");
-  return {
-    para: para === null ? null : para === "empresas" ? "empresas" : "publico",
-    nivel: nivel ? nivel : null,
-  };
+
+  let para: CourseOfferView | null = null;
+  let nivel: string | null = null;
+
+  if (hash.toLowerCase() === "#empresas") {
+    para = "empresas";
+  } else if (/^#nivel-/i.test(hash)) {
+    const slug = hash.slice("#nivel-".length).trim();
+    if (slug) {
+      para = "publico";
+      nivel = slug;
+    }
+  }
+
+  if (para === null) {
+    const p = params.get("para");
+    if (p !== null) para = p === "empresas" ? "empresas" : "publico";
+  }
+  if (nivel === null) {
+    const n = params.get("nivel");
+    if (n) nivel = n;
+  }
+
+  return { para, nivel };
 }
 
 function whatsappTextoCursoIA(course: Course, pais: string): string | undefined {
@@ -344,11 +376,12 @@ export default function CourseDetailClient({
     setAudience(next);
     setSelectedLevel(0);
     const params = new URLSearchParams(window.location.search);
-    if (next === "empresas") params.set("para", "empresas");
-    else params.delete("para");
+    params.delete("para");
     params.delete("nivel");
     const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    const base = query ? `${pathname}?${query}` : pathname;
+    const hash = next === "empresas" ? "#empresas" : "";
+    window.history.replaceState(window.history.state, "", `${base}${hash}`);
   };
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -416,17 +449,24 @@ export default function CourseDetailClient({
   // (misma ficha) pise el nivel que eligió el visitante.
   const urlOfferApplied = useRef(false);
   useEffect(() => {
-    if (urlOfferApplied.current) return;
-    urlOfferApplied.current = true;
-    const fromUrl = readOfferFromUrl();
-    if (fromUrl.para === null && fromUrl.nivel === null) return;
-    /* eslint-disable react-hooks/set-state-in-effect */
-    const nextAudience = fromUrl.para ?? startingView;
-    if (fromUrl.para !== null) setAudience(nextAudience);
-    if (fromUrl.nivel !== null) {
-      setSelectedLevel(levelIndex(course, nextAudience, fromUrl.nivel));
+    const syncOffer = () => {
+      const fromUrl = readOfferFromUrl();
+      if (fromUrl.para === null && fromUrl.nivel === null) return;
+      const nextAudience = fromUrl.para ?? startingView;
+      if (fromUrl.para !== null) setAudience(nextAudience);
+      if (fromUrl.nivel !== null) {
+        setSelectedLevel(levelIndex(course, nextAudience, fromUrl.nivel));
+      } else if (fromUrl.para === "empresas") {
+        setSelectedLevel(0);
+      }
+    };
+
+    if (!urlOfferApplied.current) {
+      urlOfferApplied.current = true;
+      syncOffer();
     }
-    /* eslint-enable react-hooks/set-state-in-effect */
+    window.addEventListener("hashchange", syncOffer);
+    return () => window.removeEventListener("hashchange", syncOffer);
   }, [course, startingView]);
 
   useEffect(() => {
@@ -716,7 +756,7 @@ export default function CourseDetailClient({
                     <ArrowRight size={16} aria-hidden />
                   </Link>
                   <WhatsAppCta
-                    page={rutaLocal(pais, `/cursos/${course.slug}?para=empresas`)}
+                    page={rutaLocal(pais, `/cursos/${course.slug}#empresas`)}
                     intent="empresas"
                     course={`${course.title} (${rutaLocal(pais, `/cursos/${course.slug}`)})`}
                     courseSlug={course.slug}
@@ -1049,7 +1089,7 @@ export default function CourseDetailClient({
                     <ArrowRight size={16} />
                   </Link>
                   <WhatsAppCta
-                    page={`/cursos/${course.slug}?para=empresas`}
+                    page={rutaLocal(pais, `/cursos/${course.slug}#empresas`)}
                     intent="empresas"
                     course={course.title}
                     courseSlug={course.slug}

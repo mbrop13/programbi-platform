@@ -9,6 +9,7 @@ import { metadataMxFicha, PageMxFicha } from "@/components/datos-mx/pages/FichaC
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
+export const revalidate = false;
 
 type Params = { pais: string; slug: string };
 

@@ -296,7 +296,7 @@ export const guia: GuiaPasoAPaso = {
     },
   ],
   relacionadas: [
-    "que-es-analisis-de-datos",
+    "curso-analitica-mineria-chile",
     "preguntas-entrevista-analista-de-datos",
     "ciencia-de-datos-vs-analisis-de-datos",
   ],

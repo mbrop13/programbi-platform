@@ -118,22 +118,26 @@ export function jsonLdDatasetMx(opts: {
   const dataset: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Dataset",
+    "@id": `${url}#dataset`,
     name: opts.name,
     description: opts.description,
     url,
     inLanguage: "es-MX",
+    creator: { "@type": "Organization", "@id": ORG_ID, name: "ProgramBI" },
     spatialCoverage: {
       "@type": "Place",
       name: "México",
     },
     temporalCoverage: meta.edicion,
     publisher: { "@id": ORG_ID },
-    isBasedOn: {
-      "@type": "Dataset",
-      name: meta.fuente,
-      url: meta.fuenteUrl,
-    },
+    isBasedOn: meta.fuenteUrl,
     citation: meta.fuente,
+    creditText: meta.fuente,
+    variableMeasured: [
+      "Ingreso mensual promedio",
+      "Tasa de desocupación",
+      "Tasa de informalidad",
+    ],
   };
 
   if (opts.distributionCsvPath) {

@@ -1,8 +1,4 @@
 import { SITE_URL } from "@/lib/seo";
-import { esFichaIndexable, getCarrera } from "@/lib/datos/carreras";
-import { getCarreraPe } from "@/lib/datos-pe/carreras";
-import { getCarreraPorSlugCo } from "@/lib/datos-co/carreras";
-import { getCarreraMxPorSlug } from "@/lib/datos-mx/carreras";
 
 export interface ParHreflangDatos {
   readonly cl: string;
@@ -263,20 +259,6 @@ export const PARES_HREFLANG_DATOS: readonly ParHreflangDatos[] = [
   },
 ];
 
-const CL_FICHA_PREFIX = "/datos/carreras/";
-const PE_FICHA_PREFIX = "/pe/datos/carreras/";
-const CO_FICHA_PREFIX = "/co/datos/carreras/";
-const MX_FICHA_PREFIX = "/mx/datos/carreras/";
-
-const RUTAS_BASE_CL = new Set([
-  "/datos/carreras",
-  "/datos/carreras/mejor-pagadas",
-  "/datos/carreras/mas-empleabilidad",
-  "/datos/carreras/comparar",
-  "/datos/desempleo",
-  "/datos/inflacion",
-]);
-
 function normalizarPath(path: string): string {
   const sinQuery = (path.split("?")[0] ?? "/").split("#")[0] ?? "/";
   const conBarra = sinQuery.startsWith("/") ? sinQuery : `/${sinQuery}`;
@@ -284,62 +266,13 @@ function normalizarPath(path: string): string {
   return sinFinal || "/";
 }
 
-function esFichaClValida(path: string): boolean {
-  if (RUTAS_BASE_CL.has(path)) return true;
-  if (!path.startsWith(CL_FICHA_PREFIX)) return false;
-  const carrera = getCarrera(path.slice(CL_FICHA_PREFIX.length));
-  return Boolean(carrera && esFichaIndexable(carrera));
-}
-
-function esRutaPeValida(path: string): boolean {
-  if (path === "/pe/datos/carreras" || path === "/pe/datos/carreras/mejor-pagadas") {
-    return true;
-  }
-  if (!path.startsWith(PE_FICHA_PREFIX)) return false;
-  return Boolean(getCarreraPe(path.slice(PE_FICHA_PREFIX.length)));
-}
-
-function esRutaCoValida(path: string): boolean {
-  if (
-    path === "/co/datos/carreras" ||
-    path === "/co/datos/carreras/mejor-pagadas" ||
-    path === "/co/datos/carreras/comparar" ||
-    path === "/co/datos/desempleo" ||
-    path === "/co/datos/inflacion"
-  ) {
-    return true;
-  }
-  if (!path.startsWith(CO_FICHA_PREFIX)) return false;
-  const carrera = getCarreraPorSlugCo(path.slice(CO_FICHA_PREFIX.length));
-  return Boolean(carrera && carrera.sugerido_ficha);
-}
-
-function esRutaMxValida(path: string): boolean {
-  if (path === "/mx/datos/carreras" || path === "/mx/datos/carreras-mejor-pagadas") {
-    return true;
-  }
-  if (!path.startsWith(MX_FICHA_PREFIX)) return false;
-  const carrera = getCarreraMxPorSlug(path.slice(MX_FICHA_PREFIX.length));
-  return Boolean(carrera && carrera.publicable);
-}
-
 function construirLanguagesDePar(par: ParHreflangDatos): Record<string, string> | undefined {
   const cl = normalizarPath(par.cl);
-  if (!esFichaClValida(cl)) return undefined;
-
   const activos: Array<[string, string]> = [];
-  if (par.pe && esRutaPeValida(normalizarPath(par.pe))) {
-    activos.push(["es-PE", `${SITE_URL}${normalizarPath(par.pe)}`]);
-  }
-  if (par.co && esRutaCoValida(normalizarPath(par.co))) {
-    activos.push(["es-CO", `${SITE_URL}${normalizarPath(par.co)}`]);
-  }
-  if (par.mx && esRutaMxValida(normalizarPath(par.mx))) {
-    activos.push(["es-MX", `${SITE_URL}${normalizarPath(par.mx)}`]);
-  }
-  if (par.ar) {
-    activos.push(["es-AR", `${SITE_URL}${normalizarPath(par.ar)}`]);
-  }
+  if (par.pe) activos.push(["es-PE", `${SITE_URL}${normalizarPath(par.pe)}`]);
+  if (par.co) activos.push(["es-CO", `${SITE_URL}${normalizarPath(par.co)}`]);
+  if (par.mx) activos.push(["es-MX", `${SITE_URL}${normalizarPath(par.mx)}`]);
+  if (par.ar) activos.push(["es-AR", `${SITE_URL}${normalizarPath(par.ar)}`]);
 
   if (activos.length === 0) return undefined;
 

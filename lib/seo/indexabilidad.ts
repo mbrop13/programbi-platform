@@ -116,6 +116,20 @@ export const RUTAS_NOINDEX_GLOBAL: readonly string[] = [
   "/versus/power-bi-vs-excel",
   "/faq",
   "/webinar",
+  "/feedback",
+];
+
+/**
+ * Rutas institucionales/B2B consolidadas en la raíz chilena (sin variantes por
+ * país en sitemap, hreflang ni índice para `iso !== "cl"`).
+ */
+export const RUTAS_INSTITUCIONALES_RAIZ: readonly string[] = [
+  "/empresas",
+  "/implementacion-power-bi",
+  "/migrar-excel-a-power-bi",
+  "/curso-power-bi-vs-pack-adopcion",
+  "/nosotros",
+  "/por-que-fallan-proyectos-power-bi",
 ];
 
 /** ¿La ruta es noindex/redirigida en todo el sitio (incluida Chile)? */
@@ -146,8 +160,10 @@ export function esRutaNoindexPais(
   path: string
 ): boolean {
   const pais = normalizarPais(iso);
-  if (!esIsoPais(pais) || pais === ISO_CHILE || !esIndexable(pais)) return false;
+  if (!esIsoPais(pais) || pais === ISO_CHILE) return false;
   const ruta = normalizarRutaIndexabilidad(path);
+  if (RUTAS_INSTITUCIONALES_RAIZ.some((patron) => coincide(ruta, patron))) return true;
+  if (!esIndexable(pais)) return false;
   if (esRutaNoindexGlobal(ruta)) return true;
   if (PREFIJOS_NOINDEX_PAIS.some((patron) => coincide(ruta, patron))) return true;
   return esVarianteThinPais(pais, ruta);
@@ -159,6 +175,15 @@ export function esRutaIndexablePais(
   path: string
 ): boolean {
   if (!esIsoPais(iso)) return false;
+  const pais = normalizarPais(iso);
+  if (
+    pais !== ISO_CHILE &&
+    RUTAS_INSTITUCIONALES_RAIZ.some((patron) =>
+      coincide(normalizarRutaIndexabilidad(path), patron)
+    )
+  ) {
+    return false;
+  }
   if (esIndexable(iso) && !esRutaNoindexPais(iso, path)) return true;
   return esRutaSecundariaIndexable(iso, path);
 }

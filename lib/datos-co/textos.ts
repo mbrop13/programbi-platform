@@ -19,6 +19,25 @@ export interface PreguntaFaqCo {
   respuesta: string;
 }
 
+const PALABRAS_COLGANTES = new Set([
+  "en",
+  "de",
+  "del",
+  "la",
+  "el",
+  "los",
+  "las",
+  "y",
+  "e",
+  "o",
+  "a",
+  "para",
+  "por",
+  "con",
+  "su",
+  "al",
+]);
+
 function truncarTitulo(texto: string, max = 60): string {
   const limpio = texto.replace(/\s+/g, " ").trim();
   if (limpio.length <= max) return limpio;
@@ -27,7 +46,51 @@ function truncarTitulo(texto: string, max = 60): string {
   if (ultimoEspacio >= Math.floor(max * 0.55)) {
     corte = corte.slice(0, ultimoEspacio);
   }
-  return corte.replace(/[\s:;,.\-–—|]+$/, "");
+  const palabras = corte.replace(/[\s:;,.\-–—|]+$/, "").split(" ");
+  while (palabras.length > 1) {
+    const ultima = (palabras[palabras.length - 1] ?? "").replace(/[\s:;,.\-–—|]+$/, "");
+    if (!ultima || PALABRAS_COLGANTES.has(ultima.toLowerCase())) {
+      palabras.pop();
+    } else {
+      break;
+    }
+  }
+  return palabras.join(" ").replace(/[\s:;,.\-–—|]+$/, "");
+}
+
+function abreviarNombreParaTituloCo(nombre: string): string {
+  let corto: string;
+  if (nombre === "Técnica Profesional en Procesos Administrativos") {
+    corto = "Técnica Prof. en Procesos Administrativos";
+  } else if (nombre === "Técnico Profesional en Procesos Administrativos") {
+    corto = "Técnico Prof. en Procesos Administrativos";
+  } else {
+    corto = nombre
+      .replace(/^Licenciatura en Educación Básica con Énfasis en /, "Lic. en Educación Básica: ")
+      .replace(/^Licenciatura en /, "Lic. en ")
+      .replace(/^Tecnología en /, "Tec. en ")
+      .replace(/^Técnic[ao] Profesional (en|de) /, "Téc. Prof. $1 ")
+      .replace(/^Administración /, "Admin. ")
+      .replace(/^Profesional en /, "Prof. en ")
+      .replace(/^Ingeniería /, "Ing. ");
+  }
+
+  if (corto.length <= 60) return corto;
+
+  return corto
+    .replace(/^Lic\. en Educación Básica: /, "Lic. Ed. Básica: ")
+    .replace(/Educación Ambiental$/, "Ed. Ambiental")
+    .replace(/Educación Física, /, "Ed. Física, ")
+    .replace(/Matemática Humanidades y Lengua Castellana$/, "Matemática y Lengua Castellana")
+    .replace(/y la Documentación, /, ", ")
+    .replace(/Integral de Riesgos de Seguridad y Salud en el Trabajo$/, "Integral de Riesgos de Seguridad y Salud")
+    .replace(/Redes de Distribución de Energía Eléctrica$/, "Redes de Energía Eléctrica")
+    .replace(/Elementos Mecánicos para su Fabricación con Máquinas Herramientas CNC$/, "Elementos Mecánicos CNC")
+    .replace(/Diseño, Implementación y Mantenimiento de Sistemas de Telecomunicaciones$/, "Diseño y Mantenimiento de Telecomunicaciones")
+    .replace(/Mantenimiento de Equipos de Cómputo Diseño e Instalación de Cableado Estructurado$/, "Mantenimiento de Cómputo y Cableado Estructurado")
+    .replace(/Desarrollo Gráfico de Proyectos de Arquitectura e Ingeniería$/, "Desarrollo Gráfico de Arquitectura e Ingeniería")
+    .replace(/Gestión Integrada de la Calidad, Medio Ambiente, Seguridad y Salud Ocupacional$/, "Gestión de Calidad, Ambiente y Salud Ocupacional")
+    .replace(/Procesos Administrativos de Seguridad y Salud en el Trabajo$/, "Procesos Admin. de Seguridad y Salud");
 }
 
 /** Título SEO para ficha de carrera (siempre <= 60 caracteres). */
@@ -39,10 +102,20 @@ export function tituloFichaCo(carrera: CarreraCo): string {
   const sinMarca = `${nombre}: salario en Colombia`;
   if (sinMarca.length <= 60) return sinMarca;
 
-  const corto = `Cuánto gana ${nombre} en Colombia`;
-  if (corto.length <= 60) return corto;
+  const abreviado = abreviarNombreParaTituloCo(nombre);
+  const abbrConMarca = `${abreviado}: salario en Colombia | ProgramBI`;
+  if (abbrConMarca.length <= 60) return abbrConMarca;
 
-  return truncarTitulo(`${nombre} en Colombia | ProgramBI`, 60);
+  const abbrSinMarca = `${abreviado}: salario en Colombia`;
+  if (abbrSinMarca.length <= 60) return abbrSinMarca;
+
+  const abbrEnColombia = `${abreviado} en Colombia`;
+  if (abbrEnColombia.length <= 60) return abbrEnColombia;
+
+  const abbrSalario = `${abreviado}: salario`;
+  if (abbrSalario.length <= 60) return abbrSalario;
+
+  return truncarTitulo(abreviado, 60);
 }
 
 /** H1 visible de la ficha individual de carrera. */
@@ -163,7 +236,7 @@ export function faqsFichaCo(carrera: CarreraCo): PreguntaFaqCo[] {
 }
 
 /**
- * Devuelve entre 3 y 5 carreras relacionadas dentro de las 354 fichas
+ * Devuelve entre 3 y 5 carreras relacionadas dentro de las fichas
  * del mismo `nivel_formacion`, priorizando misma `area_conocimiento` y
  * cercanía en `mediana_smmlv`.
  */

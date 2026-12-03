@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   analyticsDebugEnabled,
+  isInternalTraffic,
   isProductionAnalyticsHost,
   trackGenerateLead,
   trackWhatsAppClick,
@@ -98,7 +99,7 @@ test("localhost y preview no disparan gtag ni sendBeacon", () => {
   }
 });
 
-test("www.programbi.com envía generate_lead con form_id, course, country y page_path sin _dbg", () => {
+test("www.programbi.com envía generate_lead vía gtag con transport_type=beacon y sin _dbg", () => {
   const { gtagCalls, beaconCalls } = setupBrowserEnv({
     hostname: "www.programbi.com",
     pathname: "/cursos/power-bi",
@@ -124,22 +125,22 @@ test("www.programbi.com envía generate_lead con form_id, course, country y page
     page_path: "/co/cursos/power-bi",
   });
 
-  assert.equal(beaconCalls.length, 1);
-  assert.equal(gtagCalls.length, 0);
-  const url = new URL(beaconCalls[0]);
-  assert.equal(url.searchParams.get("en"), "generate_lead");
-  assert.equal(url.searchParams.get("ep.form_id"), "brochure_gate");
-  assert.equal(url.searchParams.get("ep.form_name"), "brochure_gate");
-  assert.equal(url.searchParams.get("ep.course"), "power-bi");
-  assert.equal(url.searchParams.get("ep.course_slug"), "power-bi");
-  assert.equal(url.searchParams.get("ep.country"), "co");
-  assert.equal(url.searchParams.get("ep.page_path"), "/co/cursos/power-bi");
-  assert.equal(url.searchParams.get("_dbg"), null);
-  assert.equal(url.searchParams.get("ep.pb_dbg"), "0");
+  assert.equal(beaconCalls.length, 0);
+  const leadCalls = gtagCalls.filter((c) => c[0] === "event" && c[1] === "generate_lead");
+  assert.equal(leadCalls.length, 1);
+  const payload = leadCalls[0][2] as Record<string, unknown>;
+  assert.equal(payload.transport_type, "beacon");
+  assert.equal(payload.form_id, "brochure_gate");
+  assert.equal(payload.form_name, "brochure_gate");
+  assert.equal(payload.course, "power-bi");
+  assert.equal(payload.course_slug, "power-bi");
+  assert.equal(payload.country, "co");
+  assert.equal(payload.page_path, "/co/cursos/power-bi");
+  assert.equal(payload._dbg, undefined);
 });
 
 test("www.programbi.com envía generate_lead aunque course_slug sea undefined", () => {
-  const { beaconCalls } = setupBrowserEnv({
+  const { gtagCalls } = setupBrowserEnv({
     hostname: "www.programbi.com",
     pathname: "/empresas",
   });
@@ -151,10 +152,12 @@ test("www.programbi.com envía generate_lead aunque course_slug sea undefined", 
     page_path: "/empresas",
   });
 
-  assert.equal(beaconCalls.length, 1);
-  const url = new URL(beaconCalls[0]);
-  assert.equal(url.searchParams.get("ep.form_id"), "empresas_contact");
-  assert.equal(url.searchParams.get("ep.page_path"), "/empresas");
+  const leadCalls = gtagCalls.filter((c) => c[0] === "event" && c[1] === "generate_lead");
+  assert.equal(leadCalls.length, 1);
+  const payload = leadCalls[0][2] as Record<string, unknown>;
+  assert.equal(payload.form_id, "empresas_contact");
+  assert.equal(payload.page_path, "/empresas");
+  assert.equal(payload.transport_type, "beacon");
 });
 
 test("www.programbi.com envía click_whatsapp con page_type explícito", () => {
@@ -181,7 +184,7 @@ test("www.programbi.com envía click_whatsapp con page_type explícito", () => {
 });
 
 test("www.programbi.com?pb_ga_debug=1 habilita _dbg=1", () => {
-  const { beaconCalls } = setupBrowserEnv({
+  const { gtagCalls } = setupBrowserEnv({
     hostname: "www.programbi.com",
     pathname: "/cursos/sql-server",
     search: "?pb_ga_debug=1",
@@ -195,8 +198,24 @@ test("www.programbi.com?pb_ga_debug=1 habilita _dbg=1", () => {
     country: "cl",
   });
 
-  assert.equal(beaconCalls.length, 1);
-  const url = new URL(beaconCalls[0]);
-  assert.equal(url.searchParams.get("_dbg"), "1");
-  assert.equal(url.searchParams.get("ep.pb_dbg"), "1");
+  const leadCalls = gtagCalls.filter((c) => c[0] === "event" && c[1] === "generate_lead");
+  assert.equal(leadCalls.length, 1);
+  const payload = leadCalls[0][2] as Record<string, unknown>;
+  assert.equal(payload._dbg, 1);
+});
+
+test("isInternalTraffic bloquea sesiones desde search.google.com y ?pb_internal=1", () => {
+  const { gtagCalls } = setupBrowserEnv({
+    hostname: "www.programbi.com",
+    pathname: "/cursos/power-bi",
+    search: "?pb_internal=1",
+  });
+  assert.equal(isInternalTraffic(), true);
+  trackGenerateLead({
+    method: "form",
+    form_name: "brochure_gate",
+    course_slug: "power-bi",
+    country: "cl",
+  });
+  assert.equal(gtagCalls.length, 0);
 });

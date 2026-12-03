@@ -44,6 +44,9 @@ const EXP_IMPRESSION_KEY = "pb_exp_pricing_impression";
 const VOLATILE_PAGE_PARAMS = ["reg_ok"] as const;
 const DEBUG_STORAGE_KEY = "pb_ga_debug";
 const DEBUG_FLAGS = ["debug_mode", "pb_debug", "pb_ga_debug"] as const;
+const INTERNAL_TRAFFIC_STORAGE_KEY = "pb_internal_traffic";
+const INTERNAL_TRAFFIC_SESSION_KEY = "pb_internal_traffic_session";
+const INTERNAL_TRAFFIC_PARAM = "pb_internal";
 /** Same window GA4 uses to start a new session. */
 const GA_SESSION_TIMEOUT_MS = 30 * 60 * 1000;
 
@@ -402,6 +405,81 @@ export function isProductionAnalyticsHost(hostname?: string): boolean {
   return host === PRODUCTION_ANALYTICS_HOST;
 }
 
+function isInternalReferrerHost(host: string): boolean {
+  return host === "search.google.com" || host === "vercel.com" || host.endsWith(".vercel.com");
+}
+
+/**
+ * Excluye tráfico interno (equipo, GSC, panel de Vercel) para no ensuciar GA4:
+ * - `?pb_internal=1` / `?pb_internal=0` alterna `localStorage.pb_internal_traffic`
+ * - `localStorage.pb_internal_traffic === "1"`
+ * - `document.referrer` desde `search.google.com` o `vercel.com` / `*.vercel.com`
+ *   (persistido en `sessionStorage` durante la sesión de pestaña).
+ */
+export function isInternalTraffic(): boolean {
+  if (!isBrowser()) return false;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const toggle = params.get(INTERNAL_TRAFFIC_PARAM);
+    if (toggle === "1") {
+      try {
+        window.localStorage.setItem(INTERNAL_TRAFFIC_STORAGE_KEY, "1");
+      } catch {
+        // ignore storage errors
+      }
+      try {
+        window.sessionStorage.setItem(INTERNAL_TRAFFIC_SESSION_KEY, "1");
+      } catch {
+        // ignore storage errors
+      }
+      return true;
+    }
+    if (toggle === "0") {
+      try {
+        window.localStorage.removeItem(INTERNAL_TRAFFIC_STORAGE_KEY);
+      } catch {
+        // ignore storage errors
+      }
+      try {
+        window.sessionStorage.removeItem(INTERNAL_TRAFFIC_SESSION_KEY);
+      } catch {
+        // ignore storage errors
+      }
+      return false;
+    }
+  } catch {
+    // ignore URL errors
+  }
+
+  try {
+    if (window.localStorage.getItem(INTERNAL_TRAFFIC_STORAGE_KEY) === "1") return true;
+  } catch {
+    // ignore storage errors
+  }
+
+  try {
+    if (window.sessionStorage.getItem(INTERNAL_TRAFFIC_SESSION_KEY) === "1") return true;
+  } catch {
+    // ignore storage errors
+  }
+
+  try {
+    const refHost = hostFromReferrer(document.referrer);
+    if (refHost && isInternalReferrerHost(refHost)) {
+      try {
+        window.sessionStorage.setItem(INTERNAL_TRAFFIC_SESSION_KEY, "1");
+      } catch {
+        // ignore storage errors
+      }
+      return true;
+    }
+  } catch {
+    // ignore referrer errors
+  }
+
+  return false;
+}
+
 /**
  * Debug eligibility for GA4 hits.
  * Only active on `www.programbi.com` when the visitor asks for it with
@@ -471,130 +549,10 @@ export function debugSignUpResult(
 }
 
 /**
- * Read the GA4 client id. Never create it: gtag owns that cookie. Writing a
- * fake `_ga` here (the old behaviour) made gtag adopt a client id before its
- * first hit and produced sessions without a landing page.
- */
-function readGaClientId(): string | undefined {
-  try {
-    const match = document.cookie.match(/(?:^|; )_ga=([^;]+)/);
-    if (match) {
-      const parts = decodeURIComponent(match[1]).split(".");
-      const cid = parts.slice(-2).join(".");
-      if (/^\d+\.\d+$/.test(cid)) return cid;
-    }
-  } catch {
-    // ignore
-  }
-  return undefined;
-}
-
-/**
- * `_ga_<ID>` cookie → id de sesión (`sid`) y contador (`sct`) con los que gtag
- * etiqueta sus hits. El Measurement Protocol pide ambos: con `sid` solo, GA4
- * no ata el hit a la sesión existente y la landing queda "(not set)".
- */
-function gaSession(): { sid?: string; sct?: string } {
-  if (!GA_MEASUREMENT_ID) return {};
-  const name = `_ga_${GA_MEASUREMENT_ID.replace(/^G-/, "")}`;
-  try {
-    const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
-    if (!match) return {};
-    const value = decodeURIComponent(match[1]);
-    // GS2.1.s<sid>$o<sct>... (modern gtag cookie format)
-    const gs2 = value.match(/(?:^|\$|\.)s(\d{6,})(?:[^;]*?\$o(\d+))?/);
-    if (gs2) return { sid: gs2[1], ...(gs2[2] ? { sct: gs2[2] } : {}) };
-    // GS1.1.<sid>.<sct>... (legacy gtag cookie format)
-    const gs1 = value.match(/^GS\d+\.\d+\.(\d{6,})\.(\d+)/);
-    if (gs1) return { sid: gs1[1], sct: gs1[2] };
-    const sid = value.match(/^GS\d+\.\d+\.(\d{6,})/)?.[1];
-    return sid ? { sid } : {};
-  } catch {
-    return {};
-  }
-}
-
-/**
- * generate_lead is sent with sendBeacon (Measurement Protocol) because the
- * registro/OAuth redirect can abort a queued gtag hit.
- *
- * _dbg=1 is added ONLY when debug is enabled: the old code hardcoded it, so every
- * production generate_lead was a DebugView-only hit that standard GA4 reports
- * do not count. pb_dbg ("1"/"0") is always sent as a stable diagnostic field.
- *
- * Without a GA client id gtag has not run yet in this session, so a beacon now
- * would start a session whose first hit is generate_lead (landing_page = (not set)).
- * Same if gtag.js has not loaded yet: its page_view is still queued in dataLayer
- * and the beacon would reach GA first. In both cases the caller falls back to the
- * gtag event (`transport_type: "beacon"`), queued after the page_view.
- *
- * Payload: `dl` (page_location) y `dr` (document.referrer) más el cid/sid/sct
- * de gtag, para que el hit entre en la sesión abierta y no la reinicie.
- */
-function sendGenerateLeadBeacon(opts: {
-  method: GenerateLeadMethod;
-  form_id?: string;
-  form_name?: string;
-  course?: string;
-  course_slug?: string;
-  page_path?: string;
-  lead_type?: string;
-  lead_source?: string;
-  country?: string;
-  landing_page?: string;
-}): boolean {
-  if (!isBrowser() || !isProductionAnalyticsHost()) return false;
-  if (!GA_MEASUREMENT_ID || typeof navigator.sendBeacon !== "function") return false;
-  if (!window.__pbGtagLoaded) return false;
-  const cid = readGaClientId();
-  if (!cid) return false;
-  const session = gaSession();
-  // Measurement Protocol requires both sid and sct to bind the hit to the active
-  // gtag session; if either is missing, fall back to gtag(transport_type: "beacon").
-  if (!session.sid || !session.sct) return false;
-  const debug = analyticsDebugEnabled();
-  const landingPage = opts.landing_page || readLandingPath();
-  const resolvedPagePath = opts.page_path || window.location.pathname;
-  const { page_type } = analyticsContext(resolvedPagePath);
-  const params = new URLSearchParams({
-    v: "2",
-    tid: GA_MEASUREMENT_ID,
-    cid,
-    sid: session.sid,
-    sct: session.sct,
-    seg: "1",
-    en: GA_LEAD_EVENTS.GENERATE_LEAD,
-    dl: buildPageViewTarget().page_location,
-    dt: document.title,
-    "ep.method": opts.method,
-    "ep.page_path": resolvedPagePath,
-    "ep.page_type": page_type,
-    "ep.pb_dbg": debug ? "1" : "0",
-  });
-  if (debug) params.set("_dbg", "1");
-  // `dr` (document.referrer): sin él el hit del beacon llega sin referrer y
-  // GA4 lo agrupa como tráfico directo.
-  if (document.referrer) params.set("dr", document.referrer);
-  if (opts.form_id) params.set("ep.form_id", opts.form_id);
-  if (opts.form_name) params.set("ep.form_name", opts.form_name);
-  if (opts.course) params.set("ep.course", opts.course);
-  if (opts.course_slug) params.set("ep.course_slug", opts.course_slug);
-  if (opts.lead_type) params.set("ep.lead_type", opts.lead_type);
-  if (opts.lead_source) params.set("ep.lead_source", opts.lead_source);
-  if (opts.country) params.set("ep.country", opts.country);
-  if (landingPage) params.set("ep.landing_page", landingPage);
-  // The normal /g/collect endpoint with _dbg=1 feeds DebugView. Do NOT use
-  // /debug/g/collect: that validates the payload but records nothing anywhere.
-  try {
-    return navigator.sendBeacon(`https://www.google-analytics.com/g/collect?${params.toString()}`);
-  } catch {
-    return false;
-  }
-}
-
-/**
  * Marcar generate_lead como evento clave en GA4 Admin.
  * Only call after real success (signUp OK, lead insert OK, OAuth new-user redirect).
+ * Always sends via gtag (`transport_type: "beacon"`) so gtag.js attaches `_c=1`
+ * key-event marking and active session parameters.
  */
 export function trackGenerateLead(opts: {
   method: GenerateLeadMethod;
@@ -615,7 +573,11 @@ export function trackGenerateLead(opts: {
     gaDebug("generate_lead skipped", { reason: "non-production-host", host: window.location.hostname });
     return;
   }
-  // Rutas internas (/admin, /login, /auth…): tampoco el beacon.
+  if (isInternalTraffic()) {
+    gaDebug("generate_lead skipped", { reason: "internal-traffic" });
+    return;
+  }
+  // Rutas internas (/admin, /login, /auth…): tampoco se envían leads.
   if (isAnalyticsDisabledPath(window.location.pathname)) {
     gaDebug("generate_lead skipped", { reason: "internal", path: window.location.pathname });
     return;
@@ -637,29 +599,11 @@ export function trackGenerateLead(opts: {
     return;
   }
   markCommercialLeadFired(dedupeKey);
-  // (b) Never let a lead be the first hit: queue the page_view before it.
+  // Never let a lead be the first hit: queue the page_view before it.
   ensurePageViewBeforeHit();
-  const transport = sendGenerateLeadBeacon({
-    method: opts.method,
-    form_id,
-    form_name,
-    course,
-    course_slug,
-    page_path,
-    lead_type: opts.lead_type,
-    lead_source: opts.lead_source,
-    country,
-    landing_page,
-  })
-    ? "beacon"
-    : GA_MEASUREMENT_ID
-      ? "gtag"
-      : "none";
+  const debug = analyticsDebugEnabled();
+  const transport = GA_MEASUREMENT_ID ? "gtag" : "none";
   if (transport === "gtag") {
-    // debug_mode (in debugHitParams) makes gtag send _dbg=1 at protocol level;
-    // the explicit param keeps the same name visible in the DebugView payload.
-    // In normal production neither is present, so the hit counts in reports.
-    const debug = analyticsDebugEnabled();
     trackEvent(GA_LEAD_EVENTS.GENERATE_LEAD, {
       method: opts.method,
       form_id,
@@ -671,9 +615,6 @@ export function trackGenerateLead(opts: {
       lead_source: opts.lead_source,
       country,
       landing_page,
-      // El beacon propio no puede llevar sesión (gtag aún no cargó o falta el
-      // _ga): gtag manda el evento con transporte beacon para que la
-      // redirección del registro no lo aborte.
       transport_type: "beacon",
       ...(debug ? { _dbg: 1 } : {}),
     });
@@ -688,7 +629,7 @@ export function trackGenerateLead(opts: {
     lead_type: opts.lead_type || null,
     lead_source: opts.lead_source || null,
     landing_page: landing_page || null,
-    pb_dbg: analyticsDebugEnabled() ? "1" : "0",
+    pb_dbg: debug ? "1" : "0",
   });
 }
 
@@ -758,7 +699,9 @@ function sendPageViewHit(target: PageViewTarget): void {
 }
 
 function ensureGa4(rawPath?: string): boolean {
-  if (!isBrowser() || !isProductionAnalyticsHost() || !GA_MEASUREMENT_ID) return false;
+  if (!isBrowser() || !isProductionAnalyticsHost() || isInternalTraffic() || !GA_MEASUREMENT_ID) {
+    return false;
+  }
   // Rutas internas: no se inicializa gtag (ni dataLayer) desde aquí.
   if (isAnalyticsDisabledPath(rawPath ?? window.location.pathname)) return false;
   window.dataLayer = window.dataLayer || [];
@@ -812,6 +755,7 @@ function bindSessionResumePageView(): void {
   visibilityListenerBound = true;
   const onResume = () => {
     if (document.visibilityState === "hidden") return;
+    if (isInternalTraffic()) return;
     if (isAnalyticsDisabledPath(window.location.pathname)) return;
     if (!window.__pbGa4Init) return;
     const sessionExpired = Date.now() - (window.__pbLastPageViewAt ?? 0) > GA_SESSION_TIMEOUT_MS;
@@ -826,7 +770,7 @@ function bindSessionResumePageView(): void {
 
 /** Safe to call on every client mount. */
 export function initGa4(rawPath?: string): void {
-  if (!isBrowser() || !isProductionAnalyticsHost()) return;
+  if (!isBrowser() || !isProductionAnalyticsHost() || isInternalTraffic()) return;
   // No se carga GA4 en rutas internas (/admin, /login, /auth…).
   if (isAnalyticsDisabledPath(rawPath ?? window.location.pathname)) return;
   bindSessionResumePageView();
@@ -903,7 +847,7 @@ function stripReservedCampaignParams(params?: AnalyticsParams): AnalyticsParams 
 
 /** Send event to GA4 (gtag) and tag Clarity custom event when available. */
 export function trackEvent(eventName: string, params?: AnalyticsParams): void {
-  if (!isBrowser() || !isProductionAnalyticsHost()) return;
+  if (!isBrowser() || !isProductionAnalyticsHost() || isInternalTraffic()) return;
   // Rutas internas: ni un hit a GA4 ni a Clarity.
   if (isAnalyticsDisabledPath(window.location.pathname)) return;
   // Guarantees the session's first hit (and any post-30-min hit) is a page_view.
@@ -1097,7 +1041,7 @@ export function trackAiReferral(opts?: {
   referrer?: string | null;
   path?: string | null;
 }): boolean {
-  if (!isBrowser()) return false;
+  if (!isBrowser() || !isProductionAnalyticsHost() || isInternalTraffic()) return false;
   const referral = detectAiReferral(opts);
   if (!referral) return false;
   if (aiReferralAlreadySent()) return false;
@@ -1129,7 +1073,7 @@ export function trackAiReferral(opts?: {
  * remounts or the mount effect never send the same route twice.
  */
 export function trackPageView(path?: string): void {
-  if (!isBrowser()) return;
+  if (!isBrowser() || isInternalTraffic()) return;
   // Rutas internas (/admin, /login, /auth…): no se envía page_view.
   if (isAnalyticsDisabledPath(path ?? window.location.pathname)) return;
   bindSessionResumePageView();

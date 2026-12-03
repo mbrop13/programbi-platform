@@ -419,7 +419,7 @@ DIVIDE(ValorActual - ValorMesAnterior, ValorMesAnterior)`,
   ],
   relacionadas: [
     "dolar-observado-en-excel-automatico",
-    "automatizar-reportes-con-power-bi",
+    "curso-online-vs-presencial-power-bi",
     "tabla-calendario-power-bi-dax",
   ],
   enlacesExternos: [

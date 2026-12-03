@@ -238,8 +238,8 @@ export function offerSyllabusSections(
 }
 
 export function coursePath(slug: string, view: CourseOfferView = "publico"): string {
-  if (view === "avanzado") return `/cursos/${slug}?nivel=Avanzado`;
-  if (view === "empresas") return `/cursos/${slug}?para=empresas`;
+  if (view === "avanzado") return `/cursos/${slug}#nivel-avanzado`;
+  if (view === "empresas") return `/cursos/${slug}#empresas`;
   return `/cursos/${slug}`;
 }
 

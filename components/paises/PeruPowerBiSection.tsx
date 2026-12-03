@@ -138,7 +138,7 @@ export default function PeruPowerBiSection({
               admisiones. Para equipos que requieren capacitación in-company con factura corporativa,
               puedes cotizar en{" "}
               <Link
-                href="/pe/cursos/power-bi?para=empresas"
+                href="/pe/cursos/power-bi#empresas"
                 className="font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
               >
                 capacitación Power BI para empresas en Perú

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Calculator } from "lucide-react";
 import { getPais } from "@/config/paises";
 import { trackCalculadoraUse, trackWhatsAppClick } from "@/lib/analytics/marketing";
-import { usePaisRuta, useRutaLocal } from "@/lib/paises/cliente";
+import { usePaisRuta } from "@/lib/paises/cliente";
 import { formatMoneda } from "@/lib/paises/precios";
 import { whatsappHref } from "@/lib/whatsapp";
 
@@ -55,7 +55,6 @@ function fmtFlex(valor: number): string {
 
 export function CalculadoraAhorro() {
   const pais = usePaisRuta();
-  const rutaLocal = useRutaLocal();
   const moneda = getPais(pais).moneda;
 
   const [personas, setPersonas] = useState(String(PERSONAS_INICIAL));
@@ -281,7 +280,7 @@ export function CalculadoraAhorro() {
 
           <div className="flex flex-col gap-2 sm:flex-row">
             <Link
-              href={rutaLocal("/empresas#contacto")}
+              href="/empresas#contacto"
               className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[14.5px] font-semibold text-canvas no-underline shadow-md shadow-ink/10 transition-transform active:scale-[0.98]"
             >
               Cotiza para tu equipo

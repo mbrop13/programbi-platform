@@ -138,6 +138,15 @@ export function FichaCarreraClient({
 
   useEffect(() => {
     const syncFromUrl = () => {
+      const hashMatch = window.location.hash.match(/^#tipo-(u|ip|cft)$/i);
+      const hashTipo = hashMatch?.[1]?.toLowerCase();
+      if (
+        (hashTipo === "u" || hashTipo === "ip" || hashTipo === "cft") &&
+        tiposDisponibles.includes(hashTipo)
+      ) {
+        setTipoActivo(hashTipo);
+        return;
+      }
       const tParam = new URLSearchParams(window.location.search).get("tipo");
       if (
         (tParam === "u" || tParam === "ip" || tParam === "cft") &&
@@ -147,9 +156,11 @@ export function FichaCarreraClient({
       }
     };
     const timer = window.setTimeout(syncFromUrl, 0);
+    window.addEventListener("hashchange", syncFromUrl);
     window.addEventListener("popstate", syncFromUrl);
     return () => {
       window.clearTimeout(timer);
+      window.removeEventListener("hashchange", syncFromUrl);
       window.removeEventListener("popstate", syncFromUrl);
     };
   }, [tiposDisponibles]);

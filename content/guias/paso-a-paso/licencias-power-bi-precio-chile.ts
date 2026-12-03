@@ -289,7 +289,7 @@ export const guia: GuiaPasoAPaso = {
   relacionadas: [
     "power-bi-vs-excel",
     "copilot-en-power-bi",
-    "automatizar-reportes-con-power-bi",
+    "power-bi-vs-tableau",
   ],
   enlacesExternos: [
     {

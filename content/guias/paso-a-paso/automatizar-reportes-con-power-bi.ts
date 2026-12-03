@@ -502,7 +502,7 @@ in
   relacionadas: [
     "automatizar-excel-con-power-query",
     "enviar-reportes-automaticos-con-power-automate",
-    "dashboard-de-ventas-en-power-bi-paso-a-paso",
+    "power-bi-vs-looker-studio",
   ],
   enlacesExternos: [
     {

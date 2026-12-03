@@ -9,17 +9,17 @@
     "fuente_snies_url": "https://snies.mineducacion.gov.co",
     "conteos": {
       "total_fuente": 982,
-      "publicados": 445,
-      "fichas": 354,
-      "rankings": 335,
+      "publicados": 438,
+      "fichas": 349,
+      "rankings": 330,
       "fichas_por_nivel": {
-        "Universitario": 209,
-        "Tecnológico": 131,
+        "Universitario": 206,
+        "Tecnológico": 129,
         "Formación técnica profesional": 14
       },
       "rankings_por_nivel": {
-        "Universitario": 99,
-        "Tecnológico": 210,
+        "Universitario": 98,
+        "Tecnológico": 206,
         "Formación técnica profesional": 26
       }
     },
@@ -3360,37 +3360,6 @@
       "sector_ies": null
     },
     {
-      "slug": "licenciatura-en-lenguas-extranjeras-ingles-frances",
-      "programa": "LICENCIATURA EN LENGUAS EXTRANJERAS: INGLES-FRANCES",
-      "programa_normalizado": "LICENCIATURA EN LENGUAS EXTRANJERAS INGLES FRANCES",
-      "nivel_formacion": "Universitario",
-      "area_conocimiento": "Ciencias de la educación",
-      "graduados_cotizantes": 257,
-      "n_ies": 2,
-      "pct_4plus_smmlv": 3.1,
-      "mediana_smmlv": 2.12,
-      "mediana_cop_2026": 3720673,
-      "promedio_smmlv": 2.29,
-      "promedio_cop_2026": 4009368,
-      "sugerido_ranking": false,
-      "sugerido_ficha": true,
-      "rangos_smmlv": {
-        "n_1_sm": 15,
-        "n_1_y_1_5_sm": 46,
-        "n_1_5_y_2_5_sm": 108,
-        "n_2_5_y_4_sm": 80,
-        "n_4_y_6_sm": 8,
-        "n_6_y_9_sm": 0,
-        "n_mas_de_9_sm": 0
-      },
-      "snies_2025": {
-        "graduados_2025": 41,
-        "n_ies": 2,
-        "nbc": "Educación"
-      },
-      "sector_ies": null
-    },
-    {
       "slug": "administracion-logistica",
       "programa": "ADMINISTRACION LOGISTICA",
       "programa_normalizado": "ADMINISTRACION LOGISTICA",
@@ -4116,6 +4085,52 @@
       "sector_ies": null
     },
     {
+      "slug": "licenciatura-en-lenguas-extranjeras-ingles-frances",
+      "programa": "LICENCIATURA EN LENGUAS EXTRANJERAS: INGLES-FRANCES",
+      "programa_normalizado": "LICENCIATURA EN LENGUAS EXTRANJERAS INGLES FRANCES",
+      "nivel_formacion": "Universitario",
+      "area_conocimiento": "Ciencias de la educación",
+      "graduados_cotizantes": 574,
+      "n_ies": 3,
+      "pct_4plus_smmlv": 3,
+      "mediana_smmlv": 2.02,
+      "mediana_cop_2026": 3533969,
+      "promedio_smmlv": 2.2,
+      "promedio_cop_2026": 3856414,
+      "sugerido_ranking": false,
+      "sugerido_ficha": true,
+      "rangos_smmlv": {
+        "n_1_sm": 51,
+        "n_1_y_1_5_sm": 109,
+        "n_1_5_y_2_5_sm": 245,
+        "n_2_5_y_4_sm": 152,
+        "n_4_y_6_sm": 15,
+        "n_6_y_9_sm": 1,
+        "n_mas_de_9_sm": 1
+      },
+      "snies_2025": {
+        "graduados_2025": 41,
+        "n_ies": 2,
+        "nbc": "Educación"
+      },
+      "sector_ies": {
+        "oficial": {
+          "n_ies": 2,
+          "graduados_cotizantes": 257,
+          "mediana_smmlv": 2.15,
+          "mediana_cop_2026": 3764446,
+          "pct_4plus_smmlv": 3.1
+        },
+        "privado": {
+          "n_ies": 1,
+          "graduados_cotizantes": 317,
+          "mediana_smmlv": 1.93,
+          "mediana_cop_2026": 3379247,
+          "pct_4plus_smmlv": 2.8
+        }
+      }
+    },
+    {
       "slug": "antropologia",
       "programa": "ANTROPOLOGIA",
       "programa_normalizado": "ANTROPOLOGIA",
@@ -4502,52 +4517,6 @@
       "sector_ies": null
     },
     {
-      "slug": "comunicacion-social-y-periodismo",
-      "programa": "COMUNICACION SOCIAL Y PERIODISMO",
-      "programa_normalizado": "COMUNICACION SOCIAL Y PERIODISMO",
-      "nivel_formacion": "Universitario",
-      "area_conocimiento": "Ciencias sociales y humanas",
-      "graduados_cotizantes": 1286,
-      "n_ies": 13,
-      "pct_4plus_smmlv": 8.8,
-      "mediana_smmlv": 1.95,
-      "mediana_cop_2026": 3409214,
-      "promedio_smmlv": 2.32,
-      "promedio_cop_2026": 4065136,
-      "sugerido_ranking": true,
-      "sugerido_ficha": true,
-      "rangos_smmlv": {
-        "n_1_sm": 128,
-        "n_1_y_1_5_sm": 329,
-        "n_1_5_y_2_5_sm": 416,
-        "n_2_5_y_4_sm": 300,
-        "n_4_y_6_sm": 88,
-        "n_6_y_9_sm": 21,
-        "n_mas_de_9_sm": 4
-      },
-      "snies_2025": {
-        "graduados_2025": 708,
-        "n_ies": 14,
-        "nbc": "Comunicación social, periodismo y afines"
-      },
-      "sector_ies": {
-        "oficial": {
-          "n_ies": 1,
-          "graduados_cotizantes": 39,
-          "mediana_smmlv": 1.45,
-          "mediana_cop_2026": 2538812,
-          "pct_4plus_smmlv": 2.6
-        },
-        "privado": {
-          "n_ies": 7,
-          "graduados_cotizantes": 1171,
-          "mediana_smmlv": 2.08,
-          "mediana_cop_2026": 3641882,
-          "pct_4plus_smmlv": 9.5
-        }
-      }
-    },
-    {
       "slug": "publicidad-y-mercadeo",
       "programa": "PUBLICIDAD Y MERCADEO",
       "programa_normalizado": "PUBLICIDAD Y MERCADEO",
@@ -4760,37 +4729,6 @@
         "graduados_2025": 897,
         "n_ies": 11,
         "nbc": "Contaduría pública"
-      },
-      "sector_ies": null
-    },
-    {
-      "slug": "licenciatura-en-lenguas-extranjeras-con-nfasis-en-ingl-s-franc-s",
-      "programa": "LICENCIATURA EN LENGUAS EXTRANJERAS CON ¿NFASIS EN INGL¿S - FRANC¿S",
-      "programa_normalizado": "LICENCIATURA EN LENGUAS EXTRANJERAS CON NFASIS EN INGL S FRANC S",
-      "nivel_formacion": "Universitario",
-      "area_conocimiento": "Ciencias de la educación",
-      "graduados_cotizantes": 317,
-      "n_ies": 1,
-      "pct_4plus_smmlv": 2.8,
-      "mediana_smmlv": 1.93,
-      "mediana_cop_2026": 3386787,
-      "promedio_smmlv": 2.13,
-      "promedio_cop_2026": 3732410,
-      "sugerido_ranking": false,
-      "sugerido_ficha": true,
-      "rangos_smmlv": {
-        "n_1_sm": 36,
-        "n_1_y_1_5_sm": 63,
-        "n_1_5_y_2_5_sm": 137,
-        "n_2_5_y_4_sm": 72,
-        "n_4_y_6_sm": 7,
-        "n_6_y_9_sm": 1,
-        "n_mas_de_9_sm": 1
-      },
-      "snies_2025": {
-        "graduados_2025": 168,
-        "n_ies": 1,
-        "nbc": "Educación"
       },
       "sector_ies": null
     },
@@ -5055,6 +4993,52 @@
         "nbc": "Administración"
       },
       "sector_ies": null
+    },
+    {
+      "slug": "comunicacion-social-y-periodismo",
+      "programa": "COMUNICACION SOCIAL Y PERIODISMO",
+      "programa_normalizado": "COMUNICACION SOCIAL Y PERIODISMO",
+      "nivel_formacion": "Universitario",
+      "area_conocimiento": "Ciencias sociales y humanas",
+      "graduados_cotizantes": 1851,
+      "n_ies": 14,
+      "pct_4plus_smmlv": 7.8,
+      "mediana_smmlv": 1.87,
+      "mediana_cop_2026": 3281862,
+      "promedio_smmlv": 2.24,
+      "promedio_cop_2026": 3923692,
+      "sugerido_ranking": true,
+      "sugerido_ficha": true,
+      "rangos_smmlv": {
+        "n_1_sm": 200,
+        "n_1_y_1_5_sm": 499,
+        "n_1_5_y_2_5_sm": 605,
+        "n_2_5_y_4_sm": 403,
+        "n_4_y_6_sm": 115,
+        "n_6_y_9_sm": 25,
+        "n_mas_de_9_sm": 4
+      },
+      "snies_2025": {
+        "graduados_2025": 708,
+        "n_ies": 14,
+        "nbc": "Comunicación social, periodismo y afines"
+      },
+      "sector_ies": {
+        "oficial": {
+          "n_ies": 1,
+          "graduados_cotizantes": 39,
+          "mediana_smmlv": 1.45,
+          "mediana_cop_2026": 2538812,
+          "pct_4plus_smmlv": 2.6
+        },
+        "privado": {
+          "n_ies": 8,
+          "graduados_cotizantes": 1736,
+          "mediana_smmlv": 1.96,
+          "mediana_cop_2026": 3431774,
+          "pct_4plus_smmlv": 8.2
+        }
+      }
     },
     {
       "slug": "ingenieria-agropecuaria",
@@ -5439,37 +5423,6 @@
         "graduados_2025": 466,
         "n_ies": 1,
         "nbc": "Administración"
-      },
-      "sector_ies": null
-    },
-    {
-      "slug": "licenciatura-en-educacion-basica-con-enfasis-en-humanidades-lengua-castellana",
-      "programa": "LICENCIATURA EN EDUCACION BASICA CON ENFASIS EN HUMANIDADES, LENGUA CASTELLANA",
-      "programa_normalizado": "LICENCIATURA EN EDUCACION BASICA CON ENFASIS EN HUMANIDADES LENGUA CASTELLANA",
-      "nivel_formacion": "Universitario",
-      "area_conocimiento": "Ciencias de la educación",
-      "graduados_cotizantes": 525,
-      "n_ies": 4,
-      "pct_4plus_smmlv": 1,
-      "mediana_smmlv": 1.81,
-      "mediana_cop_2026": 3169908,
-      "promedio_smmlv": 2.04,
-      "promedio_cop_2026": 3570179,
-      "sugerido_ranking": true,
-      "sugerido_ficha": true,
-      "rangos_smmlv": {
-        "n_1_sm": 30,
-        "n_1_y_1_5_sm": 176,
-        "n_1_5_y_2_5_sm": 182,
-        "n_2_5_y_4_sm": 132,
-        "n_4_y_6_sm": 4,
-        "n_6_y_9_sm": 1,
-        "n_mas_de_9_sm": 0
-      },
-      "snies_2025": {
-        "graduados_2025": 6,
-        "n_ies": 2,
-        "nbc": "Educación"
       },
       "sector_ies": null
     },
@@ -5983,6 +5936,52 @@
       "sector_ies": null
     },
     {
+      "slug": "licenciatura-en-educacion-basica-con-enfasis-en-humanidades-lengua-castellana",
+      "programa": "LICENCIATURA EN EDUCACION BASICA CON ENFASIS EN HUMANIDADES, LENGUA CASTELLANA",
+      "programa_normalizado": "LICENCIATURA EN EDUCACION BASICA CON ENFASIS EN HUMANIDADES LENGUA CASTELLANA",
+      "nivel_formacion": "Universitario",
+      "area_conocimiento": "Ciencias de la educación",
+      "graduados_cotizantes": 790,
+      "n_ies": 11,
+      "pct_4plus_smmlv": 1,
+      "mediana_smmlv": 1.76,
+      "mediana_cop_2026": 3085897,
+      "promedio_smmlv": 1.99,
+      "promedio_cop_2026": 3474660,
+      "sugerido_ranking": true,
+      "sugerido_ficha": true,
+      "rangos_smmlv": {
+        "n_1_sm": 54,
+        "n_1_y_1_5_sm": 262,
+        "n_1_5_y_2_5_sm": 301,
+        "n_2_5_y_4_sm": 165,
+        "n_4_y_6_sm": 6,
+        "n_6_y_9_sm": 1,
+        "n_mas_de_9_sm": 1
+      },
+      "snies_2025": {
+        "graduados_2025": 6,
+        "n_ies": 2,
+        "nbc": "Educación"
+      },
+      "sector_ies": {
+        "oficial": {
+          "n_ies": 5,
+          "graduados_cotizantes": 631,
+          "mediana_smmlv": 1.84,
+          "mediana_cop_2026": 3221665,
+          "pct_4plus_smmlv": 0.6
+        },
+        "privado": {
+          "n_ies": 1,
+          "graduados_cotizantes": 102,
+          "mediana_smmlv": 1.48,
+          "mediana_cop_2026": 2591339,
+          "pct_4plus_smmlv": 0
+        }
+      }
+    },
+    {
       "slug": "tecnologia-en-analisis-de-costos-y-presupuestos",
       "programa": "TECNOLOGIA EN ANALISIS DE COSTOS Y PRESUPUESTOS",
       "programa_normalizado": "TECNOLOGIA EN ANALISIS DE COSTOS Y PRESUPUESTOS",
@@ -6475,37 +6474,6 @@
       }
     },
     {
-      "slug": "comunicacion-socialy-periodismo",
-      "programa": "COMUNICACION SOCIALY PERIODISMO",
-      "programa_normalizado": "COMUNICACION SOCIALY PERIODISMO",
-      "nivel_formacion": "Universitario",
-      "area_conocimiento": "Ciencias sociales y humanas",
-      "graduados_cotizantes": 565,
-      "n_ies": 1,
-      "pct_4plus_smmlv": 5.5,
-      "mediana_smmlv": 1.71,
-      "mediana_cop_2026": 3001551,
-      "promedio_smmlv": 2.06,
-      "promedio_cop_2026": 3601751,
-      "sugerido_ranking": true,
-      "sugerido_ficha": true,
-      "rangos_smmlv": {
-        "n_1_sm": 72,
-        "n_1_y_1_5_sm": 170,
-        "n_1_5_y_2_5_sm": 189,
-        "n_2_5_y_4_sm": 103,
-        "n_4_y_6_sm": 27,
-        "n_6_y_9_sm": 4,
-        "n_mas_de_9_sm": 0
-      },
-      "snies_2025": {
-        "graduados_2025": 76,
-        "n_ies": 1,
-        "nbc": "Comunicación social, periodismo y afines"
-      },
-      "sector_ies": null
-    },
-    {
       "slug": "tecnologia-en-gestion-de-procesos-industriales",
       "programa": "TECNOLOGIA EN GESTION DE PROCESOS INDUSTRIALES",
       "programa_normalizado": "TECNOLOGIA EN GESTION DE PROCESOS INDUSTRIALES",
@@ -6702,52 +6670,6 @@
           "mediana_smmlv": 1.67,
           "mediana_cop_2026": 2924011,
           "pct_4plus_smmlv": 8
-        }
-      }
-    },
-    {
-      "slug": "licenciatura-en-educacion-basica-con-enfasis-en-humanidades-y-lengua-castellana",
-      "programa": "LICENCIATURA EN EDUCACION BASICA CON ENFASIS EN HUMANIDADES Y LENGUA CASTELLANA",
-      "programa_normalizado": "LICENCIATURA EN EDUCACION BASICA CON ENFASIS EN HUMANIDADES Y LENGUA CASTELLANA",
-      "nivel_formacion": "Universitario",
-      "area_conocimiento": "Ciencias de la educación",
-      "graduados_cotizantes": 265,
-      "n_ies": 7,
-      "pct_4plus_smmlv": 1.1,
-      "mediana_smmlv": 1.69,
-      "mediana_cop_2026": 2957411,
-      "promedio_smmlv": 1.88,
-      "promedio_cop_2026": 3285425,
-      "sugerido_ranking": false,
-      "sugerido_ficha": true,
-      "rangos_smmlv": {
-        "n_1_sm": 24,
-        "n_1_y_1_5_sm": 86,
-        "n_1_5_y_2_5_sm": 119,
-        "n_2_5_y_4_sm": 33,
-        "n_4_y_6_sm": 2,
-        "n_6_y_9_sm": 0,
-        "n_mas_de_9_sm": 1
-      },
-      "snies_2025": {
-        "graduados_2025": 10,
-        "n_ies": 4,
-        "nbc": "Educación"
-      },
-      "sector_ies": {
-        "oficial": {
-          "n_ies": 2,
-          "graduados_cotizantes": 116,
-          "mediana_smmlv": 1.82,
-          "mediana_cop_2026": 3186647,
-          "pct_4plus_smmlv": 0
-        },
-        "privado": {
-          "n_ies": 1,
-          "graduados_cotizantes": 102,
-          "mediana_smmlv": 1.48,
-          "mediana_cop_2026": 2591339,
-          "pct_4plus_smmlv": 0
         }
       }
     },
@@ -8706,21 +8628,21 @@
       "programa_normalizado": "TECNOLOGIA EN MANTENIMIENTO MECANICO INDUSTRIAL",
       "nivel_formacion": "Tecnológico",
       "area_conocimiento": "Ingeniería, arquitectura, urbanismo y afines",
-      "graduados_cotizantes": 1196,
+      "graduados_cotizantes": 1300,
       "n_ies": 1,
-      "pct_4plus_smmlv": 3.1,
+      "pct_4plus_smmlv": 3,
       "mediana_smmlv": 1.49,
-      "mediana_cop_2026": 2616984,
-      "promedio_smmlv": 1.88,
-      "promedio_cop_2026": 3291365,
+      "mediana_cop_2026": 2602651,
+      "promedio_smmlv": 1.86,
+      "promedio_cop_2026": 3262744,
       "sugerido_ranking": true,
       "sugerido_ficha": true,
       "rangos_smmlv": {
-        "n_1_sm": 136,
-        "n_1_y_1_5_sm": 467,
-        "n_1_5_y_2_5_sm": 398,
-        "n_2_5_y_4_sm": 158,
-        "n_4_y_6_sm": 27,
+        "n_1_sm": 147,
+        "n_1_y_1_5_sm": 517,
+        "n_1_5_y_2_5_sm": 432,
+        "n_2_5_y_4_sm": 165,
+        "n_4_y_6_sm": 29,
         "n_6_y_9_sm": 7,
         "n_mas_de_9_sm": 3
       },
@@ -10963,33 +10885,6 @@
         "n_ies": 2,
         "nbc": "Ingeniería química y afines"
       },
-      "sector_ies": null
-    },
-    {
-      "slug": "tecnologia-en-mantenimiento-mecanico-insustrial",
-      "programa": "TECNOLOGIA EN MANTENIMIENTO MECANICO INSUSTRIAL",
-      "programa_normalizado": "TECNOLOGIA EN MANTENIMIENTO MECANICO INSUSTRIAL",
-      "nivel_formacion": "Tecnológico",
-      "area_conocimiento": "Ingeniería, arquitectura, urbanismo y afines",
-      "graduados_cotizantes": 104,
-      "n_ies": 1,
-      "pct_4plus_smmlv": 1.9,
-      "mediana_smmlv": 1.41,
-      "mediana_cop_2026": 2468776,
-      "promedio_smmlv": 1.68,
-      "promedio_cop_2026": 2933608,
-      "sugerido_ranking": true,
-      "sugerido_ficha": false,
-      "rangos_smmlv": {
-        "n_1_sm": 11,
-        "n_1_y_1_5_sm": 50,
-        "n_1_5_y_2_5_sm": 34,
-        "n_2_5_y_4_sm": 7,
-        "n_4_y_6_sm": 2,
-        "n_6_y_9_sm": 0,
-        "n_mas_de_9_sm": 0
-      },
-      "snies_2025": null,
       "sector_ies": null
     },
     {
@@ -14096,20 +13991,20 @@
       "programa_normalizado": "TECNOLOGIA EN GESTION DE LA SEGURIDAD Y SALUD EN EL TRABAJO",
       "nivel_formacion": "Tecnológico",
       "area_conocimiento": "Economía, administración, contaduría y afines",
-      "graduados_cotizantes": 4958,
+      "graduados_cotizantes": 5100,
       "n_ies": 7,
-      "pct_4plus_smmlv": 0.7,
+      "pct_4plus_smmlv": 0.6,
       "mediana_smmlv": 1.29,
-      "mediana_cop_2026": 2257472,
+      "mediana_cop_2026": 2254439,
       "promedio_smmlv": 1.46,
-      "promedio_cop_2026": 2552020,
+      "promedio_cop_2026": 2546022,
       "sugerido_ranking": true,
       "sugerido_ficha": true,
       "rangos_smmlv": {
-        "n_1_sm": 827,
-        "n_1_y_1_5_sm": 2855,
-        "n_1_5_y_2_5_sm": 1116,
-        "n_2_5_y_4_sm": 127,
+        "n_1_sm": 859,
+        "n_1_y_1_5_sm": 2940,
+        "n_1_5_y_2_5_sm": 1140,
+        "n_2_5_y_4_sm": 128,
         "n_4_y_6_sm": 27,
         "n_6_y_9_sm": 4,
         "n_mas_de_9_sm": 2
@@ -14122,7 +14017,7 @@
       "sector_ies": {
         "oficial": {
           "n_ies": 2,
-          "graduados_cotizantes": 4394,
+          "graduados_cotizantes": 4536,
           "mediana_smmlv": 1.28,
           "mediana_cop_2026": 2241158,
           "pct_4plus_smmlv": 0.3
@@ -14733,37 +14628,6 @@
       "sector_ies": null
     },
     {
-      "slug": "tecnonologia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional",
-      "programa": "TECNONOLOGIA EN GESTION INTEGRADA DE LA CALIDAD MEDIO AMBIENTE SEGURIDAD Y SALUD OCUPACIONAL",
-      "programa_normalizado": "TECNONOLOGIA EN GESTION INTEGRADA DE LA CALIDAD MEDIO AMBIENTE SEGURIDAD Y SALUD OCUPACIONAL",
-      "nivel_formacion": "Tecnológico",
-      "area_conocimiento": "Economía, administración, contaduría y afines",
-      "graduados_cotizantes": 283,
-      "n_ies": 1,
-      "pct_4plus_smmlv": 2.5,
-      "mediana_smmlv": 1.27,
-      "mediana_cop_2026": 2220466,
-      "promedio_smmlv": 1.53,
-      "promedio_cop_2026": 2685133,
-      "sugerido_ranking": true,
-      "sugerido_ficha": true,
-      "rangos_smmlv": {
-        "n_1_sm": 53,
-        "n_1_y_1_5_sm": 165,
-        "n_1_5_y_2_5_sm": 39,
-        "n_2_5_y_4_sm": 19,
-        "n_4_y_6_sm": 7,
-        "n_6_y_9_sm": 0,
-        "n_mas_de_9_sm": 0
-      },
-      "snies_2025": {
-        "graduados_2025": 79,
-        "n_ies": 1,
-        "nbc": "Administración"
-      },
-      "sector_ies": null
-    },
-    {
       "slug": "tecnologia-en-gestion-de-servicios-gastronomicos",
       "programa": "TECNOLOGIA EN GESTION DE SERVICIOS GASTRONOMICOS",
       "programa_normalizado": "TECNOLOGIA EN GESTION DE SERVICIOS GASTRONOMICOS",
@@ -14997,21 +14861,21 @@
       "programa_normalizado": "TECNOLOGIA EN GESTION INTEGRADA DE LA CALIDAD MEDIO AMBIENTE SEGURIDAD Y SALUD OCUPACIONAL",
       "nivel_formacion": "Tecnológico",
       "area_conocimiento": "Economía, administración, contaduría y afines",
-      "graduados_cotizantes": 6195,
+      "graduados_cotizantes": 6776,
       "n_ies": 1,
-      "pct_4plus_smmlv": 0.3,
+      "pct_4plus_smmlv": 0.4,
       "mediana_smmlv": 1.26,
-      "mediana_cop_2026": 2205816,
+      "mediana_cop_2026": 2203079,
       "promedio_smmlv": 1.41,
-      "promedio_cop_2026": 2460170,
+      "promedio_cop_2026": 2462146,
       "sugerido_ranking": true,
       "sugerido_ficha": true,
       "rangos_smmlv": {
-        "n_1_sm": 1218,
-        "n_1_y_1_5_sm": 3617,
-        "n_1_5_y_2_5_sm": 1203,
-        "n_2_5_y_4_sm": 139,
-        "n_4_y_6_sm": 11,
+        "n_1_sm": 1338,
+        "n_1_y_1_5_sm": 3969,
+        "n_1_5_y_2_5_sm": 1285,
+        "n_2_5_y_4_sm": 159,
+        "n_4_y_6_sm": 18,
         "n_6_y_9_sm": 7,
         "n_mas_de_9_sm": 0
       },
@@ -15631,37 +15495,6 @@
       "sector_ies": null
     },
     {
-      "slug": "tecnologia-en-gestion-de-la-seguridad-y-salud-en-eltrabajo",
-      "programa": "TECNOLOGIA EN GESTION DE LA SEGURIDAD Y SALUD EN ELTRABAJO",
-      "programa_normalizado": "TECNOLOGIA EN GESTION DE LA SEGURIDAD Y SALUD EN ELTRABAJO",
-      "nivel_formacion": "Tecnológico",
-      "area_conocimiento": "Economía, administración, contaduría y afines",
-      "graduados_cotizantes": 142,
-      "n_ies": 1,
-      "pct_4plus_smmlv": 0,
-      "mediana_smmlv": 1.23,
-      "mediana_cop_2026": 2152583,
-      "promedio_smmlv": 1.33,
-      "promedio_cop_2026": 2336595,
-      "sugerido_ranking": true,
-      "sugerido_ficha": false,
-      "rangos_smmlv": {
-        "n_1_sm": 32,
-        "n_1_y_1_5_sm": 85,
-        "n_1_5_y_2_5_sm": 24,
-        "n_2_5_y_4_sm": 1,
-        "n_4_y_6_sm": 0,
-        "n_6_y_9_sm": 0,
-        "n_mas_de_9_sm": 0
-      },
-      "snies_2025": {
-        "graduados_2025": 115,
-        "n_ies": 1,
-        "nbc": "Administración"
-      },
-      "sector_ies": null
-    },
-    {
       "slug": "tecnologia-en-promocion-social",
       "programa": "TECNOLOGIA EN PROMOCION SOCIAL",
       "programa_normalizado": "TECNOLOGIA EN PROMOCION SOCIAL",
@@ -15797,37 +15630,6 @@
         "graduados_2025": 468,
         "n_ies": 1,
         "nbc": "Ingeniería ambiental, sanitaria y afines"
-      },
-      "sector_ies": null
-    },
-    {
-      "slug": "tecnolgia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional",
-      "programa": "TECNOLGIA EN GESTION INTEGRADA DE LA CALIDAD, MEDIO AMBIENTE, SEGURIDAD Y SALUD OCUPACIONAL",
-      "programa_normalizado": "TECNOLGIA EN GESTION INTEGRADA DE LA CALIDAD MEDIO AMBIENTE SEGURIDAD Y SALUD OCUPACIONAL",
-      "nivel_formacion": "Tecnológico",
-      "area_conocimiento": "Economía, administración, contaduría y afines",
-      "graduados_cotizantes": 298,
-      "n_ies": 1,
-      "pct_4plus_smmlv": 0,
-      "mediana_smmlv": 1.22,
-      "mediana_cop_2026": 2134793,
-      "promedio_smmlv": 1.31,
-      "promedio_cop_2026": 2291453,
-      "sugerido_ranking": true,
-      "sugerido_ficha": true,
-      "rangos_smmlv": {
-        "n_1_sm": 67,
-        "n_1_y_1_5_sm": 187,
-        "n_1_5_y_2_5_sm": 43,
-        "n_2_5_y_4_sm": 1,
-        "n_4_y_6_sm": 0,
-        "n_6_y_9_sm": 0,
-        "n_mas_de_9_sm": 0
-      },
-      "snies_2025": {
-        "graduados_2025": 121,
-        "n_ies": 1,
-        "nbc": "Administración"
       },
       "sector_ies": null
     },

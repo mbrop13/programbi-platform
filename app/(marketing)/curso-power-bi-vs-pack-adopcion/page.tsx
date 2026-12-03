@@ -64,7 +64,7 @@ export default async function Page({
         "@type": "Article",
         headline: L(copy.h1),
         description: L(copy.description),
-        url: absoluteUrl(href(copy.path)),
+        url: absoluteUrl(copy.path),
         inLanguage: "es-CL",
         author: { "@type": "Organization", name: "ProgramBI", url: SITE_URL },
       },
@@ -80,8 +80,8 @@ export default async function Page({
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Inicio", item: absoluteUrl(href("/")) },
-          { "@type": "ListItem", position: 2, name: "Empresas", item: absoluteUrl(href("/empresas")) },
-          { "@type": "ListItem", position: 3, name: L(copy.h1), item: absoluteUrl(href(copy.path)) },
+          { "@type": "ListItem", position: 2, name: "Empresas", item: absoluteUrl("/empresas") },
+          { "@type": "ListItem", position: 3, name: L(copy.h1), item: absoluteUrl(copy.path) },
         ],
       },
     ],
@@ -94,13 +94,13 @@ export default async function Page({
         kicker={L("Curso vs Pack · Chile")}
         h1={L(copy.h1)}
         lead={L("Si buscas “curso Power BI Chile”, hay una ficha para eso. Si eres Controller y el área vive en Excel, el producto correcto es el Pack Adopción — tablero en producción, no una clase.")}
-        pagePath={href(copy.path)}
-        empresasHref={href("/empresas")}
+        pagePath={copy.path}
+        empresasHref="/empresas"
         nota={pais === "cl" ? undefined : contenido?.mercado.facturacion}
         crumbs={[
           { href: href("/"), label: "Inicio" },
           { href: href("/cursos/power-bi"), label: "Curso Power BI" },
-          { href: href(copy.path), label: "vs Pack Adopción" },
+          { href: copy.path, label: "vs Pack Adopción" },
         ]}
         sections={[
           {
@@ -126,10 +126,10 @@ export default async function Page({
         ]}
         faqs={faqs}
         related={[
-          { href: href("/empresas"), label: "Soluciones para empresas" },
+          { href: "/empresas", label: "Soluciones para empresas" },
           { href: href("/cursos/power-bi"), label: L("Curso Power BI en vivo Chile") },
           { href: href("/cursos/analisis-de-datos"), label: "Cursos de análisis de datos (SQL + Power BI + Python)" },
-          { href: href("/por-que-fallan-proyectos-power-bi"), label: "Por qué fallan los proyectos Power BI" },
+          { href: "/por-que-fallan-proyectos-power-bi", label: "Por qué fallan los proyectos Power BI" },
         ]}
       />
     </>

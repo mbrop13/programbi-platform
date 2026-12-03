@@ -29,9 +29,9 @@ import {
   metadataFichaCarreraMx,
   metadataHubCarrerasMx,
 } from "../../lib/datos-mx/seo";
-import { faqsFichaMx } from "../../lib/datos-mx/textos";
+import { faqsFichaMx, tituloFichaMx } from "../../lib/datos-mx/textos";
 import { GUIAS_PASO_A_PASO_MX } from "../../lib/guias/paso-a-paso-mx";
-import { SITE_URL } from "../../lib/seo";
+import { ORG_ID, SITE_URL } from "../../lib/seo";
 import {
   PARES_HREFLANG_DATOS,
   alternatesSitemapDatosDe,
@@ -158,17 +158,30 @@ test("canonicales absolutos /mx/... y ausencia de license abierta en Dataset IMC
     assert.deepEqual(m.alternates?.languages, esperado);
   }
 
+  const metaMx = getMetaCarrerasMx();
   const dataset = jsonLdDatasetMx({
     name: "Carreras mejor pagadas en México 2026",
     description: "Datos IMCO 2026",
     path: "/mx/datos/carreras-mejor-pagadas",
   });
   assert.equal("license" in dataset, false);
+  assert.equal(dataset["@id"], `${SITE_URL}/mx/datos/carreras-mejor-pagadas#dataset`);
+  assert.deepEqual(dataset.creator, { "@type": "Organization", "@id": ORG_ID, name: "ProgramBI" });
+  assert.equal(dataset.isBasedOn, metaMx.fuenteUrl);
+  assert.equal(dataset.citation, metaMx.fuente);
+  assert.equal(dataset.creditText, metaMx.fuente);
+  assert.deepEqual(dataset.spatialCoverage, { "@type": "Place", name: "México" });
+  assert.deepEqual(dataset.variableMeasured, [
+    "Ingreso mensual promedio",
+    "Tasa de desocupación",
+    "Tasa de informalidad",
+  ]);
 
   const med = getCarreraMxPorSlug("medicina-general")!;
   const jsonLdFicha = jsonLdFichaCarreraMx(med, faqsFichaMx(med));
   const datasetFicha = jsonLdFicha[0] as Record<string, unknown>;
   assert.equal(datasetFicha["@type"], "Dataset");
+  assert.equal(datasetFicha["@id"], `${SITE_URL}/mx/datos/carreras/${med.slug}#dataset`);
   assert.equal("license" in datasetFicha, false);
 });
 
@@ -326,4 +339,19 @@ test("sitemap incluye exactamente las 82 URLs nuevas de México con lastmod real
     hreflangDatosDe("/datos/carreras")
   );
   assert.equal(byUrl.get(`${SITE_URL}/mx/datos`)?.alternates, undefined);
+});
+
+test("títulos SEO de las 75 fichas MX: 0 duplicados, <= 60 caracteres y 0 cortes colgantes", () => {
+  const publicables = getCarrerasPublicablesMx();
+  const vistos = new Map<string, string>();
+  const colgantes = new Set(["en", "de", "del", "la", "el", "los", "las", "y", "e", "o", "a", "para", "por", "con", "su", "al", "nivel"]);
+  for (const c of publicables) {
+    const t = tituloFichaMx(c);
+    assert.ok(t.length <= 60, `Título > 60 chars (${t.length}): ${c.slug} -> ${t}`);
+    const sinMarca = t.replace(/\s*\|\s*ProgramBI$/, "").trim();
+    const ultimaPalabra = sinMarca.split(/\s+/).pop()?.toLowerCase() ?? "";
+    assert.equal(colgantes.has(ultimaPalabra), false, `Título colgante: ${c.slug} -> ${t}`);
+    assert.equal(vistos.has(t), false, `Título MX duplicado "${t}": ${vistos.get(t)} y ${c.slug}`);
+    vistos.set(t, c.slug);
+  }
 });

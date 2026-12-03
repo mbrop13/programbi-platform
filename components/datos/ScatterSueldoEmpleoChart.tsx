@@ -348,7 +348,7 @@ export default function ScatterSueldoEmpleoChart({
               </div>
             </div>
             <Link
-              href={`/datos/carreras/${activePoint.slug}?tipo=${activePoint.tipo}`}
+              href={`/datos/carreras/${activePoint.slug}${activePoint.tipo !== "u" ? `#tipo-${activePoint.tipo}` : ""}`}
               className={cn(
                 buttonVariants({ variant: "default", size: "sm" }),
                 "h-8 w-fit shrink-0 gap-1 rounded-lg px-3 text-xs font-medium"

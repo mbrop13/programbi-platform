@@ -714,6 +714,71 @@ const nextConfig: NextConfig = {
         destination: "/co/datos/carreras/administracion-de-la-seguridad-y-salud-en-el-trabajo",
         statusCode: 301,
       },
+      {
+        source: "/:pais(ar|bo|co|cr|ec|sv|gt|hn|mx|ni|pa|py|pe|do|uy|ve|us|es)/implementacion-power-bi",
+        destination: "/implementacion-power-bi",
+        statusCode: 301,
+      },
+      {
+        source: "/:pais(ar|bo|co|cr|ec|sv|gt|hn|mx|ni|pa|py|pe|do|uy|ve|us|es)/migrar-excel-a-power-bi",
+        destination: "/migrar-excel-a-power-bi",
+        statusCode: 301,
+      },
+      {
+        source: "/:pais(ar|bo|co|cr|ec|sv|gt|hn|mx|ni|pa|py|pe|do|uy|ve|us|es)/curso-power-bi-vs-pack-adopcion",
+        destination: "/curso-power-bi-vs-pack-adopcion",
+        statusCode: 301,
+      },
+      {
+        source: "/:pais(ar|bo|co|cr|ec|sv|gt|hn|mx|ni|pa|py|pe|do|uy|ve|us|es)/nosotros",
+        destination: "/nosotros",
+        statusCode: 301,
+      },
+      {
+        source: "/:pais(ar|bo|co|cr|ec|sv|gt|hn|mx|ni|pa|py|pe|do|uy|ve|us|es)/por-que-fallan-proyectos-power-bi",
+        destination: "/por-que-fallan-proyectos-power-bi",
+        statusCode: 301,
+      },
+      {
+        source: "/:pais(bo|cr|do|ec|gt|hn|ni|pa|py|sv|uy|ve)/empresas",
+        destination: "/empresas",
+        statusCode: 301,
+      },
+      {
+        source: "/co/datos/carreras/comunicacion-socialy-periodismo",
+        destination: "/co/datos/carreras/comunicacion-social-y-periodismo",
+        statusCode: 301,
+      },
+      {
+        source: "/co/datos/carreras/tecnolgia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional",
+        destination: "/co/datos/carreras/tecnologia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional",
+        statusCode: 301,
+      },
+      {
+        source: "/co/datos/carreras/tecnonologia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional",
+        destination: "/co/datos/carreras/tecnologia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional",
+        statusCode: 301,
+      },
+      {
+        source: "/co/datos/carreras/licenciatura-en-lenguas-extranjeras-con-nfasis-en-ingl-s-franc-s",
+        destination: "/co/datos/carreras/licenciatura-en-lenguas-extranjeras-ingles-frances",
+        statusCode: 301,
+      },
+      {
+        source: "/co/datos/carreras/licenciatura-en-educacion-basica-con-enfasis-en-humanidades-y-lengua-castellana",
+        destination: "/co/datos/carreras/licenciatura-en-educacion-basica-con-enfasis-en-humanidades-lengua-castellana",
+        statusCode: 301,
+      },
+      {
+        source: "/co/datos/carreras/tecnologia-en-mantenimiento-mecanico-insustrial",
+        destination: "/co/datos/carreras/tecnologia-en-mantenimiento-mecanico-industrial",
+        statusCode: 301,
+      },
+      {
+        source: "/co/datos/carreras/tecnologia-en-gestion-de-la-seguridad-y-salud-en-eltrabajo",
+        destination: "/co/datos/carreras/tecnologia-en-gestion-de-la-seguridad-y-salud-en-el-trabajo",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {
@@ -783,6 +848,10 @@ const nextConfig: NextConfig = {
             value: "public, max-age=86400, stale-while-revalidate=604800",
           },
         ],
+      },
+      {
+        source: "/datos/carreras/csv/:file*",
+        headers: [{ key: "X-Robots-Tag", "value": "noindex, nofollow" }],
       },
       {
         source: "/datos/:path(.*\\.(?:csv|xlsx))",

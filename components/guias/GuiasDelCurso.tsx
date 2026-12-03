@@ -134,7 +134,24 @@ export default function GuiasDelCurso({ curso, pais }: Props) {
     tarjetas = resultado;
   } else {
     const pasoLocalesPorPais =
-      iso === "pe"
+      iso === ISO_CHILE
+        ? Array.from(
+            new Map(
+              GUIAS_PASO_A_PASO.filter(
+                (g) => g.curso === curso || g.cursoSecundario === curso
+              ).map((g) => [
+                g.slug,
+                {
+                  path: `/guias/${g.slug}`,
+                  h1: g.h1,
+                  description: g.subtitle,
+                  badge: g.herramienta || "Paso a paso",
+                  esLocal: true,
+                },
+              ])
+            ).values()
+          )
+        : iso === "pe"
         ? GUIAS_PASO_A_PASO_PE.filter((g) => g.curso === curso).map((g) => ({
             path: `/pe/guias/${g.slug}`,
             h1: g.h1,

@@ -31,7 +31,117 @@ const SLUGS_RESERVADOS = new Set([
 const CORRECCIONES_SLUG = {
   "administracion-de-la-seguridad-y-saluden-el-trabajo":
     "administracion-de-la-seguridad-y-salud-en-el-trabajo",
+  "comunicacion-socialy-periodismo":
+    "comunicacion-social-y-periodismo",
+  "tecnolgia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional":
+    "tecnologia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional",
+  "tecnonologia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional":
+    "tecnologia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional",
+  "licenciatura-en-lenguas-extranjeras-con-nfasis-en-ingl-s-franc-s":
+    "licenciatura-en-lenguas-extranjeras-ingles-frances",
+  "licenciatura-en-educacion-basica-con-enfasis-en-humanidades-y-lengua-castellana":
+    "licenciatura-en-educacion-basica-con-enfasis-en-humanidades-lengua-castellana",
+  "tecnologia-en-mantenimiento-mecanico-insustrial":
+    "tecnologia-en-mantenimiento-mecanico-industrial",
+  "tecnologia-en-gestion-de-la-seguridad-y-salud-en-eltrabajo":
+    "tecnologia-en-gestion-de-la-seguridad-y-salud-en-el-trabajo",
 };
+
+const TRAMOS_OLE = [
+  [0, 1, "n_1_sm"],
+  [1, 1.5, "n_1_y_1_5_sm"],
+  [1.5, 2.5, "n_1_5_y_2_5_sm"],
+  [2.5, 4, "n_2_5_y_4_sm"],
+  [4, 6, "n_4_y_6_sm"],
+  [6, 9, "n_6_y_9_sm"],
+  [9, 12, "n_mas_de_9_sm"],
+];
+
+function interpolarMedianaSmmlv(rangos, totalCotizantes) {
+  if (totalCotizantes <= 0) return 0;
+  const target = totalCotizantes * 0.5;
+  let acumulado = 0;
+  for (const [lo, hi, campo] of TRAMOS_OLE) {
+    const cnt = rangos[campo] ?? 0;
+    if (acumulado + cnt >= target) {
+      const frac = cnt === 0 ? 0 : (target - acumulado) / cnt;
+      return lo + frac * (hi - lo);
+    }
+    acumulado += cnt;
+  }
+  return 12;
+}
+
+function mergeIesListas(listas) {
+  const porClave = new Map();
+  let duplicatesRemoved = 0;
+  for (const lista of listas) {
+    for (const item of lista) {
+      const clave = `${item.ies}||${item.sector_ies}`;
+      const previo = porClave.get(clave);
+      if (!previo) {
+        porClave.set(clave, { ...item });
+      } else {
+        duplicatesRemoved += 1;
+        const gradTotal = previo.graduados_cotizantes + item.graduados_cotizantes;
+        previo.pct_4plus_smmlv = roundTo(
+          (previo.pct_4plus_smmlv * previo.graduados_cotizantes +
+            item.pct_4plus_smmlv * item.graduados_cotizantes) /
+            gradTotal,
+          1
+        );
+        previo.mediana_smmlv = roundTo(
+          (previo.mediana_smmlv * previo.graduados_cotizantes +
+            item.mediana_smmlv * item.graduados_cotizantes) /
+            gradTotal,
+          2
+        );
+        previo.mediana_cop_2026 = Math.round(
+          (previo.mediana_cop_2026 * previo.graduados_cotizantes +
+            item.mediana_cop_2026 * item.graduados_cotizantes) /
+            gradTotal
+        );
+        previo.graduados_cotizantes = gradTotal;
+      }
+    }
+  }
+  const lista = [...porClave.values()].sort(
+    (a, b) =>
+      b.mediana_smmlv - a.mediana_smmlv ||
+      b.graduados_cotizantes - a.graduados_cotizantes ||
+      a.ies.localeCompare(b.ies, "es")
+  );
+  return { lista, duplicatesRemoved };
+}
+
+function calcSectorIes(iesLista, smmlv) {
+  const oficiales = iesLista.filter((x) => x.sector_ies === "Oficial");
+  const privados = iesLista.filter((x) => x.sector_ies === "Privado");
+  const gradOf = oficiales.reduce((acc, x) => acc + x.graduados_cotizantes, 0);
+  const gradPr = privados.reduce((acc, x) => acc + x.graduados_cotizantes, 0);
+  if (gradOf < 30 || gradPr < 30) return null;
+  const calcSector = (lista, gradTotal) => {
+    const medSmmlv = roundTo(
+      lista.reduce((acc, x) => acc + x.mediana_smmlv * x.graduados_cotizantes, 0) / gradTotal,
+      2
+    );
+    const pct4 = roundTo(
+      lista.reduce((acc, x) => acc + x.pct_4plus_smmlv * x.graduados_cotizantes, 0) / gradTotal,
+      1
+    );
+    return {
+      n_ies: lista.length,
+      graduados_cotizantes: gradTotal,
+      mediana_smmlv: medSmmlv,
+      mediana_cop_2026: Math.round(medSmmlv * smmlv),
+      pct_4plus_smmlv: pct4,
+    };
+  };
+  return {
+    oficial: calcSector(oficiales, gradOf),
+    privado: calcSector(privados, gradPr),
+  };
+}
 
 function parseCsvRow(line) {
   const out = [];
@@ -172,12 +282,9 @@ function main() {
     });
   }
 
-  // 4. Carreras OLE consolidadas
+  // 4. Carreras OLE consolidadas (agrupadas por slug canónico para fusionar erratas/duplicados)
   const oleRows = readCsv(path.join(FUENTE_DIR, "carreras_ole_cohorte_2020_2022.csv"));
-  const programasPublicados = [];
-  const slugsVistos = new Set();
-  const fichasPorNivel = {};
-  const rankingsPorNivel = {};
+  const gruposPorSlug = new Map();
 
   for (const r of oleRows) {
     const esRanking = r.sugerido_ranking === "si";
@@ -186,78 +293,146 @@ function main() {
 
     const slug = CORRECCIONES_SLUG[r.slug] ?? r.slug;
     assert(!SLUGS_RESERVADOS.has(slug), `Slug reservado colisiona: ${slug}`);
-    assert(!slugsVistos.has(slug), `Slug duplicado: ${slug}`);
-    slugsVistos.add(slug);
+    if (!gruposPorSlug.has(slug)) gruposPorSlug.set(slug, []);
+    gruposPorSlug.get(slug).push(r);
+  }
+
+  const programasPublicados = [];
+  const iesPorSlug = new Map();
+  const fichasPorNivel = {};
+  const rankingsPorNivel = {};
+
+  for (const [slug, rows] of gruposPorSlug) {
+    const canonicalRow = rows.find((r) => r.slug === slug) ?? rows[0];
+    for (const r of rows) {
+      assert(
+        r.nivel_formacion === canonicalRow.nivel_formacion,
+        `Nivel distinto al fusionar ${slug}: ${r.nivel_formacion} vs ${canonicalRow.nivel_formacion}`
+      );
+    }
+
+    const esFicha = rows.some((r) => r.sugerido_ficha === "si");
+    const esRanking = rows.some((r) => r.sugerido_ranking === "si");
 
     if (esFicha) {
-      fichasPorNivel[r.nivel_formacion] = (fichasPorNivel[r.nivel_formacion] || 0) + 1;
+      fichasPorNivel[canonicalRow.nivel_formacion] =
+        (fichasPorNivel[canonicalRow.nivel_formacion] || 0) + 1;
     }
     if (esRanking) {
-      rankingsPorNivel[r.nivel_formacion] = (rankingsPorNivel[r.nivel_formacion] || 0) + 1;
+      rankingsPorNivel[canonicalRow.nivel_formacion] =
+        (rankingsPorNivel[canonicalRow.nivel_formacion] || 0) + 1;
     }
 
-    const key = `${r.programa_normalizado}||${r.nivel_formacion}`;
-    const iesLista = (iesPorKey.get(key) ?? []).slice().sort(
-      (a, b) => b.mediana_smmlv - a.mediana_smmlv || b.graduados_cotizantes - a.graduados_cotizantes || a.ies.localeCompare(b.ies, "es")
+    const iesListas = rows.map(
+      (r) => iesPorKey.get(`${r.programa_normalizado}||${r.nivel_formacion}`) ?? []
     );
-
-    // Desglose sector_ies (Oficial vs Privado) solo si ambos lados tienen >= 30 cotizantes
-    let sectorIes = null;
-    const oficiales = iesLista.filter((x) => x.sector_ies === "Oficial");
-    const privados = iesLista.filter((x) => x.sector_ies === "Privado");
-    const gradOf = oficiales.reduce((acc, x) => acc + x.graduados_cotizantes, 0);
-    const gradPr = privados.reduce((acc, x) => acc + x.graduados_cotizantes, 0);
-    if (gradOf >= 30 && gradPr >= 30) {
-      const calcSector = (lista, gradTotal) => {
-        const medSmmlv = roundTo(
-          lista.reduce((acc, x) => acc + x.mediana_smmlv * x.graduados_cotizantes, 0) / gradTotal,
-          2
-        );
-        const pct4 = roundTo(
-          lista.reduce((acc, x) => acc + x.pct_4plus_smmlv * x.graduados_cotizantes, 0) / gradTotal,
-          1
-        );
-        return {
-          n_ies: lista.length,
-          graduados_cotizantes: gradTotal,
-          mediana_smmlv: medSmmlv,
-          mediana_cop_2026: Math.round(medSmmlv * smmlv),
-          pct_4plus_smmlv: pct4,
-        };
-      };
-      sectorIes = {
-        oficial: calcSector(oficiales, gradOf),
-        privado: calcSector(privados, gradPr),
-      };
+    const { lista: iesLista, duplicatesRemoved } = mergeIesListas(iesListas);
+    if (iesLista.length > 0) {
+      iesPorSlug.set(slug, iesLista);
     }
 
-    programasPublicados.push({
-      slug,
-      programa: r.programa,
-      programa_normalizado: r.programa_normalizado,
-      nivel_formacion: r.nivel_formacion,
-      area_conocimiento: r.area_conocimiento,
-      graduados_cotizantes: intVal(r.graduados_cotizantes),
-      n_ies: intVal(r.n_ies),
-      pct_4plus_smmlv: num(r.pct_4plus_smmlv) ?? 0,
-      mediana_smmlv: num(r.mediana_smmlv) ?? 0,
-      mediana_cop_2026: intVal(r.mediana_cop_2026),
-      promedio_smmlv: num(r.promedio_smmlv) ?? 0,
-      promedio_cop_2026: intVal(r.promedio_cop_2026),
-      sugerido_ranking: esRanking,
-      sugerido_ficha: esFicha,
-      rangos_smmlv: {
-        n_1_sm: intVal(r["n_1-sm"]),
-        n_1_y_1_5_sm: intVal(r["n_1-y-1-5-sm"]),
-        n_1_5_y_2_5_sm: intVal(r["n_1-5-y-2-5-sm"]),
-        n_2_5_y_4_sm: intVal(r["n_2-5-y-4-sm"]),
-        n_4_y_6_sm: intVal(r["n_4-y-6-sm"]),
-        n_6_y_9_sm: intVal(r["n_6-y-9-sm"]),
-        n_mas_de_9_sm: intVal(r["n_mas-de-9-sm"]),
-      },
-      snies_2025: sniesMap.get(key) ?? null,
-      sector_ies: sectorIes,
-    });
+    const sectorIes = calcSectorIes(iesLista, smmlv);
+    const canonicalKey = `${canonicalRow.programa_normalizado}||${canonicalRow.nivel_formacion}`;
+    const sniesCanonical =
+      sniesMap.get(canonicalKey) ??
+      rows
+        .map((r) => sniesMap.get(`${r.programa_normalizado}||${r.nivel_formacion}`))
+        .find(Boolean) ??
+      null;
+
+    if (rows.length === 1) {
+      const r = canonicalRow;
+      programasPublicados.push({
+        slug,
+        programa: r.programa,
+        programa_normalizado: r.programa_normalizado,
+        nivel_formacion: r.nivel_formacion,
+        area_conocimiento: r.area_conocimiento,
+        graduados_cotizantes: intVal(r.graduados_cotizantes),
+        n_ies: intVal(r.n_ies),
+        pct_4plus_smmlv: num(r.pct_4plus_smmlv) ?? 0,
+        mediana_smmlv: num(r.mediana_smmlv) ?? 0,
+        mediana_cop_2026: intVal(r.mediana_cop_2026),
+        promedio_smmlv: num(r.promedio_smmlv) ?? 0,
+        promedio_cop_2026: intVal(r.promedio_cop_2026),
+        sugerido_ranking: esRanking,
+        sugerido_ficha: esFicha,
+        rangos_smmlv: {
+          n_1_sm: intVal(r["n_1-sm"]),
+          n_1_y_1_5_sm: intVal(r["n_1-y-1-5-sm"]),
+          n_1_5_y_2_5_sm: intVal(r["n_1-5-y-2-5-sm"]),
+          n_2_5_y_4_sm: intVal(r["n_2-5-y-4-sm"]),
+          n_4_y_6_sm: intVal(r["n_4-y-6-sm"]),
+          n_6_y_9_sm: intVal(r["n_6-y-9-sm"]),
+          n_mas_de_9_sm: intVal(r["n_mas-de-9-sm"]),
+        },
+        snies_2025: sniesCanonical,
+        sector_ies: sectorIes,
+      });
+    } else {
+      const rangos = {
+        n_1_sm: rows.reduce((acc, r) => acc + intVal(r["n_1-sm"]), 0),
+        n_1_y_1_5_sm: rows.reduce((acc, r) => acc + intVal(r["n_1-y-1-5-sm"]), 0),
+        n_1_5_y_2_5_sm: rows.reduce((acc, r) => acc + intVal(r["n_1-5-y-2-5-sm"]), 0),
+        n_2_5_y_4_sm: rows.reduce((acc, r) => acc + intVal(r["n_2-5-y-4-sm"]), 0),
+        n_4_y_6_sm: rows.reduce((acc, r) => acc + intVal(r["n_4-y-6-sm"]), 0),
+        n_6_y_9_sm: rows.reduce((acc, r) => acc + intVal(r["n_6-y-9-sm"]), 0),
+        n_mas_de_9_sm: rows.reduce((acc, r) => acc + intVal(r["n_mas-de-9-sm"]), 0),
+      };
+      const gradTotal = rows.reduce((acc, r) => acc + intVal(r.graduados_cotizantes), 0);
+      const sumBuckets =
+        rangos.n_1_sm +
+        rangos.n_1_y_1_5_sm +
+        rangos.n_1_5_y_2_5_sm +
+        rangos.n_2_5_y_4_sm +
+        rangos.n_4_y_6_sm +
+        rangos.n_6_y_9_sm +
+        rangos.n_mas_de_9_sm;
+      assert(
+        sumBuckets === gradTotal,
+        `Suma de tramos (${sumBuckets}) != graduados (${gradTotal}) al fusionar ${slug}`
+      );
+
+      const sumNies = rows.reduce((acc, r) => acc + intVal(r.n_ies), 0);
+      const nIesMerged = Math.max(iesLista.length, sumNies - duplicatesRemoved);
+      const pct4 = roundTo(
+        ((rangos.n_4_y_6_sm + rangos.n_6_y_9_sm + rangos.n_mas_de_9_sm) / gradTotal) * 100,
+        1
+      );
+      const medianaRaw = interpolarMedianaSmmlv(rangos, gradTotal);
+      const medianaSmmlv = roundTo(medianaRaw, 2);
+      const medianaCop = Math.round(medianaRaw * smmlv);
+      const promRaw =
+        rows.reduce(
+          (acc, r) => acc + (num(r.promedio_smmlv) ?? 0) * intVal(r.graduados_cotizantes),
+          0
+        ) / gradTotal;
+      const promCopRaw =
+        rows.reduce(
+          (acc, r) => acc + intVal(r.promedio_cop_2026) * intVal(r.graduados_cotizantes),
+          0
+        ) / gradTotal;
+
+      programasPublicados.push({
+        slug,
+        programa: canonicalRow.programa,
+        programa_normalizado: canonicalRow.programa_normalizado,
+        nivel_formacion: canonicalRow.nivel_formacion,
+        area_conocimiento: canonicalRow.area_conocimiento,
+        graduados_cotizantes: gradTotal,
+        n_ies: nIesMerged,
+        pct_4plus_smmlv: pct4,
+        mediana_smmlv: medianaSmmlv,
+        mediana_cop_2026: medianaCop,
+        promedio_smmlv: roundTo(promRaw, 2),
+        promedio_cop_2026: Math.round(promCopRaw),
+        sugerido_ranking: esRanking,
+        sugerido_ficha: esFicha,
+        rangos_smmlv: rangos,
+        snies_2025: sniesCanonical,
+        sector_ies: sectorIes,
+      });
+    }
   }
 
   programasPublicados.sort(
@@ -267,20 +442,32 @@ function main() {
       a.slug.localeCompare(b.slug, "es")
   );
 
-  // Validar conteos exactos
+  // Validar conteos exactos tras deduplicación (7 slugs erróneos fusionados en 6 canónicos)
   const totalFichas = programasPublicados.filter((p) => p.sugerido_ficha).length;
   const totalRankings = programasPublicados.filter((p) => p.sugerido_ranking).length;
-  assert(totalFichas === 354, `Conteo fichas esperado 354, obtenido ${totalFichas}`);
-  assert(fichasPorNivel["Universitario"] === 209, `Fichas Universitario esperado 209, obtenido ${fichasPorNivel["Universitario"]}`);
-  assert(fichasPorNivel["Tecnológico"] === 131, `Fichas Tecnológico esperado 131, obtenido ${fichasPorNivel["Tecnológico"]}`);
+  assert(totalFichas === 349, `Conteo fichas esperado 349, obtenido ${totalFichas}`);
+  assert(
+    fichasPorNivel["Universitario"] === 206,
+    `Fichas Universitario esperado 206, obtenido ${fichasPorNivel["Universitario"]}`
+  );
+  assert(
+    fichasPorNivel["Tecnológico"] === 129,
+    `Fichas Tecnológico esperado 129, obtenido ${fichasPorNivel["Tecnológico"]}`
+  );
   assert(
     fichasPorNivel["Formación técnica profesional"] === 14,
     `Fichas Téc Prof esperado 14, obtenido ${fichasPorNivel["Formación técnica profesional"]}`
   );
 
-  assert(totalRankings === 335, `Conteo rankings esperado 335, obtenido ${totalRankings}`);
-  assert(rankingsPorNivel["Universitario"] === 99, `Rankings Universitario esperado 99, obtenido ${rankingsPorNivel["Universitario"]}`);
-  assert(rankingsPorNivel["Tecnológico"] === 210, `Rankings Tecnológico esperado 210, obtenido ${rankingsPorNivel["Tecnológico"]}`);
+  assert(totalRankings === 330, `Conteo rankings esperado 330, obtenido ${totalRankings}`);
+  assert(
+    rankingsPorNivel["Universitario"] === 98,
+    `Rankings Universitario esperado 98, obtenido ${rankingsPorNivel["Universitario"]}`
+  );
+  assert(
+    rankingsPorNivel["Tecnológico"] === 206,
+    `Rankings Tecnológico esperado 206, obtenido ${rankingsPorNivel["Tecnológico"]}`
+  );
   assert(
     rankingsPorNivel["Formación técnica profesional"] === 26,
     `Rankings Téc Prof esperado 26, obtenido ${rankingsPorNivel["Formación técnica profesional"]}`
@@ -310,10 +497,7 @@ function main() {
   const iesCsvRows = [];
   let totalIesRegistros = 0;
   for (const p of programasPublicados) {
-    const key = `${p.programa_normalizado}||${p.nivel_formacion}`;
-    const lista = (iesPorKey.get(key) ?? []).slice().sort(
-      (a, b) => b.mediana_smmlv - a.mediana_smmlv || b.graduados_cotizantes - a.graduados_cotizantes || a.ies.localeCompare(b.ies, "es")
-    );
+    const lista = iesPorSlug.get(p.slug) ?? [];
     if (lista.length > 0) {
       porProgramaIes[p.slug] = lista;
       totalIesRegistros += lista.length;

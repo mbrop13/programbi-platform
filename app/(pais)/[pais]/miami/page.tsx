@@ -188,7 +188,7 @@ export default async function MiamiPage({
             Ver los cursos y precios <ArrowRight size={16} aria-hidden />
           </Link>
           <Link
-            href={`/${PAIS}/empresas`}
+            href="/empresas"
             className="inline-flex h-12 items-center rounded-full border border-line bg-paper px-7 text-sm font-medium text-ink no-underline hover:bg-wash"
           >
             Capacitación para tu empresa
@@ -309,7 +309,7 @@ export default async function MiamiPage({
             factura o recibo en dólares.
           </p>
           <Link
-            href={`/${PAIS}/empresas`}
+            href="/empresas"
             className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink no-underline underline-offset-4 hover:underline"
           >
             Pedir una propuesta para el equipo <ArrowRight size={14} aria-hidden />

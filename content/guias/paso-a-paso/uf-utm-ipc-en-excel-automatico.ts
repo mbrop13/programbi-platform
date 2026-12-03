@@ -329,7 +329,7 @@ in
   ],
   relacionadas: [
     "dolar-observado-en-excel-automatico",
-    "conectar-power-bi-api-banco-central",
+    "calcular-finiquito-chile-excel",
     "liquidacion-de-sueldo-en-excel-chile",
   ],
   enlacesExternos: [

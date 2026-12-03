@@ -585,7 +585,7 @@ export default function CursosPageClient({
                   Ver todos los cursos
                 </button>
                 <Link
-                  href={hrefLocal("/empresas")}
+                  href="/empresas"
                   className="inline-flex h-11 items-center rounded-full border border-line bg-paper px-6 text-sm font-semibold text-ink no-underline"
                 >
                   Capacitación para empresas

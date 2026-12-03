@@ -97,7 +97,7 @@ export function alternatesCurso(guia: Guia): Record<string, string> | undefined 
   if (grupo.length < 2) return undefined;
   const cl = grupo.find((item) => item.country === ISO_CHILE);
   const languages: Record<string, string> = {};
-  if (cl) languages["x-default"] = absoluteUrl(cl.path);
+  languages["x-default"] = absoluteUrl((cl ?? grupo[0]).path);
   for (const item of grupo) languages[item.lang] = absoluteUrl(item.path);
   return languages;
 }

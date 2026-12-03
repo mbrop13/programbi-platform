@@ -307,17 +307,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly" | "monthly";
   }[] = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
-    { path: "/empresas", priority: 0.95, changeFrequency: "weekly" },
-    { path: "/implementacion-power-bi", priority: 0.9, changeFrequency: "monthly" },
-    { path: "/migrar-excel-a-power-bi", priority: 0.9, changeFrequency: "monthly" },
-    { path: "/por-que-fallan-proyectos-power-bi", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/curso-power-bi-vs-pack-adopcion", priority: 0.8, changeFrequency: "monthly" },
     { path: "/cursos", priority: 0.85, changeFrequency: "weekly" },
     { path: "/precios", priority: 0.85, changeFrequency: "monthly" },
     { path: "/test-nivel", priority: 0.75, changeFrequency: "monthly" },
     { path: "/test-nivel/sql", priority: 0.7, changeFrequency: "monthly" },
     { path: "/test-nivel/excel", priority: 0.7, changeFrequency: "monthly" },
-    { path: "/nosotros", priority: 0.5, changeFrequency: "monthly" },
     ...courses.map((course) => ({
       path: `/cursos/${course.slug}`,
       priority: coursePriority(course.slug),

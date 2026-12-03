@@ -16,5 +16,5 @@ export default async function AdvancedCoursePage({ params }: { params: Params })
   const { slug } = await params;
   const course = getCourseBySlug(slug);
   if (!course || !hasLevelNamed(course, "Avanzado")) notFound();
-  permanentRedirect(`/cursos/${slug}?nivel=Avanzado`);
+  permanentRedirect(`/cursos/${slug}#nivel-avanzado`);
 }

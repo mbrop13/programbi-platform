@@ -208,6 +208,22 @@ export async function PageCoFicha({
     { label: nombre, path: `/co/datos/carreras/${carrera.slug}` },
   ] as const;
 
+  const distributions: Array<{ name: string; encodingFormat: string; path: string }> = [];
+  if (carrera.sugerido_ranking) {
+    distributions.push({
+      name: "Ranking de carreras en Colombia (OLE)",
+      encodingFormat: "text/csv",
+      path: "/co/datos/carreras/csv/ranking-carreras-colombia-ole.csv",
+    });
+  }
+  if (iesLista.length > 0) {
+    distributions.push({
+      name: "Carreras por institución de educación superior en Colombia (OLE)",
+      encodingFormat: "text/csv",
+      path: "/co/datos/carreras/csv/carreras-ies-colombia-ole.csv",
+    });
+  }
+
   const jsonLd = [
     breadcrumbJsonLdCo(migas),
     datasetJsonLdCo({
@@ -223,6 +239,8 @@ export async function PageCoFicha({
         "Graduados cotizantes en seguridad social",
       ],
       temporalCoverage: `${meta.cohorte}/${meta.anio_seguimiento}`,
+      dateModified: "2026-11-25",
+      ...(distributions.length > 0 ? { distributions } : {}),
     }),
     faqJsonLdCo(faqs),
   ];

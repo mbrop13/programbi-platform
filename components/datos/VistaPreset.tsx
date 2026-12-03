@@ -119,7 +119,7 @@ function Podio({
                 )}
               >
                 <Link
-                  href={`/datos/carreras/${fila.slug}?tipo=${fila.tipo}`}
+                  href={`/datos/carreras/${fila.slug}${fila.tipo !== "u" ? `#tipo-${fila.tipo}` : ""}`}
                   className={cn(
                     "underline-offset-4 after:absolute after:inset-0 after:rounded-2xl group-hover:underline focus-visible:outline-none! focus-visible:after:ring-2 focus-visible:after:ring-offset-2",
                     lider ? "focus-visible:after:ring-blue-600" : "focus-visible:after:ring-ring"
@@ -280,6 +280,71 @@ export function VistaPreset({ slug }: { slug: PresetSlug }) {
           separadoPorTipo={esMejorPagadas}
           hrefExplorador={`/datos/carreras${def.queryFiltros}`}
         />
+
+        {esMejorPagadas && (filasIp.length > 0 || filasCft.length > 0) ? (
+          <div className="grid gap-4 lg:grid-cols-2">
+            {[
+              {
+                id: "top-ip-ssr",
+                titulo: `Top ${filasIp.length} en Institutos Profesionales (IP)`,
+                filas: filasIp,
+              },
+              {
+                id: "top-cft-ssr",
+                titulo: `Top ${filasCft.length} en Centros de Formación Técnica (CFT)`,
+                filas: filasCft,
+              },
+            ]
+              .filter((bloque) => bloque.filas.length > 0)
+              .map((bloque) => (
+                <Card
+                  key={bloque.id}
+                  aria-labelledby={bloque.id}
+                  className="gap-3 rounded-xl border border-border bg-card py-5 shadow-xs ring-0"
+                >
+                  <CardHeader className="px-5 pb-0">
+                    <CardTitle
+                      id={bloque.id}
+                      className="text-base font-semibold tracking-tight text-foreground"
+                    >
+                      {bloque.titulo}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="px-5">
+                    <ol className="divide-y divide-border/70 text-sm">
+                      {bloque.filas.map((r, idx) => (
+                        <li
+                          key={`${bloque.id}-${r.slug}`}
+                          className="flex items-center justify-between gap-3 py-2"
+                        >
+                          <div className="flex min-w-0 items-baseline gap-2.5">
+                            <span className="w-6 shrink-0 text-xs font-semibold text-muted-foreground tabular-nums">
+                              {idx + 1}.
+                            </span>
+                            <div className="min-w-0">
+                              <Link
+                                href={`/datos/carreras/${r.slug}#tipo-${r.tipo}`}
+                                prefetch={false}
+                                className="block truncate font-medium text-foreground hover:text-blue-700 hover:underline"
+                              >
+                                {r.nombre}
+                              </Link>
+                              <span className="block truncate text-xs text-muted-foreground">
+                                {r.area}
+                              </span>
+                            </div>
+                          </div>
+                          <span className="shrink-0 font-semibold text-foreground tabular-nums">
+                            {r.textoMetrica}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </CardContent>
+                </Card>
+              ))}
+          </div>
+        ) : null}
       </section>
 
       <div className="grid items-start gap-4 lg:grid-cols-2">

@@ -346,7 +346,7 @@ function Resultado({
           {cursos.map((curso) => (
             <Link
               key={curso.slug}
-              href={`/cursos/${curso.slug}?para=empresas`}
+              href={`/cursos/${curso.slug}#empresas`}
               className="group flex flex-col rounded-2xl border border-line bg-paper p-5 no-underline transition-colors hover:border-ink/20"
             >
               <p className="text-[11px] font-semibold tracking-[0.16em] text-faint uppercase">

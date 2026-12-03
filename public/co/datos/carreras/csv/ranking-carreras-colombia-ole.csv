@@ -63,7 +63,6 @@ mercadeo-y-publicidad,MERCADEO Y PUBLICIDAD,Universitario,"Economía, administra
 ingenieria-de-alimentos,INGENIERIA DE ALIMENTOS,Universitario,"Ingeniería, arquitectura, urbanismo y afines",1213,18,6.6,1.97,3449355,813
 ingenieria-en-seguridad-y-salud-para-el-trabajo,INGENIERIA EN SEGURIDAD Y SALUD PARA EL TRABAJO,Universitario,"Ingeniería, arquitectura, urbanismo y afines",538,1,3.3,1.97,3442569,255
 tecnologia-en-sistemas,TECNOLOGIA EN SISTEMAS,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",226,19,13.3,1.97,3450313,77
-comunicacion-social-y-periodismo,COMUNICACION SOCIAL Y PERIODISMO,Universitario,Ciencias sociales y humanas,1286,13,8.8,1.95,3409214,708
 tecnologia-en-desarrollo-de-software,TECNOLOGIA EN DESARROLLO DE SOFTWARE,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",988,35,9.9,1.94,3388325,1997
 tecnologia-en-gestion-de-redes-de-telecomunicaciones,TECNOLOGIA EN GESTION DE REDES DE TELECOMUNICACIONES,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",163,5,4.3,1.94,3392378,108
 administracion-de-empresas,ADMINISTRACION DE EMPRESAS,Universitario,"Economía, administración, contaduría y afines",53627,139,9.9,1.93,3372321,29374
@@ -72,6 +71,7 @@ administracion-de-negocios-internacionales,ADMINISTRACION DE NEGOCIOS INTERNACIO
 tecnologia-en-informatica,TECNOLOGIA EN INFORMATICA,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",286,2,11.9,1.91,3345150,66
 tecnologia-textil,TECNOLOGIA TEXTIL,Tecnológico,Bellas artes,147,1,2.7,1.91,3349557,40
 tecnologia-en-gestion-comercial-y-de-negocios,TECNOLOGIA EN GESTION COMERCIAL Y DE NEGOCIOS,Tecnológico,"Economía, administración, contaduría y afines",158,1,10.8,1.89,3304127,78
+comunicacion-social-y-periodismo,COMUNICACION SOCIAL Y PERIODISMO,Universitario,Ciencias sociales y humanas,1851,14,7.8,1.87,3281862,708
 tecnologia-en-logistica,TECNOLOGIA EN LOGISTICA,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",687,8,7.3,1.86,3249276,644
 licenciatura-en-ciencias-sociales,LICENCIATURA EN CIENCIAS SOCIALES,Universitario,Ciencias de la educación,1838,22,2.4,1.84,3228688,1457
 licenciatura-en-matematicas,LICENCIATURA EN MATEMATICAS,Universitario,Ciencias de la educación,1266,24,2.2,1.83,3201282,1102
@@ -80,7 +80,6 @@ administracion-financiera,ADMINISTRACION FINANCIERA,Universitario,"Economía, ad
 tecnica-profesional-en-soporte-de-sistemas-e-informatica,TECNICA PROFESIONAL EN SOPORTE DE SISTEMAS E INFORMATICA,Formación técnica profesional,"Ingeniería, arquitectura, urbanismo y afines",241,1,8.7,1.82,3185381,292
 tecnologia-en-supervision-de-la-fabricacion-de-productos-metalicos-soldados,TECNOLOGIA EN SUPERVISION DE LA FABRICACION DE PRODUCTOS METALICOS SOLDADOS,Tecnológico,"Economía, administración, contaduría y afines",189,1,13.2,1.82,3184836,75
 profesional-en-administracion-de-empresas,PROFESIONAL EN ADMINISTRACION DE EMPRESAS,Universitario,"Economía, administración, contaduría y afines",1040,2,6.5,1.81,3161874,466
-licenciatura-en-educacion-basica-con-enfasis-en-humanidades-lengua-castellana,"LICENCIATURA EN EDUCACION BASICA CON ENFASIS EN HUMANIDADES, LENGUA CASTELLANA",Universitario,Ciencias de la educación,525,4,1,1.81,3169908,6
 tecnologia-en-gestion-de-sistemas-electromecanicos,TECNOLOGIA EN GESTION DE SISTEMAS ELECTROMECANICOS,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",193,2,3.6,1.81,3170846,97
 tecnologia-en-gestion-comercial-y-publicitaria,TECNOLOGIA EN GESTION COMERCIAL Y PUBLICITARIA,Tecnológico,"Economía, administración, contaduría y afines",162,1,11.1,1.81,3173515,99
 tecnologia-en-gestion-de-bases-de-datos,TECNOLOGIA EN GESTION DE BASES DE DATOS,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",145,1,9,1.81,3173515,6
@@ -92,6 +91,7 @@ tecnologia-en-gestion-de-recursos-humanos,TECNOLOGIA EN GESTION DE RECURSOS HUMA
 tecnologia-en-gestion-empresarial-y-financiera,TECNOLOGIA EN GESTION EMPRESARIAL Y FINANCIERA,Tecnológico,"Economía, administración, contaduría y afines",101,1,1,1.78,3118800,18
 odontologia,ODONTOLOGIA,Universitario,Ciencias de la salud,1887,21,4.1,1.77,3102733,1617
 tecnologia-en-criminalistica,TECNOLOGIA EN CRIMINALISTICA,Tecnológico,Ciencias sociales y humanas,103,2,28.2,1.77,3107856,76
+licenciatura-en-educacion-basica-con-enfasis-en-humanidades-lengua-castellana,"LICENCIATURA EN EDUCACION BASICA CON ENFASIS EN HUMANIDADES, LENGUA CASTELLANA",Universitario,Ciencias de la educación,790,11,1,1.76,3085897,6
 tecnologia-en-analisis-de-costos-y-presupuestos,TECNOLOGIA EN ANALISIS DE COSTOS Y PRESUPUESTOS,Tecnológico,"Economía, administración, contaduría y afines",609,1,4.3,1.76,3076489,213
 tecnologia-en-instrumentacion-industrial,TECNOLOGIA EN INSTRUMENTACION INDUSTRIAL,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",123,3,6.5,1.76,3083980,26
 diseno-industrial,DISEÑO INDUSTRIAL,Universitario,Bellas artes,1658,22,9,1.74,3051973,761
@@ -101,7 +101,6 @@ diseno-grafico,DISEÑO GRAFICO,Universitario,Bellas artes,2398,31,4.1,1.73,30274
 fisioterapia,FISIOTERAPIA,Universitario,Ciencias de la salud,2798,25,2.4,1.72,3015808,2493
 fonoaudiologia,FONOAUDIOLOGIA,Universitario,Ciencias de la salud,715,14,0.7,1.72,3014093,538
 tecnologia-en-gestion-integral-del-riesgo-en-seguros,TECNOLOGIA EN GESTION INTEGRAL DEL RIESGO EN SEGUROS,Tecnológico,"Economía, administración, contaduría y afines",458,1,1.7,1.72,3010902,64
-comunicacion-socialy-periodismo,COMUNICACION SOCIALY PERIODISMO,Universitario,Ciencias sociales y humanas,565,1,5.5,1.71,3001551,76
 tecnologia-en-gestion-de-procesos-industriales,TECNOLOGIA EN GESTION DE PROCESOS INDUSTRIALES,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",839,5,2.7,1.7,2980050,299
 tecnologia-en-mecanica-industrial,TECNOLOGIA EN MECANICA INDUSTRIAL,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",464,4,6.5,1.7,2981116,192
 tecnologia-en-gestion-de-negocios-fiduciarios,TECNOLOGIA EN GESTION DE NEGOCIOS FIDUCIARIOS,Tecnológico,"Economía, administración, contaduría y afines",167,1,1.2,1.7,2970285,36
@@ -143,7 +142,7 @@ zootecnia,ZOOTECNIA,Universitario,"Agronomía, veterinaria y afines",872,17,3.4,
 tecnologia-en-gestion-financiera,TECNOLOGIA EN GESTION FINANCIERA,Tecnológico,"Economía, administración, contaduría y afines",619,12,4.4,1.5,2617775,329
 tecnologia-en-supervision-de-labores-mineras,TECNOLOGIA EN SUPERVISION DE LABORES MINERAS,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",173,1,4,1.5,2619297,
 medicina-veterinaria,MEDICINA VETERINARIA,Universitario,"Agronomía, veterinaria y afines",1382,14,2.7,1.49,2614126,1206
-tecnologia-en-mantenimiento-mecanico-industrial,TECNOLOGIA EN MANTENIMIENTO MECANICO INDUSTRIAL,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",1196,1,3.1,1.49,2616984,190
+tecnologia-en-mantenimiento-mecanico-industrial,TECNOLOGIA EN MANTENIMIENTO MECANICO INDUSTRIAL,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",1300,1,3,1.49,2602651,190
 administracion-en-seguridad-y-salud-en-el-trabajo,ADMINISTRACION EN SEGURIDAD Y SALUD EN EL TRABAJO,Universitario,Ciencias de la salud,513,1,1,1.49,2615359,2525
 tecnologia-en-operacion-y-mantenimiento-electromecanico,TECNOLOGIA EN OPERACION Y MANTENIMIENTO ELECTROMECANICO,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",414,1,7,1.49,2604874,235
 tecnologia-en-comercio-exterior,TECNOLOGIA EN COMERCIO EXTERIOR,Tecnológico,"Economía, administración, contaduría y afines",242,1,1.7,1.49,2601345,2
@@ -193,7 +192,6 @@ tecnologia-en-gestion-de-recursos-en-plantas-de-produccion,TECNOLOGIA EN GESTION
 tecnologia-en-gestion-comercial-y-financiera,TECNOLOGIA EN GESTION COMERCIAL Y FINANCIERA,Tecnológico,"Economía, administración, contaduría y afines",261,3,1.9,1.41,2470027,197
 tecnologia-en-gestion-turistica-y-hotelera,TECNOLOGIA EN GESTION TURISTICA Y HOTELERA,Tecnológico,"Economía, administración, contaduría y afines",253,11,2,1.41,2460831,108
 tecnologia-en-operacion-de-plantas-petroquimicas,TECNOLOGIA EN OPERACION DE PLANTAS PETROQUIMICAS,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",138,2,2.2,1.41,2461178,56
-tecnologia-en-mantenimiento-mecanico-insustrial,TECNOLOGIA EN MANTENIMIENTO MECANICO INSUSTRIAL,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",104,1,1.9,1.41,2468776,
 tecnologia-en-regencia-de-farmacia,TECNOLOGIA EN REGENCIA DE FARMACIA,Tecnológico,Matemáticas y ciencias naturales,4709,19,0.7,1.4,2455226,3413
 tecnologia-en-mantenimiento-de-equipo-biomedico,TECNOLOGIA EN MANTENIMIENTO DE EQUIPO BIOMEDICO,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",285,2,0,1.4,2442899,146
 tecnologia-en-desarrollo-de-sistemas-informaticos,TECNOLOGIA EN DESARROLLO DE SISTEMAS INFORMATICOS,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",218,5,3.2,1.4,2456915,254
@@ -275,7 +273,7 @@ tecnologia-en-comunicacion-social-periodismo,TECNOLOGIA EN COMUNICACION SOCIAL -
 tecnologia-en-criminalistica-y-ciencias-forenses,TECNOLOGIA EN CRIMINALISTICA Y CIENCIAS FORENSES,Tecnológico,Ciencias sociales y humanas,114,1,0.9,1.3,2273352,
 tecnologia-en-gestion-administrativa,TECNOLOGIA EN GESTION ADMINISTRATIVA,Tecnológico,"Economía, administración, contaduría y afines",14730,13,0.9,1.29,2266137,7185
 tecnologia-en-gestion-empresarial,TECNOLOGIA EN GESTION EMPRESARIAL,Tecnológico,"Economía, administración, contaduría y afines",13229,35,1,1.29,2263310,6138
-tecnologia-en-gestion-de-la-seguridad-y-salud-en-el-trabajo,TECNOLOGIA EN GESTION DE LA SEGURIDAD Y SALUD EN EL TRABAJO,Tecnológico,"Economía, administración, contaduría y afines",4958,7,0.7,1.29,2257472,2538
+tecnologia-en-gestion-de-la-seguridad-y-salud-en-el-trabajo,TECNOLOGIA EN GESTION DE LA SEGURIDAD Y SALUD EN EL TRABAJO,Tecnológico,"Economía, administración, contaduría y afines",5100,7,0.6,1.29,2254439,2538
 tecnologia-en-gestion-contable-y-financiera,TECNOLOGIA EN GESTION CONTABLE Y FINANCIERA,Tecnológico,"Economía, administración, contaduría y afines",4171,10,0.3,1.29,2251282,1448
 tecnologia-en-gestion-hotelera,TECNOLOGIA EN GESTION HOTELERA,Tecnológico,"Economía, administración, contaduría y afines",587,2,1,1.29,2263783,
 tecnologia-en-guianza-turistica,TECNOLOGIA EN GUIANZA TURISTICA,Tecnológico,"Economía, administración, contaduría y afines",572,1,2.6,1.29,2258546,463
@@ -295,7 +293,6 @@ tecnologia-en-produccion-de-multimedia,TECNOLOGIA EN PRODUCCION DE MULTIMEDIA,Te
 tecnologia-en-control-de-calidad-de-alimentos,TECNOLOGIA EN CONTROL DE CALIDAD DE ALIMENTOS,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",1038,1,0.3,1.27,2225364,288
 tecnologia-en-gestion-para-establecimientos-de-alimentos-y-bebidas,TECNOLOGIA EN GESTION PARA ESTABLECIMIENTOS DE ALIMENTOS Y BEBIDAS,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",859,1,0.1,1.27,2229235,117
 tecnologia-en-produccion-de-medios-audiovisuales-digitales,TECNOLOGIA EN PRODUCCION DE MEDIOS AUDIOVISUALES DIGITALES,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",361,1,0.3,1.27,2220817,274
-tecnonologia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional,TECNONOLOGIA EN GESTION INTEGRADA DE LA CALIDAD MEDIO AMBIENTE SEGURIDAD Y SALUD OCUPACIONAL,Tecnológico,"Economía, administración, contaduría y afines",283,1,2.5,1.27,2220466,79
 tecnologia-en-gestion-de-servicios-gastronomicos,TECNOLOGIA EN GESTION DE SERVICIOS GASTRONOMICOS,Tecnológico,Bellas artes,224,1,1.3,1.27,2229093,54
 tecnico-profesional-en-procesos-de-seguridad-y-salud-en-el-trabajo,TECNICO PROFESIONAL EN PROCESOS DE SEGURIDAD Y SALUD EN EL TRABAJO,Formación técnica profesional,"Economía, administración, contaduría y afines",206,2,2.9,1.27,2232010,19
 tecnologia-en-gestion-gastronomica,TECNOLOGIA EN GESTION GASTRONOMICA,Tecnológico,"Economía, administración, contaduría y afines",197,6,0.5,1.27,2219082,225
@@ -303,7 +300,7 @@ tecnologia-en-decoracion-de-espacios-interiores,TECNOLOGIA EN DECORACION DE ESPA
 tecnologia-agropecuaria,TECNOLOGIA AGROPECUARIA,Tecnológico,"Agronomía, veterinaria y afines",107,7,0.9,1.27,2221667,52
 tecnologia-en-gestion-para-el-suministro-de-gases-combustibles-y-no-combustibles,TECNOLOGIA EN GESTION PARA EL SUMINISTRO DE GASES COMBUSTIBLES Y NO COMBUSTIBLES,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",106,1,1.9,1.27,2227028,
 tecnologia-en-gestion-del-talento-humano,TECNOLOGIA EN GESTION DEL TALENTO HUMANO,Tecnológico,"Economía, administración, contaduría y afines",8664,7,0.3,1.26,2206759,3326
-tecnologia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional,"TECNOLOGIA EN GESTION INTEGRADA DE LA CALIDAD, MEDIO AMBIENTE, SEGURIDAD Y SALUD OCUPACIONAL",Tecnológico,"Economía, administración, contaduría y afines",6195,1,0.3,1.26,2205816,2602
+tecnologia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional,"TECNOLOGIA EN GESTION INTEGRADA DE LA CALIDAD, MEDIO AMBIENTE, SEGURIDAD Y SALUD OCUPACIONAL",Tecnológico,"Economía, administración, contaduría y afines",6776,1,0.4,1.26,2203079,2602
 tecnologia-en-gestion-contable-y-de-informacion-financiera,TECNOLOGIA EN GESTION CONTABLE Y DE INFORMACION FINANCIERA,Tecnológico,Sin información,437,1,0,1.26,2209812,3618
 tecnologia-en-gestion-de-la-produccion-grafica,TECNOLOGIA EN GESTION DE LA PRODUCCION GRAFICA,Tecnológico,Bellas artes,195,1,0,1.26,2205730,
 tecnologia-agroambiental,TECNOLOGIA AGROAMBIENTAL,Tecnológico,"Agronomía, veterinaria y afines",152,3,0,1.26,2197945,74
@@ -322,12 +319,10 @@ tecnologia-en-diseno-para-la-industria-de-la-moda,TECNOLOGIA EN DISEÑO PARA LA 
 tecnico-profesional-en-procesos-administrativos-de-seguridad-y-salud-en-el-trabajo,TECNICO PROFESIONAL EN PROCESOS ADMINISTRATIVOS DE SEGURIDAD Y SALUD EN EL TRABAJO,Formación técnica profesional,"Economía, administración, contaduría y afines",260,1,0,1.24,2170713,156
 tecnologia-en-animacion-digital,TECNOLOGIA EN ANIMACION DIGITAL,Tecnológico,Bellas artes,185,4,0.5,1.24,2169391,239
 tecnologia-en-actividad-fisica,TECNOLOGIA EN ACTIVIDAD FISICA,Tecnológico,Ciencias de la salud,900,1,0.8,1.23,2159888,511
-tecnologia-en-gestion-de-la-seguridad-y-salud-en-eltrabajo,TECNOLOGIA EN GESTION DE LA SEGURIDAD Y SALUD EN ELTRABAJO,Tecnológico,"Economía, administración, contaduría y afines",142,1,0,1.23,2152583,115
 tecnologia-en-promocion-social,TECNOLOGIA EN PROMOCION SOCIAL,Tecnológico,Ciencias sociales y humanas,133,2,0.8,1.23,2154523,130
 tecnico-profesional-en-contabilidad-y-costos,TECNICO PROFESIONAL EN CONTABILIDAD Y COSTOS,Formación técnica profesional,"Economía, administración, contaduría y afines",105,1,1.9,1.23,2149432,147
 tecnologia-en-entrenamiento-deportivo,TECNOLOGIA EN ENTRENAMIENTO DEPORTIVO,Tecnológico,Ciencias sociales y humanas,1677,5,0.4,1.22,2131556,1346
 tecnologia-en-gestion-de-recursos-naturales,TECNOLOGIA EN GESTION DE RECURSOS NATURALES,Tecnológico,"Ingeniería, arquitectura, urbanismo y afines",871,1,0.3,1.22,2143130,468
-tecnolgia-en-gestion-integrada-de-la-calidad-medio-ambiente-seguridad-y-salud-ocupacional,"TECNOLGIA EN GESTION INTEGRADA DE LA CALIDAD, MEDIO AMBIENTE, SEGURIDAD Y SALUD OCUPACIONAL",Tecnológico,"Economía, administración, contaduría y afines",298,1,0,1.22,2134793,121
 tecnologia-en-produccion-de-especies-menores,TECNOLOGIA EN PRODUCCION DE ESPECIES MENORES,Tecnológico,"Agronomía, veterinaria y afines",105,1,0,1.21,2125090,112
 tecnica-profesional-en-operaciones-del-comercio-exterior,TECNICA PROFESIONAL EN OPERACIONES DEL COMERCIO EXTERIOR,Formación técnica profesional,"Economía, administración, contaduría y afines",188,1,0,1.2,2108233,205
 tecnico-profesional-en-salud-oral,TECNICO PROFESIONAL EN SALUD ORAL,Formación técnica profesional,Ciencias de la salud,163,1,0,1.2,2100380,10

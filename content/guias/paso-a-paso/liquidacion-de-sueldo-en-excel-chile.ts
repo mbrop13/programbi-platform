@@ -414,7 +414,7 @@ export const guia: GuiaPasoAPaso = {
   relacionadas: [
     "uf-utm-ipc-en-excel-automatico",
     "control-de-horas-en-excel",
-    "como-hacer-presupuesto-en-excel",
+    "calcular-finiquito-chile-excel",
   ],
   enlacesExternos: [
     {

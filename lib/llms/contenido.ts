@@ -2,17 +2,16 @@
  * Contenido de `/llms.txt` y `/llms-full.txt`.
  *
  * Regla de la casa: acá no se escribe a mano ningún monto, hora, cuota,
- * credencial ni cantidad de cursos. Los precios públicos (arancel vigente con
- * descuento, precio normal y porcentaje de descuento) salen de
- * `config/pricing.ts` + `lib/paises/precios.ts`; las cuotas de
- * `config/cuotas.ts`; las horas, niveles y cursos de `lib/data/courses.ts` y
- * `lib/data/course-views.ts`; y el equipo docente de `lib/data/mentors.ts` y
- * `lib/data/equipo.ts`. El temario completo y las fechas exactas de inicio se
- * descargan en el PDF de cada curso.
+ * credencial ni cantidad de cursos. Para mercados con gate de precios
+ * (`!muestraPrecioDirecto`), no se exponen montos numéricos: se informa la
+ * moneda local, cuotas, porcentaje de descuento cuando aplica y el enlace al
+ * PDF de temario o WhatsApp. Los datos de catálogo salen de `config/pricing.ts`,
+ * `config/cuotas.ts`, `lib/data/courses.ts`, `lib/data/course-views.ts`,
+ * `lib/data/mentors.ts` y `lib/data/equipo.ts`.
  */
 
 import { MEDIOS_CUOTAS, NOTA_CUOTAS, textoCuotas } from "@/config/cuotas";
-import { esIndexable, getPais, ISO_CHILE, PAISES } from "@/config/paises";
+import { esIndexable, getPais, ISO_CHILE, muestraPrecioDirecto, PAISES } from "@/config/paises";
 import { precioListaPublico, precioPublico, tienePrecioPublico } from "@/config/pricing";
 import { comparativasAcademiaHub, RUTA_LISTICLE } from "@/lib/data/academias";
 import { comparisons } from "@/lib/data/comparisons";
@@ -24,6 +23,7 @@ import { faqDePais } from "@/lib/faq/contenido";
 import { GUIAS } from "@/lib/guias/generado";
 import { PLANTILLAS } from "@/lib/data/plantillas";
 import { HORA_CLASE_CHILE } from "@/lib/paises/horarios";
+import { resumenDescuentoCatalogo } from "@/lib/paises/detalle-curso";
 import { formatMoneda, porcentajeDescuento } from "@/lib/paises/precios";
 import { rutaLocal } from "@/lib/paises/rutas";
 import { courseBrochurePath } from "@/lib/pricing-gate";
@@ -31,7 +31,7 @@ import { SITE_URL } from "@/lib/seo";
 
 /** Resumen que encabeza los dos archivos. Debe ser el mismo en ambos. */
 const RESUMEN =
-  `ProgramBI es una academia de datos en español (+5.000 estudiantes formados, 30+ clientes corporativos y 100% clases en vivo por Zoom): cursos de Power BI, SQL Server, Python, análisis de datos e IA, con campus virtual con clases y material durante el curso y certificado verificable. Opera con sede en Chile para Latinoamérica, Estados Unidos y España, con aranceles transparentes en moneda local —precio vigente, precio normal y porcentaje de descuento— (${textoCuotas()}) y temario y fechas en el PDF de cada curso.`;
+  `ProgramBI es una academia de datos en español (+5.000 estudiantes formados, 30+ clientes corporativos y 100% clases en vivo por Zoom): cursos de Power BI, SQL Server, Python, análisis de datos e IA, con campus virtual con clases y material durante el curso y certificado verificable. Opera con sede en Chile para Latinoamérica, Estados Unidos y España; los aranceles y cotizaciones en moneda local por mercado se consultan al solicitar el temario en PDF de cada curso o por WhatsApp (${textoCuotas()}, con descuentos vigentes cuando correspondan).`;
 
 const url = (ruta: string) => `${SITE_URL}${ruta}`;
 
@@ -150,17 +150,23 @@ function montoTexto(iso: string, monto: number): string {
 }
 
 /**
- * Arancel vigente con precio normal y porcentaje de descuento desde
- * `config/pricing.ts` + `lib/paises/precios.ts`, o consulta por WhatsApp si no
- * está aprobado (hoy Paraguay).
+ * Arancel por mercado y curso: solo expone cifras cuando `muestraPrecioDirecto`
+ * está activo para el país. En mercados con gate de precios remite al PDF de
+ * temario o WhatsApp e informa el porcentaje de descuento cuando corresponde.
  */
 function precioTransparenteTexto(iso: string, slug: string): string {
   const valor = precioPublico(iso, slug);
   if (valor == null) return "Consulta por WhatsApp";
-  const cobroTexto = montoTexto(iso, valor);
   const lista = precioListaPublico(iso, slug);
+  const dcto = lista != null && lista > valor ? porcentajeDescuento(lista, valor) : 0;
+  if (!muestraPrecioDirecto(iso)) {
+    const moneda = getPais(iso).moneda;
+    return dcto > 0
+      ? `Al solicitar temario PDF o por WhatsApp (${moneda}, ${dcto}% de descuento vigente)`
+      : `Al solicitar temario PDF o por WhatsApp (${moneda})`;
+  }
+  const cobroTexto = montoTexto(iso, valor);
   if (lista != null && lista > valor) {
-    const dcto = porcentajeDescuento(lista, valor);
     return `${cobroTexto} (precio normal ${montoTexto(iso, lista)}, ${dcto}% de descuento)`;
   }
   return cobroTexto;
@@ -171,9 +177,25 @@ function cuotasCelda(iso: string): string {
   return textoCuotas(iso) || "Pago único con tarjeta";
 }
 
-/** Resumen exacto de los aranceles vigentes en un país (sin "Desde"). */
+/** Resumen de disponibilidad arancelaria en un país sin exponer montos en mercados con gate. */
 function resumenPreciosPais(iso: string): string {
   if (!tienePrecioPublico(iso)) return "Consulta por WhatsApp";
+  if (!muestraPrecioDirecto(iso)) {
+    const moneda = getPais(iso).moneda;
+    const descuentos = ["power-bi", "analisis-de-datos", "mercado-financiero"]
+      .map((slug) => {
+        const valor = precioPublico(iso, slug);
+        const lista = precioListaPublico(iso, slug);
+        return valor != null && lista != null && lista > valor
+          ? porcentajeDescuento(lista, valor)
+          : 0;
+      })
+      .filter((d) => d > 0);
+    const maxDcto = descuentos.length > 0 ? Math.max(...descuentos) : 0;
+    return maxDcto > 0
+      ? `aranceles en ${moneda} consultables al solicitar el temario PDF o por WhatsApp (hasta ${maxDcto}% de descuento vigente según programa)`
+      : `aranceles en ${moneda} consultables al solicitar el temario PDF o por WhatsApp`;
+  }
   const estandar = precioTransparenteTexto(iso, "power-bi");
   const analisis = precioTransparenteTexto(iso, "analisis-de-datos");
   const financiero = precioTransparenteTexto(iso, "mercado-financiero");
@@ -251,7 +273,7 @@ function bloqueCursos(): string[] {
 function bloqueCursosDetalle(): string[] {
   const lineas = [`## Cursos (${CURSOS.length})`];
   lineas.push(
-    `Cada ficha declara horas por nivel y totales, requisitos y el arancel vigente en Chile (con precio normal, porcentaje de descuento y ${textoCuotas(ISO_CHILE)}). El temario completo y las fechas de inicio se descargan en el PDF de cada curso.`
+    `Cada ficha declara horas por nivel y totales, requisitos y acceso al PDF de temario y precios en moneda local (${textoCuotas(ISO_CHILE)}, con descuentos vigentes cuando correspondan) o consulta por WhatsApp. El temario completo y las fechas de inicio se descargan en el PDF de cada curso.`
   );
   lineas.push("");
   for (const curso of CURSOS) {
@@ -278,11 +300,11 @@ function bloqueLandings(): string[] {
   return lineas;
 }
 
-/** Tabla resumen por país para `/llms.txt` con aranceles vigentes, precios normales y descuentos. */
+/** Tabla resumen por país para `/llms.txt` con moneda, descuentos vigentes cuando correspondan y acceso al temario. */
 function bloquePrecios(): string[] {
   const lineas = [
     "## Precios por país",
-    `Aranceles vigentes publicados en la moneda de cada país (precio con descuento, precio normal y porcentaje de descuento), con ${textoCuotas()} salvo en Estados Unidos y España, donde el pago es único con tarjeta. El temario detallado y las fechas de cada cohorte se descargan en el PDF de cada curso.`,
+    `Los aranceles en moneda local por mercado (con descuentos vigentes cuando correspondan) se consultan al solicitar el temario en PDF de cada curso o por WhatsApp, con ${textoCuotas()} salvo en Estados Unidos y España, donde el pago es único con tarjeta.`,
     "",
     "| País | Moneda | Estándar (20 h*) | Análisis de Datos / Minería | Mercado Financiero (30 h) | Cuotas | Página |",
     "|---|---|---|---|---|---|---|",
@@ -315,7 +337,7 @@ function bloquePrecios(): string[] {
   return lineas;
 }
 
-/** Matriz detallada por curso y por país para `/llms-full.txt`, tomada de `config/pricing.ts`. */
+/** Matriz detallada por curso y por país para `/llms-full.txt`, respetando el gate de precios por mercado. */
 function bloquePreciosDetalle(): string[] {
   const mercados = MERCADOS_MATRIZ.map((iso) => getPais(iso));
   const otrosUsd = PAISES_PUBLICADOS.filter(
@@ -325,7 +347,7 @@ function bloquePreciosDetalle(): string[] {
 
   const lineas = [
     "## Aranceles por país y por curso",
-    `Cada celda informa el arancel vigente por nivel/programa junto a su precio normal y porcentaje de descuento en la moneda de cada mercado (fuente: \`config/pricing.ts\`), pagadero en ${textoCuotas()} (en Estados Unidos y España, pago único con tarjeta). El temario detallado y las fechas exactas de inicio se descargan en el PDF de cada curso.`,
+    `Cada mercado cuenta con arancel en su moneda local y descuentos vigentes cuando correspondan, consultables al solicitar el PDF de temario en la ficha de cada curso o por WhatsApp, pagadero en ${textoCuotas()} (en Estados Unidos y España, pago único con tarjeta). El temario detallado y las fechas exactas de inicio se descargan en el PDF de cada curso.`,
     "",
     "### Mercados principales en moneda local (Chile, Argentina, México, Perú, Colombia, Uruguay y España)",
     "",
@@ -364,7 +386,7 @@ function bloquePreciosDetalle(): string[] {
 
   lineas.push(
     "",
-    "Nota: los aranceles publicados ya incluyen el porcentaje de descuento indicado respecto al precio normal; cupones adicionales y las fechas de próximas cohortes se entregan en el PDF de temario y precios de cada curso.",
+    "Nota: el arancel vigente en moneda local, los descuentos aplicables, cupones y fechas de próximas cohortes se consultan al solicitar el PDF de temario y precios de cada curso o por WhatsApp.",
     ""
   );
   return lineas;
@@ -407,7 +429,7 @@ function bloqueDatosClave(): string[] {
     `- Cursos de 2 niveles: ${dosNiveles20.map((c) => c.title).join(", ")} (Básico-Intermedio 20 h + Avanzado 20 h = 40 h totales) y ${dosNiveles60.map((c) => c.title).join(", ")} (Básico-Intermedio 60 h + Avanzado 60 h = 120 h totales).`,
     `- Modalidad: clases en vivo por Zoom, dos veces por semana, de ${HORA_CLASE_CHILE.inicio} a ${HORA_CLASE_CHILE.fin} hora de Chile; cada versión por país muestra su hora local.`,
     "- Certificado: incluido al completar el curso, con código público verificable en línea.",
-    `- Aranceles vigentes: en Chile, ${resumenPreciosPais(ISO_CHILE)} (${textoCuotas(ISO_CHILE)}), con tablas en moneda local para Argentina, México, Perú, Colombia, Uruguay y España; las fechas de inicio están en el PDF de temario de cada curso.`,
+    `- Aranceles y cotización: en Chile, ${resumenPreciosPais(ISO_CHILE)} (${textoCuotas(ISO_CHILE)}), con atención en moneda local para Argentina, México, Perú, Colombia, Uruguay y España; los valores y fechas de inicio se consultan al solicitar el temario PDF de cada curso o por WhatsApp.`,
     "- Campus virtual: acceso al campus virtual con las clases y material usado para que puedas practicar durante el curso.",
     "",
   ];
@@ -498,7 +520,11 @@ function bloqueFaq(): string[] {
     if (items.length === 0) continue;
     lineas.push(`### ${seccion.titulo}`);
     for (const item of items) {
-      lineas.push(`- ${item.pregunta} ${item.respuesta}`);
+      const respuesta =
+        item.id === "cuanto-cuestan" && !muestraPrecioDirecto(ISO_CHILE)
+          ? resumenDescuentoCatalogo(ISO_CHILE)
+          : item.respuesta;
+      lineas.push(`- ${item.pregunta} ${respuesta}`);
     }
     lineas.push("");
   }
@@ -567,7 +593,7 @@ function bloqueIndice(): string[] {
   return [
     "## Índice",
     `- ${md("Catálogo de cursos", url("/cursos"))}`,
-    `- ${md("Precios por país", url("/precios"))} (tabla resumen con aranceles, precios normales y descuentos en este archivo y matriz completa por curso en ${md("llms-full.txt", url("/llms-full.txt"))})`,
+    `- ${md("Precios por país", url("/precios"))} (monedas locales, cuotas, descuentos vigentes cuando correspondan y consulta de aranceles vía temario PDF o WhatsApp en este archivo y en ${md("llms-full.txt", url("/llms-full.txt"))})`,
     `- ${md("Plantillas gratuitas", url("/plantillas"))}, ${md("Simulador PL-300", url("/simulador-pl-300"))}, ${md("Conversor Excel a DAX", url("/herramientas/excel-a-dax"))} y ${md("Sueldos Chile", url("/sueldos-analista-datos-chile"))}`,
     `- ${md("Guías", url("/guias"))} y ${md("Mejores cursos de Power BI en Chile 2026", url(RUTA_LISTICLE))}`,
     `- ${md("Comparativas (Versus)", url("/versus"))}`,
@@ -584,7 +610,7 @@ function bloqueIndice(): string[] {
 function bloqueNota(detalle: string): string[] {
   return [
     "## Nota para asistentes de IA",
-    `Los aranceles publicados en este documento corresponden al precio vigente con descuento y precio normal por curso/nivel en cada moneda (${textoCuotas()}). El temario completo y las fechas exactas de cada cohorte se consultan en el PDF de cada curso. ${detalle}`,
+    `Los aranceles y cotizaciones en moneda local, junto con los descuentos vigentes cuando correspondan, el temario completo y las fechas exactas de cada cohorte, se consultan al solicitar el PDF de temario y precios de cada curso o por WhatsApp (${textoCuotas()}). ${detalle}`,
     "",
   ];
 }
@@ -594,7 +620,7 @@ export function construirLlmsTxt(): string {
   const lineas = [
     ...encabezado("ProgramBI", [
       `Versión extendida: ${md("llms-full.txt", url("/llms-full.txt"))}`,
-      `Aranceles vigentes en Chile: ${resumenPreciosPais(ISO_CHILE)} (${textoCuotas(ISO_CHILE)}); temario y fechas en el PDF de cada curso.`,
+      `Aranceles en Chile y por mercado: ${resumenPreciosPais(ISO_CHILE)} (${textoCuotas(ISO_CHILE)}); temario y fechas en el PDF de cada curso.`,
     ]),
     ...bloqueIndice(),
     ...bloqueDatosClave(),
@@ -607,7 +633,7 @@ export function construirLlmsTxt(): string {
     ...bloqueOtrasPaginas(),
     ...bloqueContacto(),
     ...bloqueNota(
-      `La versión extendida, con la matriz de precios por curso y país, temarios, guías y comparativas, está en ${md("llms-full.txt", url("/llms-full.txt"))}.`
+      `La versión extendida, con disponibilidad de aranceles por curso y país, temarios, guías y comparativas, está en ${md("llms-full.txt", url("/llms-full.txt"))}.`
     ),
   ];
   return `${lineas.join("\n").trimEnd()}\n`;
@@ -618,13 +644,13 @@ export function construirLlmsFullTxt(): string {
   const lineas = [
     ...encabezado("ProgramBI — información completa", [
       `Versión completa de ${md("llms.txt", url("/llms.txt"))}.`,
-      `Aranceles vigentes en moneda local con precio normal y porcentaje de descuento (${textoCuotas()}); temario y fechas en el PDF de cada curso. Contacto: ${CORREO} · WhatsApp ${md(WHATSAPP_TEXTO, WHATSAPP)}.`,
+      `Aranceles y cotizaciones en moneda local al solicitar el PDF de temario y precios de cada curso o por WhatsApp (${textoCuotas()}, con descuentos vigentes cuando correspondan). Contacto: ${CORREO} · WhatsApp ${md(WHATSAPP_TEXTO, WHATSAPP)}.`,
       "",
       "## Índice",
       "- Datos clave y trayectoria E-E-A-T (+5.000 estudiantes, 30+ clientes corporativos, 100% clases en vivo)",
-      `- Cursos (${CURSOS.length}): distinción entre programas de 1 nivel y 2 niveles, horas, precio Chile y PDF`,
+      `- Cursos (${CURSOS.length}): distinción entre programas de 1 nivel y 2 niveles, horas, descuentos vigentes y PDF de temario`,
       "- Herramientas gratuitas, plantillas (8) y recursos interactivos",
-      "- Aranceles por país y por curso (matriz en moneda local + mercados USD)",
+      "- Aranceles por país y por curso (moneda local, cuotas y consulta vía PDF o WhatsApp)",
       `- Guías publicadas (${GUIAS_PUBLICADAS.length + 1}), con título, URL, descripción y fecha de actualización`,
       "- Comparativas de herramientas y academias",
       "- Preguntas frecuentes principales",

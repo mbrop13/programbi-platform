@@ -394,7 +394,7 @@ Después de crearlas, ejecuta una consulta DAX de validación por año para comp
   ],
   relacionadas: [
     "ia-para-power-bi-dax",
-    "copilot-en-power-bi",
+    "curso-online-vs-presencial-power-bi",
     "tabla-calendario-power-bi-dax",
   ],
   enlacesExternos: [

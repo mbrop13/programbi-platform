@@ -60,7 +60,7 @@ export default async function Page({
       {
         "@type": "Service",
         name: L("Implementación Power BI Chile"),
-        url: absoluteUrl(href(path)),
+        url: absoluteUrl(path),
         provider: { "@type": "Organization", name: "ProgramBI SPA", url: SITE_URL },
         areaServed: { "@type": "Country", name: L("Chile") },
       },
@@ -74,8 +74,8 @@ export default async function Page({
       },
       breadcrumbJsonLd([
         { name: "Inicio", path: href("/") },
-        { name: "Empresas", path: href("/empresas") },
-        { name: "Implementación Power BI", path: href(path) },
+        { name: "Empresas", path: "/empresas" },
+        { name: "Implementación Power BI", path },
       ]),
     ],
   };
@@ -87,13 +87,13 @@ export default async function Page({
         kicker={L("Implementación Power BI · Chile")}
         h1={L("Implementación Power BI en Chile, con el equipo usando el tablero")}
         lead="No entregamos un archivo y desaparecemos. Armamos dashboards con tus datos y capacitamos al área para mantenerlos."
-        pagePath={href(path)}
-        empresasHref={href("/empresas")}
+        pagePath={path}
+        empresasHref="/empresas"
         nota={pais === "cl" ? undefined : contenido?.mercado.facturacion}
         crumbs={[
           { href: href("/"), label: "Inicio" },
-          { href: href("/empresas"), label: "Empresas" },
-          { href: href(path), label: "Implementación Power BI" },
+          { href: "/empresas", label: "Empresas" },
+          { href: path, label: "Implementación Power BI" },
         ]}
         sections={[
           {
@@ -106,9 +106,9 @@ export default async function Page({
         ]}
         faqs={faqs}
         related={[
-          { href: href("/empresas"), label: "Soluciones para empresas" },
+          { href: "/empresas", label: "Soluciones para empresas" },
           { href: href("/cursos/power-bi"), label: "Curso Power BI en vivo" },
-          { href: href("/migrar-excel-a-power-bi"), label: "Migrar Excel a Power BI" },
+          { href: "/migrar-excel-a-power-bi", label: "Migrar Excel a Power BI" },
         ]}
       />
       {contenido ? (
