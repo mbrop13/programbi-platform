@@ -52,8 +52,8 @@ export default async function EmbedRankingPage({
 
   const backUrl =
     ranking === "general"
-      ? "https://programbi.com/datos/carreras"
-      : `https://programbi.com/datos/carreras/${slug}`;
+      ? "https://www.programbi.com/datos/carreras"
+      : `https://www.programbi.com/datos/carreras/${slug}`;
 
   return (
     <div className="min-h-screen bg-white p-4 text-slate-900 sm:p-5">
@@ -96,7 +96,7 @@ export default async function EmbedRankingPage({
                 <td className="px-2.5 py-2 text-slate-500">{idx + 1}</td>
                 <td className="px-2.5 py-2 font-medium text-slate-900">
                   <a
-                    href={`https://programbi.com/datos/carreras/${f.slug}`}
+                    href={`https://www.programbi.com/datos/carreras/${f.slug}`}
                     target="_blank"
                     rel="noopener"
                     className="hover:text-blue-700 hover:underline"

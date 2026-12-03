@@ -239,7 +239,7 @@ export default function CarrerasHubPage() {
     }))
     .filter((g) => g.carreras.length > 0);
 
-  const cita = `ProgramBI (${meta.fetched_at.slice(0, 4)}). Observatorio de Carreras en Chile: sueldos, empleabilidad y oferta académica (Edición ${meta.edicion}). Elaboración propia a partir de datos de mifuturo.cl (SIES, Mineduc). Disponible en https://programbi.com/datos/carreras`;
+  const cita = `ProgramBI (${meta.fetched_at.slice(0, 4)}). Observatorio de Carreras en Chile: sueldos, empleabilidad y oferta académica (Edición ${meta.edicion}). Elaboración propia a partir de datos de mifuturo.cl (SIES, Mineduc). Disponible en https://www.programbi.com/datos/carreras`;
 
   const jsonLd = {
     "@context": "https://schema.org",

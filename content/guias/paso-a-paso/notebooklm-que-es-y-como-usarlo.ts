@@ -22,7 +22,7 @@ export const guia: GuiaPasoAPaso = {
   cursoSecundario: "ia-productividad",
   herramienta: "IA",
   nivel: "Básico",
-  updated: "2026-11-26",
+  updated: "2026-12-03",
   published: "2026-11-21",
   fuentesConsultadas: "2026-11-26",
   totalTimeIso: "PT20M",

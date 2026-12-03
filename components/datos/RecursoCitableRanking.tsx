@@ -21,7 +21,7 @@ export function RecursoCitableRanking({
   const [citadoCopiado, setCitadoCopiado] = useState(false);
   const [embedAbierto, setEmbedAbierto] = useState(false);
 
-  const urlCompleta = `https://programbi.com${urlPath}`;
+  const urlCompleta = `https://www.programbi.com${urlPath}`;
   const textoCita = `ProgramBI (${edicion}). ${titulo}. Elaboración propia a partir de base publicada en www.mifuturo.cl (SIES, Mineduc), edición ${edicion}. Disponible en: ${urlCompleta}`;
 
   async function copiarCita() {

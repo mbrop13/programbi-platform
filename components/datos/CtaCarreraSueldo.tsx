@@ -100,7 +100,7 @@ export function CtaCarreraSueldo({
                 "min-h-11 w-full justify-center gap-1.5 rounded-lg px-4 text-sm font-medium sm:w-auto",
               )}
             >
-              Ver curso de {principal.nombre}
+              Ver temario y precios
               <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
             </Link>
 

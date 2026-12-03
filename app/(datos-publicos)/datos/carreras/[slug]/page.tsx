@@ -85,7 +85,7 @@ export default async function FichaCarreraPage({
   if (!principal || !ctx) notFound();
 
   const nombreCorto = nombreCortoCarrera(carrera);
-  const tituloFicha = partesTituloFicha(carrera.slug, carrera.nombre);
+  const tituloFicha = partesTituloFicha(carrera.slug, carrera.nombre, ctx.data.ing[3]);
   const instituciones = getInstitucionesCarrera(slug);
   const programas = getProgramasCarrera(slug);
   const resumen = resumenFichaCarrera(carrera, ctx);

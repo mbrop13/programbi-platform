@@ -104,7 +104,7 @@ export const PRESETS_MAP: Record<PresetSlug, PresetDefinicion> = {
     h1Marcador: "mayor empleabilidad",
     titleSeo: "Top 10 carreras con más empleabilidad en Chile 2026",
     descriptionSeo:
-      "Ranking oficial 2026-2027 de carreras con mayor empleabilidad al 1.er año en Chile (≥ 100 titulados) según mifuturo.cl (SIES), con sueldos en pesos sep 2026.",
+      "Ingeniería en Seguridad Privada (IP) lidera con 98,8 % al 1.er año (mifuturo.cl 2026-2027). Ranking de carreras con mayor empleabilidad en Chile.",
     metodologia: [
       "El Servicio de Información de Educación Superior (SIES, edición 2026-2027) define la empleabilidad como el porcentaje de titulados con información tributaria que registró ingresos iguales o superiores al sueldo mínimo durante el primer año posterior a su titulación.",
       "Para evitar que carreras con muy pocos egresados dominen el primer lugar por variaciones estadísticas puntuales, esta vista filtra únicamente combinaciones carrera-tipo con al menos 100 titulados en la cohorte más reciente.",

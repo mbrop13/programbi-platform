@@ -428,11 +428,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   ];
 
+  const RAD33_SEO_LASTMOD = "2026-12-03";
   const metaCarrerasPe = getMetaCarrerasPe();
   const carrerasPeLastmod = metaCarrerasPe.fechaCorte;
   const datosPePages: EntradaPosible[] = [
     entrada("/pe/datos", 0.8, "monthly", carrerasPeLastmod),
-    entrada("/pe/datos/carreras", 0.8, "weekly", carrerasPeLastmod),
+    entrada("/pe/datos/carreras", 0.8, "weekly", RAD33_SEO_LASTMOD),
     entrada("/pe/datos/carreras/mejor-pagadas", 0.8, "weekly", carrerasPeLastmod),
     entrada("/pe/datos/carreras/tecnicas-mejor-pagadas", 0.7, "weekly", carrerasPeLastmod),
     ...getCarrerasPe().map((c) =>
@@ -449,8 +450,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const datosColombiaPages: EntradaPosible[] = [
     entrada("/co/datos", 0.8, "monthly", coDatosLastmod),
     entrada("/co/datos/desempleo", 0.8, "monthly", coDesempleoLastmod),
-    entrada("/co/datos/inflacion", 0.8, "monthly", coDatosLastmod),
-    entrada("/co/datos/salario-minimo", 0.8, "monthly", coDatosLastmod),
+    entrada("/co/datos/inflacion", 0.8, "monthly", RAD33_SEO_LASTMOD),
+    entrada("/co/datos/salario-minimo", 0.8, "monthly", RAD33_SEO_LASTMOD),
     entrada("/co/datos/carreras", 0.8, "weekly", coDatosLastmod),
     entrada("/co/datos/carreras/mejor-pagadas", 0.8, "weekly", coDatosLastmod),
     entrada("/co/datos/carreras/tecnologicas-mejor-pagadas", 0.8, "monthly", coDatosLastmod),
@@ -499,7 +500,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entrada("/ar/datos/carreras/mejor-pagadas", 0.8, "monthly", carrerasArLastmod),
     entrada("/ar/datos/carreras/salida-laboral", 0.8, "monthly", carrerasArLastmod),
     entrada("/ar/datos/carreras/mas-demandadas", 0.7, "monthly", carrerasArLastmod),
-    entrada("/ar/datos/inflacion", 0.8, "monthly", inflacionArLastmod),
+    entrada("/ar/datos/inflacion", 0.8, "monthly", RAD33_SEO_LASTMOD),
     entrada("/ar/datos/desempleo", 0.8, "monthly", desempleoArLastmod),
   ];
 

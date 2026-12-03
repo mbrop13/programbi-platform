@@ -87,16 +87,21 @@ test("metadata de todas las 166 fichas cumple cobertura, unicidad, longitud y OG
     titulosVistos.set(titleStr, c.slug);
   }
 
-  // Verificar ejemplos priorizados (2026-2027, 4.º año)
+  // Verificar ejemplos priorizados (2026-2027, 4.º año, cifras exactas)
   const medVet = carreras.find((c) => c.slug === "medicina-veterinaria")!;
   assert.equal(tituloFichaCarreraConFormato(medVet).title, "¿Cuánto gana un veterinario en Chile? $1.416.602 al 4.º año");
   const tens = carreras.find((c) => c.slug === "tecnico-en-enfermeria")!;
-  assert.equal(tituloFichaCarreraConFormato(tens).title, "Sueldo técnico en enfermería (TENS) en Chile 2027");
+  assert.equal(tituloFichaCarreraConFormato(tens).title, "¿Cuánto gana un TENS en Chile 2026? $979.390 al 4.º año");
   assert.ok(metadataFichaCarrera(tens, true).description?.includes("institutos"));
   const med = carreras.find((c) => c.slug === "medicina")!;
-  assert.equal(tituloFichaCarreraConFormato(med).title, "¿Cuánto gana un médico en Chile? $3,8 millones al 4.º año");
+  assert.equal(tituloFichaCarreraConFormato(med).title, "¿Cuánto gana un médico en Chile? $3.828.465 al 4.º año");
   const to = carreras.find((c) => c.slug === "terapia-ocupacional")!;
   assert.equal(tituloFichaCarreraConFormato(to).title, "¿Cuánto gana un terapeuta ocupacional en Chile? $1.271.295");
+
+  for (const c of carreras) {
+    const t = tituloFichaCarreraConFormato(c).title;
+    assert.ok(!/\b2027\b/.test(t), `Title contiene 2027 solo en ${c.slug}: "${t}"`);
+  }
 
   // Verificar preset mas-empleabilidad y observatorio nacional
   const presetEmp = metadataPreset("mas-empleabilidad");

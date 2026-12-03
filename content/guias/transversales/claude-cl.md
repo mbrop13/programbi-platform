@@ -6,7 +6,7 @@ country: cl
 lang: es-CL
 slug: como-usar-claude-para-analisis-de-datos
 path: /guias/como-usar-claude-para-analisis-de-datos
-updated: 2026-11-14
+updated: 2026-12-03
 course: claude
 url_curso: https://www.programbi.com/cursos/claude
 sources:

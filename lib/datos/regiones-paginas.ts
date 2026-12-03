@@ -130,11 +130,12 @@ export function metadataRegionCarrera(region: RegionCarreraPagina): Metadata {
       : altTitle.length <= 60
         ? altTitle
         : ajustarTitulo(altTitle, false);
+  const conOficial = `${entero(region.carrerasUnicas)} carreras con oferta vigente en ${region.nombreOficial}: aranceles regionales y sueldos SIES 2026-2027 (pesos sep 2026).`;
+  const conCorto = `${entero(region.carrerasUnicas)} carreras con oferta en ${region.nombre}: aranceles regionales, sueldos al 4.º año y empleabilidad SIES 2026-2027.`;
+  const conCortoBreve = `${entero(region.carrerasUnicas)} carreras en ${region.nombre}: aranceles regionales y sueldos nacionales SIES 2026-2027.`;
   const description = ajustarDescripcion(
-    [
-      `${entero(region.carrerasUnicas)} carreras con oferta vigente en ${region.nombreOficial}: aranceles regionales y sueldos nacionales SIES 2026-2027 (pesos sep 2026).`,
-    ],
-    `Carreras en ${region.nombreOficial} (${meta.edicion}): oferta y sueldos.`
+    [conOficial, conCorto, conCortoBreve],
+    `Carreras en ${region.nombre} (${meta.edicion}): oferta y sueldos.`
   );
   const ogImg = ogUrlDe("/datos/carreras", meta.edicion);
   return {

@@ -6,7 +6,7 @@ country: transversal
 lang: es
 slug: power-bi-vs-excel
 path: /guias/power-bi-vs-excel
-updated: 2026-11-21
+updated: 2026-12-03
 course: power-bi
 url_curso: https://www.programbi.com/cursos/power-bi
 sources:

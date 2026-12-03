@@ -19,7 +19,7 @@ export function EmbedRankingDialog({
 
   if (!abierto) return null;
 
-  const embedUrl = `https://programbi.com/datos/carreras/embed/${rankingSlug}`;
+  const embedUrl = `https://www.programbi.com/datos/carreras/embed/${rankingSlug}`;
   const iframeCode = `<iframe src="${embedUrl}" title="${titulo} — ProgramBI (SIES 2026-2027)" width="100%" height="560" style="border:1px solid #e5e7eb;border-radius:12px;" loading="lazy"></iframe>`;
 
   async function copiar() {

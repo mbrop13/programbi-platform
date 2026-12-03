@@ -70,7 +70,7 @@ export function generateMetadata(): Metadata {
     ? `IPC Chile ${mesSinDe}: ${tasa12m} y calculadora del INE`
     : "Calculadora de IPC Chile: serie oficial del INE";
   const description = tasa12m
-    ? `IPC Chile ${mesSinDe}: ${tasa12m} a 12 meses e índice ${indiceStr} (INE, base 2023=100). Calculadora para ajustar sueldos y montos a pesos de hoy.`
+    ? `IPC Chile ${mesSinDe}: ${tasa12m} a 12 meses e índice ${indiceStr} (INE, base 2023=100). Calculadora oficial para ajustar sueldos y contratos a pesos de hoy.`
     : `Calcula el ajuste por inflación en Chile con la serie oficial del IPC (INE, base 2023=100, índice ${indiceStr}). Actualiza sueldos y montos a pesos de hoy.`;
 
   return metadataSimpleDatos({

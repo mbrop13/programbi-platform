@@ -41,25 +41,53 @@ export function ajustarTitulo(base: string, conMarca = true, max = 60): string {
   return corte.replace(/[\s:;,.\-–—|]+$/, "");
 }
 
-/** Garantiza description entre 140 y 155 caracteres. */
+const SUFIJOS_DESCRIPCION = [
+  " Compara sueldos al 4.º año, empleabilidad y aranceles vigentes.",
+  " Compara sueldos oficiales, empleabilidad y aranceles.",
+  " Compara sueldos, empleabilidad y aranceles.",
+  " Revisa sueldos, empleabilidad y aranceles.",
+  " Compara sueldos y empleabilidad oficial.",
+  " Compara sueldos y empleabilidad.",
+  " Revisa cifras oficiales SIES.",
+  " Datos oficiales del SIES.",
+] as const;
+
+function limpiarCorteDescripcion(texto: string): string {
+  let corte = texto.slice(0, 154).trim();
+  const lastSpace = corte.lastIndexOf(" ");
+  if (lastSpace > 110) corte = corte.slice(0, lastSpace);
+  corte = corte.replace(/\s*\([^)]*$/, "").trim();
+  const danglingRe =
+    /\s+(?:al|de|del|en|el|la|los|las|un|una|y|o|e|u|con|por|para|sin|sobre|entre|según|sep|oct|nov|dic|año|años)$/i;
+  while (danglingRe.test(corte)) {
+    corte = corte.replace(danglingRe, "").trim();
+  }
+  return corte.replace(/[\s,;:.\-–—(]+$/, "") + ".";
+}
+
+/** Garantiza description <= 155 caracteres (ideal 140-155) sin cortar palabras ni frases. */
 export function ajustarDescripcion(candidatos: string[], fallbackBase: string): string {
-  for (const c of candidatos) {
-    const t = c.replace(/\s+/g, " ").trim();
+  const limpios = candidatos.map((c) => c.replace(/\s+/g, " ").trim()).filter(Boolean);
+  for (const t of limpios) {
     if (t.length >= 140 && t.length <= 155) return t;
   }
-  const base = (candidatos[0] ?? fallbackBase).replace(/\s+/g, " ").trim();
-  if (base.length > 155) {
-    let corte = base.slice(0, 154).trim();
-    const lastSpace = corte.lastIndexOf(" ");
-    if (lastSpace > 130) corte = corte.slice(0, lastSpace);
-    return corte.replace(/[\s,;:.\-–—]+$/, "") + ".";
+  for (const base of limpios) {
+    if (base.length <= 155) {
+      const baseConPunto = /[.!?]$/.test(base) ? base : `${base}.`;
+      for (const sufijo of SUFIJOS_DESCRIPCION) {
+        const unido = `${baseConPunto}${sufijo}`;
+        if (unido.length >= 140 && unido.length <= 155) return unido;
+      }
+      for (const sufijo of SUFIJOS_DESCRIPCION) {
+        const unido = `${baseConPunto}${sufijo}`;
+        if (unido.length <= 155) return unido;
+      }
+      return baseConPunto;
+    }
   }
-  const relleno = " Revisa sueldos oficiales por año, percentiles P10-P90, instituciones y aranceles vigentes en ProgramBI.";
-  const unido = `${base}${relleno}`;
-  let corte = unido.slice(0, 154).trim();
-  const lastSpace = corte.lastIndexOf(" ");
-  if (lastSpace > 135) corte = corte.slice(0, lastSpace);
-  return corte.replace(/[\s,;:.\-–—]+$/, "") + ".";
+  const base = limpios[0] ?? fallbackBase.replace(/\s+/g, " ").trim();
+  if (base.length <= 155) return base;
+  return limpiarCorteDescripcion(base);
 }
 
 export function ogUrlDe(path: string, version: string): string {
@@ -73,7 +101,8 @@ export function metadataHubCarreras(): Metadata {
   const title = "Ranking de carreras en Chile 2026: sueldos y empleo";
   const description = ajustarDescripcion(
     [
-      `Ranking oficial 2026-2027 de ${meta.conteos.genericas_unicas} carreras en Chile (mifuturo.cl): sueldo bruto al 4.º año en pesos sep 2026, empleabilidad y aranceles.`,
+      `Ranking oficial 2026-2027 de ${meta.conteos.genericas_unicas} carreras en Chile (mifuturo.cl): sueldo bruto al 4.º año en pesos de septiembre 2026, empleabilidad y aranceles.`,
+      `Ranking oficial 2026-2027 de ${meta.conteos.genericas_unicas} carreras en Chile: sueldo bruto al 4.º año, empleabilidad y aranceles (mifuturo.cl).`,
     ],
     `Ranking oficial de carreras en Chile (${meta.edicion}): sueldos y empleabilidad.`
   );

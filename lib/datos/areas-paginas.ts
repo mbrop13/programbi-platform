@@ -89,19 +89,24 @@ export function metadataAreaCarrera(area: AreaCarreraPagina): Metadata {
   const url = `${SITE_URL}${path}`;
   const rawTitle = `Carreras de ${area.nombre} en Chile 2026: sueldos y empleo`;
   const altTitle = `${area.nombre} en Chile 2026: sueldos y empleabilidad`;
+  const altTitleCorto = `${area.nombre} en Chile 2026: sueldos y empleo`;
   const title =
     rawTitle.length <= 60
       ? rawTitle
       : altTitle.length <= 60
         ? altTitle
-        : ajustarTitulo(altTitle, false);
-  const topTxt = area.topCarrera?.ing4
-    ? ` Lidera ${area.topCarrera.nombre} (${pesos(area.topCarrera.ing4)} al 4.º año).`
-    : "";
+        : altTitleCorto.length <= 60
+          ? altTitleCorto
+          : ajustarTitulo(altTitleCorto, false);
+  const conTop = area.topCarrera?.ing4
+    ? `Ranking 2026-2027 de ${area.carrerasUnicas} carreras de ${area.nombre} en Chile: lidera ${area.topCarrera.nombre} (${pesos(area.topCarrera.ing4)} al 4.º año).`
+    : `Ranking 2026-2027 de ${area.carrerasUnicas} carreras de ${area.nombre} en Chile según mifuturo.cl.`;
+  const conTopCorto = area.topCarrera?.ing4
+    ? `Carreras de ${area.nombre} en Chile 2026: lidera ${area.topCarrera.nombre} (${pesos(area.topCarrera.ing4)}).`
+    : `Carreras de ${area.nombre} en Chile (SIES 2026-2027): sueldos y empleabilidad.`;
+  const sinTop = `Ranking SIES 2026-2027 de ${area.carrerasUnicas} carreras de ${area.nombre} en Chile: sueldos al 4.º año, empleabilidad y aranceles.`;
   const description = ajustarDescripcion(
-    [
-      `Ranking oficial 2026-2027 de ${area.carrerasUnicas} carreras de ${area.nombre} en Chile (mifuturo.cl, pesos sep 2026).${topTxt}`,
-    ],
+    [conTop, conTopCorto, sinTop],
     `Ranking de carreras de ${area.nombre} en Chile (${meta.edicion}).`
   );
   const ogImg = ogUrlDe("/datos/carreras", meta.edicion);

@@ -20,7 +20,7 @@ export const guia: GuiaPasoAPaso = {
   cursoSecundario: "power-bi",
   herramienta: "Excel",
   nivel: "Intermedio",
-  updated: "2026-11-25",
+  updated: "2026-12-03",
   published: "2026-11-25",
   totalTimeIso: "PT30M",
   en30Segundos: {

@@ -18,7 +18,7 @@ export const guia: GuiaPasoAPaso = {
   curso: "excel",
   herramienta: "Excel",
   nivel: "Básico",
-  updated: "2026-11-21",
+  updated: "2026-12-03",
   published: "2026-11-21",
   totalTimeIso: "PT25M",
   en30Segundos: {

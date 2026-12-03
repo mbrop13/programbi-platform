@@ -4,7 +4,7 @@ import { millonesCorto, pesos } from "./formato";
 
 const edicionMeta = getMetaCarreras().edicion;
 export const ANO_EDICION_CARRERAS =
-  edicionMeta.match(/(\d{4})$/)?.[1] ?? edicionMeta;
+  edicionMeta.match(/^(\d{4})/)?.[1] ?? edicionMeta;
 
 export interface CarreraSeoConfig {
   persona?: string;
@@ -13,6 +13,7 @@ export interface CarreraSeoConfig {
   nombreCorto?: string;
   titleOverride?: string;
   incluirSueldoEnTitulo?: boolean;
+  incluirAnoConSueldo?: boolean;
   colaMetaOverride?: string;
 }
 
@@ -59,7 +60,7 @@ export const CARRERAS_SEO_MAPA: Record<string, CarreraSeoConfig> = {
   },
   "tecnico-en-enfermeria": {
     persona: "TENS",
-    titleOverride: `Sueldo técnico en enfermería (TENS) en Chile ${ANO_EDICION_CARRERAS}`,
+    incluirAnoConSueldo: true,
     colaMetaOverride:
       " Compara institutos, aranceles y duración real de la carrera.",
   },
@@ -657,32 +658,40 @@ export function tituloFichaCarreraConFormato(
     const millStr = millonesCorto(ing4);
     if (cfg.persona) {
       const art = cfg.articulo ?? "un";
-      const candsPersona = [
-        `¿Cuánto gana ${art} ${cfg.persona} en Chile? ${millStr} al 4.º año`,
+      const candsExactos = [
+        ...(cfg.incluirAnoConSueldo
+          ? [
+              `¿Cuánto gana ${art} ${cfg.persona} en Chile ${ano}? ${sueldoStr} al 4.º año`,
+              `¿Cuánto gana ${art} ${cfg.persona} en Chile ${ano}? ${sueldoStr}`,
+            ]
+          : []),
         `¿Cuánto gana ${art} ${cfg.persona} en Chile? ${sueldoStr} al 4.º año`,
         `¿Cuánto gana ${art} ${cfg.persona} en Chile? ${sueldoStr}`,
         `¿Cuánto gana ${art} ${cfg.persona}? ${sueldoStr} al 4.º año`,
         `¿Cuánto gana ${art} ${cfg.persona}? ${sueldoStr}`,
-        `${nombre} en Chile: ${millStr} al 4.º año`,
+        `${nombre} en Chile: ${sueldoStr} al 4.º año`,
         `${nombre}: ${sueldoStr} al 4.º año`,
+        `${nombre} en Chile: ${sueldoStr}`,
+        `${nombre}: ${sueldoStr}`,
+      ];
+      const matchExacto = candsExactos.find((c) => c.length <= 60);
+      if (matchExacto) return { title: matchExacto, formato: 1 };
+
+      const candsMillones = [
+        `¿Cuánto gana ${art} ${cfg.persona} en Chile? ${millStr} al 4.º año`,
+        `${nombre} en Chile: ${millStr} al 4.º año`,
         `${nombre}: ${millStr} al 4.º año`,
       ];
-      // Para sueldos < 1 millón (ej. TENS) o cuando no se pidió millones, priorizar cifra exacta si cabe <= 60
-      if (ing4 < 1_000_000 || !cfg.incluirSueldoEnTitulo) {
-        const exactos = candsPersona.filter((c) => !c.includes("millones"));
-        const matchExacto = exactos.find((c) => c.length <= 60);
-        if (matchExacto) return { title: matchExacto, formato: 1 };
-      }
-      const match = candsPersona.find((c) => c.length <= 60);
-      if (match) return { title: match, formato: 1 };
+      const matchMill = candsMillones.find((c) => c.length <= 60);
+      if (matchMill) return { title: matchMill, formato: 1 };
     }
 
     const candsNombre = [
       `${nombre} en Chile: ${sueldoStr} al 4.º año`,
       `${nombre}: ${sueldoStr} al 4.º año`,
       `${nombre} en Chile: ${sueldoStr}`,
-      `${nombre}: ${millStr} al 4.º año`,
       `${nombre}: ${sueldoStr}`,
+      `${nombre}: ${millStr} al 4.º año`,
     ];
     const matchNombre = candsNombre.find((c) => c.length <= 60);
     if (matchNombre) return { title: matchNombre, formato: 3 };

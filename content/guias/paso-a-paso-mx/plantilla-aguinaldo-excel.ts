@@ -19,7 +19,7 @@ export const guia: GuiaPasoAPaso = {
   curso: "excel",
   herramienta: "Excel",
   nivel: "Básico",
-  updated: "2026-11-27",
+  updated: "2026-12-03",
   published: "2026-11-25",
   totalTimeIso: "PT20M",
   calculadora: "aguinaldo-mx",

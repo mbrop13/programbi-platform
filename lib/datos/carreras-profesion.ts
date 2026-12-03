@@ -1,4 +1,5 @@
 import { ANO_EDICION_CARRERAS } from "./carreras-seo-mapa";
+import { pesos } from "./formato";
 
 /**
  * Forma natural de profesión revisada a mano para el H1 de las fichas más buscadas.
@@ -66,12 +67,14 @@ export function tituloH1Ficha(slug: string, nombre: string): string {
  */
 export function partesTituloFicha(
   slug: string,
-  nombre: string
+  nombre: string,
+  ing4?: number | null
 ): { titulo: string; subtitulo: string | null } {
   if (slug === "tecnico-en-enfermeria") {
+    const monto = ing4 != null ? ` ${pesos(ing4)} al 4.º año` : "";
     return {
       titulo: `Sueldo técnico en enfermería (TENS) en Chile ${ANO_EDICION_CARRERAS}`,
-      subtitulo: "¿Cuánto gana un TENS en Chile?",
+      subtitulo: `¿Cuánto gana un TENS en Chile?${monto}`,
     };
   }
   const prof = PROFESION_POR_SLUG[slug];
