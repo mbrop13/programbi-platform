@@ -1,0 +1,17 @@
+﻿# Fuente: Elaboración propia a partir de base publicada en www.mifuturo.cl (Mineduc SIES), edición 2026-2027 y referencia histórica 2019-2020.
+# Ingresos brutos mensuales promedio en pesos de septiembre de 2026. Empleabilidad en % (0-100). ProgramBI no está afiliado al Mineduc.
+ranking;carrera;tipo;area;sueldo_4to_anio_sep2026_clp;empleabilidad_1er_anio_pct;empleabilidad_2do_anio_pct;arancel_anual_clp;duracion_real_semestres;variacion_real_5a_pct;delta_emp1_2017_pp;url_ficha
+1;Ingeniería en Gestión Pública;Universidades;Ciencias Sociales;2027586;86,1;94,1;1753000;;-10,9;-13,2;https://www.programbi.com/datos/carreras/ingenieria-en-gestion-publica
+2;Ingeniería en Gestión Pública;Institutos Profesionales;Ciencias Sociales;1838813;91,2;92;1753000;10,2;3,4;5,2;https://www.programbi.com/datos/carreras/ingenieria-en-gestion-publica
+3;Programas de Formación Pedagógica;Universidades;Educación;1514903;82,2;87,2;1840000;;-4,4;;https://www.programbi.com/datos/carreras/programas-de-formacion-pedagogica
+4;Ingeniería en Seguridad Privada;Institutos Profesionales;Administración y Comercio;2073061;98,8;99,3;1990000;9;-8,9;;https://www.programbi.com/datos/carreras/ingenieria-en-seguridad-privada
+5;Técnico en Acuicultura y Pesca;Centros de Formación Técnica;Agropecuaria;1536981;83,9;87,3;2247500;6,9;;;https://www.programbi.com/datos/carreras/tecnico-en-acuicultura-y-pesca
+6;Técnico en Electromecánica;Centros de Formación Técnica;Tecnología;1497307;77,4;84;2249402;6,8;;;https://www.programbi.com/datos/carreras/tecnico-en-electromecanica
+7;Técnico en Refrigeración y Climatización;Centros de Formación Técnica;Tecnología;1284577;77,1;84,9;2275586;5,7;5,2;-3,5;https://www.programbi.com/datos/carreras/tecnico-en-refrigeracion-y-climatizacion
+8;Administración Pública;Institutos Profesionales;Ciencias Sociales;2205041;96,3;98,4;2350000;9,3;-7,4;-3,3;https://www.programbi.com/datos/carreras/administracion-publica
+9;Técnico en Administración Pública o Municipal;Institutos Profesionales;Ciencias Sociales;1440079;82,4;85;2350000;6,1;-15,2;;https://www.programbi.com/datos/carreras/tecnico-en-administracion-publica-o-municipal
+10;Técnico en Administración de Redes y Soporte;Institutos Profesionales;Tecnología;1409321;87,1;84,7;2362500;5,9;26;14,9;https://www.programbi.com/datos/carreras/tecnico-en-administracion-de-redes-y-soporte
+11;Contador Auditor;Institutos Profesionales;Administración y Comercio;1589569;82,8;85,1;2450000;9,7;-2,6;-4,4;https://www.programbi.com/datos/carreras/contador-auditor
+12;Ingeniería en Prevención de Riesgos;Institutos Profesionales;Tecnología;1605401;84,6;85,2;2460000;10,6;17,5;20,3;https://www.programbi.com/datos/carreras/ingenieria-en-prevencion-de-riesgos
+13;Ingeniería en Prevención de Riesgos;Universidades;Tecnología;1897537;88,3;89;3478500;11,3;0,8;8,7;https://www.programbi.com/datos/carreras/ingenieria-en-prevencion-de-riesgos
+14;Pedagogía en Educación Técnico Profesional;Universidades;Educación;1755745;94,5;91,4;3631500;;;;https://www.programbi.com/datos/carreras/pedagogia-en-educacion-tecnico-profesional

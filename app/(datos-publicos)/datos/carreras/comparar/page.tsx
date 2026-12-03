@@ -34,7 +34,7 @@ const FAQS = [
   {
     pregunta: "¿En qué moneda están expresados los sueldos del gráfico?",
     respuesta:
-      "Todos los ingresos promedio brutos del 1.º al 5.º año de titulación provienen de mifuturo.cl (Mineduc) y están expresados en pesos de septiembre de 2025.",
+      "Todos los ingresos promedio brutos del 1.º al 5.º año de titulación provienen de mifuturo.cl (Mineduc, edición 2026-2027) y están expresados en pesos de septiembre de 2026.",
   },
   {
     pregunta: "¿Puedo compartir una comparación específica por enlace o imagen?",

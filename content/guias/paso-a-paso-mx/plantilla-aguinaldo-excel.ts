@@ -4,7 +4,7 @@ import { PLANTILLAS_MX } from "@/lib/leads-magnet";
 export const guia: GuiaPasoAPaso = {
   slug: "plantilla-aguinaldo-excel",
   pais: "mx",
-  title: "Plantilla de aguinaldo en Excel 2026: cálculo proporcional",
+  title: "Plantilla gratis de aguinaldo 2026 en Excel (México)",
   meta: "Calcula tu aguinaldo 2026 en Excel con plantilla gratis: 15 días de LFT art. 87, proporcional, 30 UMA exentas ($3,519.30) e ISR art. 96 antes del 20 dic.",
   h1: "Calcula tu aguinaldo 2026 en Excel (plantilla gratis)",
   subtitle:
@@ -240,6 +240,14 @@ export const guia: GuiaPasoAPaso = {
           "El pago debe realizarse a más tardar el 19 de diciembre. Si tienes dudas sobre cómo integrar tu aguinaldo gravado con tu sueldo mensual, revisa la guía de Tabla ISR 2026.",
       },
     },
+    {
+      id: "guias-hermanas-aguinaldo-latam",
+      titulo: "Otras guías de pagos laborales en México y Latinoamérica",
+      esPasoHowTo: false,
+      parrafos: [
+        "Si además necesitas calcular tu salida laboral o el reparto de utilidades en México, revisa nuestras guías de [finiquito y liquidación en Excel](/mx/guias/finiquito-liquidacion-excel) y [cálculo de PTU en Excel](/mx/guias/calcular-ptu-excel). Para comparar prestaciones equivalentes de diciembre en otros países, consulta también [gratificación en Perú](/pe/guias/calcular-gratificacion-excel), [prima de servicios en Colombia](/co/guias/prima-de-servicios-excel) y [aguinaldo (SAC) en Argentina](/ar/guias/calcular-aguinaldo-excel).",
+      ],
+    },
   ],
   erroresComunes: [
     {
@@ -303,6 +311,10 @@ export const guia: GuiaPasoAPaso = {
     {
       q: "¿Qué pasa si renuncié o me despidieron antes de diciembre?",
       a: "Aun si la relación laboral terminó antes de diciembre, tienes derecho a la parte proporcional de aguinaldo dentro de tu finiquito o liquidación.",
+    },
+    {
+      q: "¿Qué pasa si no me pagan el aguinaldo antes del 20 de diciembre?",
+      a: "El artículo 87 de la LFT obliga a pagar el aguinaldo antes del 20 de diciembre. Si el empleador incumple o paga de forma incompleta, puedes acudir a la PROFEDET para orientación gratuita y cuentas con un año a partir del 20 de diciembre para reclamarlo (LFT art. 516).",
     },
   ],
   relacionadas: [

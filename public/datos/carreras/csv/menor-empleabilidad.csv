@@ -1,0 +1,28 @@
+﻿# Fuente: Elaboración propia a partir de base publicada en www.mifuturo.cl (Mineduc SIES), edición 2026-2027 y referencia histórica 2019-2020.
+# Ingresos brutos mensuales promedio en pesos de septiembre de 2026. Empleabilidad en % (0-100). ProgramBI no está afiliado al Mineduc.
+ranking;carrera;tipo;area;sueldo_4to_anio_sep2026_clp;empleabilidad_1er_anio_pct;empleabilidad_2do_anio_pct;arancel_anual_clp;duracion_real_semestres;variacion_real_5a_pct;delta_emp1_2017_pp;url_ficha
+1;Actuación y Teatro;Universidades;Arte y Arquitectura;1087748;24,7;33,4;5358200;11,8;;-6,9;https://www.programbi.com/datos/carreras/actuacion-y-teatro
+2;Técnico Asistente del Educador de Párvulos;Universidades;Educación;764429;26,1;35,5;2334000;4,8;-16,8;-28,1;https://www.programbi.com/datos/carreras/tecnico-asistente-del-educador-de-parvulos
+3;Técnico en Traducción e Interpretariado;Institutos Profesionales;Humanidades;1151369;27,4;49,1;1700000;6,2;-2,5;-27,5;https://www.programbi.com/datos/carreras/tecnico-en-traduccion-e-interpretariado
+4;Técnico en Deporte, Recreación y Preparación Física;Universidades;Educación;932152;28;39,4;2375500;5,9;18,2;-3,8;https://www.programbi.com/datos/carreras/tecnico-en-deporte-recreacion-y-preparacion-fisica
+5;Artes y Licenciatura en Artes;Universidades;Arte y Arquitectura;1118714;28,1;40,5;5025677;10,4;-1,8;-7,7;https://www.programbi.com/datos/carreras/artes-y-licenciatura-en-artes
+6;Técnico en Peluquería y Estética;Institutos Profesionales;Arte y Arquitectura;893136;28,3;34,6;2730000;5,7;2,9;2,2;https://www.programbi.com/datos/carreras/tecnico-en-peluqueria-y-estetica
+7;Música, Canto o Danza;Institutos Profesionales;Arte y Arquitectura;1120181;28,6;40,1;5133851;10,7;-6,7;-11,1;https://www.programbi.com/datos/carreras/musica-canto-o-danza
+8;Técnico en Sonido;Institutos Profesionales;Tecnología;888886;30,8;43,1;2850500;6,8;14,5;-6,5;https://www.programbi.com/datos/carreras/tecnico-en-sonido
+9;Animación Digital;Institutos Profesionales;Arte y Arquitectura;1064047;30,8;39,2;3875000;9,6;;;https://www.programbi.com/datos/carreras/animacion-digital
+10;Técnico Asistente del Educador de Párvulos;Centros de Formación Técnica;Educación;746551;31,4;44,6;2064000;6,1;6,8;-9,3;https://www.programbi.com/datos/carreras/tecnico-asistente-del-educador-de-parvulos
+11;Técnico Asistente del Educador Diferencial;Centros de Formación Técnica;Educación;729663;31,7;45,6;2049644;6,4;8,5;7,9;https://www.programbi.com/datos/carreras/tecnico-asistente-del-educador-diferencial
+12;Kinesiología;Institutos Profesionales;Salud;1203920;33,4;52,7;3382000;12,5;;-15,3;https://www.programbi.com/datos/carreras/kinesiologia
+13;Licenciatura en Letras y Literatura;Universidades;Humanidades;1187870;34,2;57,1;5480000;10;-3,6;-13,6;https://www.programbi.com/datos/carreras/licenciatura-en-letras-y-literatura
+14;Diseño de Vestuario;Institutos Profesionales;Arte y Arquitectura;1101760;34,8;46,3;2890000;10;1,2;-13,4;https://www.programbi.com/datos/carreras/diseno-de-vestuario
+15;Técnico en Masoterapia;Institutos Profesionales;Salud;900317;35,5;41;2510000;5,8;11,6;1,2;https://www.programbi.com/datos/carreras/tecnico-en-masoterapia
+16;Técnico en Deporte, Recreación y Preparación Física;Centros de Formación Técnica;Educación;955120;36,7;43,9;2535000;6,7;6,3;1,5;https://www.programbi.com/datos/carreras/tecnico-en-deporte-recreacion-y-preparacion-fisica
+17;Fonoaudiología;Universidades;Salud;1147427;36,9;58,8;5500000;12,4;-5,9;-8,7;https://www.programbi.com/datos/carreras/fonoaudiologia
+18;Técnico en Producción Gráfica y Multimedia;Centros de Formación Técnica;Arte y Arquitectura;954052;37;46;3080040;8,6;20,7;-14,4;https://www.programbi.com/datos/carreras/tecnico-en-produccion-grafica-y-multimedia
+19;Traducción e Interpretación;Universidades;Humanidades;1031365;38,2;51,5;4730000;12,7;3;-6,4;https://www.programbi.com/datos/carreras/traduccion-e-interpretacion
+20;Técnico en Deporte, Recreación y Preparación Física;Institutos Profesionales;Educación;1012829;38,5;46,9;2460000;5,9;8;-1,5;https://www.programbi.com/datos/carreras/tecnico-en-deporte-recreacion-y-preparacion-fisica
+21;Técnico Laboratorista Dental;Centros de Formación Técnica;Salud;872711;39,1;52;2698000;6,2;;2,7;https://www.programbi.com/datos/carreras/tecnico-laboratorista-dental
+22;Técnico en Turismo y Hotelería;Centros de Formación Técnica;Administración y Comercio;888561;39,2;47,1;2462000;6,5;5,9;-1;https://www.programbi.com/datos/carreras/tecnico-en-turismo-y-hoteleria
+23;Técnico en Gastronomía y Cocina;Centros de Formación Técnica;Administración y Comercio;872846;39,5;48,6;2939000;6,4;2,7;-0,5;https://www.programbi.com/datos/carreras/tecnico-en-gastronomia-y-cocina
+24;Diseño Gráfico;Institutos Profesionales;Arte y Arquitectura;1044515;39,8;51,7;3110000;9,7;-7,8;-6,3;https://www.programbi.com/datos/carreras/diseno-grafico
+25;Comunicación Audiovisual y/o Multimedia;Universidades;Arte y Arquitectura;1294562;39,8;55,4;4590000;11,2;8,1;-19,4;https://www.programbi.com/datos/carreras/comunicacion-audiovisual-y-o-multimedia

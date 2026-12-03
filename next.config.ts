@@ -779,6 +779,11 @@ const nextConfig: NextConfig = {
         destination: "/co/datos/carreras/tecnologia-en-gestion-de-la-seguridad-y-salud-en-el-trabajo",
         statusCode: 301,
       },
+      {
+        source: "/datos/carreras/ingenieria-civil-bioquimica",
+        destination: "/datos/carreras/bioquimica",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {
@@ -823,12 +828,19 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Solo la tarjeta puede insertarse en otros sitios.
+        // Solo las tarjetas embed pueden insertarse en otros sitios.
         source: `/datos/desempleo/embed/:territorio(${embeds})`,
         headers: [{ key: "Content-Security-Policy", value: `${csp} frame-ancestors *;` }],
       },
       {
-        source: `/:path((?!datos/desempleo/embed/(?:${embeds})(?:/)?$).*)`,
+        source: "/datos/carreras/embed/:ranking*",
+        headers: [
+          { key: "Content-Security-Policy", value: `${csp} frame-ancestors *;` },
+          { key: "X-Robots-Tag", value: "noindex, follow" },
+        ],
+      },
+      {
+        source: `/:path((?!datos/desempleo/embed/(?:${embeds})(?:/)?$|datos/carreras/embed/).*)`,
         headers: [{ key: "X-Frame-Options", value: "DENY" }],
       },
       {

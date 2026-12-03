@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/datos/EnlaceNavegacionDatos";
 import { ArrowRight } from "lucide-react";
+import { FaqDatos } from "@/components/datos/FaqDatos";
 import { FuenteLinea } from "@/components/datos/FuenteLinea";
+import { MetodologiaRanking } from "@/components/datos/MetodologiaRanking";
 import { MigasDatos } from "@/components/datos/MigasDatos";
 import { TarjetaInstitucion } from "@/components/datos/TarjetaInstitucion";
 import { getMetaCarreras } from "@/lib/datos/carreras";
-import { anosDesdeSemestres, entero, pesos, porcentaje } from "@/lib/datos/formato";
+import { anosDesdeSemestres, entero, fechaCorta, pesos, porcentaje } from "@/lib/datos/formato";
 import { getFotoInstitucion } from "@/lib/datos/instituciones-fotos";
 import {
   getInstitucionesConPagina,
@@ -15,10 +17,19 @@ import {
   nombreInstitucion,
   type CarreraEnInstitucion,
 } from "@/lib/datos/instituciones-paginas";
-import { ajustarTitulo, breadcrumbsSchema, MIGAS_BASE } from "@/lib/datos/seo-carreras";
+import {
+  ajustarDescripcion,
+  ajustarTitulo,
+  breadcrumbsSchema,
+  datasetCarrerasSchema,
+  faqPageSchema,
+  itemListSchema,
+  MIGAS_BASE,
+} from "@/lib/datos/seo-carreras";
 import { jsonLdString, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
+export const revalidate = false;
 export const dynamicParams = false;
 
 const TIPO_LARGO = { u: "Universidad", ip: "Instituto profesional", cft: "Centro de formación técnica" };
@@ -38,17 +49,23 @@ export async function generateMetadata({
   const pagina = getPaginaInstitucion(slug);
   if (!pagina) notFound();
   const nombre = nombreInstitucion(pagina.visual);
+  const sigla = pagina.visual.sigla;
   const foto = getFotoInstitucion(pagina.key);
   const path = `/datos/carreras/instituciones/${slug}`;
-  const tituloCompleto = `${nombre}: carreras, aranceles y sedes 2026`;
-  const tituloCorto = `${pagina.visual.nombreCorto}: carreras, aranceles y sedes 2026`;
+  const tituloCompleto = `Carreras ${sigla} 2026: aranceles, sueldos y empleabilidad`;
+  const tituloCorto = `Carreras ${sigla} 2026: aranceles y sueldos`;
   const titulo =
     tituloCompleto.length <= 60
       ? tituloCompleto
       : tituloCorto.length <= 60
         ? tituloCorto
         : ajustarTitulo(tituloCorto, false);
-  const descripcion = `${pagina.carreras.length} carreras y ${entero(pagina.programas)} programas de ${nombre} en 2026: aranceles, jornadas, sedes y acreditación según el SIES (Mineduc).`;
+  const descripcion = ajustarDescripcion(
+    [
+      `${pagina.carreras.length} carreras y ${entero(pagina.programas)} programas de ${nombre}: aranceles, jornadas, sedes y sueldos nacionales SIES 2026-2027.`,
+    ],
+    `Carreras, aranceles y sedes de ${nombre} según el SIES.`
+  );
   return {
     title: { absolute: titulo },
     description: descripcion,
@@ -111,10 +128,54 @@ export default async function InstitucionPage({ params }: { params: Promise<{ sl
     .filter((t) => t.tipo === pagina.visual.tipo && t.key !== pagina.key && t.slug)
     .slice(0, 4);
 
+  const faqsInstitucion = [
+    {
+      pregunta: `¿Cuántas carreras y programas imparte ${pagina.visual.nombreCorto}?`,
+      respuesta: `Registra ${entero(pagina.carreras.length)} carreras genéricas y ${entero(pagina.programas)} programas activos en ${pagina.regiones.length} ${pagina.regiones.length === 1 ? "región" : "regiones"} según el Buscador de Carreras del SIES (${meta.aranceles_edicion}).`,
+    },
+    {
+      pregunta: `¿Cuál es el arancel anual mediano en ${pagina.visual.nombreCorto}?`,
+      respuesta: pagina.arancelMediano
+        ? `El arancel anual mediano publicado es de ${pesos(pagina.arancelMediano)} referenciales de lista (sin descontar becas ni gratuidad).`
+        : `Revisa el arancel específico en la tabla de cada carrera publicada.`,
+    },
+    {
+      pregunta: `¿Los sueldos mostrados son exclusivos de egresados de ${pagina.visual.nombreCorto}?`,
+      respuesta:
+        "No. Mifuturo.cl (edición 2026-2027) publica los ingresos promedio al 4.º año por carrera genérica a nivel nacional (pesos de septiembre de 2026), no desagregados por institución.",
+    },
+    {
+      pregunta: `¿Qué acreditación institucional tiene ${pagina.visual.nombreCorto}?`,
+      respuesta: pagina.acreditacion
+        ? `Cuenta con ${pagina.acreditacion} años de acreditación ante la CNA (registro actualizado a octubre de 2026).`
+        : `Consulta el detalle vigente de acreditación en el portal oficial del SIES / CNA.`,
+    },
+    {
+      pregunta: "¿Qué mide la empleabilidad al 1.er año publicada por el SIES?",
+      respuesta:
+        "Mide el porcentaje nacional de titulados de la carrera que obtuvo ingresos iguales o superiores al sueldo mínimo durante el primer año posterior a su titulación.",
+    },
+    {
+      pregunta: "¿Dónde comparar carreras específicas de esta institución?",
+      respuesta:
+        "Haz clic en cualquier carrera del listado para revisar percentiles P10–P90, duración real, retención y compararla en /datos/carreras/comparar.",
+    },
+  ];
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       breadcrumbsSchema(migas),
+      datasetCarrerasSchema({
+        path,
+        name: `Carreras de ${nombre} (${meta.edicion})`,
+        description: `Oferta académica, aranceles (${meta.aranceles_edicion}) y referencias salariales nacionales SIES ${meta.edicion} de ${nombre}.`,
+      }),
+      itemListSchema(
+        `Carreras de ${pagina.visual.nombreCorto}`,
+        pagina.carreras.slice(0, 50).map((c) => ({ nombre: c.nombre, slug: c.slug, tipo: pagina.tipo }))
+      ),
+      faqPageSchema(faqsInstitucion),
       {
         "@type": pagina.tipo === "u" ? "CollegeOrUniversity" : "EducationalOrganization",
         name: nombre,
@@ -173,7 +234,11 @@ export default async function InstitucionPage({ params }: { params: Promise<{ sl
         </figure>
 
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-blue-700">
+          <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">
+            Edición {meta.edicion} · pesos sep 2026 · aranceles {meta.aranceles_edicion} · revisado el{" "}
+            {fechaCorta(meta.fetched_at)}
+          </p>
+          <p className="mt-2 text-sm font-semibold text-blue-700">
             {TIPO_LARGO[pagina.tipo]}
             {pagina.visual.ciudad ? ` · Casa central en ${pagina.visual.ciudad}` : ""}
           </p>
@@ -331,9 +396,19 @@ export default async function InstitucionPage({ params }: { params: Promise<{ sl
         </section>
       ) : null}
 
+      <MetodologiaRanking
+        meta={meta}
+        notasExtra={`La oferta de programas y aranceles de ${pagina.visual.nombreCorto} corresponden al Buscador de Carreras (${meta.aranceles_edicion}); los sueldos y empleabilidad mostrados son promedios nacionales de cada carrera genérica en mifuturo.cl (${meta.edicion}).`}
+      />
+
+      <FaqDatos
+        faqs={faqsInstitucion}
+        titulo={`Preguntas frecuentes sobre ${pagina.visual.nombreCorto}`}
+      />
+
       <div className="mt-14">
         <FuenteLinea
-          fuente={`Fuente: Buscador de Carreras del SIES (Mineduc), oferta 2026, edición ${meta.edicion}. Sueldos y empleabilidad: Estadísticas por Carrera de mifuturo.cl, promedio nacional de cada carrera.`}
+          fuente={`Fuente: Buscador de Carreras del SIES (Mineduc, ${meta.aranceles_edicion}) y Estadísticas por Carrera (${meta.edicion}, pesos de septiembre de 2026).`}
           conAviso={false}
         />
       </div>

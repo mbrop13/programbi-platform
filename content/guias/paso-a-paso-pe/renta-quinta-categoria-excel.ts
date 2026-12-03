@@ -3,7 +3,7 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 export const guia: GuiaPasoAPaso = {
   slug: "renta-quinta-categoria-excel",
   pais: "pe",
-  title: "Renta de quinta categoría en Excel (Perú 2026)",
+  title: "Renta de 5ta categoría 2026 en Excel (UIT S/ 5.500)",
   meta: "Calcula la renta de quinta categoría en Excel (UIT 2026 = S/ 5.500): proyección anual, deducción de 7 UIT, tramos SUNAT y retención mensual exacta.",
   h1: "Cómo calcular la renta de quinta categoría en Excel (Perú 2026)",
   subtitle:

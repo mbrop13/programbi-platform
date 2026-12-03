@@ -8,14 +8,14 @@ export interface FuenteLineaProps {
 }
 
 export function FuenteLinea({
-  edicion = "2025–2026",
+  edicion = "2026-2027",
   fuente,
   conAviso = false,
   className,
 }: FuenteLineaProps) {
   const textoFuente =
     fuente ??
-    `Fuente: www.mifuturo.cl (Mineduc) · Edición ${edicion} · ProgramBI no está afiliado al Mineduc`;
+    `Fuente: www.mifuturo.cl (Mineduc) · Edición ${edicion} (pesos de septiembre de 2026) · ProgramBI no está afiliado al Mineduc`;
 
   return (
     <footer

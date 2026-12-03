@@ -44,7 +44,7 @@ export function TradingViewCarreraChart({
   evolIng4,
   evolEmp1,
   factorIpc = 1,
-  etiquetaPesos = "pesos de sep-2025",
+  etiquetaPesos = "pesos de sep-2026",
   height = 280,
 }: TradingViewCarreraChartProps) {
   const containerRef = useRef<HTMLDivElement>(null);

@@ -7,7 +7,7 @@ import { FaqDatos } from "@/components/datos/FaqDatos";
 import { FuenteLinea } from "@/components/datos/FuenteLinea";
 import { InflacionInteractiva } from "@/components/datos/InflacionInteractiva";
 import { MigasDatos } from "@/components/datos/MigasDatos";
-import { mesLargo, variacionPorcentual } from "@/lib/datos/formato";
+import { cifra, mesLargo, variacionPorcentual } from "@/lib/datos/formato";
 import { getIpcSeries, getUltimoIpc, variacionIpc } from "@/lib/datos/ipc";
 import {
   breadcrumbsSchema,
@@ -57,11 +57,26 @@ const FAQS = [
 ] as const;
 
 export function generateMetadata(): Metadata {
+  const serie = getIpcSeries();
+  const ultimo = getUltimoIpc();
+  const [ultimoY, ultimoM] = ultimo.m.split("-");
+  const mesHace12 = ultimoY && ultimoM ? `${Number(ultimoY) - 1}-${ultimoM}` : "2025-10";
+  const var12Meses = variacionIpc(mesHace12, ultimo.m, serie);
+  const mesSinDe = mesLargo(ultimo.m).replace(" de ", " ");
+  const indiceStr = ultimo.v.toFixed(2).replace(".", ",");
+  const tasa12m = var12Meses !== null ? `${cifra(var12Meses * 100)} %` : null;
+
+  const title = tasa12m
+    ? `IPC Chile ${mesSinDe}: ${tasa12m} y calculadora del INE`
+    : "Calculadora de IPC Chile: serie oficial del INE";
+  const description = tasa12m
+    ? `IPC Chile ${mesSinDe}: ${tasa12m} a 12 meses e índice ${indiceStr} (INE, base 2023=100). Calculadora para ajustar sueldos y montos a pesos de hoy.`
+    : `Calcula el ajuste por inflación en Chile con la serie oficial del IPC (INE, base 2023=100, índice ${indiceStr}). Actualiza sueldos y montos a pesos de hoy.`;
+
   return metadataSimpleDatos({
     path: PATH,
-    title: "Calculadora de IPC Chile: cuánto valen tus pesos hoy",
-    description:
-      "Calcula el ajuste por inflación en Chile con la serie oficial del IPC (INE, base 2023=100). Actualiza sueldos, aranceles y montos a pesos de hoy.",
+    title,
+    description,
   });
 }
 
@@ -143,8 +158,17 @@ export default function InflacionPage() {
               ¿Cuánto <span className="marcador">poder de compra</span> pierde tu plata?
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              {var12Meses !== null ? (
+                <>
+                  En {mesLargo(ultimo.m)}, el IPC del INE acumula{" "}
+                  <strong className="font-semibold text-foreground">
+                    {cifra(var12Meses * 100)} %
+                  </strong>{" "}
+                  en 12 meses (índice {ultimo.v.toFixed(2).replace(".", ",")}, base 2023 = 100).{" "}
+                </>
+              ) : null}
               Mira cuánto rinde hoy un sueldo, arriendo o ahorro de antes si no se reajustó, y cuánto
-              necesitarías para comprar lo mismo. Con la serie oficial del IPC del INE.
+              necesitarías para comprar lo mismo.
             </p>
           </div>
 

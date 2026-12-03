@@ -106,7 +106,7 @@ export default async function Image() {
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18, color: "#475569" }}>
-          <span>Fuente: www.mifuturo.cl (Mineduc) · Pesos sep-2025</span>
+          <span>Fuente: www.mifuturo.cl (Mineduc) · Pesos sep-2026</span>
           <span>programbi.com/datos/carreras</span>
         </div>
       </div>

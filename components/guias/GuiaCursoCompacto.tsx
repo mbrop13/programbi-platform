@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { GuiaCursoLink } from "@/components/guias/GuiaCursoLink";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import { OFERTA_CLASE_GRATIS_WHATSAPP } from "@/config/flags";
 import type { DatosCursoGuia } from "@/lib/guias/paso-a-paso-curso";
@@ -58,12 +58,16 @@ export function GuiaCursoLateral(props: Props) {
         >
           {OFERTA_CLASE_GRATIS_WHATSAPP ? "Pedir clase gratis" : "Consultar por WhatsApp"}
         </WhatsAppCta>
-        <Link
+        <GuiaCursoLink
           href={`${prefijo}/cursos/${cursoSlug}`}
+          guiaSlug={props.slugGuia}
+          courseSlug={cursoSlug}
+          ctaLocation={`${ctaPosition}_temario`}
+          pais={pais}
           className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--g-border-strong)] px-4 text-sm font-semibold text-[var(--g-ink)] no-underline transition-colors hover:border-[var(--g-ink)]"
         >
-          Ver temario
-        </Link>
+          Ver temario y precios
+        </GuiaCursoLink>
       </div>
     </aside>
   );
@@ -107,12 +111,16 @@ export function GuiaCursoCierre({
         >
           {OFERTA_CLASE_GRATIS_WHATSAPP ? "Pedir clase gratis por WhatsApp" : "Consultar por WhatsApp"}
         </WhatsAppCta>
-        <Link
+        <GuiaCursoLink
           href={`${prefijo}/cursos/${cursoSlug}`}
+          guiaSlug={props.slugGuia}
+          courseSlug={cursoSlug}
+          ctaLocation={`${ctaPosition}_cierre_temario`}
+          pais={pais}
           className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-current/30 px-6 text-sm font-semibold text-[var(--g-surface)] no-underline transition-colors hover:border-current"
         >
-          Ver temario del curso
-        </Link>
+          Ver temario y precios
+        </GuiaCursoLink>
       </div>
       {secundarios.length > 0 ? (
         <p className="mt-5 text-sm opacity-80">
@@ -120,12 +128,16 @@ export function GuiaCursoCierre({
           {secundarios.map((s, i) => (
             <span key={s.slug}>
               {i > 0 ? ", " : ""}
-              <Link
+              <GuiaCursoLink
                 href={`${prefijo}/cursos/${s.slug}`}
+                guiaSlug={props.slugGuia}
+                courseSlug={s.slug}
+                ctaLocation={`${ctaPosition}_secundario`}
+                pais={pais}
                 className="font-semibold text-[var(--g-surface)] underline underline-offset-4"
               >
                 {s.nombre}
-              </Link>
+              </GuiaCursoLink>
             </span>
           ))}
         </p>

@@ -6,7 +6,7 @@ import { CalculadoraInflacionAr } from "@/components/datos-ar/CalculadoraInflaci
 import { CtaDatosAr } from "@/components/datos-ar/CtaDatosAr";
 import { GraficoInflacionAr } from "@/components/datos-ar/GraficoInflacionAr";
 import { periodoMesAr, tasaAr } from "@/lib/datos-ar/formato";
-import { getMacroArResumen } from "@/lib/datos-ar/macro";
+import { getInflacionArLive, getMacroArResumen } from "@/lib/datos-ar/macro";
 import {
   breadcrumbJsonLdAr,
   datasetFuenteOficialJsonLd,
@@ -50,11 +50,21 @@ export async function metadataArInflacion({
 }): Promise<Metadata> {
   const { pais } = await params;
   if (pais !== "ar") return {};
+  const inflacion = await getInflacionArLive();
+  const mesCorto = periodoMesAr(inflacion.actual.mes, true).replace(".", "");
+  const mesLargo = periodoMesAr(inflacion.actual.mes);
+  const vMensual = tasaAr(inflacion.actual.variacionMensual);
+  const vInteranual = tasaAr(inflacion.actual.variacionInteranual);
+  const vAcumulada = tasaAr(inflacion.actual.variacionAcumuladaAnio);
+  const titleCandidato = `Inflación Argentina ${mesCorto}: ${vMensual} y ${vInteranual} interanual`;
+  const title =
+    titleCandidato.length <= 60
+      ? titleCandidato
+      : `Inflación Argentina ${mesCorto}: ${vMensual} mensual (INDEC)`;
   return metadataDatosAr({
     subpath: "inflacion",
-    title: "Inflación en Argentina 2026 mes a mes: IPC del INDEC",
-    description:
-      "Consultá la inflación mensual, interanual y acumulada 2026 en Argentina según el IPC del INDEC. Incluye gráfico de los últimos 24 meses, calculadora de ajuste y CSV.",
+    title,
+    description: `IPC INDEC de ${mesLargo}: ${vMensual} mensual, ${vInteranual} interanual y ${vAcumulada} acumulado. Calculadora de ajuste y CSV de la serie oficial.`,
   });
 }
 
@@ -122,9 +132,20 @@ export async function PageArInflacion({
               Inflación en Argentina: IPC mes a mes 2026
             </h1>
             <p className="text-base leading-relaxed text-muted-foreground">
-              Último dato oficial del INDEC ({periodoMesAr(inflacion.actual.mes)},{" "}
-              {inflacion.base}). Actualización automática diaria vía datos.gob.ar y BCRA
-              v4.0 con respaldo local.
+              En {periodoMesAr(inflacion.actual.mes)}, el IPC del INDEC registró{" "}
+              <strong className="font-semibold text-foreground">
+                {tasaAr(inflacion.actual.variacionMensual)}
+              </strong>{" "}
+              mensual,{" "}
+              <strong className="font-semibold text-foreground">
+                {tasaAr(inflacion.actual.variacionInteranual)}
+              </strong>{" "}
+              interanual y{" "}
+              <strong className="font-semibold text-foreground">
+                {tasaAr(inflacion.actual.variacionAcumuladaAnio)}
+              </strong>{" "}
+              acumulado ({inflacion.base}). Actualización automática diaria vía datos.gob.ar y
+              BCRA v4.0 con respaldo local.
             </p>
           </div>
 

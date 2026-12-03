@@ -134,7 +134,7 @@ export function FichaCarreraClient({
   );
 
   const [tipoActivo, setTipoActivo] = useState<TipoIesKey>(tipoInicial);
-  const [modoPesos, setModoPesos] = useState<"sep2025" | "hoy">("sep2025");
+  const [modoPesos, setModoPesos] = useState<"sep2026" | "hoy">("sep2026");
 
   useEffect(() => {
     const syncFromUrl = () => {
@@ -177,7 +177,7 @@ export function FichaCarreraClient({
   const ipcSerie = getIpcSeries();
   const ultimoIpc = getUltimoIpc();
   const ajusteIpc = useMemo(
-    () => ajustarPorIpc(1_000_000, "2025-09", ultimoIpc.m, ipcSerie),
+    () => ajustarPorIpc(1_000_000, "2026-09", ultimoIpc.m, ipcSerie),
     [ipcSerie, ultimoIpc.m]
   );
 
@@ -185,7 +185,7 @@ export function FichaCarreraClient({
   const etiquetaPesos =
     modoPesos === "hoy" && ajusteIpc
       ? `pesos de ${mesCorto(ajusteIpc.mesHasta)} (IPC)`
-      : "pesos de sep-2025";
+      : "pesos de sep-2026";
 
   const data = carrera.tipos[tipoActivo] ?? carrera.tipos[tipoInicial];
   const oferta = data?.oferta ?? carrera.oferta;
@@ -241,16 +241,16 @@ export function FichaCarreraClient({
           >
             <button
               type="button"
-              onClick={() => setModoPesos("sep2025")}
-              aria-pressed={modoPesos === "sep2025"}
+              onClick={() => setModoPesos("sep2026")}
+              aria-pressed={modoPesos === "sep2026"}
               className={cn(
                 "rounded-md px-3 py-1.5 font-medium transition-all",
-                modoPesos === "sep2025"
+                modoPesos === "sep2026"
                   ? "bg-card text-foreground shadow-xs"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              Pesos sep-2025
+              Pesos sep-2026
             </button>
             <button
               type="button"

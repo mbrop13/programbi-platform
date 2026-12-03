@@ -3,7 +3,7 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 export const guia: GuiaPasoAPaso = {
   slug: "liquidacion-beneficios-sociales-excel",
   pais: "pe",
-  title: "Liquidación de beneficios sociales en Excel (Perú)",
+  title: "Liquidación de beneficios sociales en Excel (Perú 2026)",
   meta: "Calcula la liquidación de beneficios sociales en Excel (Perú): CTS trunca, vacaciones truncas, gratificación trunca e indemnización D.S. 003-97-TR.",
   h1: "Cómo calcular la liquidación de beneficios sociales en Excel (Perú 2026)",
   subtitle:

@@ -1,0 +1,28 @@
+﻿# Fuente: Elaboración propia a partir de base publicada en www.mifuturo.cl (Mineduc SIES), edición 2026-2027 y referencia histórica 2019-2020.
+# Ingresos brutos mensuales promedio en pesos de septiembre de 2026. Empleabilidad en % (0-100). ProgramBI no está afiliado al Mineduc.
+ranking;carrera;tipo;area;sueldo_4to_anio_sep2026_clp;empleabilidad_1er_anio_pct;empleabilidad_2do_anio_pct;arancel_anual_clp;duracion_real_semestres;variacion_real_5a_pct;delta_emp1_2017_pp;url_ficha
+1;Ingeniería en Seguridad Privada;Institutos Profesionales;Administración y Comercio;2073061;98,8;99,3;1990000;9;-8,9;;https://www.programbi.com/datos/carreras/ingenieria-en-seguridad-privada
+2;Química y Farmacia;Universidades;Salud;2452075;98,2;98;5881000;14,2;-6,2;0,5;https://www.programbi.com/datos/carreras/quimica-y-farmacia
+3;Administración Pública;Institutos Profesionales;Ciencias Sociales;2205041;96,3;98,4;2350000;9,3;-7,4;-3,3;https://www.programbi.com/datos/carreras/administracion-publica
+4;Ingeniería Industrial;Institutos Profesionales;Tecnología;3449366;96;95,3;2524600;9,5;82,9;6,9;https://www.programbi.com/datos/carreras/ingenieria-industrial
+5;Técnico en Instrumentación, Automatización y Control Industrial;Institutos Profesionales;Tecnología;2740549;95,5;95,6;2560000;6,4;97,6;17,7;https://www.programbi.com/datos/carreras/tecnico-en-instrumentacion-automatizacion-y-control-industrial
+6;Ingeniería en Logística;Universidades;Administración y Comercio;2087317;93,2;94,2;3738801;;-13,8;-0,8;https://www.programbi.com/datos/carreras/ingenieria-en-logistica
+7;Pedagogía en Educación Diferencial;Universidades;Educación;1289285;91,7;92,6;3864000;10,6;-4,5;-2,6;https://www.programbi.com/datos/carreras/pedagogia-en-educacion-diferencial
+8;Ingeniería en Gestión Pública;Institutos Profesionales;Ciencias Sociales;1838813;91,2;92;1753000;10,2;3,4;5,2;https://www.programbi.com/datos/carreras/ingenieria-en-gestion-publica
+9;Ingeniería en Automatización, Instrumentación y Control;Institutos Profesionales;Tecnología;3442598;91;93,1;2710000;10,2;;;https://www.programbi.com/datos/carreras/ingenieria-en-automatizacion-instrumentacion-y-control
+10;Ingeniería Civil Eléctrica;Universidades;Tecnología;3021984;90,4;94,5;6634000;15,1;2,1;1,6;https://www.programbi.com/datos/carreras/ingenieria-civil-electrica
+11;Pedagogía en Matemáticas y Computación;Universidades;Educación;1377600;89,6;93,8;4031000;12,2;3,2;-1,3;https://www.programbi.com/datos/carreras/pedagogia-en-matematicas-y-computacion
+12;Medicina;Universidades;Salud;3828465;89,4;89,5;10236008;15,2;-9,4;-1,8;https://www.programbi.com/datos/carreras/medicina
+13;Pedagogía en Educación Básica;Universidades;Educación;1271180;89,2;91,6;4193500;11;1;2,5;https://www.programbi.com/datos/carreras/pedagogia-en-educacion-basica
+14;Ingeniería Civil Industrial;Universidades;Tecnología;2835924;88,3;93,2;5670000;13,8;-9,9;1,2;https://www.programbi.com/datos/carreras/ingenieria-civil-industrial
+15;Ingeniería en Prevención de Riesgos;Universidades;Tecnología;1897537;88,3;89;3478500;11,3;0,8;8,7;https://www.programbi.com/datos/carreras/ingenieria-en-prevencion-de-riesgos
+16;Ingeniería Industrial;Universidades;Tecnología;2451400;88,3;90,1;4030000;12,2;-8,1;0,2;https://www.programbi.com/datos/carreras/ingenieria-industrial
+17;Pedagogía en Ciencias;Universidades;Educación;1352228;88,2;90,1;4522000;12,6;2,5;4,2;https://www.programbi.com/datos/carreras/pedagogia-en-ciencias
+18;Ingeniería en Electricidad;Universidades;Tecnología;2164639;87,7;90,5;5266000;14,8;-5,2;1,8;https://www.programbi.com/datos/carreras/ingenieria-en-electricidad
+19;Ingeniería en Automatización, Instrumentación y Control;Universidades;Tecnología;2303876;87,3;92,3;3810000;12;-1;0;https://www.programbi.com/datos/carreras/ingenieria-en-automatizacion-instrumentacion-y-control
+20;Técnico en Administración de Redes y Soporte;Institutos Profesionales;Tecnología;1409321;87,1;84,7;2362500;5,9;26;14,9;https://www.programbi.com/datos/carreras/tecnico-en-administracion-de-redes-y-soporte
+21;Ingeniería en Control de Gestión;Universidades;Administración y Comercio;2069710;86,7;90;5024000;12;-12,9;-1;https://www.programbi.com/datos/carreras/ingenieria-en-control-de-gestion
+22;Ingeniería en Geomensura y Cartografía;Universidades;Ciencias Básicas;2023717;86,7;89,9;5240050;15,4;-5,3;2,1;https://www.programbi.com/datos/carreras/ingenieria-en-geomensura-y-cartografia
+23;Ingeniería en Electricidad;Institutos Profesionales;Tecnología;1893204;86,5;88,8;2820000;10,4;-3,7;2,4;https://www.programbi.com/datos/carreras/ingenieria-en-electricidad
+24;Ingeniería Mecánica;Institutos Profesionales;Tecnología;1894846;85,5;90,6;2593850;11,7;-2,1;5,4;https://www.programbi.com/datos/carreras/ingenieria-mecanica
+25;Ingeniería Civil Mecánica;Universidades;Tecnología;2919142;85,3;91,2;6421500;15,4;1,7;2,9;https://www.programbi.com/datos/carreras/ingenieria-civil-mecanica

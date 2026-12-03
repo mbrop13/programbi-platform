@@ -131,22 +131,100 @@ export default function IndicePais({ pais }: { pais: string }) {
           </div>
         </div>
 
+        {pais === ISO_CHILE ? (
+          <div className="mt-10 border-t border-line pt-6 text-sm leading-relaxed text-mute">
+            <p className="font-semibold text-ink">Datos y rankings de carreras en Chile</p>
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+              <li>
+                <Link href="/datos/carreras" className="font-semibold text-ink underline underline-offset-4">
+                  Ranking de carreras en Chile 2026
+                </Link>
+              </li>
+              <li>
+                <Link href="/datos/carreras/mejor-pagadas" className="font-semibold text-ink underline underline-offset-4">
+                  Carreras mejor pagadas en Chile
+                </Link>
+              </li>
+              <li>
+                <Link href="/datos/carreras/mas-empleabilidad" className="font-semibold text-ink underline underline-offset-4">
+                  Carreras con más empleabilidad
+                </Link>
+              </li>
+              <li>
+                <Link href="/datos/carreras/areas" className="font-semibold text-ink underline underline-offset-4">
+                  Carreras por área
+                </Link>
+              </li>
+              <li>
+                <Link href="/datos/carreras/regiones" className="font-semibold text-ink underline underline-offset-4">
+                  Carreras por región
+                </Link>
+              </li>
+              <li>
+                <Link href="/guias/calcular-finiquito-chile-excel" className="font-semibold text-ink underline underline-offset-4">
+                  Calcular finiquito en Excel (Chile)
+                </Link>
+              </li>
+              <li>
+                <Link href="/guias/como-hacer-presupuesto-en-excel" className="font-semibold text-ink underline underline-offset-4">
+                  Cómo hacer presupuesto en Excel
+                </Link>
+              </li>
+            </ul>
+          </div>
+        ) : null}
+
         {pais === "pe" ? (
-          <p className="mt-10 border-t border-line pt-6 text-sm leading-relaxed text-mute">
-            Destacados en Perú:{" "}
-            <Link href="/pe/cursos/power-bi" className="font-semibold text-ink underline underline-offset-4">
-              curso de Power BI en Perú
-            </Link>
-            {" · "}
-            <Link href="/pe/datos" className="font-semibold text-ink underline underline-offset-4">
-              Datos de Perú: sueldos por carrera y Excel
-            </Link>
-            {" · "}
-            <Link href="/pe/datos/carreras" className="font-semibold text-ink underline underline-offset-4">
-              Carreras mejor pagadas en Perú
-            </Link>
-            .
-          </p>
+          <div className="mt-10 border-t border-line pt-6 text-sm leading-relaxed text-mute">
+            <p className="font-semibold text-ink">Destacados y guías en Perú</p>
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+              <li>
+                <Link href="/pe/cursos/power-bi" className="font-semibold text-ink underline underline-offset-4">
+                  curso de Power BI en Perú
+                </Link>
+              </li>
+              <li>
+                <Link href="/pe/datos" className="font-semibold text-ink underline underline-offset-4">
+                  Datos de Perú: sueldos por carrera y Excel
+                </Link>
+              </li>
+              <li>
+                <Link href="/pe/datos/carreras" className="font-semibold text-ink underline underline-offset-4">
+                  Carreras mejor pagadas en Perú
+                </Link>
+              </li>
+              <li>
+                <Link href="/pe/guias/calcular-gratificacion-excel" className="font-semibold text-ink underline underline-offset-4">
+                  Calcular gratificación en Excel
+                </Link>
+              </li>
+              <li>
+                <Link href="/pe/guias/gratificacion-trunca-excel" className="font-semibold text-ink underline underline-offset-4">
+                  Gratificación trunca en Excel
+                </Link>
+              </li>
+              <li>
+                <Link href="/pe/guias/calcular-cts-excel" className="font-semibold text-ink underline underline-offset-4">
+                  Calcular CTS en Excel
+                </Link>
+              </li>
+              <li>
+                <Link href="/pe/guias/boleta-de-pago-excel" className="font-semibold text-ink underline underline-offset-4">
+                  Boleta de pago en Excel
+                </Link>
+              </li>
+              <li>
+                <Link href="/pe/guias/liquidacion-beneficios-sociales-excel" className="font-semibold text-ink underline underline-offset-4">
+                  Liquidación de beneficios sociales
+                </Link>
+              </li>
+              <li>
+                <Link href="/pe/guias/renta-quinta-categoria-excel" className="font-semibold text-ink underline underline-offset-4">
+                  Renta de 5.ª categoría en Excel
+                </Link>
+              </li>
+            </ul>
+          </div>
         ) : null}
 
         {pais === "co" ? (
@@ -183,6 +261,11 @@ export default function IndicePais({ pais }: { pais: string }) {
                   Cesantías 2026 en Colombia
                 </Link>
               </li>
+              <li>
+                <Link href="/co/guias/liquidacion-de-contrato-excel" className="font-semibold text-ink underline underline-offset-4">
+                  Liquidación de contrato en Excel
+                </Link>
+              </li>
             </ul>
           </div>
         ) : null}
@@ -211,6 +294,16 @@ export default function IndicePais({ pais }: { pais: string }) {
               <li>
                 <Link href="/mx/guias/plantilla-aguinaldo-excel" className="font-semibold text-ink underline underline-offset-4 hover:text-mute">
                   Plantilla de aguinaldo en Excel
+                </Link>
+              </li>
+              <li>
+                <Link href="/mx/guias/calcular-ptu-excel" className="font-semibold text-ink underline underline-offset-4 hover:text-mute">
+                  Calcular PTU en Excel
+                </Link>
+              </li>
+              <li>
+                <Link href="/mx/guias/tabla-isr-2026-excel" className="font-semibold text-ink underline underline-offset-4 hover:text-mute">
+                  Tabla ISR 2026 en Excel
                 </Link>
               </li>
             </ul>

@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { trackDatosCarreraClick } from "@/lib/analytics/marketing";
 import { normalizarTexto } from "@/lib/datos/formato";
 import { cn } from "@/lib/utils";
 
@@ -105,6 +106,14 @@ export function HubRankingsRapidos({ grupos }: { grupos: GrupoMiniRanking[] }) {
                         <Link
                           href={`/datos/carreras/${r.slug}${r.tipo !== "u" ? `#tipo-${r.tipo}` : ""}`}
                           prefetch={false}
+                          onClick={() =>
+                            trackDatosCarreraClick({
+                              ranking: g.id,
+                              carrera_slug: r.slug,
+                              posicion: i + 1,
+                              tipo: r.tipo,
+                            })
+                          }
                           className="block truncate text-sm font-medium text-foreground hover:text-blue-700 hover:underline"
                         >
                           {r.nombre}
@@ -205,6 +214,12 @@ export function HubDirectorioAreas({
                         <Link
                           href={`/datos/carreras/${c.slug}`}
                           prefetch={false}
+                          onClick={() =>
+                            trackDatosCarreraClick({
+                              ranking: "directorio_areas",
+                              carrera_slug: c.slug,
+                            })
+                          }
                           className="inline-flex min-h-6 items-center py-0.5 text-muted-foreground transition-colors hover:text-blue-700 hover:underline"
                         >
                           {c.nombre}

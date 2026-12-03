@@ -1,6 +1,6 @@
 import { getMetaCarreras, type CarreraRecord } from "./carreras";
 import { TIPO_ORDEN } from "./carreras-tipos";
-import { millonesCorto } from "./formato";
+import { millonesCorto, pesos } from "./formato";
 
 const edicionMeta = getMetaCarreras().edicion;
 export const ANO_EDICION_CARRERAS =
@@ -49,7 +49,6 @@ export const CARRERAS_SEO_MAPA: Record<string, CarreraSeoConfig> = {
   },
   "terapia-ocupacional": {
     persona: "terapeuta ocupacional",
-    titleOverride: `¿Cuánto gana un terapeuta ocupacional? Chile ${ANO_EDICION_CARRERAS}`,
   },
   psicologia: {
     persona: "psicólogo",
@@ -117,7 +116,7 @@ export const CARRERAS_SEO_MAPA: Record<string, CarreraSeoConfig> = {
   },
   "ingenieria-civil-en-minas": {
     persona: "ingeniero civil en minas",
-    titleOverride: "¿Cuánto gana un ingeniero civil en minas? Sueldo Chile 2026",
+    nombreCorto: "Ing. civil en minas",
   },
   "ingenieria-civil-metalurgica": {
     persona: "ingeniero civil metalúrgico",
@@ -623,6 +622,14 @@ export const CARRERAS_SEO_MAPA: Record<string, CarreraSeoConfig> = {
     articulo: "una",
     nombreCorto: "Secretariado Bilingüe",
   },
+  "tecnico-en-medio-ambiente-control-y-gestion": {
+    persona: "técnico en medio ambiente",
+    nombreCorto: "Téc. en Medio Ambiente",
+  },
+  "tecnico-en-relaciones-publicas": {
+    persona: "técnico en relaciones públicas",
+    nombreCorto: "Téc. Relaciones Públicas",
+  },
 };
 
 export function nombreCortoCarrera(carrera: Pick<CarreraRecord, "slug" | "nombre">): string {
@@ -634,21 +641,51 @@ export function tituloFichaCarreraConFormato(
 ): { title: string; formato: 1 | 2 | 3 | 4 | 5 | "override" } {
   const cfg = CARRERAS_SEO_MAPA[carrera.slug] ?? {};
   const ano = ANO_EDICION_CARRERAS;
+  const nombre = nombreCortoCarrera(carrera);
 
   if (cfg.titleOverride && cfg.titleOverride.length <= 60) {
     return { title: cfg.titleOverride, formato: "override" };
   }
 
-  if (cfg.incluirSueldoEnTitulo && cfg.persona && carrera.tipos) {
-    const tipoPrincipal = TIPO_ORDEN.find((t) => carrera.tipos?.[t]?.ing?.[0] != null);
-    const ing1 = tipoPrincipal ? carrera.tipos[tipoPrincipal]?.ing?.[0] : null;
-    if (ing1 != null) {
+  const tipoPrincipal = carrera.tipos
+    ? TIPO_ORDEN.find((t) => carrera.tipos?.[t]?.ing?.[3] != null)
+    : undefined;
+  const ing4 = tipoPrincipal ? carrera.tipos?.[tipoPrincipal]?.ing?.[3] ?? null : null;
+
+  if (ing4 != null) {
+    const sueldoStr = pesos(ing4);
+    const millStr = millonesCorto(ing4);
+    if (cfg.persona) {
       const art = cfg.articulo ?? "un";
-      const tituloSueldo = `¿Cuánto gana ${art} ${cfg.persona} en Chile? ${millonesCorto(ing1)}`;
-      if (tituloSueldo.length <= 60) {
-        return { title: tituloSueldo, formato: "override" };
+      const candsPersona = [
+        `¿Cuánto gana ${art} ${cfg.persona} en Chile? ${millStr} al 4.º año`,
+        `¿Cuánto gana ${art} ${cfg.persona} en Chile? ${sueldoStr} al 4.º año`,
+        `¿Cuánto gana ${art} ${cfg.persona} en Chile? ${sueldoStr}`,
+        `¿Cuánto gana ${art} ${cfg.persona}? ${sueldoStr} al 4.º año`,
+        `¿Cuánto gana ${art} ${cfg.persona}? ${sueldoStr}`,
+        `${nombre} en Chile: ${millStr} al 4.º año`,
+        `${nombre}: ${sueldoStr} al 4.º año`,
+        `${nombre}: ${millStr} al 4.º año`,
+      ];
+      // Para sueldos < 1 millón (ej. TENS) o cuando no se pidió millones, priorizar cifra exacta si cabe <= 60
+      if (ing4 < 1_000_000 || !cfg.incluirSueldoEnTitulo) {
+        const exactos = candsPersona.filter((c) => !c.includes("millones"));
+        const matchExacto = exactos.find((c) => c.length <= 60);
+        if (matchExacto) return { title: matchExacto, formato: 1 };
       }
+      const match = candsPersona.find((c) => c.length <= 60);
+      if (match) return { title: match, formato: 1 };
     }
+
+    const candsNombre = [
+      `${nombre} en Chile: ${sueldoStr} al 4.º año`,
+      `${nombre}: ${sueldoStr} al 4.º año`,
+      `${nombre} en Chile: ${sueldoStr}`,
+      `${nombre}: ${millStr} al 4.º año`,
+      `${nombre}: ${sueldoStr}`,
+    ];
+    const matchNombre = candsNombre.find((c) => c.length <= 60);
+    if (matchNombre) return { title: matchNombre, formato: 3 };
   }
 
   if (cfg.persona) {
@@ -663,7 +700,6 @@ export function tituloFichaCarreraConFormato(
     }
   }
 
-  const nombre = nombreCortoCarrera(carrera);
   const f3 = `Sueldo de ${nombre} en Chile ${ano}`;
   if (f3.length <= 60) {
     return { title: f3, formato: 3 };
@@ -675,5 +711,5 @@ export function tituloFichaCarreraConFormato(
   }
 
   const f5 = `Sueldo de ${nombre} en Chile`;
-  return { title: f5, formato: 5 };
+  return { title: f5.length <= 60 ? f5 : nombre.slice(0, 60).trim(), formato: 5 };
 }

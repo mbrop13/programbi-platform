@@ -94,7 +94,7 @@ export async function metadataCoInflacion({
   const { mes, anio } = mesAnioLargoCo(meta.periodo_actual);
   const tasa = tasaCo(meta.var_12m_actual_pct, 2).replace("\u00a0", " ");
   return metadataDatosCo({
-    title: `Inflación en Colombia ${mes} ${anio}: ${tasa} (DANE)`,
+    title: `Inflación Colombia ${mes} ${anio}: ${tasa} interanual`,
     description: `Inflación en Colombia: ${tasa} en ${mes} de ${anio} y calculadora de IPC DANE (base ${meta.base}). Ajusta salarios y montos en pesos colombianos.`,
     path: PATH,
     rutaHreflang: "/datos/inflacion",
@@ -118,6 +118,7 @@ export async function PageCoInflacion({
 
   const data = getInflacionCo();
   const { meta, serie } = data;
+  const tasa = tasaCo(meta.var_12m_actual_pct, 2).replace("\u00a0", " ");
 
   const resumenFrases = [
     `En octubre de 2026, el Índice de Precios al Consumidor (IPC) del DANE (base ${meta.base}) alcanzó ${meta.indice_actual.toFixed(2).replace(".", ",")} puntos, con una variación anual de ${tasaCo(meta.var_12m_actual_pct, 2)}.`,
@@ -190,7 +191,7 @@ export async function PageCoInflacion({
               DANE IPC · Banco de la República · TRM Superfinanciera
             </p>
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Inflación en Colombia (6,30 %) y calculadora de poder adquisitivo
+              Inflación en Colombia ({tasa}) y calculadora de poder adquisitivo
             </h1>
             <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
               Ajusta cualquier monto o salario en pesos colombianos con la serie oficial del IPC

@@ -4,7 +4,7 @@ import { PLANTILLAS_MX } from "@/lib/leads-magnet";
 export const guia: GuiaPasoAPaso = {
   slug: "finiquito-liquidacion-excel",
   pais: "mx",
-  title: "Cómo calcular finiquito o liquidación en Excel (México 2026)",
+  title: "Finiquito y liquidación 2026 en Excel (México, plantilla)",
   meta: "Calcula finiquito y liquidación en Excel (México 2026): 3 meses, 20 días/año, prima de antigüedad 12 días/año con tope 2 SM ($315.04 / $440.87 ZLFN).",
   h1: "Calcula tu finiquito y tu liquidación en Excel",
   subtitle:

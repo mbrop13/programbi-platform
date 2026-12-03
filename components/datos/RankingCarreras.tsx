@@ -558,7 +558,7 @@ export function RankingCarreras({
                         <Info className="size-3.5" aria-hidden="true" />
                       </TooltipTrigger>
                       <TooltipContent side="top" className="max-w-xs leading-snug">
-                        Mi Futuro publica los sueldos en pesos de septiembre de 2025. Activa este
+                        Mi Futuro publica los sueldos en pesos de septiembre de 2026. Activa este
                         interruptor para ajustarlos automáticamente a pesos actuales con el IPC del
                         INE.
                       </TooltipContent>

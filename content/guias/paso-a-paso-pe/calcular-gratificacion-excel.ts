@@ -3,7 +3,7 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 export const guia: GuiaPasoAPaso = {
   slug: "calcular-gratificacion-excel",
   pais: "pe",
-  title: "Cómo calcular gratificación de diciembre 2026 en Excel (Perú)",
+  title: "Gratificación diciembre 2026 en Excel (Perú, plazo 15)",
   meta: "Calcula la gratificación de diciembre 2026 en Excel (Ley 27735, plazo 15 de diciembre), bonificación 9 % o 6,75 %, RMV S/ 1.230 y gratificación trunca.",
   h1: "Cómo calcular la gratificación de diciembre 2026 en Excel (Perú)",
   subtitle:
@@ -271,6 +271,14 @@ export const guia: GuiaPasoAPaso = {
           ],
         ],
       },
+    },
+    {
+      id: "guias-hermanas-gratificacion-latam",
+      titulo: "Guía de gratificación trunca y guías hermanas en Latinoamérica",
+      esPasoHowTo: false,
+      parrafos: [
+        "Si el colaborador cesó antes de diciembre, revisa el paso a paso de [gratificación trunca en Excel](/pe/guias/gratificacion-trunca-excel). Para nóminas regionales o comparar los pagos equivalentes de fin de año en otros países, consulta nuestras guías de [aguinaldo en México](/mx/guias/plantilla-aguinaldo-excel), [prima de servicios en Colombia](/co/guias/prima-de-servicios-excel) y [aguinaldo (SAC) en Argentina](/ar/guias/calcular-aguinaldo-excel).",
+      ],
     },
   ],
   erroresComunes: [

@@ -16,6 +16,7 @@ import CalculadoraAguinaldoMx from "@/components/guias/calculadoras/CalculadoraA
 import GuiaPasoAPasoFaq from "@/components/guias/GuiaPasoAPasoFaq";
 import GuiaPasoAPasoStickyWa from "@/components/guias/GuiaPasoAPasoStickyWa";
 import { GuiaCursoCierre, GuiaCursoLateral } from "@/components/guias/GuiaCursoCompacto";
+import { GuiaCursoLink } from "@/components/guias/GuiaCursoLink";
 import {
   IndiceEscritorio,
   IndiceMovil,
@@ -417,7 +418,15 @@ export default function GuiaPasoAPasoLayout({
 
               {/* Con calculadora, el resultado va primero: es lo que busca quien llega desde Google. */}
               {guia.calculadora === "aguinaldo-mx" ? (
-                <div id="calculadora" className="scroll-mt-24">
+                <div id="calculadora" className="scroll-mt-24 space-y-3">
+                  {guia.plantillaArchivo ? (
+                    <a
+                      href="#descarga-plantilla"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border border-[var(--g-border-strong)] bg-[var(--g-ink)] px-5 text-sm font-semibold text-[var(--g-surface)] no-underline transition-opacity hover:opacity-90"
+                    >
+                      Descargar plantilla Excel (.xlsx) gratis
+                    </a>
+                  ) : null}
                   <CalculadoraAguinaldoMx />
                 </div>
               ) : (
@@ -624,12 +633,16 @@ export default function GuiaPasoAPasoLayout({
                                 {curso.textoCuotas ? ` · ${curso.textoCuotas}` : ""}. Revisa el programa completo o coordina tu clase gratis por WhatsApp.
                               </p>
                               <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-                                <Link
+                                <GuiaCursoLink
                                   href={`${prefijo}/cursos/${guia.curso}`}
+                                  guiaSlug={guia.slug}
+                                  courseSlug={guia.curso}
+                                  ctaLocation="guia_mid"
+                                  pais={pais}
                                   className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--g-ink)] px-5 text-sm font-semibold text-[var(--g-surface)] no-underline transition-opacity hover:opacity-90"
                                 >
                                   Ver temario y precios
-                                </Link>
+                                </GuiaCursoLink>
                                 <WhatsAppCta
                                   page={rutaGuia}
                                   intent="curso"

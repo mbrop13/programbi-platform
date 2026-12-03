@@ -77,7 +77,7 @@ export async function generateMetadata({
   const { pais } = await params;
   if (pais !== "co") return {};
   return metadataDatosCo({
-    title: "Salario mínimo 2026 en Colombia y auxilio de transporte",
+    title: "SMMLV 2026 Colombia: $1.750.905 + auxilio $249.095",
     description:
       "SMMLV 2026 en Colombia: $1.750.905 + auxilio de transporte $249.095 ($2.000.000). Aportes a salud, pensión, FSP, cesantías, prima y guías en Excel.",
     path: PATH,
@@ -182,8 +182,14 @@ export default async function SalarioMinimoColombiaPage({
             Salario mínimo en Colombia 2026: valor, auxilio y prestaciones
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
-            Cifras oficiales del SMMLV, auxilio de transporte, deducciones de nómina y liquidación
-            de prestaciones sociales vigentes en Colombia para 2026.
+            Cifras oficiales vigentes en Colombia para {sm.anio}: SMMLV de{" "}
+            <strong className="font-semibold text-foreground">{pesosCo(sm.smmlv_cop)}</strong> y
+            auxilio de transporte de{" "}
+            <strong className="font-semibold text-foreground">
+              {pesosCo(sm.auxilio_transporte_cop)}
+            </strong>{" "}
+            ({pesosCo(sm.total_smmlv_mas_auxilio_cop)} en total), con deducciones de nómina y
+            liquidación de prestaciones sociales.
           </p>
         </header>
       </div>

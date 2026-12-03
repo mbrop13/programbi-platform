@@ -14,7 +14,7 @@ import {
   nombreCortoCarrera,
   tituloFichaCarreraConFormato,
 } from "./carreras-seo-mapa";
-import { PRESETS_MAP, type PresetSlug } from "./presets";
+import { filasPreset, PRESETS_MAP, type PresetSlug } from "./presets";
 
 export interface MigajaDatos {
   label: string;
@@ -54,7 +54,7 @@ export function ajustarDescripcion(candidatos: string[], fallbackBase: string): 
     if (lastSpace > 130) corte = corte.slice(0, lastSpace);
     return corte.replace(/[\s,;:.\-–—]+$/, "") + ".";
   }
-  const relleno = " Revisa sueldos oficiales por año, percentiles P10-P90, instituciones y aranceles 2026 en ProgramBI.";
+  const relleno = " Revisa sueldos oficiales por año, percentiles P10-P90, instituciones y aranceles vigentes en ProgramBI.";
   const unido = `${base}${relleno}`;
   let corte = unido.slice(0, 154).trim();
   const lastSpace = corte.lastIndexOf(" ");
@@ -70,14 +70,10 @@ export function ogUrlDe(path: string, version: string): string {
 export function metadataHubCarreras(): Metadata {
   const meta = getMetaCarreras();
   const path = "/datos/carreras";
-  const conEdicion = `Ranking de carreras en Chile ${meta.edicion}: sueldos y empleo`;
-  const title =
-    conEdicion.length <= 60
-      ? conEdicion
-      : "Ranking de carreras en Chile: sueldos y empleabilidad";
+  const title = "Ranking de carreras en Chile 2026: sueldos y empleo";
   const description = ajustarDescripcion(
     [
-      `Ranking oficial de ${meta.conteos.genericas_unicas} carreras en Chile ${meta.edicion}: sueldo bruto del 1.º al 5.º año, empleabilidad y arancel. Compara carreras y elige con datos.`,
+      `Ranking oficial 2026-2027 de ${meta.conteos.genericas_unicas} carreras en Chile (mifuturo.cl): sueldo bruto al 4.º año en pesos sep 2026, empleabilidad y aranceles.`,
     ],
     `Ranking oficial de carreras en Chile (${meta.edicion}): sueldos y empleabilidad.`
   );
@@ -222,7 +218,17 @@ export function metadataPreset(preset: PresetSlug): Metadata {
   const def = PRESETS_MAP[preset];
   const path = `/datos/carreras/${preset}`;
   const url = `${SITE_URL}${path}`;
-  const title = ajustarTitulo(def.titleSeo, false);
+  let rawTitle = def.titleSeo;
+  if (preset === "mejor-pagadas") {
+    const top = filasPreset("mejor-pagadas")[0];
+    if (top?.ing4) {
+      const candidato = `Carreras mejor pagadas Chile 2026: ${top.nombre} ${pesos(top.ing4)}`;
+      if (candidato.length <= 60) {
+        rawTitle = candidato;
+      }
+    }
+  }
+  const title = ajustarTitulo(rawTitle, false);
   const description = ajustarDescripcion([def.descriptionSeo], def.descriptionSeo);
   const ogImg = ogUrlDe(path, meta.edicion);
   const languages = hreflangDatosDe(path);
@@ -327,9 +333,35 @@ export function datasetCarrerasSchema(opts: {
   path: string;
   name: string;
   description: string;
+  csvPath?: string;
+  csvName?: string;
 }) {
   const meta = getMetaCarreras();
   const url = `${SITE_URL}${opts.path}`;
+  const distribution = [
+    ...(opts.csvPath
+      ? [
+          {
+            "@type": "DataDownload",
+            name: opts.csvName ?? `${opts.name} (CSV)`,
+            encodingFormat: "text/csv",
+            contentUrl: `${SITE_URL}${opts.csvPath}`,
+          },
+        ]
+      : []),
+    {
+      "@type": "DataDownload",
+      name: "Ranking de carreras en Chile (CSV)",
+      encodingFormat: "text/csv",
+      contentUrl: `${SITE_URL}/datos/carreras/csv/ranking-carreras.csv`,
+    },
+    {
+      "@type": "DataDownload",
+      name: "Carreras por institución en Chile (CSV)",
+      encodingFormat: "text/csv",
+      contentUrl: `${SITE_URL}/datos/carreras/csv/carreras-instituciones.csv`,
+    },
+  ];
   return {
     "@type": "Dataset",
     "@id": `${url}#dataset`,
@@ -338,32 +370,19 @@ export function datasetCarrerasSchema(opts: {
     url,
     inLanguage: "es-CL",
     creator: { "@type": "Organization", "@id": ORG_ID, name: "ProgramBI" },
-    isBasedOn: meta.fuentes.slice(0, 3).map((f) => f.url),
-    usageInfo: "https://www.mifuturo.cl/mi-futuro-buscadores/",
-    creditText: `Fuente: Elaboración propia a partir de base publicada en www.mifuturo.cl (Mineduc), edición ${meta.edicion}.`,
-    temporalCoverage: "2022/2024",
-    spatialCoverage: { "@type": "Country", name: "Chile" },
+    isBasedOn: meta.fuentes.slice(0, 4).map((f) => f.url),
+    usageInfo: meta.metodologia_pdf_url,
+    creditText: `Elaboración propia a partir de base publicada en www.mifuturo.cl (SIES, Mineduc), edición ${meta.edicion}.`,
+    temporalCoverage: "2021/2025",
+    spatialCoverage: { "@type": "Place", name: "Chile" },
     dateModified: meta.fetched_at.slice(0, 10),
     variableMeasured: [
-      "Ingreso promedio bruto mensual 1.º al 5.º año (CLP de septiembre de 2025)",
+      "Ingreso promedio bruto mensual 1.º al 5.º año (CLP de septiembre de 2026)",
       "Empleabilidad 1.er y 2.º año (%)",
       "Duración formal y real (semestres)",
-      "Arancel anual 2026 (CLP)",
+      "Arancel anual vigente (CLP)",
     ],
-    distribution: [
-      {
-        "@type": "DataDownload",
-        name: "Ranking de carreras en Chile (CSV)",
-        encodingFormat: "text/csv",
-        contentUrl: `${SITE_URL}/datos/carreras/csv/ranking-carreras.csv`,
-      },
-      {
-        "@type": "DataDownload",
-        name: "Carreras por institución en Chile (CSV)",
-        encodingFormat: "text/csv",
-        contentUrl: `${SITE_URL}/datos/carreras/csv/carreras-instituciones.csv`,
-      },
-    ],
+    distribution,
   };
 }
 

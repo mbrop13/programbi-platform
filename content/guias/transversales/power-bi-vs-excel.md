@@ -1,5 +1,5 @@
 ---
-title: Power BI vs Excel: para qué sirve cada uno y cuándo usarlo
+title: Power BI vs Excel: diferencias y cuándo usar cada uno
 description: ¿Power BI reemplaza a Excel? No compiten, se complementan. Tabla comparativa, ventajas y desventajas, y cuándo conviene usar cada uno en tu trabajo.
 h1: Power BI vs Excel: diferencias, para qué sirve cada uno y cuándo usarlos
 country: transversal

@@ -179,6 +179,10 @@ export function Observatorio({ slug }: { slug: string }) {
       <aside className={estilos.masDatos} aria-labelledby="titulo-mas-datos">
         <h2 id="titulo-mas-datos"><Database size={19} aria-hidden="true" /> Datos y guías de ProgramBI</h2>
         <a href="/datos">Datos de Chile <ChevronRight aria-hidden="true" size={16} /></a>
+        <a href="/datos/carreras">Ranking de carreras en Chile 2026 <ChevronRight aria-hidden="true" size={16} /></a>
+        <a href="/datos/carreras/mejor-pagadas">Carreras mejor pagadas en Chile <ChevronRight aria-hidden="true" size={16} /></a>
+        <a href="/datos/carreras/mas-empleabilidad">Carreras con mayor empleabilidad <ChevronRight aria-hidden="true" size={16} /></a>
+        <a href="/datos/carreras/perdieron-empleabilidad">Carreras que perdieron empleabilidad <ChevronRight aria-hidden="true" size={16} /></a>
         <a href="/sueldos-analista-datos-chile">Sueldos de analistas de datos en Chile <ChevronRight aria-hidden="true" size={16} /></a>
         <a href="/guias/sueldo-analista-de-datos-latinoamerica">Guía de sueldos de analistas en Latinoamérica <ChevronRight aria-hidden="true" size={16} /></a>
       </aside>

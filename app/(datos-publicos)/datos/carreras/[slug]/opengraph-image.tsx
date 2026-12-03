@@ -186,7 +186,7 @@ export default async function Image({
             color: "#5c5c58",
           }}
         >
-          <span>Fuente: mifuturo.cl (Mineduc) · Pesos sep-2025</span>
+          <span>Fuente: mifuturo.cl (Mineduc) · Pesos sep-2026</span>
           <span>programbi.com/datos/carreras</span>
         </div>
       </div>

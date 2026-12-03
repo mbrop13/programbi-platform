@@ -1,17 +1,19 @@
 {
-  "edicion": "2025-2026",
-  "pesos_de": "2025-09",
-  "fetched_at": "2026-11-19T10:05:50.480Z",
+  "edicion": "2026-2027",
+  "pesos_de": "2026-09",
+  "aranceles_edicion": "2025-2026",
+  "metodologia_pdf_url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Metodologia-Estadisticas-por-Carrera_2026-2027.pdf",
+  "fetched_at": "2026-12-03T01:56:22.413Z",
   "fuentes": [
     {
       "nombre": "Estadísticas por Carrera (SIES)",
-      "url": "https://www.mifuturo.cl/wp-content/uploads/2025/12/Buscador_Estadi%CC%81sticasCarrera_2025_2026_SIES.xlsx",
-      "sha256": "4a5aee8546641725078790a5a2346583173e52cf325ce733f916f8309dfa288d"
+      "url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Buscador_Estad%C3%ADsticas_Carreras_2026_2027_SIES.xlsx",
+      "sha256": "4781f9d331750a06e10a97343c597e52573bc08b865ffc2f911de2c72f826a50"
     },
     {
       "nombre": "Buscador de Empleabilidad e Ingresos (SIES)",
-      "url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx",
-      "sha256": "ff3ce56da2d5aec990010b2ef21eba1bac5d3b3c65cbeffb5fc1cea015619bfb"
+      "url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Buscador_Empleabilidad_Ingresos_2026_2027_SIES.xlsx",
+      "sha256": "de5424379f43485d332f94db2ffcac1e1df3888c74d3d9e98cd203359a363966"
     },
     {
       "nombre": "Buscador de Carreras (SIES)",
@@ -20,13 +22,18 @@
     },
     {
       "nombre": "Buscador de Instituciones (SIES)",
-      "url": "https://www.mifuturo.cl/wp-content/uploads/2026/03/Buscador_Instituciones_2025_2026_SIES-vf.xlsx",
-      "sha256": "e8c32306b0dff586d4b6771c312439bc8d3c9883a61ffab39fd421162b92fc78"
+      "url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Buscador_Instituciones_2026_2027_SIES.xlsx",
+      "sha256": "b6adc0b9fd0bc07f8d8c67036a234aa5a547c31eaf8069a50dad6bf8f5fa42c7"
     },
     {
-      "nombre": "Estadísticas por Carrera 2024-2025 (SIES)",
-      "url": "https://www.mifuturo.cl/wp-content/uploads/2024/12/Buscador_Estadisticas_por_carrera_2024_2025_SIES.xlsx",
-      "sha256": "11d66201c94c3e93a00dbc4aa70ed4507707902b980f560f7d4a4769da2ae465"
+      "nombre": "Estadísticas por Carrera 2025-2026 (SIES)",
+      "url": "https://www.mifuturo.cl/wp-content/uploads/2025/12/Buscador_Estadi%CC%81sticasCarrera_2025_2026_SIES.xlsx",
+      "sha256": "4a5aee8546641725078790a5a2346583173e52cf325ce733f916f8309dfa288d"
+    },
+    {
+      "nombre": "Estadísticas por Carrera 2019-2020 (SIES)",
+      "url": "https://www.mifuturo.cl/wp-content/uploads/2019/12/Buscador-estadisticas-por-carrera_mifuturo_2020.xlsx",
+      "sha256": "7715d417c3207d49b7ce8bac2a943682ca22ac62e892cb96933a7cb5f800ef43"
     }
   ],
   "ipc": {
@@ -35,15 +42,15 @@
     "fuente": "committed-fallback (falta BCCH_API_TOKEN)"
   },
   "conteos": {
-    "filas_A": 252,
-    "genericas_unicas": 165,
-    "filas_B": 1690,
+    "filas_A": 253,
+    "genericas_unicas": 166,
+    "filas_B": 1715,
     "filas_C": 9898,
-    "cruce_B_A_pct": 99.6,
-    "cruce_C_A_pct": 93.4
+    "cruce_B_A_pct": 99.3,
+    "cruce_C_A_pct": 93.6
   },
   "avisos": [
     "BCCH_API_TOKEN no configurado: se usó data/ipc/ipc.json commiteado.",
-    "Carreras en 2024-2025 ausentes en 2025-2026: tecnico-en-administracion-de-ventas, tecnico-en-procesos-industriales, tecnico-en-contabilidad-tributaria, tecnico-en-relaciones-publicas"
+    "Carreras en 2025-2026 ausentes en 2026-2027: ingenieria-civil-bioquimica"
   ]
 }

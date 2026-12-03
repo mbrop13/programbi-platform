@@ -63,9 +63,19 @@ export interface CarreraTipoData {
     delegada: number | null;
   };
   variacion: {
+    anio_inicio: number | null;
+    anio_fin: number | null;
+    crec_5a: number | null;
     crec_20_24: number | null;
+    yoy_ultimo: number | null;
     yoy_23_24: number | null;
+    cagr_5a: number | null;
     cagr_20_24: number | null;
+    emp1_delta_5a: number | null;
+    emp1_2017: number | null;
+    emp1_delta_2017: number | null;
+    edicion_anterior_ing4: number | null;
+    edicion_anterior_emp1: number | null;
     edicion_anterior_ing4_ajustado: number | null;
     edicion_anterior_yoy_real: number | null;
   };
@@ -105,6 +115,11 @@ export interface RankingItem {
   costo_tit_med: number | null;
   yoy_real_4: number | null;
   yoy_23_24: number | null;
+  emp1_delta_5a: number | null;
+  emp1_2017: number | null;
+  emp1_delta_2017: number | null;
+  edicion_anterior_ing4: number | null;
+  edicion_anterior_emp1: number | null;
   regiones: string[];
   jornadas: string[];
   acred_max: number;
@@ -161,6 +176,8 @@ export interface ProgramaCarrera {
 export interface MetaCarreras {
   edicion: string;
   pesos_de: string;
+  aranceles_edicion: string;
+  metodologia_pdf_url: string;
   fetched_at: string;
   fuentes: { nombre: string; url: string; sha256: string }[];
   ipc: { ultimo_mes: string | null; valor: number | null; fuente: string };

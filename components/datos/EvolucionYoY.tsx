@@ -57,7 +57,7 @@ export function EvolucionYoY({
   evolEmp2,
   variacion,
   factorIpc = 1,
-  etiquetaPesos = "pesos de sep-2025",
+  etiquetaPesos = "pesos de sep-2026",
 }: EvolucionYoYProps) {
   const [vista, setVista] = useState<"grafico" | "tabla">("grafico");
 

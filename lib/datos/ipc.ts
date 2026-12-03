@@ -21,12 +21,12 @@ export function getIpcMes(ym: string): number | null {
 }
 
 /**
- * Ajusta un monto desde `desde` (por defecto "2025-09") hasta `hasta` (por defecto último IPC).
+ * Ajusta un monto desde `desde` (por defecto "2026-09") hasta `hasta` (por defecto último IPC).
  * Fórmula oficial: monto * IPC_hasta / IPC_desde.
  */
 export function ajustarPorIpc(
   monto: number,
-  desde = "2025-09",
+  desde = "2026-09",
   hasta?: string,
   serie: readonly PuntoIpc[] = IPC_SERIE
 ): { montoAjustado: number; factor: number; ipcDesde: number; ipcHasta: number; mesHasta: string } | null {

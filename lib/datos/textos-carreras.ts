@@ -101,12 +101,12 @@ export function resumenHubCarreras(): string[] {
   const frases: string[] = [];
   if (topU && topIp && topCft) {
     frases.push(
-      `Según mifuturo.cl (Mineduc, edición ${meta.edicion}), los mayores ingresos promedio brutos al 4.º año de titulación en pesos de septiembre de 2025 corresponden a ${topU.nombre} en universidades (${pesos(topU.ing4)}), ${topIp.nombre} en institutos profesionales (${pesos(topIp.ing4)}) y ${topCft.nombre} en centros de formación técnica (${pesos(topCft.ing4)}).`
+      `Según mifuturo.cl (Mineduc, edición ${meta.edicion}), los mayores ingresos promedio brutos al 4.º año de titulación en pesos de septiembre de 2026 corresponden a ${topU.nombre} en universidades (${pesos(topU.ing4)}), ${topIp.nombre} en institutos profesionales (${pesos(topIp.ing4)}) y ${topCft.nombre} en centros de formación técnica (${pesos(topCft.ing4)}).`
     );
   }
   if (topEmp) {
     frases.push(
-      `Entre las carreras con al menos 100 titulados en 2024, la mayor empleabilidad al primer año se registra en ${topEmp.nombre} (${TIPO_ETIQUETAS[topEmp.tipo].plural}), con ${porcentaje(topEmp.emp1)} de titulados percibiendo ingresos iguales o superiores al sueldo mínimo.`
+      `Entre las carreras con al menos 100 titulados, la mayor empleabilidad al primer año se registra en ${topEmp.nombre} (${TIPO_ETIQUETAS[topEmp.tipo].plural}), con ${porcentaje(topEmp.emp1)} de titulados percibiendo ingresos iguales o superiores al sueldo mínimo.`
     );
   }
   if (ico?.pct.p10_5 && ico?.pct.p90_5) {
@@ -115,7 +115,7 @@ export function resumenHubCarreras(): string[] {
     );
   }
   frases.push(
-    `Este observatorio cubre ${meta.conteos.genericas_unicas} carreras genéricas únicas (${meta.conteos.filas_A} combinaciones por tipo de institución), ${entero(totalTitulados)} titulados en 2024 y ${entero(meta.conteos.filas_C)} programas con oferta vigente para 2026.`
+    `Este observatorio cubre ${meta.conteos.genericas_unicas} carreras genéricas únicas (${meta.conteos.filas_A} combinaciones por tipo de institución), ${entero(totalTitulados)} titulados en la cohorte más reciente y ${entero(meta.conteos.filas_C)} programas publicados en el Buscador de Carreras.`
   );
   return frases;
 }
@@ -125,7 +125,7 @@ export function faqsHubCarreras(): PreguntaFaq[] {
   return [
     {
       pregunta: "¿De dónde salen los sueldos y cómo se calculan?",
-      respuesta: `Todos los ingresos provienen de Estadísticas por Carrera del SIES (mifuturo.cl, edición ${meta.edicion}), construidas mediante cruces administrativos con el Servicio de Impuestos Internos (SII). Corresponden al promedio anual dividido por 12 de remuneraciones, honorarios y retiros brutos (antes de impuestos), expresados en pesos reales de septiembre de 2025.`,
+      respuesta: `Todos los ingresos provienen de Estadísticas por Carrera del SIES (mifuturo.cl, edición ${meta.edicion}), construidas mediante cruces administrativos con el Servicio de Impuestos Internos (SII). Corresponden al promedio anual dividido por 12 de remuneraciones, honorarios y retiros brutos (antes de impuestos), expresados en pesos reales de septiembre de 2026.`,
     },
     {
       pregunta: "¿El promedio incluye a quienes están sin empleo?",
@@ -140,7 +140,7 @@ export function faqsHubCarreras(): PreguntaFaq[] {
     {
       pregunta: "¿Por qué la curva de 1.º a 5.º año no es la trayectoria de una misma persona?",
       respuesta:
-        "Porque cada columna mide cohortes distintas de titulación en la misma fecha de cálculo (por ejemplo, primer año reúne titulados 2021–2023 y cuarto año reúne titulados 2018–2020). Por eso muestra una foto transversal del mercado.",
+        "Porque cada columna mide cohortes distintas de titulación en la misma fecha de cálculo (por ejemplo, primer año reúne titulados recientes y cuarto año reúne titulados de cohortes anteriores). Por eso muestra una foto transversal del mercado.",
     },
     {
       pregunta: "¿Por qué no hay sueldos por región, jornada ni sexo?",
@@ -148,9 +148,9 @@ export function faqsHubCarreras(): PreguntaFaq[] {
         "La metodología del Mineduc establece que el SII no autoriza desagregar ingresos por sexo, edad, jornada ni región para resguardar el secreto tributario y los mínimos estadísticos de publicación. El filtro regional y de jornada aplica solo a la oferta de programas.",
     },
     {
-      pregunta: "¿Qué diferencia hay entre pesos de septiembre de 2025 y pesos de hoy?",
+      pregunta: "¿Qué diferencia hay entre pesos de septiembre de 2026 y pesos de hoy?",
       respuesta:
-        "Los datos oficiales ya vienen reajustados por IPC a septiembre de 2025. El selector «Pesos de hoy» aplica el factor de variación oficial del IPC (INE vía Banco Central) para expresar ese mismo poder de compra al último mes publicado.",
+        "Los datos oficiales de la edición 2026-2027 ya vienen reajustados por IPC a septiembre de 2026. El selector «Pesos de hoy» aplica el factor de variación oficial del IPC (INE vía Banco Central) para expresar ese mismo poder de compra al último mes publicado.",
     },
   ];
 }
@@ -168,7 +168,7 @@ export function resumenFichaCarrera(carrera: CarreraRecord, ctx: ContextoCompara
   const frases: string[] = [];
   if (ing4 !== null) {
     frases.push(
-      `Según mifuturo.cl (Mineduc, edición ${meta.edicion}), ${carrera.nombre} en ${tipoLabel} registra un ingreso bruto mensual promedio de ${pesos(ing4)} al 4.º año de titulación${ing1 !== null ? ` y de ${pesos(ing1)} al 1.er año` : ""}, en pesos de septiembre de 2025.`
+      `Según mifuturo.cl (Mineduc, edición ${meta.edicion}), ${carrera.nombre} en ${tipoLabel} registra un ingreso bruto mensual promedio de ${pesos(ing4)} al 4.º año de titulación${ing1 !== null ? ` y de ${pesos(ing1)} al 1.er año` : ""}, en pesos de septiembre de 2026.`
     );
   }
   if (data.emp1 !== null) {
@@ -195,6 +195,7 @@ export function resumenFichaCarrera(carrera: CarreraRecord, ctx: ContextoCompara
  */
 export function narrativaUnicaFicha(carrera: CarreraRecord, ctx: ContextoComparativoFicha): string[] {
   const { data, tipo, posicionTipo, totalTipo, medianaTipo, medianaArea, diffMedianaAreaPct, diffMedianaTotalPct } = ctx;
+  const meta = getMetaCarreras();
   const instituciones = getInstitucionesCarrera(carrera.slug).filter((i) => i.tipo === tipo);
   const conTramo = instituciones.filter((i) => i.tramo !== null);
   const instAcreditadas = instituciones.filter((i) => i.acred_anos > 0);
@@ -209,14 +210,14 @@ export function narrativaUnicaFicha(carrera: CarreraRecord, ctx: ContextoCompara
   // Párrafo 1: Posición salarial y comparación con área y total del sistema
   const brecha1a5 = ing1 && ing5 ? Math.round(((ing5 - ing1) / ing1) * 100) : null;
   parrafos.push(
-    `En el panorama de ${tipoPlural.toLowerCase()} en Chile, ${carrera.nombre} integra el área de ${carrera.area} y se ubica en el lugar ${posicionTipo} de ${totalTipo} carreras con información salarial publicada al cuarto año. Su ingreso bruto mensual promedio al cuarto año asciende a ${pesos(ing4)} en pesos de septiembre de 2025${medianaTipo ? `, lo que la posiciona ${diffMedianaTotalPct !== null && diffMedianaTotalPct >= 0 ? `${diffMedianaTotalPct} % por encima` : `${Math.abs(diffMedianaTotalPct ?? 0)} % por debajo`} de la mediana general de ${tipoPlural.toLowerCase()} (${pesos(medianaTipo)})` : ""}. Dentro de ${carrera.area}${medianaArea ? `, donde la mediana sectorial alcanza ${pesos(medianaArea)}, la diferencia observada es de ${diffMedianaAreaPct !== null && diffMedianaAreaPct >= 0 ? `+${diffMedianaAreaPct}` : diffMedianaAreaPct} %` : ""}.${brecha1a5 !== null ? ` Comparando las cohortes medidas al primer año (${pesos(ing1)}) frente a las medidas al quinto año (${pesos(ing5)}), se observa una diferencia de ${brecha1a5 >= 0 ? `+${brecha1a5}` : brecha1a5} % entre egresados recientes y con mayor trayectoria.` : ""}`
+    `En el panorama de ${tipoPlural.toLowerCase()} en Chile, ${carrera.nombre} integra el área de ${carrera.area} y se ubica en el lugar ${posicionTipo} de ${totalTipo} carreras con información salarial publicada al cuarto año. Su ingreso bruto mensual promedio al cuarto año asciende a ${pesos(ing4)} en pesos de septiembre de 2026${medianaTipo ? `, lo que la posiciona ${diffMedianaTotalPct !== null && diffMedianaTotalPct >= 0 ? `${diffMedianaTotalPct} % por encima` : `${Math.abs(diffMedianaTotalPct ?? 0)} % por debajo`} de la mediana general de ${tipoPlural.toLowerCase()} (${pesos(medianaTipo)})` : ""}. Dentro de ${carrera.area}${medianaArea ? `, donde la mediana sectorial alcanza ${pesos(medianaArea)}, la diferencia observada es de ${diffMedianaAreaPct !== null && diffMedianaAreaPct >= 0 ? `+${diffMedianaAreaPct}` : diffMedianaAreaPct} %` : ""}.${brecha1a5 !== null ? ` Comparando las cohortes medidas al primer año (${pesos(ing1)}) frente a las medidas al quinto año (${pesos(ing5)}), se observa una diferencia de ${brecha1a5 >= 0 ? `+${brecha1a5}` : brecha1a5} % entre egresados recientes y con mayor trayectoria.` : ""}`
   );
 
   // Párrafo 2: Dispersión (P10-P90), empleabilidad y evolución real
   const ratioDispersion =
     data.pct.p10_5 && data.pct.p90_5 ? (data.pct.p90_5 / data.pct.p10_5).toFixed(1).replace(".", ",") : null;
   parrafos.push(
-    `Más allá del promedio, la distribución de ingresos de ${carrera.nombre} muestra la heterogeneidad del mercado laboral chileno: al quinto año, el decil inferior (P10) registra hasta ${pesos(data.pct.p10_5)}, la mediana (P50) marca ${pesos(data.pct.p50_5)} y el decil superior (P90) supera los ${pesos(data.pct.p90_5)}${ratioDispersion ? `, una relación de ${ratioDispersion} veces entre el tramo superior y el inferior` : ""}. En inserción laboral, el ${porcentaje(data.emp1)} de los titulados obtuvo ingresos iguales o superiores al sueldo mínimo durante el primer año${data.emp2 !== null ? ` y el ${porcentaje(data.emp2)} lo hizo al segundo año` : ""}.${data.variacion.crec_20_24 !== null ? ` En la serie histórica ajustada por inflación (2020–2024), el ingreso al cuarto año acumuló una variación real de ${variacionPorcentual(data.variacion.crec_20_24)}${data.variacion.edicion_anterior_yoy_real !== null ? `, mientras que frente a la edición 2024–2025 del SIES ajustada por IPC el cambio real observado es de ${variacionPorcentual(data.variacion.edicion_anterior_yoy_real)}` : ""}.` : ""}`
+    `Más allá del promedio, la distribución de ingresos de ${carrera.nombre} muestra la heterogeneidad del mercado laboral chileno: al quinto año, el decil inferior (P10) registra hasta ${pesos(data.pct.p10_5)}, la mediana (P50) marca ${pesos(data.pct.p50_5)} y el decil superior (P90) supera los ${pesos(data.pct.p90_5)}${ratioDispersion ? `, una relación de ${ratioDispersion} veces entre el tramo superior y el inferior` : ""}. En inserción laboral, el ${porcentaje(data.emp1)} de los titulados obtuvo ingresos iguales o superiores al sueldo mínimo durante el primer año${data.emp2 !== null ? ` y el ${porcentaje(data.emp2)} lo hizo al segundo año` : ""}.${data.variacion.crec_20_24 !== null ? ` En la serie histórica ajustada por inflación (2021–2025), el ingreso al cuarto año acumuló una variación real de ${variacionPorcentual(data.variacion.crec_20_24)}${data.variacion.edicion_anterior_yoy_real !== null ? `, mientras que frente a la edición 2025–2026 del SIES ajustada por IPC el cambio real observado es de ${variacionPorcentual(data.variacion.edicion_anterior_yoy_real)}` : ""}.` : ""}`
   );
 
   // Párrafo 3: Duración real vs formal, retención, titulados y composición
@@ -229,13 +230,13 @@ export function narrativaUnicaFicha(carrera: CarreraRecord, ctx: ContextoCompara
       ? porcentaje(data.titulados.m / data.titulados.t)
       : null;
   parrafos.push(
-    `Respecto de la duración efectiva de los estudios en ${carrera.nombre}, el plan formal promedia ${semestres(data.dur_formal)}, pero los titulados de 2024 demoraron en promedio ${semestres(data.dur_real)} (${anosDesdeSemestres(data.dur_real)})${excesoSem !== null && excesoSem > 0 ? `, es decir, ${semestres(excesoSem)} adicionales sobre el tiempo teórico` : ""}. En la cohorte más reciente se titularon ${entero(data.titulados.t)} personas${pctMujeres ? ` (con ${pctMujeres} de mujeres)` : ""} y la matrícula total 2025 suma ${entero(data.matricula.total)} estudiantes${data.retencion.r1 !== null ? `, con una retención de primer año de ${porcentaje(data.retencion.r1)}` : ""}${data.retencion.r2 !== null ? ` y de segundo año de ${porcentaje(data.retencion.r2)}` : ""}.${data.origen.subvencionado !== null ? ` Según dependencia del colegio de origen, el ${porcentaje(data.origen.subvencionado)} proviene de establecimientos particulares subvencionados, el ${porcentaje(data.origen.municipal)} de liceos municipales o SLEP y el ${porcentaje(data.origen.pagado)} de colegios particulares pagados.` : ""}`
+    `Respecto de la duración efectiva de los estudios en ${carrera.nombre}, el plan formal promedia ${semestres(data.dur_formal)}, pero los titulados de la cohorte más reciente demoraron en promedio ${semestres(data.dur_real)} (${anosDesdeSemestres(data.dur_real)})${excesoSem !== null && excesoSem > 0 ? `, es decir, ${semestres(excesoSem)} adicionales sobre el tiempo teórico` : ""}. En la cohorte más reciente se titularon ${entero(data.titulados.t)} personas${pctMujeres ? ` (con ${pctMujeres} de mujeres)` : ""} y la matrícula total registrada suma ${entero(data.matricula.total)} estudiantes${data.retencion.r1 !== null ? `, con una retención de primer año de ${porcentaje(data.retencion.r1)}` : ""}${data.retencion.r2 !== null ? ` y de segundo año de ${porcentaje(data.retencion.r2)}` : ""}.${data.origen.subvencionado !== null ? ` Según dependencia del colegio de origen, el ${porcentaje(data.origen.subvencionado)} proviene de establecimientos particulares subvencionados, el ${porcentaje(data.origen.municipal)} de liceos municipales o SLEP y el ${porcentaje(data.origen.pagado)} de colegios particulares pagados.` : ""}`
   );
 
-  // Párrafo 4: Oferta 2026, aranceles, regiones e instituciones
+  // Párrafo 4: Oferta, aranceles, regiones e instituciones
   if (oferta && oferta.programas > 0) {
     parrafos.push(
-      `Para el proceso de admisión, el Buscador de Carreras 2025–2026 del Mineduc registra ${entero(oferta.programas)} programas activos de ${carrera.nombre} en ${entero(oferta.instituciones)} instituciones a lo largo de ${oferta.regiones.length} ${oferta.regiones.length === 1 ? "región" : "regiones"} de Chile (${oferta.regiones.slice(0, 5).join(", ")}${oferta.regiones.length > 5 ? `, entre otras` : ""}).${oferta.arancel ? ` Los aranceles anuales 2026 publicados oscilan entre ${pesos(oferta.arancel.min)} y ${pesos(oferta.arancel.max)}, con una mediana de ${pesos(oferta.arancel.med)}${oferta.costo_titulacion_med ? ` y un costo de titulación mediano de ${pesos(oferta.costo_titulacion_med)}` : ""}.` : ""}${conTramo.length > 0 ? ` Al revisar el detalle por casa de estudios, ${conTramo.length} programas institucionales cuentan con tramo de ingresos reportado y ${instAcreditadas.length} corresponden a instituciones acreditadas ante la CNA al 30 de octubre de 2025.` : ""}`
+      `Para el proceso de admisión, el Buscador de Carreras del Mineduc (edición ${meta.aranceles_edicion}) registra ${entero(oferta.programas)} programas activos de ${carrera.nombre} en ${entero(oferta.instituciones)} instituciones a lo largo de ${oferta.regiones.length} ${oferta.regiones.length === 1 ? "región" : "regiones"} de Chile (${oferta.regiones.slice(0, 5).join(", ")}${oferta.regiones.length > 5 ? `, entre otras` : ""}).${oferta.arancel ? ` Los aranceles anuales publicados oscilan entre ${pesos(oferta.arancel.min)} y ${pesos(oferta.arancel.max)}, con una mediana de ${pesos(oferta.arancel.med)}${oferta.costo_titulacion_med ? ` y un costo de titulación mediano de ${pesos(oferta.costo_titulacion_med)}` : ""}.` : ""}${conTramo.length > 0 ? ` Al revisar el detalle por casa de estudios, ${conTramo.length} programas institucionales cuentan con tramo de ingresos reportado y ${instAcreditadas.length} corresponden a instituciones acreditadas ante la CNA (acreditación a octubre de 2026).` : ""}`
     );
   }
 
@@ -251,7 +252,7 @@ export function faqsFichaCarrera(carrera: CarreraRecord, ctx: ContextoComparativ
     {
       pregunta: `¿Cuánto gana en promedio un titulado de ${carrera.nombre} al salir?`,
       respuesta: data.ing[0]
-        ? `Al primer año de titulación en ${tipoLabel}, el ingreso bruto mensual promedio de ${carrera.nombre} es de ${pesos(data.ing[0])} (pesos de septiembre de 2025). El 25 % inferior parte bajo ${pesos(data.pct.p25_1)} y el 25 % superior supera ${pesos(data.pct.p75_1)}.`
+        ? `Al primer año de titulación en ${tipoLabel}, el ingreso bruto mensual promedio de ${carrera.nombre} es de ${pesos(data.ing[0])} (pesos de septiembre de 2026). El 25 % inferior parte bajo ${pesos(data.pct.p25_1)} y el 25 % superior supera ${pesos(data.pct.p75_1)}.`
         : `Mifuturo.cl no publica promedio al primer año para ${carrera.nombre} en ${tipoLabel} cuando la cohorte no alcanza el mínimo de 50 casos.`,
     },
     {
@@ -270,14 +271,47 @@ export function faqsFichaCarrera(carrera: CarreraRecord, ctx: ContextoComparativ
       pregunta: `¿Cuánto dura realmente estudiar ${carrera.nombre} en Chile?`,
       respuesta:
         data.dur_formal !== null && data.dur_real !== null
-          ? `Aunque la duración formal promedio es de ${semestres(data.dur_formal)}, la duración real de los titulados 2024 fue de ${semestres(data.dur_real)} (${anosDesdeSemestres(data.dur_real)}).`
+          ? `Aunque la duración formal promedio es de ${semestres(data.dur_formal)}, la duración real de la cohorte más reciente fue de ${semestres(data.dur_real)} (${anosDesdeSemestres(data.dur_real)}).`
           : `La duración formal de los programas publicados puede consultarse en la tabla de oferta de esta página.`,
     },
     {
-      pregunta: `¿Cuánto cuesta estudiar ${carrera.nombre} en 2026?`,
+      pregunta: `¿Cuánto cuesta estudiar ${carrera.nombre} según mifuturo.cl?`,
       respuesta: oferta?.arancel
-        ? `Según el Buscador de Carreras 2026, el arancel anual mediano es de ${pesos(oferta.arancel.med)}, con un rango entre ${pesos(oferta.arancel.min)} y ${pesos(oferta.arancel.max)} según institución, sede y jornada.${oferta.costo_titulacion_med ? ` El costo de titulación mediano es de ${pesos(oferta.costo_titulacion_med)}.` : ""}`
+        ? `Según el Buscador de Carreras del SIES, el arancel anual mediano es de ${pesos(oferta.arancel.med)}, con un rango entre ${pesos(oferta.arancel.min)} y ${pesos(oferta.arancel.max)} según institución, sede y jornada.${oferta.costo_titulacion_med ? ` El costo de titulación mediano es de ${pesos(oferta.costo_titulacion_med)}.` : ""}`
         : `Revisa los aranceles actualizados directamente en cada institución o en mifuturo.cl.`,
     },
+    {
+      pregunta: `¿Por qué pueden variar los sueldos de ${carrera.nombre} respecto a otros rankings?`,
+      respuesta: `Las cifras oficiales de mifuturo.cl (edición 2026-2027) cruzan declaraciones ante el SII solo de titulados con ingresos iguales o superiores al sueldo mínimo, en pesos de septiembre de 2026. Otros rankings usan encuestas propias o cohortes distintas.`,
+    },
   ];
+}
+
+const SLUGS_COMPARATIVA_EDICION = [
+  "medicina",
+  "ingenieria-civil-en-minas",
+  "ingenieria-civil-industrial",
+  "quimica-y-farmacia",
+  "derecho",
+  "enfermeria",
+  "kinesiologia",
+  "psicologia",
+] as const;
+
+export function comparativaEdicionCarreras() {
+  const ranking = getRankingCarreras();
+  return SLUGS_COMPARATIVA_EDICION.flatMap((slug) => {
+    const item = ranking.find((r) => r.slug === slug && r.tipo === "u") ?? ranking.find((r) => r.slug === slug);
+    if (!item) return [];
+    return [
+      {
+        slug: item.slug,
+        nombre: item.nombre,
+        ing4Anterior: item.edicion_anterior_ing4,
+        ing4Actual: item.ing4,
+        emp1Anterior: item.edicion_anterior_emp1,
+        emp1Actual: item.emp1,
+      },
+    ];
+  });
 }

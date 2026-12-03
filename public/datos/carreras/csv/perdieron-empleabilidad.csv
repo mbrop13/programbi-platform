@@ -1,0 +1,28 @@
+﻿# Fuente: Elaboración propia a partir de base publicada en www.mifuturo.cl (Mineduc SIES), edición 2026-2027 y referencia histórica 2019-2020.
+# Ingresos brutos mensuales promedio en pesos de septiembre de 2026. Empleabilidad en % (0-100). ProgramBI no está afiliado al Mineduc.
+ranking;carrera;tipo;area;sueldo_4to_anio_sep2026_clp;empleabilidad_1er_anio_pct;empleabilidad_2do_anio_pct;arancel_anual_clp;duracion_real_semestres;variacion_real_5a_pct;delta_emp1_2017_pp;url_ficha
+1;Obstetricia y Puericultura;Universidades;Salud;1683448;56,3;78,4;5902000;12,2;-15,4;-40,9;https://www.programbi.com/datos/carreras/obstetricia-y-puericultura
+2;Técnico Asistente del Educador de Párvulos;Universidades;Educación;764429;26,1;35,5;2334000;4,8;-16,8;-28,1;https://www.programbi.com/datos/carreras/tecnico-asistente-del-educador-de-parvulos
+3;Técnico en Traducción e Interpretariado;Institutos Profesionales;Humanidades;1151369;27,4;49,1;1700000;6,2;-2,5;-27,5;https://www.programbi.com/datos/carreras/tecnico-en-traduccion-e-interpretariado
+4;Terapia Ocupacional;Universidades;Salud;1271295;43,7;69,7;5054000;11,4;-11,1;-25,8;https://www.programbi.com/datos/carreras/terapia-ocupacional
+5;Odontología;Universidades;Salud;1821324;50,3;70,5;10176171;14,8;-25,7;-22,4;https://www.programbi.com/datos/carreras/odontologia
+6;Tecnología Médica;Universidades;Salud;1753793;59,7;79,5;5905000;12,9;-16,8;-22,4;https://www.programbi.com/datos/carreras/tecnologia-medica
+7;Técnico en Computación e Informática;Universidades;Tecnología;1548722;47,2;62,4;2462500;6,4;6,3;-21;https://www.programbi.com/datos/carreras/tecnico-en-computacion-e-informatica
+8;Comunicación Audiovisual y/o Multimedia;Universidades;Arte y Arquitectura;1294562;39,8;55,4;4590000;11,2;8,1;-19,4;https://www.programbi.com/datos/carreras/comunicacion-audiovisual-y-o-multimedia
+9;Arquitectura;Universidades;Arte y Arquitectura;1544559;57,7;72;5958000;14,4;-4;-18,1;https://www.programbi.com/datos/carreras/arquitectura
+10;Kinesiología;Institutos Profesionales;Salud;1203920;33,4;52,7;3382000;12,5;;-15,3;https://www.programbi.com/datos/carreras/kinesiologia
+11;Bioquímica;Universidades;Ciencias Básicas;1415539;55,2;65,8;6468000;13,9;-22,6;-15,2;https://www.programbi.com/datos/carreras/bioquimica
+12;Publicidad;Institutos Profesionales;Ciencias Sociales;1121317;49,5;66;3570000;9,3;-5,5;-15,1;https://www.programbi.com/datos/carreras/publicidad
+13;Técnico en Producción Gráfica y Multimedia;Centros de Formación Técnica;Arte y Arquitectura;954052;37;46;3080040;8,6;20,7;-14,4;https://www.programbi.com/datos/carreras/tecnico-en-produccion-grafica-y-multimedia
+14;Psicología;Universidades;Ciencias Sociales;1347111;57,5;75,4;5196000;11,4;-7,4;-14,2;https://www.programbi.com/datos/carreras/psicologia
+15;Relaciones Públicas;Institutos Profesionales;Ciencias Sociales;1194062;43,6;61,3;3065000;9,2;-5,3;-14,2;https://www.programbi.com/datos/carreras/relaciones-publicas
+16;Ingeniería en Marketing;Institutos Profesionales;Administración y Comercio;1398881;58;69,6;3260000;9,1;-18,6;-14,1;https://www.programbi.com/datos/carreras/ingenieria-en-marketing
+17;Ingeniería en Comercio Exterior;Universidades;Administración y Comercio;1766052;78,1;83,7;5024000;13,4;-23,3;-14,1;https://www.programbi.com/datos/carreras/ingenieria-en-comercio-exterior
+18;Licenciatura en Letras y Literatura;Universidades;Humanidades;1187870;34,2;57,1;5480000;10;-3,6;-13,6;https://www.programbi.com/datos/carreras/licenciatura-en-letras-y-literatura
+19;Diseño de Vestuario;Institutos Profesionales;Arte y Arquitectura;1101760;34,8;46,3;2890000;10;1,2;-13,4;https://www.programbi.com/datos/carreras/diseno-de-vestuario
+20;Ingeniería en Finanzas;Institutos Profesionales;Administración y Comercio;1725464;74,8;82,6;3080000;9,5;-7,8;-12,6;https://www.programbi.com/datos/carreras/ingenieria-en-finanzas
+21;Diseño Gráfico;Universidades;Arte y Arquitectura;1223621;41,9;49,2;4814000;10,7;-5,4;-12,5;https://www.programbi.com/datos/carreras/diseno-grafico
+22;Pedagogía en Educación de Párvulos;Universidades;Educación;1119751;65,6;77,8;4055500;10,3;-4,3;-12,2;https://www.programbi.com/datos/carreras/pedagogia-en-educacion-de-parvulos
+23;Geología;Universidades;Ciencias Básicas;2997953;67,2;80,9;5882200;15,2;4,6;-11,7;https://www.programbi.com/datos/carreras/geologia
+24;Técnico en Dibujo Arquitectónico;Institutos Profesionales;Arte y Arquitectura;1091014;55;69;2345000;6,3;1,2;-11,6;https://www.programbi.com/datos/carreras/tecnico-en-dibujo-arquitectonico
+25;Terapia Ocupacional;Institutos Profesionales;Salud;1119230;43,7;59,7;2714000;11,8;-1;-11,4;https://www.programbi.com/datos/carreras/terapia-ocupacional

@@ -3,8 +3,8 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 export const guia: GuiaPasoAPaso = {
   slug: "calcular-cts-excel",
   pais: "pe",
-  title: "Cómo calcular CTS en Excel (Perú 2026) paso a paso",
-  meta: "Calcula la CTS en Excel según el D.S. 001-97-TR: remuneración computable, 1/6 de gratificación, depósitos mayo y noviembre y CTS trunca descargable.",
+  title: "Cómo calcular la CTS 2026 en Excel (Perú, plantilla)",
+  meta: "Calcula la CTS 2026 en Excel con plantilla (D.S. 001-97-TR): 1/6 de gratificación, depósitos de mayo/noviembre y cálculo de CTS trunca al cese.",
   h1: "Cómo calcular la CTS en Excel (Perú 2026)",
   subtitle:
     "Construye una planilla en Excel bajo el D.S. 001-97-TR para calcular la Remuneración Computable con 1/6 de gratificación, prorratear meses y días del semestre (noviembre-abril y mayo-octubre) y obtener la CTS trunca.",

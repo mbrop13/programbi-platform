@@ -40,7 +40,7 @@ export function metaObservatorio(slug: string, nombre: string, esHub = false): M
   let finalTitle = fallbackTitle;
   if (!esHub) {
     if (esChile) {
-      const t1 = `Tasa de desempleo en Chile: ${valor} (${fecha})`;
+      const t1 = `Desempleo en Chile: ${valor} en ${fecha} (INE)`;
       const t2 = `Tasa de desempleo en Chile: ${valor} (INE)`;
       finalTitle = t1.length <= 60 ? t1 : t2;
     } else {

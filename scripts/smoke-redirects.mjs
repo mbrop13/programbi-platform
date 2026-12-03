@@ -114,6 +114,11 @@ const TABLA = [
     destino: "/co/datos/carreras/comunicacion-social-y-periodismo",
     origen: "SEO-dic26",
   },
+  {
+    url: "/datos/carreras/ingenieria-civil-bioquimica",
+    destino: "/datos/carreras/bioquimica",
+    origen: "RAD-31",
+  },
 ];
 
 /**

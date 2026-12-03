@@ -8,7 +8,7 @@ import {
 export const guia: GuiaPasoAPaso = {
   slug: "calcular-aguinaldo-excel",
   pais: "ar",
-  title: "Cómo calcular el aguinaldo (SAC) en Excel: diciembre 2026",
+  title: "Aguinaldo (SAC) dic 2026 en Excel: plantilla y cálculo",
   meta: "Calculá tu aguinaldo (SAC) de diciembre 2026 en Excel paso a paso: mejor remuneración, proporcional por días, bruto vs. neto, Ley 23.041 y plantilla.",
   h1: "Calculá tu aguinaldo de diciembre 2026 en Excel",
   subtitle:
@@ -264,6 +264,14 @@ export const guia: GuiaPasoAPaso = {
             "SAC neto estimado en mano: $ 675.000 − $ 114.750 = $ 560.250.",
           ],
         },
+      ],
+    },
+    {
+      id: "guias-hermanas-sac-latam",
+      titulo: "Guías hermanas de aguinaldo y prestaciones en Latinoamérica",
+      esPasoHowTo: false,
+      parrafos: [
+        "Si liquidás nóminas en otros países de la región o querés comparar los pagos equivalentes de diciembre, consultá nuestras plantillas en Excel para [aguinaldo en México](/mx/guias/plantilla-aguinaldo-excel), [gratificación en Perú](/pe/guias/calcular-gratificacion-excel) y [prima de servicios en Colombia](/co/guias/prima-de-servicios-excel).",
       ],
     },
   ],

@@ -20,6 +20,28 @@ let cacheCarreras: CarreraRecord[] | null = null;
 let cacheCarrerasMap: Map<string, CarreraRecord> | null = null;
 let cacheRanking: RankingItem[] | null = null;
 
+export interface HistoricoCarreraTipo {
+  ing: (number | null)[];
+  emp1: number | null;
+  emp2: number | null;
+  dur_real: number | null;
+}
+
+export interface HistoricoEdicion {
+  edicion: string;
+  pesos_de: string;
+  carreras: Record<
+    string,
+    {
+      nombre: string;
+      area: string;
+      tipos: Partial<Record<TipoIesKey, HistoricoCarreraTipo>>;
+    }
+  >;
+}
+
+const cacheHistorico = new Map<string, HistoricoEdicion | null>();
+
 function readJson<T>(path: string): T {
   return JSON.parse(readFileSync(path, "utf8")) as T;
 }
@@ -61,6 +83,22 @@ export function getProgramasCarrera(slug: string): ProgramaCarrera[] {
   const file = join(DATA_DIR, "programas", `${slug}.json`);
   if (!existsSync(file)) return [];
   return readJson<ProgramaCarrera[]>(file);
+}
+
+export function getHistoricoEdicion(edicion: string): HistoricoEdicion | null {
+  if (cacheHistorico.has(edicion)) {
+    return cacheHistorico.get(edicion) ?? null;
+  }
+  const safe = edicion.replace(/[^0-9-]/g, "");
+  if (!safe || safe !== edicion) return null;
+  const file = join(DATA_DIR, "historico", `${safe}.json`);
+  if (!existsSync(file)) {
+    cacheHistorico.set(edicion, null);
+    return null;
+  }
+  const parsed = readJson<HistoricoEdicion>(file);
+  cacheHistorico.set(edicion, parsed);
+  return parsed;
 }
 
 /** Devuelve el tipo de institución principal (prioridad U -> IP -> CFT, o el primero con ingreso al 4.º año). */

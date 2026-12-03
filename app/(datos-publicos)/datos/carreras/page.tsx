@@ -35,9 +35,10 @@ import {
   metadataHubCarreras,
   MIGAS_BASE,
 } from "@/lib/datos/seo-carreras";
-import { faqsHubCarreras, resumenHubCarreras } from "@/lib/datos/textos-carreras";
+import { faqsHubCarreras, resumenHubCarreras, comparativaEdicionCarreras } from "@/lib/datos/textos-carreras";
 import { BuscadorCarreras } from "@/components/datos/BuscadorCarreras";
 import { CarrerasAltaAfinidad } from "@/components/datos/CarrerasAltaAfinidad";
+import { CtaContextualRanking } from "@/components/datos/CtaContextualRanking";
 import { CtaDatos } from "@/components/datos/CtaDatos";
 import { EnResumen } from "@/components/datos/EnResumen";
 import { FaqDatos } from "@/components/datos/FaqDatos";
@@ -55,11 +56,16 @@ import {
 } from "@/components/datos/HubRankingsRapidos";
 import { InstitucionesDestacadas } from "@/components/datos/InstitucionesDestacadas";
 import { getTarjetasInstituciones } from "@/lib/datos/instituciones-paginas";
+import { MetodologiaRanking } from "@/components/datos/MetodologiaRanking";
 import { MigasDatos } from "@/components/datos/MigasDatos";
+import { PorQueCambianRankings } from "@/components/datos/PorQueCambianRankings";
 import { RankingCarrerasProgresivo } from "@/components/datos/RankingCarrerasProgresivo";
+import { RecursoCitableRanking } from "@/components/datos/RecursoCitableRanking";
 import { TablaRankingCarreras } from "@/components/datos/TablaRankingCarreras";
+import { Top10Directo } from "@/components/datos/Top10Directo";
 
 export const dynamic = "force-static";
+export const revalidate = false;
 
 export function generateMetadata(): Metadata {
   return metadataHubCarreras();
@@ -96,7 +102,7 @@ const HERRAMIENTAS = [
   {
     href: "/datos/carreras/puntaje-ponderado",
     titulo: "Puntaje ponderado PAES",
-    desc: "Simula tu ponderación oficial 2025-2026.",
+    desc: "Simula tu ponderación oficial PAES.",
     clase: "border border-line-strong bg-white text-foreground hover:border-foreground",
   },
 ] as const;
@@ -176,7 +182,7 @@ export default function CarrerasHubPage() {
       id: "top-u",
       tabLabel: "Universidades",
       titulo: "Top 10 en Universidades",
-      subtitulo: "Ingreso bruto mensual promedio al 4.º año (pesos de sep-2025)",
+      subtitulo: "Ingreso bruto mensual promedio al 4.º año (pesos de sep-2026)",
       hrefVerMas: "/datos/carreras/mejor-pagadas",
       filas: toMiniFilas(top10U, (r) => pesos(r.ing4)),
     },
@@ -184,7 +190,7 @@ export default function CarrerasHubPage() {
       id: "top-ip",
       tabLabel: "Institutos (IP)",
       titulo: "Top 10 en Institutos Profesionales",
-      subtitulo: "Ingreso bruto mensual promedio al 4.º año (pesos de sep-2025)",
+      subtitulo: "Ingreso bruto mensual promedio al 4.º año (pesos de sep-2026)",
       hrefVerMas: "/datos/carreras/mejor-pagadas",
       filas: toMiniFilas(top10Ip, (r) => pesos(r.ing4)),
     },
@@ -192,7 +198,7 @@ export default function CarrerasHubPage() {
       id: "top-cft",
       tabLabel: "Técnicos (CFT)",
       titulo: "Top 10 en Centros de Formación Técnica",
-      subtitulo: "Ingreso bruto mensual promedio al 4.º año (pesos de sep-2025)",
+      subtitulo: "Ingreso bruto mensual promedio al 4.º año (pesos de sep-2026)",
       hrefVerMas: "/datos/carreras/mejor-pagadas",
       filas: toMiniFilas(top10Cft, (r) => pesos(r.ing4)),
     },
@@ -200,14 +206,14 @@ export default function CarrerasHubPage() {
       id: "top-emp",
       tabLabel: "Mayor empleabilidad",
       titulo: "Mayor empleabilidad al 1.er año",
-      subtitulo: "Carreras con al menos 100 titulados en 2024",
+      subtitulo: "Carreras con al menos 100 titulados (edición 2026-2027)",
       hrefVerMas: "/datos/carreras/mas-empleabilidad",
       filas: toMiniFilas(top10Emp, (r) => porcentaje(r.emp1)),
     },
     {
       id: "top-crec",
       tabLabel: "Más crecieron",
-      titulo: "Las que más crecieron en sueldo real (2020–2024)",
+      titulo: "Las que más crecieron en sueldo real (2021–2025)",
       subtitulo: "Variación real al 4.º año con al menos 100 titulados",
       hrefVerMas: "/datos/carreras/crecieron-en-sueldo-real",
       filas: toMiniFilas(top10Crec, (r) => variacionPorcentual(r.yoy_real_4)),
@@ -217,7 +223,7 @@ export default function CarrerasHubPage() {
       tabLabel: "Carreras cortas",
       titulo: "Carreras cortas mejor pagadas (≤ 4 años reales)",
       subtitulo: "Duración real promedio hasta 8 semestres, ordenadas por ingreso 4.º año",
-      hrefVerMas: "/datos/carreras?duracion_max=8&orden=ing4",
+      hrefVerMas: "/datos/carreras/tecnicas-mejor-pagadas",
       filas: toMiniFilas(top10Cortas, (r) => `${pesos(r.ing4)} · ${anosDesdeSemestres(r.dur_real)}`),
     },
   ];
@@ -268,16 +274,16 @@ export default function CarrerasHubPage() {
           <div className="min-w-0 space-y-6">
             <div className="space-y-4">
               <p className="text-sm font-semibold text-blue-700">
-                Ranking de carreras en Chile · mifuturo.cl, edición {meta.edicion} · act.{" "}
-                {fechaCorta(meta.fetched_at)}
+                Edición {meta.edicion} · pesos de septiembre de 2026 · fuente mifuturo.cl (SIES, Mineduc) ·
+                revisado el {fechaCorta(meta.fetched_at)}
               </p>
               <h1 className="h1-datos text-foreground">
                 ¿Qué estudiar? Mira cuánto ganan y{" "}
                 <span className="marcador">qué tan rápido encuentran pega</span>
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-                Sueldos, empleabilidad y aranceles de {meta.conteos.genericas_unicas} carreras en
-                universidades, institutos profesionales y CFT.
+                Sueldos al 4.º año, empleabilidad al 1.er año y aranceles de{" "}
+                {meta.conteos.genericas_unicas} carreras en universidades, IP y CFT.
               </p>
             </div>
 
@@ -335,14 +341,46 @@ export default function CarrerasHubPage() {
         </ul>
       </section>
 
+      {/* Top 10 directo arriba de los filtros + CTA contextual */}
+      <Top10Directo
+        filas={top10U}
+        fraseRespuesta={`Según mifuturo.cl (SIES ${meta.edicion}, pesos de septiembre de 2026), en Universidades lideran ${top10U[0]?.nombre ?? "Medicina"} (${pesos(top10U[0]?.ing4 ?? null)}), ${top10U[1]?.nombre ?? "Ingeniería Civil Metalúrgica"} (${pesos(top10U[1]?.ing4 ?? null)}) y ${top10U[2]?.nombre ?? "Ingeniería Civil en Minas"} (${pesos(top10U[2]?.ing4 ?? null)}) al 4.º año.`}
+        tipoColumna="ing4"
+        rankingSlug="mejor-pagadas"
+      />
+
+      <CtaContextualRanking areaContexto="datos" rankingSlug="hub-carreras" />
+
       {/* Explorador interactivo principal (Áreas visuales + TanStack DataTable / Tarjetas + Scatter) */}
       <section id="explorar-carreras" aria-label="Ranking interactivo de carreras" className="space-y-4">
-        <div>
-          <h2 className="h2-datos text-foreground">Explora y compara las carreras</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Filtra por área, tipo de institución, región, arancel o duración. Haz clic en cualquier
-            carrera para ver su ficha completa.
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="h2-datos text-foreground">Explora y compara las carreras</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Filtra por área, tipo de institución, región, arancel o duración. Haz clic en cualquier
+              carrera para ver su ficha completa.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs font-semibold">
+            <Link
+              href="/datos/carreras/areas"
+              className="rounded-full border border-line bg-white px-3 py-1.5 text-foreground hover:border-blue-600 hover:text-blue-700"
+            >
+              Ver por área
+            </Link>
+            <Link
+              href="/datos/carreras/regiones"
+              className="rounded-full border border-line bg-white px-3 py-1.5 text-foreground hover:border-blue-600 hover:text-blue-700"
+            >
+              Ver por región
+            </Link>
+            <Link
+              href="/datos/carreras/instituciones"
+              className="rounded-full border border-line bg-white px-3 py-1.5 text-foreground hover:border-blue-600 hover:text-blue-700"
+            >
+              Ver por institución
+            </Link>
+          </div>
         </div>
 
         <RankingCarrerasProgresivo
@@ -505,13 +543,13 @@ export default function CarrerasHubPage() {
                   <strong className="font-medium text-foreground">Estadísticas por Carrera</strong>{" "}
                   del Servicio de Información de Educación Superior (SIES, www.mifuturo.cl), edición{" "}
                   {meta.edicion}, elaborados mediante cruces con el Servicio de Impuestos Internos
-                  (SII) en pesos constantes de septiembre de 2025.
+                  (SII) en pesos constantes de septiembre de 2026.
                 </p>
                 <p className="mt-2">
-                  La oferta académica, aranceles 2026, vacantes, acreditación y puntajes PAES
+                  La oferta académica, aranceles, vacantes, acreditación y puntajes PAES
                   promedio de matriculados corresponden al{" "}
                   <strong className="font-medium text-foreground">Buscador de Carreras</strong> del
-                  SIES. Los datos oficiales no desagregan sueldos por región ni por jornada debido al
+                  SIES (edición {meta.aranceles_edicion}). Los datos oficiales no desagregan sueldos por región ni por jornada debido al
                   secreto tributario del SII.
                 </p>
               </CardContent>
@@ -519,6 +557,18 @@ export default function CarrerasHubPage() {
           </TabsContent>
         </Tabs>
       </section>
+
+      <PorQueCambianRankings comparativa={comparativaEdicionCarreras()} />
+
+      <MetodologiaRanking meta={meta} />
+
+      <RecursoCitableRanking
+        rankingSlug="mejor-pagadas"
+        titulo="Ranking de carreras en Chile: sueldos, empleabilidad y aranceles"
+        urlPath="/datos/carreras"
+        csvPath="/datos/carreras/csv/ranking-carreras.csv"
+        edicion={meta.edicion}
+      />
 
       <FaqDatos faqs={faqs} />
 

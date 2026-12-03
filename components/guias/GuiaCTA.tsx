@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CalendarDays, Check, Download, FileText, MessageCircle } from "lucide-react";
+import { GuiaCursoLink } from "@/components/guias/GuiaCursoLink";
 import { GuiaToolVisual } from "@/components/guias/GuiaEditorialPrimitives";
 import InicioVigente from "@/components/guias/InicioVigente";
 import PlantillaDescarga from "@/components/marketing/PlantillaDescarga";
@@ -79,12 +80,16 @@ export default function GuiaCTA({
           >
             Temario y precios
           </Link>
-          <Link
+          <GuiaCursoLink
             href={rutaCurso}
+            guiaSlug={guiaSlug}
+            courseSlug={course}
+            ctaLocation={ctaPosition ?? "guia_top"}
+            pais={iso}
             className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[var(--g-accent)] px-4 text-xs font-semibold text-[var(--g-accent-ink)] no-underline transition-opacity hover:opacity-95 sm:min-h-[38px]"
           >
             Ver curso en vivo
-          </Link>
+          </GuiaCursoLink>
         </div>
       </aside>
     );
@@ -139,12 +144,16 @@ export default function GuiaCTA({
               ))}
             </ul>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link
+              <GuiaCursoLink
                 href={rutaCurso}
+                guiaSlug={guiaSlug}
+                courseSlug={course}
+                ctaLocation={ctaPosition ?? "guia_mid"}
+                pais={iso}
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--g-accent)] px-4 text-xs font-semibold text-[var(--g-accent-ink)] no-underline transition-opacity hover:opacity-95 sm:min-h-[40px]"
               >
-                <FileText size={14} aria-hidden /> Ver programa y precios (PDF)
-              </Link>
+                <FileText size={14} aria-hidden /> Ver temario y precios
+              </GuiaCursoLink>
               <WhatsAppCta
                 page={rutaGuia}
                 intent="curso"

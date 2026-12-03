@@ -136,9 +136,17 @@ export default function Footer({ compact: _compact = false }: { compact?: boolea
             Empleos en datos
           </Link>
           {pais === ISO_CHILE ? (
-            <Link href="/datos" className="no-underline transition-colors hover:text-text-secondary">
-              Datos de Chile
-            </Link>
+            <>
+              <Link href="/datos" className="no-underline transition-colors hover:text-text-secondary">
+                Datos de Chile
+              </Link>
+              <Link href="/datos/carreras" className="no-underline transition-colors hover:text-text-secondary">
+                Ranking de carreras 2026
+              </Link>
+              <Link href="/datos/carreras/mejor-pagadas" className="no-underline transition-colors hover:text-text-secondary">
+                Carreras mejor pagadas
+              </Link>
+            </>
           ) : pais === "pe" ? (
             <Link href="/pe/datos" className="no-underline transition-colors hover:text-text-secondary">
               Datos de Perú

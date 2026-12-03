@@ -4,7 +4,7 @@ export const guia: GuiaPasoAPaso = {
   slug: "gratificacion-trunca-excel",
   pais: "pe",
   title: "Cómo calcular la gratificación trunca en Excel (Perú 2026)",
-  meta: "Aprende a calcular la gratificación trunca en Excel (Art. 7 Ley 27735 y Art. 5 D.S. 005-2002-TR): sextos por mes completo, bono 9 % o 6,75 % y pago en 48 horas.",
+  meta: "Calcula la gratificación trunca en Excel (Art. 7 Ley 27735): sextos por mes calendario completo, bono 9 % o 6,75 % y plazo de pago en 48 horas.",
   h1: "Cómo calcular la gratificación trunca en Excel (Perú 2026)",
   subtitle:
     "Construye una hoja de cálculo en Excel para determinar la gratificación trunca cuando el trabajador cesa antes del 15 de julio o del 15 de diciembre, aplicando 1/6 por mes calendario completo laborado (Art. 7 de la Ley 27735 y Art. 5 del D.S. 005-2002-TR) y la bonificación extraordinaria del 9 % (EsSalud) o 6,75 % (EPS).",

@@ -3,8 +3,8 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 export const guia: GuiaPasoAPaso = {
   slug: "boleta-de-pago-excel",
   pais: "pe",
-  title: "Cómo hacer una boleta de pago en Excel (Perú 2026)",
-  meta: "Arma una boleta de pago en Excel (Perú): ingresos, asignación familiar, ONP 13 % o AFP según SBS, renta de quinta categoría y aporte EsSalud 9 %.",
+  title: "Boleta de pago en Excel (Perú 2026): plantilla y cálculo",
+  meta: "Boleta de pago en Excel (Perú 2026) con plantilla descargable: ingresos, asignación familiar, ONP 13 % o AFP (SBS), quinta categoría y EsSalud 9 %.",
   h1: "Cómo hacer una boleta de pago en Excel (Perú 2026)",
   subtitle:
     "Diseña una boleta de pago mensual en Excel conectada a una hoja Parametros con asignación familiar (10 % RMV), ONP (13 %) o AFP (10 % + comisión y prima variables desde sbs.gob.pe), retención de 5ta categoría y aporte del empleador a EsSalud (9 %).",

@@ -4,7 +4,15 @@ import {
   analyticsDebugEnabled,
   isInternalTraffic,
   isProductionAnalyticsHost,
+  normalizeWhatsAppCtaPosition,
+  trackCalculadoraUso,
+  trackCtaCursoClick,
+  trackDatosCarreraClick,
+  trackDatosCsvDownload,
+  trackDatosEmbedCopy,
+  trackDatosEmbedView,
   trackGenerateLead,
+  trackGuiaCursoClick,
   trackWhatsAppClick,
 } from "../../lib/analytics/marketing";
 
@@ -218,4 +226,106 @@ test("isInternalTraffic bloquea sesiones desde search.google.com y ?pb_internal=
     country: "cl",
   });
   assert.equal(gtagCalls.length, 0);
+});
+
+test("normalizeWhatsAppCtaPosition normaliza guia:*_whatsapp_alt a guia_cta", () => {
+  assert.equal(normalizeWhatsAppCtaPosition("guia:plantilla-aguinaldo-excel_whatsapp_alt"), "guia_cta");
+  assert.equal(normalizeWhatsAppCtaPosition("guia:calcular-gratificacion-excel_whatsapp_alt"), "guia_cta");
+  assert.equal(normalizeWhatsAppCtaPosition("guia_top"), "guia_top");
+  assert.equal(normalizeWhatsAppCtaPosition("guia_custom"), "guia_cta");
+  assert.equal(normalizeWhatsAppCtaPosition("desconocido"), "otros");
+});
+
+test("helpers de datos emiten eventos GA4 con sus parámetros esperados", () => {
+  const { gtagCalls } = setupBrowserEnv({
+    hostname: "www.programbi.com",
+    pathname: "/datos/carreras/mejor-pagadas",
+  });
+
+  trackDatosCarreraClick({
+    ranking: "mejor-pagadas",
+    carrera_slug: "medicina",
+    posicion: 1,
+    tipo: "u",
+  });
+  trackDatosCsvDownload({
+    recurso: "mejor-pagadas",
+  });
+  trackDatosEmbedCopy({
+    seccion: "carreras",
+    recurso: "mejor-pagadas",
+  });
+  trackDatosEmbedView({
+    seccion: "desempleo",
+    recurso: "nacional",
+    referrer_host: "ejemplo.cl",
+  });
+  trackCtaCursoClick({
+    cta_location: "tecnologia_y_datos",
+    ranking: "tecnologia-y-datos",
+    course_slug: "power-bi",
+    page_path: "/datos/carreras/tecnologia-y-datos",
+  });
+
+  const carreraCall = gtagCalls.find((c) => c[0] === "event" && c[1] === "datos_carrera_click");
+  assert.ok(carreraCall);
+  assert.equal((carreraCall[2] as Record<string, unknown>).ranking, "mejor-pagadas");
+  assert.equal((carreraCall[2] as Record<string, unknown>).carrera_slug, "medicina");
+  assert.equal((carreraCall[2] as Record<string, unknown>).posicion, 1);
+  assert.equal((carreraCall[2] as Record<string, unknown>).tipo, "u");
+
+  const csvCall = gtagCalls.find((c) => c[0] === "event" && c[1] === "datos_download");
+  assert.ok(csvCall);
+  assert.equal((csvCall[2] as Record<string, unknown>).formato, "csv");
+  assert.equal((csvCall[2] as Record<string, unknown>).recurso, "mejor-pagadas");
+
+  const embedCopyCall = gtagCalls.find((c) => c[0] === "event" && c[1] === "datos_embed_copy");
+  assert.ok(embedCopyCall);
+  assert.equal((embedCopyCall[2] as Record<string, unknown>).seccion, "carreras");
+  assert.equal((embedCopyCall[2] as Record<string, unknown>).recurso, "mejor-pagadas");
+
+  const embedViewCall = gtagCalls.find((c) => c[0] === "event" && c[1] === "datos_embed_view");
+  assert.ok(embedViewCall);
+  assert.equal((embedViewCall[2] as Record<string, unknown>).seccion, "desempleo");
+  assert.equal((embedViewCall[2] as Record<string, unknown>).recurso, "nacional");
+  assert.equal((embedViewCall[2] as Record<string, unknown>).referrer_host, "ejemplo.cl");
+
+  const ctaCall = gtagCalls.find((c) => c[0] === "event" && c[1] === "cta_curso_click");
+  assert.ok(ctaCall);
+  assert.equal((ctaCall[2] as Record<string, unknown>).cta_location, "tecnologia_y_datos");
+  assert.equal((ctaCall[2] as Record<string, unknown>).ranking, "tecnologia-y-datos");
+  assert.equal((ctaCall[2] as Record<string, unknown>).course_slug, "power-bi");
+  assert.equal((ctaCall[2] as Record<string, unknown>).carrera_slug, undefined);
+});
+
+test("trackCalculadoraUso y trackGuiaCursoClick emiten eventos en guías", () => {
+  const { gtagCalls } = setupBrowserEnv({
+    hostname: "www.programbi.com",
+    pathname: "/mx/guias/plantilla-aguinaldo-excel",
+  });
+
+  trackCalculadoraUso({
+    calculadora: "aguinaldo-mx",
+    pais: "mx",
+  });
+  trackGuiaCursoClick({
+    guia_slug: "plantilla-aguinaldo-excel",
+    course_slug: "excel",
+    cta_location: "guia_end",
+    pais: "mx",
+    page_path: "/mx/guias/plantilla-aguinaldo-excel",
+  });
+
+  const calcCall = gtagCalls.find((c) => c[0] === "event" && c[1] === "calculadora_uso");
+  assert.ok(calcCall);
+  assert.equal((calcCall[2] as Record<string, unknown>).calculadora, "aguinaldo-mx");
+  assert.equal((calcCall[2] as Record<string, unknown>).pais, "mx");
+  assert.equal((calcCall[2] as Record<string, unknown>).page_path, "/mx/guias/plantilla-aguinaldo-excel");
+
+  const guiaCursoCall = gtagCalls.find((c) => c[0] === "event" && c[1] === "cta_curso_click");
+  assert.ok(guiaCursoCall);
+  assert.equal((guiaCursoCall[2] as Record<string, unknown>).guia_slug, "plantilla-aguinaldo-excel");
+  assert.equal((guiaCursoCall[2] as Record<string, unknown>).course_slug, "excel");
+  assert.equal((guiaCursoCall[2] as Record<string, unknown>).cta_location, "guia_end");
+  assert.equal((guiaCursoCall[2] as Record<string, unknown>).pais, "mx");
 });

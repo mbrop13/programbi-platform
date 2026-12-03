@@ -25,7 +25,7 @@ const FAQS = [
   {
     pregunta: "¿Por qué se ajustan los sueldos con el IPC?",
     respuesta:
-      "Los sueldos de mifuturo.cl están publicados en pesos de septiembre de 2025, mientras que los aranceles corresponden a 2026. Ajustar por el IPC del INE permite comparar ambos montos en pesos equivalentes de hoy.",
+      "Los sueldos de mifuturo.cl (edición 2026-2027) están publicados en pesos de septiembre de 2026, mientras que los aranceles corresponden al Buscador de Carreras vigente. Ajustar por el IPC del INE permite comparar ambos montos en pesos equivalentes de hoy.",
   },
   {
     pregunta: "¿Por qué no descuenta impuestos ni costo de vida?",

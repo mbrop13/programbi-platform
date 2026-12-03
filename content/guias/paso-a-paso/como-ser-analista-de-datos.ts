@@ -141,7 +141,7 @@ export const guia: GuiaPasoAPaso = {
       resumenHowTo:
         "Compara tiempo, costo y retorno de cada vía formativa para elegir la que mejor calza con tu punto de partida.",
       parrafos: [
-        "No existe un único camino válido para entrar al área. Si estás saliendo del colegio y buscas formación amplia de base, una carrera como Ingeniería Civil Industrial, Ingeniería Comercial, Estadística o Ciencia de Datos entrega fundamentos sólidos, aunque suele tardar cuatro o cinco años y muchas veces llega tarde a las herramientas actuales de la industria.",
+        "No existe un único camino válido para entrar al área. Si estás saliendo del colegio y buscas formación amplia de base, una carrera como Ingeniería Civil Industrial, Ingeniería Comercial, Estadística o Ciencia de Datos entrega fundamentos sólidos, aunque suele tardar cuatro o cinco años y muchas veces llega tarde a las herramientas actuales de la industria. Antes de elegir, puedes comparar sueldos reales y titulados en nuestro [observatorio de carreras en Chile](/datos/carreras), incluyendo el ranking de [carreras de tecnología y datos](/datos/carreras/tecnologia-y-datos).",
         "Para quienes ya tienen título en otra disciplina o buscan reconversión laboral, los programas prácticos enfocados en herramientas reales (idealmente con mentoría, proyectos aplicados y retroalimentación en vivo) aceleran enormemente la curva. Complementarlos con certificaciones oficiales reconocidas por empresas —en especial la certificación Microsoft Power BI Data Analyst Associate (PL-300)— aporta un sello objetivo en procesos de selección donde tu título previo no dice 'datos'.",
       ],
       tabla: {
@@ -235,7 +235,7 @@ export const guia: GuiaPasoAPaso = {
       parrafos: [
         "Muchos candidatos listos técnicamente pierden oportunidades por cómo redactan su currículum. En lugar de enumerar solo herramientas ('Sé Excel, SQL y Power BI'), describe logros medibles incluso si vienen de tu trabajo anterior en otra área: por ejemplo, 'Automaticé el reporte semanal de inventario en Excel reduciendo 4 horas de trabajo manual' o 'Construí tablero en Power BI para monitorear mora de 1.200 clientes'.",
         "En procesos de selección para analista junior en Chile y Latinoamérica suelen aparecer tres filtros: entrevista de ajuste cultural y experiencia, prueba técnica práctica (casi siempre SQL con JOIN/GROUP BY + algún caso en Excel o Power BI) y presentación breve de un caso de negocio. Practicar explicando tus decisiones en voz alta marca una gran diferencia.",
-        "Para calibrar tus expectativas de renta según seniority, ciudad y modalidad (presencial, híbrido o remoto para el extranjero), revisa nuestra guía específica de sueldos en Latinoamérica y el observatorio de datos del mercado regional en la sección de datos.",
+        "Para calibrar tus expectativas de renta según seniority, ciudad y modalidad (presencial, híbrido o remoto para el extranjero), revisa nuestra guía específica de sueldos en Latinoamérica, el ranking de [carreras mejor pagadas en Chile](/datos/carreras/mejor-pagadas) y la comparativa de [carreras con más empleabilidad](/datos/carreras/mas-empleabilidad) con datos oficiales del Mineduc.",
       ],
       captura: {
         id: "como-ser-analista-de-datos-paso-6",

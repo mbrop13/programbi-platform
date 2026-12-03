@@ -4,7 +4,7 @@ import { PLANTILLAS_COLOMBIA_2026 } from "@/lib/leads-magnet";
 export const guia: GuiaPasoAPaso = {
   slug: "prima-de-servicios-excel",
   pais: "co",
-  title: "Cómo calcular prima de servicios en Excel (Colombia 2026)",
+  title: "Prima de servicios 2026 en Excel (pago hasta el 20 dic)",
   meta: "Calcula la prima de servicios 2026 en Excel para Colombia: SMMLV $1.750.905, auxilio $249.095, DIAS360, proporcional y pago al 20 de diciembre.",
   h1: "Cómo calcular la prima de servicios en Excel en Colombia (2026)",
   subtitle:
@@ -195,6 +195,14 @@ export const guia: GuiaPasoAPaso = {
       },
       verificaResultado:
         "En el caso de 1 SMMLV ($1.750.905 + $249.095 = $2.000.000) por 180 / 360 días, tu celda G2 debe mostrar exactamente $1.000.000 COP.",
+    },
+    {
+      id: "guias-hermanas-prima-latam",
+      titulo: "Guías hermanas de pagos de fin de año en Latinoamérica",
+      esPasoHowTo: false,
+      parrafos: [
+        "Si liquidas nóminas regionales o comparas las prestaciones equivalentes a la prima de diciembre en otros países, revisa nuestras plantillas en Excel para [aguinaldo en México](/mx/guias/plantilla-aguinaldo-excel), [gratificación en Perú](/pe/guias/calcular-gratificacion-excel) y [aguinaldo (SAC) en Argentina](/ar/guias/calcular-aguinaldo-excel).",
+      ],
     },
   ],
   erroresComunes: [

@@ -299,6 +299,24 @@ export default function SueldosAnalistaDatosChilePage() {
 
           <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm">
             <Link
+              href="/datos/carreras"
+              className="font-semibold text-ink no-underline underline-offset-4 hover:underline"
+            >
+              Ranking de carreras en Chile 2026 →
+            </Link>
+            <Link
+              href="/datos/carreras/mejor-pagadas"
+              className="font-semibold text-ink no-underline underline-offset-4 hover:underline"
+            >
+              Carreras mejor pagadas en Chile →
+            </Link>
+            <Link
+              href="/datos/carreras/tecnicas-mejor-pagadas"
+              className="font-semibold text-ink no-underline underline-offset-4 hover:underline"
+            >
+              Carreras técnicas mejor pagadas →
+            </Link>
+            <Link
               href="/cursos/power-bi"
               className="font-semibold text-ink no-underline underline-offset-4 hover:underline"
             >

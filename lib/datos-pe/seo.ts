@@ -21,6 +21,21 @@ export function urlAbsolutaPe(path: string): string {
   return `${SITE_URL}${limpio}`;
 }
 
+function ajustarTituloPe(texto: string): string {
+  const limpio = texto.replace(/\s+/g, " ").trim();
+  if (limpio.length <= 60) return limpio;
+  let corte = limpio.slice(0, 61);
+  const espacio = corte.lastIndexOf(" ");
+  if (espacio >= 32) {
+    corte = corte.slice(0, espacio);
+  } else {
+    corte = limpio.slice(0, 60);
+  }
+  corte = corte.trim().replace(/[\s:;,.\-–—|(]+$/, "");
+  const sinColgante = corte.replace(/\s+(?:de|del|en|y|e|o|u|a|al|para|con|por|la|el|las|los)$/i, "");
+  return sinColgante.length >= 25 ? sinColgante : corte;
+}
+
 function ajustarDescripcionPe(texto: string): string {
   const limpio = texto.replace(/\s+/g, " ").trim();
   if (limpio.length <= 155) return limpio;
@@ -37,7 +52,7 @@ export function metadataPaginaPe(opts: {
   languages?: Record<string, string>;
 }): Metadata {
   const url = urlAbsolutaPe(opts.path);
-  const title = opts.title.slice(0, 60);
+  const title = ajustarTituloPe(opts.title);
   const description = ajustarDescripcionPe(opts.description);
   const languages = opts.languages ?? hreflangDatosDe(opts.path);
   return {

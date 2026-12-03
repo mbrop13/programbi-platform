@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { trackCalculadoraUso } from "@/lib/analytics/marketing";
 import {
   ANIO_AGUINALDO,
   DIAS_ANIO,
@@ -46,6 +47,14 @@ export default function CalculadoraAguinaldoMx() {
         : null,
     [sueldoNum, diasTrabajados, diasPactadosNum]
   );
+
+  const trackedRef = useRef(false);
+  useEffect(() => {
+    if (resultado && !trackedRef.current) {
+      trackedRef.current = true;
+      trackCalculadoraUso({ calculadora: "aguinaldo_mx", pais: "mx" });
+    }
+  }, [resultado]);
 
   const falta =
     sueldoNum == null

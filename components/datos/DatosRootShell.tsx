@@ -23,6 +23,10 @@ const bricolage = Bricolage_Grotesque({
 const FOOTER_DATOS_LINKS = [
   { href: "/datos", label: "Resumen de Datos" },
   { href: "/datos/carreras", label: "Carreras y sueldos" },
+  { href: "/datos/carreras/mejor-pagadas", label: "Carreras mejor pagadas" },
+  { href: "/datos/carreras/mas-empleabilidad", label: "Carreras con más empleabilidad" },
+  { href: "/datos/carreras/areas", label: "Carreras por área" },
+  { href: "/datos/carreras/regiones", label: "Carreras por región" },
   { href: "/datos/inflacion", label: "Calculadora de inflación (IPC)" },
   { href: "/datos/desempleo", label: "Desempleo en Chile" },
   { href: "/datos/capacitacion", label: "Capacitación SENCE" },

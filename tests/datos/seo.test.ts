@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { Metadata } from "next";
 import { esFichaIndexable, getCarreras, getMetaCarreras } from "../../lib/datos/carreras";
+import { areaSlugDeNombre, getAreaCarreraPorSlug } from "../../lib/datos/areas-paginas";
 import { CARRERAS_SEO_MAPA, tituloFichaCarreraConFormato } from "../../lib/datos/carreras-seo-mapa";
 import { datosJovenes } from "../../lib/datos/desempleo-desgloses";
 import { periodo, tasa } from "../../lib/datos/desempleo-formato";
@@ -67,9 +68,9 @@ test("metadata hub y presets cumplen title <= 60, description 140-155 y sin marc
   }
 });
 
-test("metadata de todas las 165 fichas cumple cobertura, unicidad, longitud y OG/Twitter", () => {
+test("metadata de todas las 166 fichas cumple cobertura, unicidad, longitud y OG/Twitter", () => {
   const carreras = getCarreras();
-  assert.equal(carreras.length, 165);
+  assert.equal(carreras.length, 166);
 
   const titulosVistos = new Map<string, string>();
   for (const c of carreras) {
@@ -86,28 +87,24 @@ test("metadata de todas las 165 fichas cumple cobertura, unicidad, longitud y OG
     titulosVistos.set(titleStr, c.slug);
   }
 
-  // Verificar ejemplos priorizados
+  // Verificar ejemplos priorizados (2026-2027, 4.º año)
   const medVet = carreras.find((c) => c.slug === "medicina-veterinaria")!;
-  assert.equal(tituloFichaCarreraConFormato(medVet).title, "¿Cuánto gana un veterinario en Chile? Sueldo 2026");
+  assert.equal(tituloFichaCarreraConFormato(medVet).title, "¿Cuánto gana un veterinario en Chile? $1.416.602 al 4.º año");
   const tens = carreras.find((c) => c.slug === "tecnico-en-enfermeria")!;
-  assert.equal(tituloFichaCarreraConFormato(tens).title, "Sueldo técnico en enfermería (TENS) en Chile 2026");
+  assert.equal(tituloFichaCarreraConFormato(tens).title, "Sueldo técnico en enfermería (TENS) en Chile 2027");
   assert.ok(metadataFichaCarrera(tens, true).description?.includes("institutos"));
   const med = carreras.find((c) => c.slug === "medicina")!;
-  assert.equal(tituloFichaCarreraConFormato(med).title, "¿Cuánto gana un médico en Chile? $2,8 millones");
+  assert.equal(tituloFichaCarreraConFormato(med).title, "¿Cuánto gana un médico en Chile? $3,8 millones al 4.º año");
   const to = carreras.find((c) => c.slug === "terapia-ocupacional")!;
-  assert.equal(tituloFichaCarreraConFormato(to).title, "¿Cuánto gana un terapeuta ocupacional? Chile 2026");
+  assert.equal(tituloFichaCarreraConFormato(to).title, "¿Cuánto gana un terapeuta ocupacional en Chile? $1.271.295");
 
   // Verificar preset mas-empleabilidad y observatorio nacional
   const presetEmp = metadataPreset("mas-empleabilidad");
-  assert.equal(extractTitle(presetEmp.title), "Carreras con mayor empleabilidad en Chile 2026");
-  assert.equal(
-    presetEmp.description,
-    "Ranking de carreras con mayor empleabilidad al 1.er año en Chile, con al menos 100 titulados (mifuturo.cl, SIES 2025-2026). Compara sueldos y aranceles."
-  );
+  assert.equal(extractTitle(presetEmp.title), "Top 10 carreras con más empleabilidad en Chile 2026");
 
   const obsChile = metaObservatorio(NACIONAL, "Chile");
   checkMetaLengths("observatorio:chile", obsChile);
-  assert.equal(extractTitle(obsChile.title), "Tasa de desempleo en Chile: 10,0 % (ago–oct 2026)");
+  assert.equal(extractTitle(obsChile.title), "Desempleo en Chile: 10,0 % en ago–oct 2026 (INE)");
   assert.equal(
     obsChile.description,
     "Tasa de desempleo en Chile: 10,0 % en ago–oct 2026, según el INE (1.036.291 personas desocupadas). Compara las 16 regiones y descarga la serie oficial."
@@ -186,8 +183,11 @@ test("metadata de desempleo (Chile, 16 regiones y jóvenes) cumple longitudes, s
 test("grafo interno: 0 páginas huérfanas, >= 5 salientes y >= 2 entrantes por ficha", () => {
   const carreras = getCarreras().filter((c) => esFichaIndexable(c));
   const incoming = new Map<string, number>();
-  // Todas las fichas reciben al menos 1 enlace desde el hub `/datos/carreras` (o listado de carreras)
-  for (const c of carreras) incoming.set(c.slug, 1);
+  // Todas las fichas reciben 1 enlace desde el hub `/datos/carreras` + 1 desde `/datos/carreras/areas/[area]` si aplica
+  for (const c of carreras) {
+    const tieneArea = getAreaCarreraPorSlug(areaSlugDeNombre(c.area)) !== null;
+    incoming.set(c.slug, tieneArea ? 2 : 1);
+  }
 
   for (const c of carreras) {
     const ctx = contextoComparativoFicha(c);
@@ -218,12 +218,13 @@ test("JSON-LD válido para hub y muestra de fichas", () => {
     description: "Ingresos y empleabilidad oficial",
   });
   assert.equal(hubDataset["@type"], "Dataset");
+  assert.equal(hubDataset.spatialCoverage["@type"], "Place");
   assert.ok(hubDataset.distribution.length >= 2);
   assert.equal(hubDataset.dateModified, meta.fetched_at.slice(0, 10));
 
   const faqsHub = faqPageSchema(faqsHubCarreras());
   assert.equal(faqsHub["@type"], "FAQPage");
-  assert.ok(faqsHub.mainEntity.length >= 5);
+  assert.ok(faqsHub.mainEntity.length >= 6);
 
   const list = itemListSchema("Top", [{ nombre: "Medicina", slug: "medicina", tipo: "u" }]);
   assert.equal(list["@type"], "ItemList");
@@ -234,5 +235,5 @@ test("JSON-LD válido para hub y muestra de fichas", () => {
   const med = getCarreras().find((c) => c.slug === "medicina")!;
   const ctx = contextoComparativoFicha(med)!;
   const faqMed = faqPageSchema(faqsFichaCarrera(med, ctx));
-  assert.ok(faqMed.mainEntity.length >= 4);
+  assert.ok(faqMed.mainEntity.length >= 6);
 });

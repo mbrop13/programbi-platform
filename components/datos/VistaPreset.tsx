@@ -6,33 +6,47 @@ import {
   filasPreset,
   PRESETS_MAP,
   PRESET_SLUGS,
+  respuestaDirectaPreset,
   resumenPreset,
   type PresetRow,
   type PresetSlug,
 } from "@/lib/datos/presets";
 import {
   breadcrumbsSchema,
+  datasetCarrerasSchema,
   faqPageSchema,
   itemListSchema,
   MIGAS_BASE,
 } from "@/lib/datos/seo-carreras";
+import { comparativaEdicionCarreras } from "@/lib/datos/textos-carreras";
 import { cn } from "@/lib/utils";
 import { CarrerasAltaAfinidad } from "./CarrerasAltaAfinidad";
+import { CtaContextualRanking } from "./CtaContextualRanking";
 import { CtaDatos } from "./CtaDatos";
 import { EnResumen } from "./EnResumen";
 import { FaqDatos } from "./FaqDatos";
 import { FuenteLinea } from "./FuenteLinea";
 import { DatosViewTracker } from "./HubCarrerasExtras";
+import { MetodologiaRanking } from "./MetodologiaRanking";
 import { MigasDatos } from "./MigasDatos";
+import { PorQueCambianRankings } from "./PorQueCambianRankings";
 import { RankingPreset, type FilaRankingPreset, type MetricaPreset } from "./RankingPreset";
+import { RecursoCitableRanking } from "./RecursoCitableRanking";
+import { Top10Directo } from "./Top10Directo";
 
 /** Cifra que ordena cada ranking: define la barra de cada fila y qué columna no se repite. */
 const METRICA: Record<PresetSlug, MetricaPreset> = {
   "mejor-pagadas": "ing4",
   "mas-empleabilidad": "emp1",
+  "peor-sueldo": "ing4",
+  "menor-empleabilidad": "emp1",
+  "perdieron-empleabilidad": "crec",
+  "tecnicas-mejor-pagadas": "ing4",
+  "crecieron-en-sueldo-real": "crec",
+  "bajaron-sueldo-real": "crec",
+  "mejor-pagadas-alta-empleabilidad": "ing4",
   "mejor-sueldo-por-arancel": "ratio",
   "baratas-con-buena-empleabilidad": "arancel",
-  "crecieron-en-sueldo-real": "crec",
   "mejor-pagadas-vespertinas": "ing4",
 };
 
@@ -186,6 +200,13 @@ export function VistaPreset({ slug }: { slug: PresetSlug }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      datasetCarrerasSchema({
+        path: `/datos/carreras/${slug}`,
+        name: def.h1,
+        description: def.descriptionSeo,
+        csvPath: def.csvPath,
+        csvName: `${def.tituloCorto} (CSV)`,
+      }),
       itemListSchema(
         def.h1,
         itemsSchema.map((r) => ({ nombre: r.nombre, slug: r.slug, tipo: r.tipo }))
@@ -225,9 +246,9 @@ export function VistaPreset({ slug }: { slug: PresetSlug }) {
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             {def.descriptionSeo}
           </p>
-          <p className="text-sm text-muted-foreground">
-            Edición {meta.edicion} · actualizado el {fechaCorta(meta.fetched_at)} · fuente
-            mifuturo.cl (SIES, Mineduc)
+          <p className="text-sm font-medium text-blue-700">
+            Edición {meta.edicion} · pesos de septiembre de 2026 · fuente mifuturo.cl (SIES, Mineduc) ·
+            revisado el {fechaCorta(meta.fetched_at)}
           </p>
         </header>
 
@@ -263,6 +284,15 @@ export function VistaPreset({ slug }: { slug: PresetSlug }) {
         metricaLabel={def.columnaExtraLabel}
       />
 
+      <Top10Directo
+        filas={filasUnicas.slice(0, 10)}
+        fraseRespuesta={respuestaDirectaPreset(slug, filasUnicas)}
+        tipoColumna={def.metrica}
+        rankingSlug={slug}
+      />
+
+      <CtaContextualRanking areaContexto={def.areaContexto} rankingSlug={slug} />
+
       <section aria-labelledby="ranking-titulo" className="space-y-4">
         <div className="space-y-1">
           <h2 id="ranking-titulo" className="h2-datos text-foreground">
@@ -279,6 +309,7 @@ export function VistaPreset({ slug }: { slug: PresetSlug }) {
           metricaLabel={def.columnaExtraLabel}
           separadoPorTipo={esMejorPagadas}
           hrefExplorador={`/datos/carreras${def.queryFiltros}`}
+          rankingSlug={slug}
         />
 
         {esMejorPagadas && (filasIp.length > 0 || filasCft.length > 0) ? (
@@ -372,6 +403,18 @@ export function VistaPreset({ slug }: { slug: PresetSlug }) {
           </CardContent>
         </Card>
       </div>
+
+      <PorQueCambianRankings comparativa={comparativaEdicionCarreras()} />
+
+      <MetodologiaRanking meta={meta} />
+
+      <RecursoCitableRanking
+        rankingSlug={slug}
+        titulo={def.h1}
+        urlPath={`/datos/carreras/${slug}`}
+        csvPath={def.csvPath}
+        edicion={meta.edicion}
+      />
 
       <CarrerasAltaAfinidad />
 

@@ -1,0 +1,28 @@
+﻿# Fuente: Elaboración propia a partir de base publicada en www.mifuturo.cl (Mineduc SIES), edición 2026-2027 y referencia histórica 2019-2020.
+# Ingresos brutos mensuales promedio en pesos de septiembre de 2026. Empleabilidad en % (0-100). ProgramBI no está afiliado al Mineduc.
+ranking;carrera;tipo;area;sueldo_4to_anio_sep2026_clp;empleabilidad_1er_anio_pct;empleabilidad_2do_anio_pct;arancel_anual_clp;duracion_real_semestres;variacion_real_5a_pct;delta_emp1_2017_pp;url_ficha
+1;Medicina;Universidades;Salud;3828465;89,4;89,5;10236008;15,2;-9,4;-1,8;https://www.programbi.com/datos/carreras/medicina
+2;Ingeniería Civil Metalúrgica;Universidades;Tecnología;3662402;79,1;90,5;6778500;16,3;4,2;1,8;https://www.programbi.com/datos/carreras/ingenieria-civil-metalurgica
+3;Ingeniería Industrial;Institutos Profesionales;Tecnología;3449366;96;95,3;2524600;9,5;82,9;6,9;https://www.programbi.com/datos/carreras/ingenieria-industrial
+4;Ingeniería en Automatización, Instrumentación y Control;Institutos Profesionales;Tecnología;3442598;91;93,1;2710000;10,2;;;https://www.programbi.com/datos/carreras/ingenieria-en-automatizacion-instrumentacion-y-control
+5;Ingeniería Civil en Minas;Universidades;Tecnología;3294257;82,2;90;6176000;15,9;-24,6;-2,3;https://www.programbi.com/datos/carreras/ingenieria-civil-en-minas
+6;Ingeniería Civil Eléctrica;Universidades;Tecnología;3021984;90,4;94,5;6634000;15,1;2,1;1,6;https://www.programbi.com/datos/carreras/ingenieria-civil-electrica
+7;Geología;Universidades;Ciencias Básicas;2997953;67,2;80,9;5882200;15,2;4,6;-11,7;https://www.programbi.com/datos/carreras/geologia
+8;Ingeniería Civil Mecánica;Universidades;Tecnología;2919142;85,3;91,2;6421500;15,4;1,7;2,9;https://www.programbi.com/datos/carreras/ingenieria-civil-mecanica
+9;Ingeniería Civil Industrial;Universidades;Tecnología;2835924;88,3;93,2;5670000;13,8;-9,9;1,2;https://www.programbi.com/datos/carreras/ingenieria-civil-industrial
+10;Técnico en Instrumentación, Automatización y Control Industrial;Institutos Profesionales;Tecnología;2740549;95,5;95,6;2560000;6,4;97,6;17,7;https://www.programbi.com/datos/carreras/tecnico-en-instrumentacion-automatizacion-y-control-industrial
+11;Ingeniería Civil en Computación e Informática;Universidades;Tecnología;2702106;84,9;92,5;5662000;13,8;0,8;-4,4;https://www.programbi.com/datos/carreras/ingenieria-civil-en-computacion-e-informatica
+12;Ingeniería Civil Electrónica;Universidades;Tecnología;2680794;80,8;89,5;6183000;16,1;4;-4,7;https://www.programbi.com/datos/carreras/ingenieria-civil-electronica
+13;Ingeniería Civil Química;Universidades;Tecnología;2679287;78,9;89,8;6778500;14,6;2,5;1,1;https://www.programbi.com/datos/carreras/ingenieria-civil-quimica
+14;Técnico en Metalurgia;Centros de Formación Técnica;Tecnología;2676934;87;88,4;2715000;6,9;51,7;;https://www.programbi.com/datos/carreras/tecnico-en-metalurgia
+15;Ingeniería en Minas;Universidades;Tecnología;2577659;84;85,6;3888874;15,1;-0,3;;https://www.programbi.com/datos/carreras/ingenieria-en-minas
+16;Ingeniería Marina y Marítimo Portuaria;Universidades;Tecnología;2556088;62,9;89,7;4350000;12,5;-9,5;-22,9;https://www.programbi.com/datos/carreras/ingenieria-marina-y-maritimo-portuaria
+17;Química y Farmacia;Universidades;Salud;2452075;98,2;98;5881000;14,2;-6,2;0,5;https://www.programbi.com/datos/carreras/quimica-y-farmacia
+18;Ingeniería Industrial;Universidades;Tecnología;2451400;88,3;90,1;4030000;12,2;-8,1;0,2;https://www.programbi.com/datos/carreras/ingenieria-industrial
+19;Ingeniería en Matemática y Estadística;Universidades;Ciencias Básicas;2388687;88,1;92;5923000;13;;3,6;https://www.programbi.com/datos/carreras/ingenieria-en-matematica-y-estadistica
+20;Ingeniería Civil, plan común y licenciatura en Ciencias de la Ingeniería;Universidades;Tecnología;2374223;83,7;91,3;6222000;15,7;4,2;-1,5;https://www.programbi.com/datos/carreras/ingenieria-civil-plan-comun-y-licenciatura-en-ciencias-de-la-ingenieria
+21;Derecho;Universidades;Derecho;2331940;72,2;81,5;5485000;16;-5;;https://www.programbi.com/datos/carreras/derecho
+22;Ingeniería en Automatización, Instrumentación y Control;Universidades;Tecnología;2303876;87,3;92,3;3810000;12;-1;0;https://www.programbi.com/datos/carreras/ingenieria-en-automatizacion-instrumentacion-y-control
+23;Técnico en Metalurgia;Universidades;Tecnología;2297910;78,2;83,7;2444000;6,1;-17,3;;https://www.programbi.com/datos/carreras/tecnico-en-metalurgia
+24;Ingeniería Comercial;Universidades;Administración y Comercio;2271845;80;86,6;5327000;12,3;-3,8;-0,5;https://www.programbi.com/datos/carreras/ingenieria-comercial
+25;Ingeniería en Metalurgia;Universidades;Tecnología;2233484;82,1;85,4;4957500;15,8;;;https://www.programbi.com/datos/carreras/ingenieria-en-metalurgia

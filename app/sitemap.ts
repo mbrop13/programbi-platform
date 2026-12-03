@@ -41,6 +41,8 @@ import senceData from "@/data/datos-fase3/sence.json";
 import inflacionArJson from "@/data/ar/inflacion.json";
 import desempleoArJson from "@/data/ar/desempleo.json";
 import { getTarjetasInstituciones } from "@/lib/datos/instituciones-paginas";
+import { getAreasCarreras } from "@/lib/datos/areas-paginas";
+import { getRegionesCarreras } from "@/lib/datos/regiones-paginas";
 import { PRESET_SLUGS } from "@/lib/datos/presets";
 import { ogUrlDe } from "@/lib/datos/seo-carreras";
 import { alternatesSitemapDatosDe } from "@/lib/seo/datos-hreflang";
@@ -416,6 +418,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .map((inst) =>
         entrada(`/datos/carreras/instituciones/${inst.slug}`, 0.7, "monthly", carrerasLastmod)
       ),
+    entrada("/datos/carreras/areas", 0.8, "weekly", carrerasLastmod),
+    ...getAreasCarreras().map((a) =>
+      entrada(`/datos/carreras/areas/${a.slug}`, 0.75, "weekly", carrerasLastmod)
+    ),
+    entrada("/datos/carreras/regiones", 0.8, "weekly", carrerasLastmod),
+    ...getRegionesCarreras().map((r) =>
+      entrada(`/datos/carreras/regiones/${r.slug}`, 0.75, "weekly", carrerasLastmod)
+    ),
   ];
 
   const metaCarrerasPe = getMetaCarrerasPe();

@@ -1339,7 +1339,7 @@ export function normalizeWhatsAppCtaPosition(raw?: string | null): WhatsAppCtaPo
   if (WHATSAPP_CTA_POSITIONS.has(val as WhatsAppCtaPosition)) {
     return val as WhatsAppCtaPosition;
   }
-  if (val.startsWith("guia_")) return "guia_cta";
+  if (val.startsWith("guia_") || val.startsWith("guia:")) return "guia_cta";
   if (val === "ficha_hero_mobile" || val === "ficha_barra_fija") return "curso_hero";
   if (
     val.startsWith("course_detail_") ||
@@ -1415,16 +1415,101 @@ export function trackWhatsAppClick(opts?: {
   });
 }
 
+export function trackDatosCarreraClick(opts: {
+  ranking: string;
+  carrera_slug: string;
+  posicion?: number;
+  tipo?: string;
+  page_path?: string;
+}): void {
+  trackEvent("datos_carrera_click", {
+    ranking: opts.ranking,
+    carrera_slug: opts.carrera_slug,
+    posicion: opts.posicion,
+    tipo: opts.tipo,
+    page_path: opts.page_path,
+  });
+}
+
+export function trackDatosCsvDownload(opts: {
+  recurso: string;
+  page_path?: string;
+}): void {
+  trackEvent("datos_download", {
+    formato: "csv",
+    recurso: opts.recurso,
+    page_path: opts.page_path,
+  });
+}
+
+export function trackDatosEmbedCopy(opts: {
+  seccion: "carreras" | "desempleo";
+  recurso: string;
+}): void {
+  trackEvent("datos_embed_copy", {
+    seccion: opts.seccion,
+    recurso: opts.recurso,
+  });
+}
+
+export function trackDatosEmbedView(opts: {
+  seccion: "carreras" | "desempleo";
+  recurso: string;
+  referrer_host?: string;
+}): void {
+  trackEvent("datos_embed_view", {
+    seccion: opts.seccion,
+    recurso: opts.recurso,
+    referrer_host: opts.referrer_host,
+  });
+}
+
 export function trackCtaCursoClick(opts: {
   cta_location: string;
-  carrera_slug: string;
+  carrera_slug?: string;
   course_slug: string;
-  page_path: string;
+  page_path?: string;
+  ranking?: string;
 }): void {
   trackEvent("cta_curso_click", {
     cta_location: opts.cta_location,
     carrera_slug: opts.carrera_slug,
     course_slug: opts.course_slug,
+    page_path: opts.page_path,
+    ranking: opts.ranking,
+  });
+}
+
+export function trackCalculadoraUso(opts: {
+  calculadora: string;
+  pais?: string;
+  page_path?: string;
+}): void {
+  const country = opts.pais?.trim() || undefined;
+  trackEvent("calculadora_uso", {
+    calculadora: opts.calculadora,
+    pais: country,
+    country,
+    ...(opts.page_path ? { page_path: opts.page_path } : {}),
+  });
+}
+
+export function trackGuiaCursoClick(opts: {
+  guia_slug: string;
+  course_slug: string;
+  cta_location: string;
+  pais?: string;
+  page_path?: string;
+}): void {
+  const country = opts.pais?.trim() || undefined;
+  trackEvent("cta_curso_click", {
+    guia_slug: opts.guia_slug,
+    guide_slug: opts.guia_slug,
+    course_slug: opts.course_slug,
+    course: opts.course_slug,
+    cta_location: opts.cta_location,
+    pais: country,
+    country,
     page_path: opts.page_path,
   });
 }

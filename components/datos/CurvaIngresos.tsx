@@ -45,7 +45,7 @@ const CHART_CONFIG: ChartConfig = {
 export function CurvaIngresos({
   ing,
   factorIpc = 1,
-  etiquetaPesos = "pesos de sep-2025",
+  etiquetaPesos = "pesos de sep-2026",
 }: CurvaIngresosProps) {
   const puntos = ETIQUETAS_ANOS.map((ano, idx) => {
     const raw = ing[idx] ?? null;

@@ -81,7 +81,12 @@ function tituloVisible(label: string): string {
 export default function RecursosRelacionadosCurso({ slug, pais }: { slug: string; pais: string }) {
   const extraCurso = COURSE_RESOURCE_LINKS[slug] ?? [];
   const extraPorPais: { href: string; label: string }[] =
-    pais === "pe" && (slug === "analisis-de-datos" || slug === "power-bi")
+    pais === "cl"
+      ? [
+          { href: "/datos/carreras", label: "Ranking de carreras en Chile 2026" },
+          { href: "/datos/carreras/mejor-pagadas", label: "Carreras mejor pagadas en Chile" },
+        ]
+      : pais === "pe" && (slug === "analisis-de-datos" || slug === "power-bi")
       ? [
           { href: "/pe/datos/carreras", label: "Carreras mejor pagadas en Perú" },
           { href: "/pe/datos", label: "Datos de Perú: sueldos por carrera y Excel" },

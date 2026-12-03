@@ -42,7 +42,6 @@
   "Técnico Laboratorista Dental": "tecnico-laboratorista-dental",
   "Técnico Veterinario": "tecnico-veterinario",
   "Actuación y Teatro": "actuacion-y-teatro",
-  "Administración de Empresas e Ing. Asociadas": "administracion-de-empresas-e-ing-asociadas",
   "Administración Gastronómica": "administracion-gastronomica",
   "Administración Pública": "administracion-publica",
   "Administración Turística y Hotelera": "administracion-turistica-y-hotelera",
@@ -163,5 +162,8 @@
   "Sociología": "sociologia",
   "Técnico en Prevención y Rehabilitación": "tecnico-en-prevencion-y-rehabilitacion",
   "Tecnología Médica": "tecnologia-medica",
-  "Traducción e Interpretación": "traduccion-e-interpretacion"
+  "Traducción e Interpretación": "traduccion-e-interpretacion",
+  "Administración de Empresas e Ing, Asociadas": "administracion-de-empresas-e-ing-asociadas",
+  "Técnico en Medio Ambiente (Control y Gestión)": "tecnico-en-medio-ambiente-control-y-gestion",
+  "Técnico en Relaciones Públicas": "tecnico-en-relaciones-publicas"
 }

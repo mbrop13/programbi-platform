@@ -27,12 +27,16 @@ const BUSCADORES_URL = "https://www.mifuturo.cl/mi-futuro-buscadores/";
 const USER_AGENT = "ProgramBI-Datos/1.0 (+https://www.programbi.com/datos)";
 
 const DEFAULT_URLS = {
-  A: "https://www.mifuturo.cl/wp-content/uploads/2025/12/Buscador_Estadi%CC%81sticasCarrera_2025_2026_SIES.xlsx",
-  B: "https://www.mifuturo.cl/wp-content/uploads/2026/11/Buscador_Empleabilidad_ingresos_2025_2026_SIES.xlsx",
+  A: "https://www.mifuturo.cl/wp-content/uploads/2026/11/Buscador_Estad%C3%ADsticas_Carreras_2026_2027_SIES.xlsx",
+  B: "https://www.mifuturo.cl/wp-content/uploads/2026/11/Buscador_Empleabilidad_Ingresos_2026_2027_SIES.xlsx",
+  IES: "https://www.mifuturo.cl/wp-content/uploads/2026/11/Buscador_Instituciones_2026_2027_SIES.xlsx",
   C: "https://www.mifuturo.cl/wp-content/uploads/2026/11/Buscador_de_Carreras_2025_2026_SIES.xlsx",
-  IES: "https://www.mifuturo.cl/wp-content/uploads/2026/03/Buscador_Instituciones_2025_2026_SIES-vf.xlsx",
-  A_PREV: "https://www.mifuturo.cl/wp-content/uploads/2024/12/Buscador_Estadisticas_por_carrera_2024_2025_SIES.xlsx",
+  A_PREV: "https://www.mifuturo.cl/wp-content/uploads/2025/12/Buscador_Estadi%CC%81sticasCarrera_2025_2026_SIES.xlsx",
+  A_2019: "https://www.mifuturo.cl/wp-content/uploads/2019/12/Buscador-estadisticas-por-carrera_mifuturo_2020.xlsx",
 };
+
+const METODOLOGIA_PDF_URL =
+  "https://www.mifuturo.cl/wp-content/uploads/2026/11/Metodologia-Estadisticas-por-Carrera_2026-2027.pdf";
 
 const RESERVED_SLUGS = new Set([
   "comparar",
@@ -42,11 +46,19 @@ const RESERVED_SLUGS = new Set([
   "tecnologia-y-datos",
   "compartir",
   "embed",
+  "areas",
+  "regiones",
   "mejor-pagadas",
   "mas-empleabilidad",
+  "peor-sueldo",
+  "menor-empleabilidad",
+  "perdieron-empleabilidad",
+  "tecnicas-mejor-pagadas",
+  "crecieron-en-sueldo-real",
+  "bajaron-sueldo-real",
+  "mejor-pagadas-alta-empleabilidad",
   "mejor-sueldo-por-arancel",
   "baratas-con-buena-empleabilidad",
-  "crecieron-en-sueldo-real",
   "mejor-pagadas-vespertinas",
 ]);
 
@@ -174,7 +186,8 @@ function normalizeMifuturoUrl(rawUrl) {
 
 async function fetchWithRetries(url, expectBinary = false) {
   let lastErr;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  const maxRetries = 3;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 30_000);
@@ -183,7 +196,11 @@ async function fetchWithRetries(url, expectBinary = false) {
         signal: controller.signal,
       });
       clearTimeout(timer);
-      if (!res.ok) throw new Error(`HTTP ${res.status} en ${url}`);
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status} en ${url}`);
+        err.status = res.status;
+        throw err;
+      }
       if (!expectBinary) return await res.text();
       const ct = (res.headers.get("content-type") || "").toLowerCase();
       const buf = Buffer.from(await res.arrayBuffer());
@@ -196,7 +213,10 @@ async function fetchWithRetries(url, expectBinary = false) {
       return buf;
     } catch (err) {
       lastErr = err;
-      if (attempt < 3) await new Promise((r) => setTimeout(r, attempt * 1000));
+      const status = err?.status;
+      const nonRetryable4xx = status && status >= 400 && status < 500 && status !== 429 && status !== 408;
+      if (nonRetryable4xx || attempt >= maxRetries) break;
+      await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
     }
   }
   throw lastErr;
@@ -220,18 +240,30 @@ async function detectLatestEdition() {
   const maxYear = Math.max(...yearsFound.map((x) => x.y1));
   const ed = `${maxYear}-${maxYear + 1}`;
   const edLinks = links.filter((l) => l.includes(`${maxYear}_${maxYear + 1}`) || l.includes(`${maxYear}-${maxYear + 1}`));
-  const pick = (re) => edLinks.find((l) => re.test(decodeURIComponent(l)));
+  const pick = (re, list = edLinks) => list.find((l) => re.test(decodeURIComponent(l)));
   const urlA = pick(/Estad[ií\u0301]*sticas.*Carrera/i);
   const urlB = pick(/Empleabilidad.*ingresos/i);
-  const urlC = pick(/Buscador_de_Carreras/i);
   const urlIES = pick(/Buscador_Instituciones/i) ?? DEFAULT_URLS.IES;
+
+  // Buscador de Carreras (oferta/aranceles) puede estar publicado en la edición vigente o en la anterior más reciente
+  const sortedYearsDesc = [...yearsFound].sort((a, b) => b.y1 - a.y1);
+  const cMatch = sortedYearsDesc.find((x) => /Buscador_de_Carreras/i.test(decodeURIComponent(x.link)));
+  const urlC = pick(/Buscador_de_Carreras/i) ?? cMatch?.link ?? DEFAULT_URLS.C;
+  const arancelesEdicion = pick(/Buscador_de_Carreras/i) ? ed : cMatch?.ed ?? "2025-2026";
+
   if (!urlA || !urlB || !urlC) {
     throw new Error(`Faltan archivos en la edición detectada ${ed}: A=${urlA} B=${urlB} C=${urlC}`);
   }
   const prevEd = `${maxYear - 1}-${maxYear}`;
   const prevLinks = links.filter((l) => l.includes(`${maxYear - 1}_${maxYear}`) || l.includes(`${maxYear - 1}-${maxYear}`));
   const urlAPrev = prevLinks.find((l) => /Estad[ií\u0301]*sticas/i.test(decodeURIComponent(l))) ?? DEFAULT_URLS.A_PREV;
-  return { edicion: ed, prevEdicion: prevEd, urls: { A: urlA, B: urlB, C: urlC, IES: urlIES, A_PREV: urlAPrev } };
+  const urlA2019 = links.find((l) => /Buscador-estadisticas-por-carrera_mifuturo_2020/i.test(decodeURIComponent(l))) ?? DEFAULT_URLS.A_2019;
+  return {
+    edicion: ed,
+    prevEdicion: prevEd,
+    arancelesEdicion,
+    urls: { A: urlA, B: urlB, C: urlC, IES: urlIES, A_PREV: urlAPrev, A_2019: urlA2019 },
+  };
 }
 
 function sha256(buf) {
@@ -292,9 +324,59 @@ function buildColumnResolver(ws, headerRows = 2) {
   };
 }
 
+const MESES_LARGO_A_NUM = {
+  enero: "01",
+  febrero: "02",
+  marzo: "03",
+  abril: "04",
+  mayo: "05",
+  junio: "06",
+  julio: "07",
+  agosto: "08",
+  septiembre: "09",
+  octubre: "10",
+  noviembre: "11",
+  diciembre: "12",
+};
+
+const MESES_CORTOS_MAP = {
+  "01": ["ene", "enero"],
+  "02": ["feb", "febrero"],
+  "03": ["mar", "marzo"],
+  "04": ["abr", "abril"],
+  "05": ["may", "mayo"],
+  "06": ["jun", "junio"],
+  "07": ["jul", "julio"],
+  "08": ["ago", "agosto"],
+  "09": ["sep", "septiembre"],
+  "10": ["oct", "octubre"],
+  "11": ["nov", "noviembre"],
+  "12": ["dic", "diciembre"],
+};
+
+function parsePesosMes(headerText, fallback = "2026-09") {
+  const k = normKey(headerText);
+  const m = k.match(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s+de\s+(20\d{2})\b/);
+  if (!m) return fallback;
+  const num = MESES_LARGO_A_NUM[m[1]];
+  return num ? `${m[2]}-${num}` : fallback;
+}
+
+function pesosDeTag(ym) {
+  const [y, m] = ym.split("-");
+  const corto = MESES_CORTOS_MAP[m]?.[0] ?? m;
+  return `${corto}${y}`;
+}
+
+function pesosMesLargo(ym) {
+  const [y, m] = ym.split("-");
+  const largo = MESES_CORTOS_MAP[m]?.[1] ?? m;
+  return `${largo} de ${y}`;
+}
+
 function parseAFile(ws) {
   const res = buildColumnResolver(ws, 2);
-  // Detectar años de evolución disponibles dinámicamente (ej. 2020..2024 o 2019..2023)
+  // Detectar años de evolución disponibles dinámicamente (ej. 2021..2025)
   const evolIngCols = res.cols
     .filter((c) => /^ingresos al 4.? ano (20\d{2})$/.test(c.h))
     .map((c) => ({ year: c.h.match(/(20\d{2})$/)[1], col: c.col }));
@@ -348,6 +430,7 @@ function parseAFile(ws) {
   const colOrigDel = res.find(/^administracion delegada$/);
 
   const pesosHeader = cleanStr(ws.getRow(1).getCell(colIng[0]).text);
+  const tituladosHeader = cleanStr(ws.getRow(1).getCell(colTitT).text);
   const rows = [];
   for (let r = 3; r <= ws.rowCount; r++) {
     const row = ws.getRow(r);
@@ -412,12 +495,56 @@ function parseAFile(ws) {
       },
     });
   }
+  return {
+    rows,
+    pesosHeader,
+    tituladosHeader,
+    evolYears: evolIngCols.map((c) => c.year).sort(),
+  };
+}
+
+function parseA2019File(ws) {
+  const res = buildColumnResolver(ws, 2);
+  const colArea = res.find(/^area$/);
+  const colTipo = res.find(/^tipo de institucion$/);
+  const colCarrera = res.find(/^carrera generica$/);
+  const colIng = [
+    res.find(/^1er ano$/, /ingreso promedio/),
+    res.find(/^2.? ano$/, /ingreso promedio/),
+    res.find(/^3er ano$/, /ingreso promedio/),
+    res.find(/^4.? ano$/, /ingreso promedio/),
+    res.find(/^5.? ano$/, /ingreso promedio/),
+  ];
+  const colEmp1 = res.find(/^empleabilidad 1er ano$/);
+  const colEmp2 = res.find(/^empleabilidad 2.? ano$/);
+  const colDurR = res.findOptional(/^duracion real$/);
+  const pesosHeader = cleanStr(ws.getRow(1).getCell(colIng[0]).text);
+  const rows = [];
+  for (let r = 3; r <= ws.rowCount; r++) {
+    const row = ws.getRow(r);
+    const tipoRaw = cellText(row.getCell(colTipo));
+    const nombre = cellText(row.getCell(colCarrera));
+    const area = cellText(row.getCell(colArea));
+    if (!tipoRaw || !nombre) continue;
+    const tipo = normalizeTipo(tipoRaw);
+    const durRaw = colDurR ? parseNum(cellVal(row.getCell(colDurR))) : null;
+    rows.push({
+      area,
+      tipoKey: tipo.key,
+      tipoLabel: tipo.label,
+      nombre,
+      ing: colIng.map((c) => roundInt(parseNum(cellVal(row.getCell(c))))),
+      emp1: round4(parsePercentOrRatio(cellVal(row.getCell(colEmp1)))),
+      emp2: round4(parsePercentOrRatio(cellVal(row.getCell(colEmp2)))),
+      dur_real: durRaw !== null ? Math.round(durRaw * 10) / 10 : null,
+    });
+  }
   return { rows, pesosHeader };
 }
 
 function parseBFile(ws) {
   const res = buildColumnResolver(ws, 1);
-  const colCod = res.find(/^codigo$/);
+  const colCod = res.find(/^codigo( institucional)?$/);
   const colTipo = res.find(/^tipo de institucion$/);
   const colInst = res.find(/^nombre de institucion$/);
   const colAcred = res.find(/^acreditacion institucion/);
@@ -620,7 +747,11 @@ async function fetchIpcSeries() {
   return { series, source: "Banco Central de Chile (BDE F074.IPC.IND.Z.EP23.C.M)", warning: null };
 }
 
-function validateAll({ rowsA, rowsB, rowsC, slugsMap, carreras, ranking, ipcSeries, edicion }) {
+function canonMatchKey(val) {
+  return normKey(val).replace(/[.,]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function validateAll({ rowsA, rowsB, rowsC, slugsMap, carreras, ranking, ipcSeries, edicion, pesosDe }) {
   const schemaCarreraTipo = z.object({
     ing: z.array(z.number().min(300_000).max(15_000_000).nullable()).length(5),
     emp1: z.number().min(0).max(1).nullable(),
@@ -663,18 +794,19 @@ function validateAll({ rowsA, rowsB, rowsC, slugsMap, carreras, ranking, ipcSeri
   }
 
   // Cruce B -> A >= 90% de las filas con ingreso
-  const aKeySet = new Set(rowsA.map((r) => `${r.tipoKey}|||${normKey(r.nombre)}`));
+  const aKeySet = new Set(rowsA.map((r) => `${r.tipoKey}|||${canonMatchKey(r.nombre)}`));
   const bWithIng = rowsB.filter((r) => r.tramo !== null);
-  const bWithIngMatched = bWithIng.filter((r) => aKeySet.has(`${r.tipoKey}|||${normKey(r.generica)}`));
+  const bWithIngMatched = bWithIng.filter((r) => aKeySet.has(`${r.tipoKey}|||${canonMatchKey(r.generica)}`));
   const pctBA = bWithIng.length > 0 ? bWithIngMatched.length / bWithIng.length : 0;
   if (pctBA < 0.9) {
     throw new Error(`Cruce B->A insuficiente: ${(pctBA * 100).toFixed(1)}% (< 90%)`);
   }
 
-  const cMatchedByName = rowsC.filter((r) => uniqueNamesA.has(r.generica) || [...uniqueNamesA].some((n) => normKey(n) === normKey(r.generica)));
+  const aNameMatchSet = new Set(rowsA.map((r) => canonMatchKey(r.nombre)));
+  const cMatchedByName = rowsC.filter((r) => aNameMatchSet.has(canonMatchKey(r.generica)));
   const pctCA = rowsC.length > 0 ? cMatchedByName.length / rowsC.length : 0;
 
-  // Pruebas de humo edición 2025-2026 (§2.1 y §2.2)
+  // Pruebas de humo por edición
   const smoke = [];
   if (edicion === "2025-2026") {
     const med = carreras.find((c) => c.slug === "medicina")?.tipos?.u;
@@ -715,6 +847,27 @@ function validateAll({ rowsA, rowsB, rowsC, slugsMap, carreras, ranking, ipcSeri
       smoke.push({ label, ok, actual });
       if (!ok) throw new Error(`Falla prueba de humo: ${label} (obtenido: ${actual})`);
     }
+  } else if (edicion === "2026-2027") {
+    const med = carreras.find((c) => c.slug === "medicina")?.tipos?.u;
+    const minas = carreras.find((c) => c.slug === "ingenieria-civil-en-minas")?.tipos?.u;
+    const qf = carreras.find((c) => c.slug === "quimica-y-farmacia")?.tipos?.u;
+    const checks = [
+      ["Medicina (U) 4.º año ≈ 3828465", med?.ing[3] !== null && Math.abs(med.ing[3] - 3828465) <= 50, med?.ing[3]],
+      ["Ing. Civil en Minas (U) 4.º año ≈ 3294257", minas?.ing[3] !== null && Math.abs(minas.ing[3] - 3294257) <= 50, minas?.ing[3]],
+      ["Química y Farmacia (U) emp1 ≈ 98,2% (ref ~97,9%)", qf?.emp1 !== null && Math.abs(qf.emp1 - 0.9821) < 0.005, qf?.emp1],
+      ["Medicina (U) evol_ing4 2021..2025 presente", Boolean(med?.evol_ing4?.["2021"] && med?.evol_ing4?.["2025"]), Object.keys(med?.evol_ing4 ?? {}).join(",")],
+      ["Cruce 2019-2020 (> 150 emp1_2017)", ranking.filter((r) => r.emp1_2017 !== null).length > 150, ranking.filter((r) => r.emp1_2017 !== null).length],
+    ];
+    const ipcBase = ipcSeries.find((p) => p.m === pesosDe)?.v;
+    const ipcLast = ipcSeries[ipcSeries.length - 1]?.v;
+    if (ipcBase && ipcLast && med?.ing[3]) {
+      const adj = Math.round((med.ing[3] * ipcLast) / ipcBase);
+      checks.push([`IPC Medicina ${ipcSeries[ipcSeries.length - 1].m}`, Number.isFinite(adj) && adj >= med.ing[3], adj]);
+    }
+    for (const [label, ok, actual] of checks) {
+      smoke.push({ label, ok, actual });
+      if (!ok) throw new Error(`Falla prueba de humo: ${label} (obtenido: ${actual})`);
+    }
   }
 
   return { pctBA, pctCA, smoke };
@@ -737,6 +890,114 @@ function buildCsv(headers, rows, metaLines) {
   return "\uFEFF" + lines.join("\r\n") + "\r\n";
 }
 
+function cuantil(arr, q) {
+  if (arr.length === 0) return null;
+  const s = [...arr].sort((a, b) => a - b);
+  const pos = (s.length - 1) * q;
+  const base = Math.floor(pos);
+  const rest = pos - base;
+  return s[base + 1] !== undefined ? s[base] + rest * (s[base + 1] - s[base]) : s[base];
+}
+
+function ratioSueldoArancel(item) {
+  if (!item.ing4 || !item.arancel_med || !item.dur_real || item.arancel_med <= 0 || item.dur_real <= 0) {
+    return null;
+  }
+  const costoTotal = item.arancel_med * (item.dur_real / 2) + (item.costo_tit_med ?? 0);
+  if (costoTotal <= 0) return null;
+  return (item.ing4 * 12) / costoTotal;
+}
+
+function selectPresetRows(presetSlug, ranking) {
+  switch (presetSlug) {
+    case "mejor-pagadas":
+      return ranking.filter((r) => r.ing4 !== null).sort((a, b) => (b.ing4 ?? 0) - (a.ing4 ?? 0)).slice(0, 25);
+    case "mas-empleabilidad":
+      return ranking
+        .filter((r) => r.emp1 !== null && (r.titulados ?? 0) >= 100)
+        .sort((a, b) => (b.emp1 ?? 0) - (a.emp1 ?? 0) || (b.ing4 ?? 0) - (a.ing4 ?? 0))
+        .slice(0, 25);
+    case "peor-sueldo":
+      return ranking.filter((r) => r.ing4 !== null).sort((a, b) => (a.ing4 ?? 0) - (b.ing4 ?? 0)).slice(0, 25);
+    case "menor-empleabilidad":
+      return ranking
+        .filter((r) => r.emp1 !== null && (r.titulados ?? 0) >= 100)
+        .sort((a, b) => (a.emp1 ?? 0) - (b.emp1 ?? 0) || (a.ing4 ?? Infinity) - (b.ing4 ?? Infinity))
+        .slice(0, 25);
+    case "perdieron-empleabilidad":
+      return ranking
+        .filter((r) => r.emp1_delta_2017 !== null && r.emp1_delta_2017 < 0 && (r.titulados ?? 0) >= 100)
+        .sort((a, b) => (a.emp1_delta_2017 ?? 0) - (b.emp1_delta_2017 ?? 0))
+        .slice(0, 25);
+    case "tecnicas-mejor-pagadas":
+      return ranking
+        .filter((r) => (r.tipo === "cft" || /t[eé]cnic/i.test(r.nivel)) && r.ing4 !== null)
+        .sort((a, b) => (b.ing4 ?? 0) - (a.ing4 ?? 0))
+        .slice(0, 25);
+    case "crecieron-en-sueldo-real":
+      return ranking
+        .filter((r) => r.yoy_real_4 !== null && (r.titulados ?? 0) >= 100)
+        .sort((a, b) => (b.yoy_real_4 ?? -99) - (a.yoy_real_4 ?? -99))
+        .slice(0, 25);
+    case "bajaron-sueldo-real":
+      return ranking
+        .filter((r) => r.yoy_real_4 !== null && r.yoy_real_4 < 0 && (r.titulados ?? 0) >= 100)
+        .sort((a, b) => (a.yoy_real_4 ?? 99) - (b.yoy_real_4 ?? 99))
+        .slice(0, 25);
+    case "mejor-pagadas-alta-empleabilidad":
+      return ranking
+        .filter((r) => r.ing4 !== null && r.emp1 !== null && r.emp1 >= 0.8)
+        .sort((a, b) => (b.ing4 ?? 0) - (a.ing4 ?? 0))
+        .slice(0, 25);
+    case "mejor-sueldo-por-arancel":
+      return ranking
+        .map((item) => ({ item, ratio: ratioSueldoArancel(item) }))
+        .filter((x) => x.ratio !== null)
+        .sort((a, b) => b.ratio - a.ratio)
+        .slice(0, 25)
+        .map((x) => x.item);
+    case "baratas-con-buena-empleabilidad": {
+      const califican = [];
+      for (const tk of ["u", "ip", "cft"]) {
+        const seg = ranking.filter((r) => r.tipo === tk);
+        const aranceles = seg.map((r) => r.arancel_med).filter((x) => x !== null && x > 0);
+        const emps = seg.map((r) => r.emp1).filter((x) => x !== null);
+        const q25Arancel = cuantil(aranceles, 0.25);
+        const q75Emp = cuantil(emps, 0.75);
+        if (q25Arancel === null || q75Emp === null) continue;
+        for (const r of seg) {
+          if (r.arancel_med !== null && r.arancel_med <= q25Arancel && r.emp1 !== null && r.emp1 >= q75Emp) {
+            califican.push(r);
+          }
+        }
+      }
+      return califican.sort((a, b) => (a.arancel_med ?? Infinity) - (b.arancel_med ?? Infinity)).slice(0, 25);
+    }
+    case "mejor-pagadas-vespertinas":
+      return ranking
+        .filter((r) => r.jornadas.includes("Vespertina") && r.ing4 !== null)
+        .sort((a, b) => (b.ing4 ?? 0) - (a.ing4 ?? 0))
+        .slice(0, 25);
+    default:
+      return [];
+  }
+}
+
+const PRESET_CSV_SLUGS = [
+  "mejor-pagadas",
+  "mas-empleabilidad",
+  "peor-sueldo",
+  "menor-empleabilidad",
+  "perdieron-empleabilidad",
+  "tecnicas-mejor-pagadas",
+  "crecieron-en-sueldo-real",
+  "bajaron-sueldo-real",
+  "mejor-pagadas-alta-empleabilidad",
+  "mejor-sueldo-por-arancel",
+  "baratas-con-buena-empleabilidad",
+  "mejor-pagadas-vespertinas",
+];
+
 async function main() {
   const rawDir = join(ROOT, "data", "carreras", "raw");
   await mkdir(rawDir, { recursive: true });
@@ -749,14 +1010,16 @@ async function main() {
   const metaPath = join(ROOT, "data", "carreras", "meta.json");
   const prevMeta = existsSync(metaPath) ? JSON.parse(await readFile(metaPath, "utf8")) : null;
 
-  let edicion = "2025-2026";
-  let prevEdicion = "2024-2025";
+  let edicion = "2026-2027";
+  let prevEdicion = "2025-2026";
+  let arancelesEdicion = "2025-2026";
   let urls = { ...DEFAULT_URLS };
   if (!LOCAL_ONLY) {
     try {
       const detected = await detectLatestEdition();
       edicion = detected.edicion;
       prevEdicion = detected.prevEdicion;
+      arancelesEdicion = detected.arancelesEdicion;
       urls = detected.urls;
     } catch (err) {
       console.error("Error detectando edición en mifuturo.cl:", err.message);
@@ -774,11 +1037,12 @@ async function main() {
     return buf;
   }
 
-  const bufA = await loadOrDownload("A_2025_2026.xlsx", urls.A);
-  const bufB = await loadOrDownload("B_2025_2026.xlsx", urls.B);
-  const bufC = await loadOrDownload("C_2025_2026.xlsx", urls.C);
-  const bufIES = await loadOrDownload("IES_2025_2026.xlsx", urls.IES);
-  const bufAPrev = await loadOrDownload("A_2024_2025.xlsx", urls.A_PREV);
+  const bufA = await loadOrDownload(`A_${edicion}.xlsx`, urls.A);
+  const bufB = await loadOrDownload(`B_${edicion}.xlsx`, urls.B);
+  const bufC = await loadOrDownload(`C_${arancelesEdicion}.xlsx`, urls.C);
+  const bufIES = await loadOrDownload(`IES_${edicion}.xlsx`, urls.IES);
+  const bufAPrev = await loadOrDownload(`A_${prevEdicion}.xlsx`, urls.A_PREV);
+  const bufA2019 = await loadOrDownload("A_2019-2020.xlsx", urls.A_2019);
 
   const hashes = {
     A: sha256(bufA),
@@ -786,6 +1050,7 @@ async function main() {
     C: sha256(bufC),
     IES: sha256(bufIES),
     A_PREV: sha256(bufAPrev),
+    A_2019: sha256(bufA2019),
   };
 
   if (
@@ -814,66 +1079,98 @@ async function main() {
   const wsC = await readWb(bufC);
   const wsIES = await readWb(bufIES);
   const wsAPrev = await readWb(bufAPrev);
+  const wsA2019 = await readWb(bufA2019);
 
   const parsedA = parseAFile(wsA);
   const parsedAPrev = parseAFile(wsAPrev);
+  const parsedA2019 = parseA2019File(wsA2019);
   const rowsB = parseBFile(wsB);
   const iesMap = parseIESFile(wsIES);
   const rowsC = parseCFile(wsC, iesMap);
 
-  // Slugs estables
+  const pesosDe = parsePesosMes(parsedA.pesosHeader, "2026-09");
+  const pesosDePrev = parsePesosMes(parsedAPrev.pesosHeader, "2025-09");
+  const pesosDe2019 = parsePesosMes(parsedA2019.pesosHeader, "2019-09");
+
+  // Slugs estables (preservando slug cuando SIES cambia solo puntuación menor, ej. "Ing. Asociadas" -> "Ing, Asociadas")
   const slugsPath = join(ROOT, "lib", "datos", "carreras-slugs.json");
   const slugsMap = existsSync(slugsPath) ? JSON.parse(await readFile(slugsPath, "utf8")) : {};
   const usedSlugs = new Set(Object.values(slugsMap));
+  const currentNamesSet = new Set(parsedA.rows.map((r) => r.nombre));
 
   for (const row of parsedA.rows) {
     if (!slugsMap[row.nombre]) {
       let candidate = slugify(row.nombre);
       if (RESERVED_SLUGS.has(candidate)) candidate = `carrera-${candidate}`;
-      let unique = candidate;
-      let idx = 2;
-      while (usedSlugs.has(unique)) {
-        unique = `${candidate}-${idx++}`;
+      const existingSameSlug = Object.entries(slugsMap).find(
+        ([oldName, s]) => s === candidate && !currentNamesSet.has(oldName)
+      );
+      if (existingSameSlug) {
+        delete slugsMap[existingSameSlug[0]];
+        slugsMap[row.nombre] = candidate;
+      } else {
+        let unique = candidate;
+        let idx = 2;
+        while (usedSlugs.has(unique)) {
+          unique = `${candidate}-${idx++}`;
+        }
+        slugsMap[row.nombre] = unique;
+        usedSlugs.add(unique);
       }
-      slugsMap[row.nombre] = unique;
-      usedSlugs.add(unique);
     }
   }
 
-  // Mapa inverso normalizado -> nombre canónico de A
+  // Mapa inverso normalizado -> nombre canónico de A (con fallback por puntuación para B/C/A_PREV)
   const normNameToCanon = new Map();
+  const matchKeyToCanon = new Map();
   for (const row of parsedA.rows) {
     normNameToCanon.set(normKey(row.nombre), row.nombre);
+    matchKeyToCanon.set(canonMatchKey(row.nombre), row.nombre);
   }
+  const resolveCanon = (name) =>
+    normNameToCanon.get(normKey(name)) ?? matchKeyToCanon.get(canonMatchKey(name)) ?? null;
 
-  // Agrupar edición anterior para comparación entre ediciones (pesos_de A_PREV -> pesos_de A)
-  const ipcPrevMes = "2024-09";
-  const ipcCurrMes = "2025-09";
+  // Agrupar edición anterior (2025-2026) para comparación entre ediciones (pesos_de A_PREV -> pesos_de A)
+  const ipcPrevMes = pesosDePrev;
+  const ipcCurrMes = pesosDe;
   const ipcPrevVal = ipcSeries.find((p) => p.m === ipcPrevMes)?.v;
   const ipcCurrVal = ipcSeries.find((p) => p.m === ipcCurrMes)?.v;
   const prevMap = new Map();
   const historicoPrev = {};
   for (const r of parsedAPrev.rows) {
-    const slug = slugsMap[r.nombre] ?? slugify(r.nombre);
+    const canon = resolveCanon(r.nombre);
+    const slug = canon ? slugsMap[canon] : (slugsMap[r.nombre] ?? slugify(r.nombre));
     prevMap.set(`${slug}|||${r.tipoKey}`, r);
     if (!historicoPrev[slug]) historicoPrev[slug] = { nombre: r.nombre, area: r.area, tipos: {} };
     historicoPrev[slug].tipos[r.tipoKey] = { ing: r.ing, emp1: r.emp1, emp2: r.emp2, dur_real: r.dur_real };
   }
 
-  // Agrupar B por (slug, tipoKey) y por slug
+  // Agrupar edición histórica 2019-2020 (match estricto por (carrera_generica normalizada, tipo))
+  const ref2019Map = new Map();
+  const historico2019 = {};
+  for (const r of parsedA2019.rows) {
+    const kNorm = normKey(r.nombre);
+    ref2019Map.set(`${kNorm}|||${r.tipoKey}`, r);
+    const canon = normNameToCanon.get(kNorm);
+    const slug = canon ? slugsMap[canon] : slugify(r.nombre);
+    if (!historico2019[slug]) historico2019[slug] = { nombre: r.nombre, area: r.area, tipos: {} };
+    historico2019[slug].tipos[r.tipoKey] = { ing: r.ing, emp1: r.emp1, emp2: r.emp2, dur_real: r.dur_real };
+  }
+
+  // Agrupar B por slug
   const bBySlug = new Map();
   for (const b of rowsB) {
-    const canon = normNameToCanon.get(normKey(b.generica));
+    const canon = resolveCanon(b.generica);
     if (!canon) continue;
     const slug = slugsMap[canon];
     if (!bBySlug.has(slug)) bBySlug.set(slug, []);
     bBySlug.get(slug).push(b);
   }
 
-  // Agrupar C por slug (y por slug + tipoKey)
+  // Agrupar C por slug
   const cBySlug = new Map();
   for (const c of rowsC) {
-    const canon = normNameToCanon.get(normKey(c.generica));
+    const canon = resolveCanon(c.generica);
     if (!canon) continue;
     const slug = slugsMap[canon];
     if (!cBySlug.has(slug)) cBySlug.set(slug, []);
@@ -910,10 +1207,23 @@ async function main() {
     const ingLast = lastY ? r.evol_ing4[lastY] : null;
     const ingPrevY = prevY ? r.evol_ing4[prevY] : null;
     const crec5 = ingFirst && ingLast ? round4((ingLast - ingFirst) / ingFirst) : null;
-    const yoy23_24 = ingPrevY && ingLast ? round4((ingLast - ingPrevY) / ingPrevY) : null;
+    const yoyUltimo = ingPrevY && ingLast ? round4((ingLast - ingPrevY) / ingPrevY) : null;
     const cagr5 = ingFirst && ingLast && evolYears.length > 1
       ? round4(Math.pow(ingLast / ingFirst, 1 / (evolYears.length - 1)) - 1)
       : null;
+
+    const emp1Years = Object.keys(r.evol_emp1).sort();
+    const firstEmpY = emp1Years[0];
+    const lastEmpY = emp1Years[emp1Years.length - 1];
+    const emp1First = firstEmpY ? r.evol_emp1[firstEmpY] : null;
+    const emp1Last = lastEmpY ? r.evol_emp1[lastEmpY] : null;
+    const emp1Delta5a =
+      emp1First !== null && emp1Last !== null ? Math.round((emp1Last - emp1First) * 10000) / 100 : null;
+
+    const ref2019 = ref2019Map.get(`${normKey(r.nombre)}|||${r.tipoKey}`) ?? null;
+    const emp1_2017 = ref2019?.emp1 ?? null;
+    const emp1Delta2017 =
+      r.emp1 !== null && emp1_2017 !== null ? Math.round((r.emp1 - emp1_2017) * 10000) / 100 : null;
 
     entry.tipos[r.tipoKey] = {
       tipo_label: r.tipoLabel,
@@ -931,9 +1241,19 @@ async function main() {
       retencion: r.retencion,
       origen: r.origen,
       variacion: {
+        anio_inicio: firstY ? Number(firstY) : null,
+        anio_fin: lastY ? Number(lastY) : null,
+        crec_5a: crec5,
         crec_20_24: crec5,
-        yoy_23_24: yoy23_24,
+        yoy_ultimo: yoyUltimo,
+        yoy_23_24: yoyUltimo,
+        cagr_5a: cagr5,
         cagr_20_24: cagr5,
+        emp1_delta_5a: emp1Delta5a,
+        emp1_2017,
+        emp1_delta_2017: emp1Delta2017,
+        edicion_anterior_ing4: prevRow?.ing[3] ?? null,
+        edicion_anterior_emp1: prevRow?.emp1 ?? null,
         edicion_anterior_ing4_ajustado: ing4PrevAjustado,
         edicion_anterior_yoy_real: yoyEdicionReal,
       },
@@ -1004,8 +1324,13 @@ async function main() {
         arancel_med: offerTipo.arancel?.med ?? null,
         arancel_max: offerTipo.arancel?.max ?? null,
         costo_tit_med: offerTipo.costo_titulacion_med ?? null,
-        yoy_real_4: tData.variacion.crec_20_24,
-        yoy_23_24: tData.variacion.yoy_23_24,
+        yoy_real_4: tData.variacion.crec_5a,
+        yoy_23_24: tData.variacion.yoy_ultimo,
+        emp1_delta_5a: tData.variacion.emp1_delta_5a,
+        emp1_2017: tData.variacion.emp1_2017,
+        emp1_delta_2017: tData.variacion.emp1_delta_2017,
+        edicion_anterior_ing4: tData.variacion.edicion_anterior_ing4,
+        edicion_anterior_emp1: tData.variacion.edicion_anterior_emp1,
         regiones: offerTipo.regiones,
         jornadas: offerTipo.jornadas,
         acred_max: Math.max(offerTipo.acred_max ?? 0, acredMaxB),
@@ -1029,6 +1354,7 @@ async function main() {
     ranking,
     ipcSeries,
     edicion,
+    pesosDe,
   });
 
   // Ordenar ranking por defecto: ing4 descendente
@@ -1047,7 +1373,9 @@ async function main() {
 
   const meta = {
     edicion,
-    pesos_de: "2025-09",
+    pesos_de: pesosDe,
+    aranceles_edicion: arancelesEdicion,
+    metodologia_pdf_url: METODOLOGIA_PDF_URL,
     fetched_at: new Date().toISOString(),
     fuentes: [
       { nombre: "Estadísticas por Carrera (SIES)", url: urls.A, sha256: hashes.A },
@@ -1055,6 +1383,7 @@ async function main() {
       { nombre: "Buscador de Carreras (SIES)", url: urls.C, sha256: hashes.C },
       { nombre: "Buscador de Instituciones (SIES)", url: urls.IES, sha256: hashes.IES },
       { nombre: `Estadísticas por Carrera ${prevEdicion} (SIES)`, url: urls.A_PREV, sha256: hashes.A_PREV },
+      { nombre: "Estadísticas por Carrera 2019-2020 (SIES)", url: urls.A_2019, sha256: hashes.A_2019 },
     ],
     ipc: {
       ultimo_mes: lastIpc?.m ?? null,
@@ -1085,7 +1414,12 @@ async function main() {
   await writeFile(join(ROOT, "data", "carreras", "ranking.json"), JSON.stringify(ranking), "utf8");
   await writeFile(
     join(ROOT, "data", "carreras", "historico", `${prevEdicion}.json`),
-    JSON.stringify({ edicion: prevEdicion, pesos_de: "2024-09", carreras: historicoPrev }),
+    JSON.stringify({ edicion: prevEdicion, pesos_de: pesosDePrev, carreras: historicoPrev }),
+    "utf8"
+  );
+  await writeFile(
+    join(ROOT, "data", "carreras", "historico", "2019-2020.json"),
+    JSON.stringify({ edicion: "2019-2020", pesos_de: pesosDe2019, carreras: historico2019 }),
     "utf8"
   );
 
@@ -1141,7 +1475,7 @@ async function main() {
   await writeFile(join(ROOT, "public", "datos", "carreras", "ranking.json"), JSON.stringify(ranking), "utf8");
   await writeFile(join(ROOT, "public", "datos", "carreras", "ipc.json"), JSON.stringify(ipcSeries), "utf8");
 
-  // Índice de buscador: alias -> { slug, nombre, area, tipos, ing4_max, keywords[] }
+  // Índice de buscador: alias -> { slug, nombre, area, tipos, aliases }
   const buscador = carrerasArr.map((c) => {
     const titulosB = (bBySlug.get(c.slug) ?? []).map((b) => b.titulo);
     const nombresC = (cBySlug.get(c.slug) ?? []).map((p) => p.nombre);
@@ -1166,7 +1500,7 @@ async function main() {
   // Programas compactos para filtros exactos en cliente, partidos por tipo de institución (u, ip, cft)
   const progByTipo = { u: [], ip: [], cft: [] };
   for (const p of rowsC) {
-    const canon = normNameToCanon.get(normKey(p.generica));
+    const canon = resolveCanon(p.generica);
     if (!canon) continue;
     const slug = slugsMap[canon];
     progByTipo[p.tipoKey].push({
@@ -1191,16 +1525,24 @@ async function main() {
     );
   }
 
-  // CSVs descargables con atribución obligatoria
+  // CSVs descargables con atribución obligatoria y encabezados dinámicos
+  const pesosTag = pesosDeTag(pesosDe);
+  const pesosLargo = pesosMesLargo(pesosDe);
+  const evolInicio = parsedA.evolYears[0] ?? "2021";
+  const evolFin = parsedA.evolYears[parsedA.evolYears.length - 1] ?? "2025";
+  const tituladosAnio = parsedA.tituladosHeader.match(/(20\d{2})/)?.[1] ?? evolFin;
+  const arancelAnio = arancelesEdicion.match(/(\d{4})$/)?.[1] ?? "2026";
+  const acredAnio = edicion.slice(0, 4);
+
   const csvHeadersRanking = [
     "slug",
     "carrera_generica",
     "area",
     "tipo_institucion",
     "nivel",
-    "ingreso_1er_ano_clp_sep2025",
-    "ingreso_4to_ano_clp_sep2025",
-    "ingreso_5to_ano_clp_sep2025",
+    `ingreso_1er_ano_clp_${pesosTag}`,
+    `ingreso_4to_ano_clp_${pesosTag}`,
+    `ingreso_5to_ano_clp_${pesosTag}`,
     "p10_5to_ano",
     "p50_5to_ano",
     "p90_5to_ano",
@@ -1208,9 +1550,9 @@ async function main() {
     "empleabilidad_2do_ano",
     "duracion_formal_sem",
     "duracion_real_sem",
-    "titulados_2024",
-    "arancel_mediano_2026_clp",
-    "variacion_real_2020_2024",
+    `titulados_${tituladosAnio}`,
+    `arancel_mediano_${arancelAnio}_clp`,
+    `variacion_real_${evolInicio}_${evolFin}`,
   ];
   const csvRowsRanking = ranking.map((r) => [
     r.slug,
@@ -1236,7 +1578,7 @@ async function main() {
     join(ROOT, "public", "datos", "carreras", "csv", "ranking-carreras.csv"),
     buildCsv(csvHeadersRanking, csvRowsRanking, [
       `Fuente: Elaboración propia a partir de base publicada en www.mifuturo.cl (Mineduc SIES), edición ${edicion}.`,
-      "Ingresos brutos mensuales promedio en pesos de septiembre de 2025. Empleabilidad en % (0-100). ProgramBI no está afiliado al Mineduc.",
+      `Ingresos brutos mensuales promedio en pesos de ${pesosLargo}. Empleabilidad en % (0-100). ProgramBI no está afiliado al Mineduc.`,
     ]),
     "utf8"
   );
@@ -1246,9 +1588,9 @@ async function main() {
     "carrera_generica",
     "tipo_institucion",
     "institucion",
-    "acreditacion_oct2025",
+    `acreditacion_oct${acredAnio}`,
     "titulo_programa",
-    "tramo_ingreso_4to_ano_sep2025",
+    `tramo_ingreso_4to_ano_${pesosTag}`,
     "empleabilidad_1er_ano_pct",
     "empleabilidad_2do_ano_pct",
     "continuidad_estudios_pct",
@@ -1257,7 +1599,7 @@ async function main() {
   ];
   const csvRowsInst = [];
   for (const b of rowsB) {
-    const canon = normNameToCanon.get(normKey(b.generica));
+    const canon = resolveCanon(b.generica);
     if (!canon) continue;
     csvRowsInst.push([
       slugsMap[canon],
@@ -1278,10 +1620,50 @@ async function main() {
     join(ROOT, "public", "datos", "carreras", "csv", "carreras-instituciones.csv"),
     buildCsv(csvHeadersInst, csvRowsInst, [
       `Fuente: www.mifuturo.cl, de Mineduc (SIES), edición ${edicion}.`,
-      "Ingresos por institución informados en tramos (pesos de septiembre de 2025). ProgramBI no está afiliado al Mineduc.",
+      `Ingresos por institución informados en tramos (pesos de ${pesosLargo}). ProgramBI no está afiliado al Mineduc.`,
     ]),
     "utf8"
   );
+
+  // 12 CSVs dedicados por ranking preset
+  const presetCsvHeaders = [
+    "ranking",
+    "carrera",
+    "tipo",
+    "area",
+    `sueldo_4to_anio_${pesosTag}_clp`,
+    "empleabilidad_1er_anio_pct",
+    "empleabilidad_2do_anio_pct",
+    "arancel_anual_clp",
+    "duracion_real_semestres",
+    "variacion_real_5a_pct",
+    "delta_emp1_2017_pp",
+    "url_ficha",
+  ];
+  for (const presetSlug of PRESET_CSV_SLUGS) {
+    const rowsPreset = selectPresetRows(presetSlug, ranking).map((r, i) => [
+      i + 1,
+      r.nombre,
+      r.tipo === "u" ? "Universidades" : r.tipo === "ip" ? "Institutos Profesionales" : "Centros de Formación Técnica",
+      r.area,
+      r.ing4,
+      r.emp1 !== null ? Math.round(r.emp1 * 1000) / 10 : null,
+      r.emp2 !== null ? Math.round(r.emp2 * 1000) / 10 : null,
+      r.arancel_med,
+      r.dur_real,
+      r.yoy_real_4 !== null ? Math.round(r.yoy_real_4 * 1000) / 10 : null,
+      r.emp1_delta_2017 !== null ? Math.round(r.emp1_delta_2017 * 10) / 10 : null,
+      `https://www.programbi.com/datos/carreras/${r.slug}`,
+    ]);
+    await writeFile(
+      join(ROOT, "public", "datos", "carreras", "csv", `${presetSlug}.csv`),
+      buildCsv(presetCsvHeaders, rowsPreset, [
+        `Fuente: Elaboración propia a partir de base publicada en www.mifuturo.cl (Mineduc SIES), edición ${edicion} y referencia histórica 2019-2020.`,
+        `Ingresos brutos mensuales promedio en pesos de ${pesosLargo}. Empleabilidad en % (0-100). ProgramBI no está afiliado al Mineduc.`,
+      ]),
+      "utf8"
+    );
+  }
 
   // Resumen Markdown para el PR / consola
   const top5U = ranking.filter((r) => r.tipo === "u" && r.ing4).slice(0, 5);

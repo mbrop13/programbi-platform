@@ -37,11 +37,13 @@ export async function metadataPeCarreras({
 }): Promise<Metadata> {
   const { pais } = await params;
   if (pais !== "pe") return {};
+  const resumen = getResumenCarrerasPe();
+  const topNombre = resumen.mayorMediana.nombre;
+  const topMediana = solesTexto(resumen.mayorMediana.mediana);
   return metadataPaginaPe({
     path: "/pe/datos/carreras",
-    title: "Carreras mejor pagadas en Perú 2026: sueldos por carrera (INEI)",
-    description:
-      "Cuánto gana cada carrera en Perú con datos del INEI (ENAHO 2022–2024): sueldo real con informales, sueldo formal en planilla, % ocupados y % con pensión",
+    title: `Carreras mejor pagadas en Perú 2026: ${topNombre} ${topMediana}`,
+    description: `Cuánto gana cada carrera en Perú (INEI ENAHO 2022–2024): ${topNombre} lidera con ${topMediana} al mes. Sueldo real, planilla MTPE, % ocupados y universidades.`,
   });
 }
 
@@ -152,8 +154,12 @@ export async function PagePeCarreras({
           ¿Qué estudiar en Perú? Cuánto ganan 38 carreras según el INEI
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
-          Compara ingresos reales mensuales (formales e informales, ENAHO {meta.periodoEnaho} en{" "}
-          {meta.unidad}), sueldo formal en planilla joven (MTPE), % ocupados, % con pensión,
+          {resumen.mayorMediana.nombre} lidera el ranking con una mediana real de{" "}
+          <strong className="font-semibold text-foreground">
+            {solesTexto(resumen.mayorMediana.mediana)}
+          </strong>{" "}
+          al mes. Compara ingresos reales mensuales (formales e informales, ENAHO {meta.periodoEnaho}{" "}
+          en {meta.unidad}), sueldo formal en planilla joven (MTPE), % ocupados, % con pensión,
           demanda EDO 2026 y universidades licenciadas por SUNEDU.
         </p>
         <div className="flex flex-wrap gap-3 pt-1">

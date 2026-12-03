@@ -1,0 +1,28 @@
+﻿# Fuente: Elaboración propia a partir de base publicada en www.mifuturo.cl (Mineduc SIES), edición 2026-2027 y referencia histórica 2019-2020.
+# Ingresos brutos mensuales promedio en pesos de septiembre de 2026. Empleabilidad en % (0-100). ProgramBI no está afiliado al Mineduc.
+ranking;carrera;tipo;area;sueldo_4to_anio_sep2026_clp;empleabilidad_1er_anio_pct;empleabilidad_2do_anio_pct;arancel_anual_clp;duracion_real_semestres;variacion_real_5a_pct;delta_emp1_2017_pp;url_ficha
+1;Técnico en Instrumentación, Automatización y Control Industrial;Institutos Profesionales;Tecnología;2740549;95,5;95,6;2560000;6,4;97,6;17,7;https://www.programbi.com/datos/carreras/tecnico-en-instrumentacion-automatizacion-y-control-industrial
+2;Técnico en Metalurgia;Centros de Formación Técnica;Tecnología;2676934;87;88,4;2715000;6,9;51,7;;https://www.programbi.com/datos/carreras/tecnico-en-metalurgia
+3;Técnico en Metalurgia;Universidades;Tecnología;2297910;78,2;83,7;2444000;6,1;-17,3;;https://www.programbi.com/datos/carreras/tecnico-en-metalurgia
+4;Técnico en Mantenimiento Industrial;Universidades;Tecnología;2155915;79;87;3260000;6,9;28,9;-5,6;https://www.programbi.com/datos/carreras/tecnico-en-mantenimiento-industrial
+5;Técnico en Mecánica Industrial;Universidades;Tecnología;2113324;78,2;83,7;2444000;6;-14,3;-3,8;https://www.programbi.com/datos/carreras/tecnico-en-mecanica-industrial
+6;Técnico en Minería;Institutos Profesionales;Tecnología;2080532;83,2;84,6;2741000;6,3;80,2;;https://www.programbi.com/datos/carreras/tecnico-en-mineria
+7;Técnico en Minería;Centros de Formación Técnica;Tecnología;2062995;80,3;83,9;2392907;6,8;10,4;;https://www.programbi.com/datos/carreras/tecnico-en-mineria
+8;Técnico en Minería;Universidades;Tecnología;1959497;67,4;71,5;2444000;6,7;-6,6;;https://www.programbi.com/datos/carreras/tecnico-en-mineria
+9;Técnico en Medio Ambiente (Control y Gestión);Institutos Profesionales;Tecnología;1947368;84,2;83,3;2969000;6,6;;;https://www.programbi.com/datos/carreras/tecnico-en-medio-ambiente-control-y-gestion
+10;Técnico en Mecánica Industrial;Centros de Formación Técnica;Tecnología;1865887;84,8;88,4;2373718;6,1;26,8;9,6;https://www.programbi.com/datos/carreras/tecnico-en-mecanica-industrial
+11;Técnico en Electricidad y Electricidad Industrial;Universidades;Tecnología;1739771;76,8;79,8;2690000;5,8;-17;-3,8;https://www.programbi.com/datos/carreras/tecnico-en-electricidad-y-electricidad-industrial
+12;Técnico en Instrumentación, Automatización y Control Industrial;Centros de Formación Técnica;Tecnología;1701153;78,4;83,2;2477827;7,5;3,1;-1,2;https://www.programbi.com/datos/carreras/tecnico-en-instrumentacion-automatizacion-y-control-industrial
+13;Técnico en Instrumentación, Automatización y Control Industrial;Universidades;Tecnología;1682341;72,5;72,7;2444000;5,7;-10,4;;https://www.programbi.com/datos/carreras/tecnico-en-instrumentacion-automatizacion-y-control-industrial
+14;Técnico en Computación e Informática;Institutos Profesionales;Tecnología;1680028;71,7;78,6;2530000;6,3;6,1;-0,2;https://www.programbi.com/datos/carreras/tecnico-en-computacion-e-informatica
+15;Técnico en Computación e Informática;Centros de Formación Técnica;Tecnología;1598710;61,5;73,6;2362000;6,9;-1,8;-10,6;https://www.programbi.com/datos/carreras/tecnico-en-computacion-e-informatica
+16;Técnico en Mantenimiento Industrial;Institutos Profesionales;Tecnología;1589465;81,2;85,1;2900000;5,9;34,6;8,7;https://www.programbi.com/datos/carreras/tecnico-en-mantenimiento-industrial
+17;Técnico en Mantenimiento Industrial;Centros de Formación Técnica;Tecnología;1585395;77,7;84,3;2387004;6,7;13,6;7,3;https://www.programbi.com/datos/carreras/tecnico-en-mantenimiento-industrial
+18;Técnico en Computación e Informática;Universidades;Tecnología;1548722;47,2;62,4;2462500;6,4;6,3;-21;https://www.programbi.com/datos/carreras/tecnico-en-computacion-e-informatica
+19;Técnico en Topografía;Institutos Profesionales;Tecnología;1537086;77,6;79,3;2440000;6,2;10,1;-0,2;https://www.programbi.com/datos/carreras/tecnico-en-topografia
+20;Técnico en Acuicultura y Pesca;Centros de Formación Técnica;Agropecuaria;1536981;83,9;87,3;2247500;6,9;;;https://www.programbi.com/datos/carreras/tecnico-en-acuicultura-y-pesca
+21;Técnico en Electricidad y Electricidad Industrial;Centros de Formación Técnica;Tecnología;1532789;77,1;81,9;2317480;6,6;9,7;4,1;https://www.programbi.com/datos/carreras/tecnico-en-electricidad-y-electricidad-industrial
+22;Técnico en Prevención de Riesgos;Institutos Profesionales;Tecnología;1509739;74,7;78,4;2530000;6;53,9;21,3;https://www.programbi.com/datos/carreras/tecnico-en-prevencion-de-riesgos
+23;Técnico en Electromecánica;Centros de Formación Técnica;Tecnología;1497307;77,4;84;2249402;6,8;;;https://www.programbi.com/datos/carreras/tecnico-en-electromecanica
+24;Técnico en Geominería;Centros de Formación Técnica;Ciencias Básicas;1472323;69,5;72,9;2518620;;;17,5;https://www.programbi.com/datos/carreras/tecnico-en-geomineria
+25;Técnico en Electricidad y Electricidad Industrial;Institutos Profesionales;Tecnología;1467330;77,9;81,7;2820000;5,9;12,4;3,1;https://www.programbi.com/datos/carreras/tecnico-en-electricidad-y-electricidad-industrial

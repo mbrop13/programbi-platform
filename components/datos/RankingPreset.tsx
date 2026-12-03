@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "@/components/datos/EnlaceNavegacionDatos";
 import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import { BuscadorCarreras } from "@/components/datos/BuscadorCarreras";
+import { trackDatosCarreraClick } from "@/lib/analytics/marketing";
 import { TIPO_ETIQUETAS, type TipoIesKey } from "@/lib/datos/carreras-tipos";
 import { expandirConsulta, SINONIMOS_CARRERAS } from "@/lib/datos/carreras-sinonimos";
 import { anosDesdeSemestres, pesos, porcentaje } from "@/lib/datos/formato";
@@ -94,6 +95,7 @@ export function RankingPreset({
   metricaLabel,
   separadoPorTipo,
   hrefExplorador,
+  rankingSlug = "preset",
 }: {
   filas: FilaRankingPreset[];
   metrica: MetricaPreset;
@@ -101,6 +103,7 @@ export function RankingPreset({
   /** true: cada tipo es un ranking propio (sin opción «Todas»). */
   separadoPorTipo: boolean;
   hrefExplorador: string;
+  rankingSlug?: string;
 }) {
   const idBase = React.useId();
   const [consulta, setConsulta] = React.useState("");
@@ -383,6 +386,14 @@ export function RankingPreset({
                     <div className="min-w-0">
                       <Link
                         href={`/datos/carreras/${f.slug}${f.tipo !== "u" ? `#tipo-${f.tipo}` : ""}`}
+                        onClick={() =>
+                          trackDatosCarreraClick({
+                            ranking: rankingSlug,
+                            carrera_slug: f.slug,
+                            posicion: f.pos,
+                            tipo: f.tipo,
+                          })
+                        }
                         className="font-semibold text-foreground decoration-blue-700 underline-offset-4 after:absolute after:inset-0 after:rounded-[inherit] group-hover:underline focus-visible:outline-none! focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
                       >
                         {f.nombre}

@@ -126,7 +126,7 @@ function BarraPercentil({
 export function Percentiles({
   pct,
   factorIpc = 1,
-  etiquetaPesos = "pesos de sep-2025",
+  etiquetaPesos = "pesos de sep-2026",
 }: PercentilesProps) {
   const cortes: CortePercentil[] = [
     {

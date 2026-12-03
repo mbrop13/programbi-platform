@@ -1,0 +1,28 @@
+﻿# Fuente: Elaboración propia a partir de base publicada en www.mifuturo.cl (Mineduc SIES), edición 2026-2027 y referencia histórica 2019-2020.
+# Ingresos brutos mensuales promedio en pesos de septiembre de 2026. Empleabilidad en % (0-100). ProgramBI no está afiliado al Mineduc.
+ranking;carrera;tipo;area;sueldo_4to_anio_sep2026_clp;empleabilidad_1er_anio_pct;empleabilidad_2do_anio_pct;arancel_anual_clp;duracion_real_semestres;variacion_real_5a_pct;delta_emp1_2017_pp;url_ficha
+1;Técnico en Instrumentación, Automatización y Control Industrial;Institutos Profesionales;Tecnología;2740549;95,5;95,6;2560000;6,4;97,6;17,7;https://www.programbi.com/datos/carreras/tecnico-en-instrumentacion-automatizacion-y-control-industrial
+2;Ingeniería Industrial;Institutos Profesionales;Tecnología;3449366;96;95,3;2524600;9,5;82,9;6,9;https://www.programbi.com/datos/carreras/ingenieria-industrial
+3;Técnico en Minería;Institutos Profesionales;Tecnología;2080532;83,2;84,6;2741000;6,3;80,2;;https://www.programbi.com/datos/carreras/tecnico-en-mineria
+4;Técnico en Prevención de Riesgos;Institutos Profesionales;Tecnología;1509739;74,7;78,4;2530000;6;53,9;21,3;https://www.programbi.com/datos/carreras/tecnico-en-prevencion-de-riesgos
+5;Biología;Universidades;Ciencias Básicas;1613066;54,7;60,5;5783900;12,4;38,4;;https://www.programbi.com/datos/carreras/biologia
+6;Técnico en Mantenimiento Industrial;Institutos Profesionales;Tecnología;1589465;81,2;85,1;2900000;5,9;34,6;8,7;https://www.programbi.com/datos/carreras/tecnico-en-mantenimiento-industrial
+7;Ingeniería en Química;Universidades;Tecnología;1771558;83,5;89,3;5760000;14,3;32,3;10,1;https://www.programbi.com/datos/carreras/ingenieria-en-quimica
+8;Técnico en Mantenimiento Industrial;Universidades;Tecnología;2155915;79;87;3260000;6,9;28,9;-5,6;https://www.programbi.com/datos/carreras/tecnico-en-mantenimiento-industrial
+9;Técnico en Mecánica Industrial;Centros de Formación Técnica;Tecnología;1865887;84,8;88,4;2373718;6,1;26,8;9,6;https://www.programbi.com/datos/carreras/tecnico-en-mecanica-industrial
+10;Técnico en Administración de Redes y Soporte;Institutos Profesionales;Tecnología;1409321;87,1;84,7;2362500;5,9;26;14,9;https://www.programbi.com/datos/carreras/tecnico-en-administracion-de-redes-y-soporte
+11;Administración Turística y Hotelera;Universidades;Administración y Comercio;1175884;43,8;57;4895500;11,5;25,4;-9,7;https://www.programbi.com/datos/carreras/administracion-turistica-y-hotelera
+12;Ingeniería en Sonido;Institutos Profesionales;Tecnología;1142052;43,9;53,3;3185000;9,9;23,3;-4,1;https://www.programbi.com/datos/carreras/ingenieria-en-sonido
+13;Ingeniería en Metalurgia;Institutos Profesionales;Tecnología;2198130;83,9;89,5;3381000;10,5;22,5;;https://www.programbi.com/datos/carreras/ingenieria-en-metalurgia
+14;Técnico en Prevención de Riesgos;Centros de Formación Técnica;Tecnología;1258261;74,3;73,6;2663521;4,7;20,7;26,8;https://www.programbi.com/datos/carreras/tecnico-en-prevencion-de-riesgos
+15;Técnico en Producción Gráfica y Multimedia;Centros de Formación Técnica;Arte y Arquitectura;954052;37;46;3080040;8,6;20,7;-14,4;https://www.programbi.com/datos/carreras/tecnico-en-produccion-grafica-y-multimedia
+16;Ingeniería en Recursos Renovables;Universidades;Tecnología;1666534;64,9;75,7;6728000;14,8;19,6;0,6;https://www.programbi.com/datos/carreras/ingenieria-en-recursos-renovables
+17;Técnico en Diseño Gráfico;Institutos Profesionales;Arte y Arquitectura;979560;46,1;53;2921000;6,4;19,5;5,4;https://www.programbi.com/datos/carreras/tecnico-en-diseno-grafico
+18;Técnico en Deporte, Recreación y Preparación Física;Universidades;Educación;932152;28;39,4;2375500;5,9;18,2;-3,8;https://www.programbi.com/datos/carreras/tecnico-en-deporte-recreacion-y-preparacion-fisica
+19;Ingeniería en Prevención de Riesgos;Institutos Profesionales;Tecnología;1605401;84,6;85,2;2460000;10,6;17,5;20,3;https://www.programbi.com/datos/carreras/ingenieria-en-prevencion-de-riesgos
+20;Técnico en Turismo y Hotelería;Institutos Profesionales;Administración y Comercio;964660;42,1;51,6;2690000;6,3;16,6;1,2;https://www.programbi.com/datos/carreras/tecnico-en-turismo-y-hoteleria
+21;Ingeniería en Alimentos;Universidades;Tecnología;1638638;72;77,7;5403000;15,2;14,9;-6,3;https://www.programbi.com/datos/carreras/ingenieria-en-alimentos
+22;Técnico en Administración de Empresas;Institutos Profesionales;Administración y Comercio;1426109;77,2;77,3;2580000;5,6;14,6;2;https://www.programbi.com/datos/carreras/tecnico-en-administracion-de-empresas
+23;Técnico en Sonido;Institutos Profesionales;Tecnología;888886;30,8;43,1;2850500;6,8;14,5;-6,5;https://www.programbi.com/datos/carreras/tecnico-en-sonido
+24;Técnico en Mantenimiento Industrial;Centros de Formación Técnica;Tecnología;1585395;77,7;84,3;2387004;6,7;13,6;7,3;https://www.programbi.com/datos/carreras/tecnico-en-mantenimiento-industrial
+25;Técnico en Servicio Social;Institutos Profesionales;Ciencias Sociales;1019798;52,6;56,4;2330000;6;13;5,7;https://www.programbi.com/datos/carreras/tecnico-en-servicio-social

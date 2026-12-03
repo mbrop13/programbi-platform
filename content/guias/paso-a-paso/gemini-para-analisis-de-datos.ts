@@ -2,8 +2,8 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
 export const guia: GuiaPasoAPaso = {
   slug: "gemini-para-analisis-de-datos",
-  title: "Gemini para análisis de datos: cómo usarlo paso a paso",
-  meta: "Usa Gemini de Google para analizar datos: subir archivos, trabajar con Google Sheets, crear gráficos y validar resultados. Prompts y límites reales.",
+  title: "Gemini para Excel y datos: cómo usarlo paso a paso",
+  meta: "Usa Gemini de Google para analizar archivos Excel y CSV, trabajar con Google Sheets, crear gráficos y validar fórmulas. Prompts y límites reales 2026.",
   h1: "Cómo usar Gemini para análisis de datos",
   subtitle:
     "Aprovecha el ecosistema de Google para inspeccionar planillas Excel o CSV directamente en Gemini, conectar tus hojas desde Google Drive, usar fórmulas en Google Sheets, generar gráficos exploratorios y comprobar cada cálculo con rigor.",

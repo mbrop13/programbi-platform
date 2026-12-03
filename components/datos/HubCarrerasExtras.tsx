@@ -5,7 +5,7 @@ import { Check, Copy, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { trackEvent, trackEventOnce } from "@/lib/analytics/marketing";
+import { trackDatosCsvDownload, trackEventOnce } from "@/lib/analytics/marketing";
 import { cn } from "@/lib/utils";
 
 export function DatosViewTracker({
@@ -25,7 +25,7 @@ export function DatosViewTracker({
 
 export function CsvDownloadButtons() {
   const handleDownload = (recurso: string) => {
-    trackEvent("datos_download", { formato: "csv", recurso });
+    trackDatosCsvDownload({ recurso });
   };
 
   return (

@@ -4,7 +4,7 @@ import { PLANTILLAS_COLOMBIA_2026 } from "@/lib/leads-magnet";
 export const guia: GuiaPasoAPaso = {
   slug: "liquidacion-de-nomina-excel",
   pais: "co",
-  title: "Liquidación de nómina en Excel 2026 (Colombia): guía",
+  title: "Liquidación de nómina Excel 2026 Colombia (plantilla)",
   meta: "Arma una liquidación de nómina en Excel 2026 (Colombia): devengados, auxilio hasta $3.501.810, IBC, salud 4 %, pensión 4 %, FSP y provisiones.",
   h1: "Cómo hacer una liquidación de nómina en Excel en Colombia (2026)",
   subtitle:

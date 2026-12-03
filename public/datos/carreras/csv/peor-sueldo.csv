@@ -1,0 +1,28 @@
+﻿# Fuente: Elaboración propia a partir de base publicada en www.mifuturo.cl (Mineduc SIES), edición 2026-2027 y referencia histórica 2019-2020.
+# Ingresos brutos mensuales promedio en pesos de septiembre de 2026. Empleabilidad en % (0-100). ProgramBI no está afiliado al Mineduc.
+ranking;carrera;tipo;area;sueldo_4to_anio_sep2026_clp;empleabilidad_1er_anio_pct;empleabilidad_2do_anio_pct;arancel_anual_clp;duracion_real_semestres;variacion_real_5a_pct;delta_emp1_2017_pp;url_ficha
+1;Técnico Asistente del Educador Diferencial;Centros de Formación Técnica;Educación;729663;31,7;45,6;2049644;6,4;8,5;7,9;https://www.programbi.com/datos/carreras/tecnico-asistente-del-educador-diferencial
+2;Técnico Asistente del Educador de Párvulos;Centros de Formación Técnica;Educación;746551;31,4;44,6;2064000;6,1;6,8;-9,3;https://www.programbi.com/datos/carreras/tecnico-asistente-del-educador-de-parvulos
+3;Técnico Asistente del Educador de Párvulos;Universidades;Educación;764429;26,1;35,5;2334000;4,8;-16,8;-28,1;https://www.programbi.com/datos/carreras/tecnico-asistente-del-educador-de-parvulos
+4;Técnico Asistente del Educador Diferencial;Institutos Profesionales;Educación;772071;43,1;53,1;2245000;5,8;7,7;14,2;https://www.programbi.com/datos/carreras/tecnico-asistente-del-educador-diferencial
+5;Técnico Asistente del Educador de Párvulos;Institutos Profesionales;Educación;779506;45,2;54;2246895;5,6;4,3;-7,1;https://www.programbi.com/datos/carreras/tecnico-asistente-del-educador-de-parvulos
+6;Técnico Dental y Asistente de Odontología;Centros de Formación Técnica;Salud;798906;45;56,7;2658000;6,1;-2,4;-10,8;https://www.programbi.com/datos/carreras/tecnico-dental-y-asistente-de-odontologia
+7;Técnico Dental y Asistente de Odontología;Institutos Profesionales;Salud;801305;52,7;58,6;2800000;5,6;3,1;-3,3;https://www.programbi.com/datos/carreras/tecnico-dental-y-asistente-de-odontologia
+8;Técnico Veterinario;Institutos Profesionales;Agropecuaria;810635;40,8;47,3;3060000;5,9;4,3;-0,3;https://www.programbi.com/datos/carreras/tecnico-veterinario
+9;Técnico Veterinario;Centros de Formación Técnica;Agropecuaria;850655;39,9;48,8;2557500;6,4;-3,2;-5,3;https://www.programbi.com/datos/carreras/tecnico-veterinario
+10;Técnico en Laboratorio Clínico;Institutos Profesionales;Salud;854967;40;62,1;2820000;5,4;-2,1;-8,4;https://www.programbi.com/datos/carreras/tecnico-en-laboratorio-clinico
+11;Técnico en Gastronomía y Cocina;Institutos Profesionales;Administración y Comercio;856279;46,8;50,6;3911000;6,1;4,8;1,5;https://www.programbi.com/datos/carreras/tecnico-en-gastronomia-y-cocina
+12;Técnico Laboratorista Dental;Centros de Formación Técnica;Salud;872711;39,1;52;2698000;6,2;;2,7;https://www.programbi.com/datos/carreras/tecnico-laboratorista-dental
+13;Técnico en Gastronomía y Cocina;Centros de Formación Técnica;Administración y Comercio;872846;39,5;48,6;2939000;6,4;2,7;-0,5;https://www.programbi.com/datos/carreras/tecnico-en-gastronomia-y-cocina
+14;Técnico en Turismo y Hotelería;Centros de Formación Técnica;Administración y Comercio;888561;39,2;47,1;2462000;6,5;5,9;-1;https://www.programbi.com/datos/carreras/tecnico-en-turismo-y-hoteleria
+15;Técnico en Sonido;Institutos Profesionales;Tecnología;888886;30,8;43,1;2850500;6,8;14,5;-6,5;https://www.programbi.com/datos/carreras/tecnico-en-sonido
+16;Técnico en Prevención y Rehabilitación;Centros de Formación Técnica;Ciencias Sociales;889036;44,5;46,7;1888000;6,3;;;https://www.programbi.com/datos/carreras/tecnico-en-prevencion-y-rehabilitacion
+17;Técnico en Alimentos;Centros de Formación Técnica;Tecnología;891016;56,4;58,5;2860000;6,1;;;https://www.programbi.com/datos/carreras/tecnico-en-alimentos
+18;Técnico en Peluquería y Estética;Institutos Profesionales;Arte y Arquitectura;893136;28,3;34,6;2730000;5,7;2,9;2,2;https://www.programbi.com/datos/carreras/tecnico-en-peluqueria-y-estetica
+19;Técnico en Laboratorio Clínico;Centros de Formación Técnica;Salud;893234;53,4;66,4;2693000;6,3;0,6;-2,3;https://www.programbi.com/datos/carreras/tecnico-en-laboratorio-clinico
+20;Técnico en Masoterapia;Institutos Profesionales;Salud;900317;35,5;41;2510000;5,8;11,6;1,2;https://www.programbi.com/datos/carreras/tecnico-en-masoterapia
+21;Técnico en Servicio Social;Centros de Formación Técnica;Ciencias Sociales;910973;45,8;49,8;2205500;5,7;4,8;0,1;https://www.programbi.com/datos/carreras/tecnico-en-servicio-social
+22;Técnico en Radiología y Radioterapia;Centros de Formación Técnica;Salud;922731;71,2;74,4;2529000;6,4;-2,2;-7,1;https://www.programbi.com/datos/carreras/tecnico-en-radiologia-y-radioterapia
+23;Técnico en Radiología y Radioterapia;Institutos Profesionales;Salud;928294;56,6;74,2;2990000;5,4;-4,9;-6,3;https://www.programbi.com/datos/carreras/tecnico-en-radiologia-y-radioterapia
+24;Técnico en Deporte, Recreación y Preparación Física;Universidades;Educación;932152;28;39,4;2375500;5,9;18,2;-3,8;https://www.programbi.com/datos/carreras/tecnico-en-deporte-recreacion-y-preparacion-fisica
+25;Técnico en Enfermería;Institutos Profesionales;Salud;943571;61;68,1;2870000;5,9;0,6;5,8;https://www.programbi.com/datos/carreras/tecnico-en-enfermeria

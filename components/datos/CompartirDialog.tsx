@@ -38,7 +38,7 @@ export function CompartirDialog({
   slugA,
   slugB,
   titulo = "Compartir comparativa",
-  edicion = "2025-2026",
+  edicion = "2026-2027",
   recurso,
   urlCompartir,
   triggerLabel = "Compartir tarjeta",

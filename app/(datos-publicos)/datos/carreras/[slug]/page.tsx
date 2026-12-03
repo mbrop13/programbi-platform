@@ -32,7 +32,8 @@ import {
 } from "@/lib/datos/carreras";
 import { partesTituloFicha } from "@/lib/datos/carreras-profesion";
 import { nombreCortoCarrera } from "@/lib/datos/carreras-seo-mapa";
-import { fechaCorta } from "@/lib/datos/formato";
+import { areaSlugDeNombre, getAreaCarreraPorSlug } from "@/lib/datos/areas-paginas";
+import { fechaCorta, pesos, porcentaje } from "@/lib/datos/formato";
 import { carrerasParecidas } from "@/lib/datos/parecidas";
 import {
   breadcrumbsSchema,
@@ -50,6 +51,7 @@ import {
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-static";
+export const revalidate = false;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -100,6 +102,10 @@ export default async function FichaCarreraPage({
     ...MIGAS_BASE,
     { label: carrera.nombre, path: `/datos/carreras/${carrera.slug}` },
   ];
+  const areaSlug = areaSlugDeNombre(carrera.area);
+  const tienePaginaArea = getAreaCarreraPorSlug(areaSlug) !== null;
+  const ing4 = ctx.data.ing[3];
+  const emp1 = ctx.data.emp1;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -142,7 +148,8 @@ export default async function FichaCarreraPage({
                 </span>
               </span>
               <span className="text-muted-foreground">
-                Edición {meta.edicion} · act. {fechaCorta(meta.fetched_at)}
+                Edición {meta.edicion} · pesos de septiembre de 2026 · fuente mifuturo.cl (SIES, Mineduc) ·
+                revisado el {fechaCorta(meta.fetched_at)}
               </span>
             </div>
 
@@ -157,6 +164,45 @@ export default async function FichaCarreraPage({
                 </>
               ) : null}
             </h1>
+
+            <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
+              Un titulado de <strong className="text-foreground">{carrera.nombre}</strong> (
+              {TIPO_ETIQUETAS[ctx.tipo].plural.toLowerCase()}) registra un ingreso bruto mensual promedio de{" "}
+              <strong className="text-foreground">{ing4 !== null ? pesos(ing4) : "sin dato"}</strong> al
+              4.º año (pesos de septiembre de 2026)
+              {emp1 !== null ? (
+                <>
+                  {" "}
+                  y una empleabilidad al 1.er año de{" "}
+                  <strong className="text-foreground">{porcentaje(emp1)}</strong>
+                </>
+              ) : null}
+              . Compara con{" "}
+              <Link href="/datos/carreras" className="font-medium text-blue-700 hover:underline">
+                el ranking general
+              </Link>
+              ,{" "}
+              <Link href="/datos/carreras/mejor-pagadas" className="font-medium text-blue-700 hover:underline">
+                las mejor pagadas
+              </Link>
+              ,{" "}
+              <Link href="/datos/carreras/mas-empleabilidad" className="font-medium text-blue-700 hover:underline">
+                mayor empleabilidad
+              </Link>
+              {tienePaginaArea ? (
+                <>
+                  , el área de{" "}
+                  <Link href={`/datos/carreras/areas/${areaSlug}`} className="font-medium text-blue-700 hover:underline">
+                    {carrera.area}
+                  </Link>
+                </>
+              ) : null}{" "}
+              y la{" "}
+              <Link href="/datos/carreras/regiones" className="font-medium text-blue-700 hover:underline">
+                oferta por región
+              </Link>
+              .
+            </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
               {similares[0] ? (
@@ -220,7 +266,7 @@ export default async function FichaCarreraPage({
       {/* Bloque "En resumen" citable */}
       <EnResumen
         frases={resumen}
-        fuente={`Fuente: www.mifuturo.cl (Mineduc), edición ${meta.edicion}. Cifras en pesos de septiembre de 2025.`}
+        fuente={`Fuente: www.mifuturo.cl (Mineduc), edición ${meta.edicion}. Cifras en pesos de septiembre de 2026.`}
       />
 
       {/* Análisis editorial determinista (≥ 250 palabras SSR) */}

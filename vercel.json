@@ -826,6 +826,11 @@
       "source": "/co/datos/carreras/tecnologia-en-gestion-de-la-seguridad-y-salud-en-eltrabajo",
       "destination": "/co/datos/carreras/tecnologia-en-gestion-de-la-seguridad-y-salud-en-el-trabajo",
       "statusCode": 301
+    },
+    {
+      "source": "/datos/carreras/ingenieria-civil-bioquimica",
+      "destination": "/datos/carreras/bioquimica",
+      "statusCode": 301
     }
   ],
   "headers": [
@@ -846,6 +851,10 @@
           "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
+    },
+    {
+      "source": "/datos/carreras/embed/:ranking*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {
       "source": "/datos/carreras/csv/:file*",

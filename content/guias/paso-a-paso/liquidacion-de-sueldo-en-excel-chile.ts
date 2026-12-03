@@ -2,11 +2,11 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
 export const guia: GuiaPasoAPaso = {
   slug: "liquidacion-de-sueldo-en-excel-chile",
-  title: "Liquidación de sueldo en Excel (Chile): cálculo paso a paso",
-  meta: "Calcula una liquidación de sueldo en Excel: imponible, AFP, salud, seguro de cesantía e impuesto único, con parámetros vigentes y fuentes oficiales.",
+  title: "Liquidación de sueldo en Excel Chile 2026 (plantilla)",
+  meta: "Calcula liquidación de sueldo en Excel Chile con parámetros 2026 y plantilla: imponible, AFP, salud 7 %, cesantía e impuesto único según SII y Previred.",
   h1: "Cómo calcular una liquidación de sueldo en Excel (Chile)",
   subtitle:
-    "Construye una planilla parametrizada para calcular haberes imponibles y no imponibles, aplicar el tope imponible en UF con MIN, descontar AFP, salud (7 %) y seguro de cesantía, y obtener el Impuesto Único de Segunda Categoría con BUSCARX.",
+    "Construye una planilla parametrizada (parámetros 2026) para calcular haberes imponibles y no imponibles, aplicar el tope imponible en UF con MIN, descontar AFP, salud (7 %) y seguro de cesantía, y obtener el Impuesto Único de Segunda Categoría con BUSCARX.",
   keywordPrincipal: "como calcular la liquidacion de sueldo en Chile",
   keywords: [
     "como calcular la liquidacion de sueldo en Chile",
