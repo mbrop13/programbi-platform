@@ -24,9 +24,10 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import BrochureMobileSummary from "@/components/brochure/BrochureMobileSummary";
+import BrochureMobileReader from "@/components/brochure/BrochureMobileReader";
 import type { CSSProperties, ReactNode } from "react";
 import {
+  ArrowLeft,
   Download,
   FileText,
   MessageCircle,
@@ -45,7 +46,7 @@ import { brochureTotalPages } from "@/lib/brochure/brochure-pages";
 import { generateCoursePdf } from "@/lib/brochure/generate-course-pdf";
 import { brochurePdfFileName } from "@/lib/brochure/brochure-assets";
 import type { CourseBrochureData } from "@/lib/brochure/brochure-data";
-import { FONT_SANS, SHADOW_SHEET, T } from "@/lib/brochure/brochure-theme";
+import { FONT_MONO, FONT_SANS, SHADOW_SHEET, T } from "@/lib/brochure/brochure-theme";
 import { trackTemario } from "@/lib/analytics/marketing";
 
 /* ── Constantes del visor ─────────────────────────────────────────────────── */
@@ -125,6 +126,8 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
   );
   const [errorPdf, setErrorPdf] = useState<string | null>(null);
   const [fit, setFit] = useState(1);
+  const [isCompactViewport, setIsCompactViewport] = useState(false);
+  const [mobilePreviewA4, setMobilePreviewA4] = useState(false);
   const [indiceActivo, setIndiceActivo] = useState(1);
 
   const sheetsRef = useRef<HTMLDivElement>(null);
@@ -147,7 +150,8 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
   useEffect(() => {
     const medir = () => {
       const ancho = window.innerWidth;
-      const reservado = ancho >= 1280 ? 300 : 40;
+      setIsCompactViewport(ancho < 1024);
+      const reservado = ancho >= 1280 ? 300 : 28;
       setFit(Math.min(1, (ancho - reservado) / HOJA_ANCHO));
     };
     medir();
@@ -315,8 +319,49 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
     <>
       <style>{`
         .brochure-sidebar { display: none; }
+        .brochure-desktop-bar { display: none; }
+        .brochure-mobile-bar { display: block; }
+        .brochure-mobile-dock { display: flex; }
+        .brochure-mobile-reader { display: block; }
+        .brochure-canvas { padding: 14px 14px calc(92px + env(safe-area-inset-bottom)) !important; }
+
+        @media (min-width: 1024px) {
+          .brochure-desktop-bar { display: block !important; }
+          .brochure-mobile-bar { display: none !important; }
+          .brochure-mobile-dock { display: none !important; }
+          .brochure-mobile-reader { display: none !important; }
+          .brochure-preview-banner { display: none !important; }
+          .brochure-canvas { padding: 26px 18px 60px !important; }
+        }
         @media (min-width: 1280px) {
           .brochure-sidebar { display: flex !important; flex-direction: column; }
+        }
+
+        @media (max-width: 1023px) {
+          .brochure-sheets--offscreen {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 0 !important;
+            height: 0 !important;
+            overflow: hidden !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+          }
+          .brochure-sheets--offscreen .brochure-sheet-slot {
+            height: auto !important;
+            overflow: visible !important;
+          }
+          .brochure-sheets--offscreen .brochure-scaler {
+            transform: none !important;
+            margin-left: 0 !important;
+          }
+        }
+
+        [data-brochure-studio="v2"] a:focus-visible,
+        [data-brochure-studio="v2"] button:focus-visible {
+          outline: 2px solid ${T.obsidian};
+          outline-offset: 2px;
         }
         .brochure-nav-item:hover { background: ${T.wash} !important; }
         .brochure-nav-item[aria-current="true"]:hover { background: ${T.wash} !important; }
@@ -326,7 +371,16 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
         }
         .brochure-zoom-btn:hover:enabled { background: ${T.wash} !important; }
         .brochure-secundario:hover { border-color: ${T.mute} !important; background: ${T.wash} !important; }
+        .brochure-mobile-pill:hover { border-color: ${T.obsidian} !important; background: ${T.paperWarm} !important; }
+        .brochure-accordion-btn:hover { background: ${T.wash} !important; }
         .brochure-cta:hover { filter: brightness(1.06); }
+
+        @media (prefers-reduced-motion: reduce) {
+          .brochure-scaler,
+          .brochure-chevron {
+            transition: none !important;
+          }
+        }
 
         /* Las hojas descansan sobre el canvas claro con la sombra del sistema.
            Si la hoja A4 ya trae la suya inline, esta regla no la pisa. */
@@ -344,13 +398,21 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
           @page { size: A4 portrait; margin: 0; }
           html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important;
             -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-          .brochure-no-print { display: none !important; }
+          .brochure-no-print,
+          .brochure-mobile-bar,
+          .brochure-mobile-dock,
+          .brochure-mobile-reader,
+          .brochure-preview-banner { display: none !important; }
           [data-brochure-studio] { display: block !important; background: #fff !important; padding: 0 !important; }
           .brochure-canvas { padding: 0 !important; gap: 0 !important; display: block !important; background: #fff !important; }
           .brochure-scaler { transform: none !important; width: auto !important; height: auto !important; margin-left: 0 !important; }
           .brochure-sheet-slot { height: auto !important; overflow: visible !important; }
-          .brochure-sheets { position: static !important; left: auto !important; top: auto !important;
-            width: auto !important; opacity: 1 !important; pointer-events: auto !important; }
+          .brochure-sheets,
+          .brochure-sheets--offscreen {
+            position: static !important; left: auto !important; top: auto !important;
+            width: auto !important; height: auto !important; overflow: visible !important;
+            opacity: 1 !important; pointer-events: auto !important; z-index: auto !important;
+          }
           .brochure-page-wrap { margin: 0 !important; }
           .brochure-page-wrap > .brochure-a4-sheet + .brochure-a4-sheet { margin-top: 0 !important; }
           .brochure-page-label { display: none !important; }
@@ -369,13 +431,165 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
           color: T.ink,
           fontFamily: FONT_SANS,
           minHeight: "100vh",
+          overflowX: "clip",
           display: "flex",
           flexDirection: "column",
         }}
       >
-        {/* ── Barra del documento ─────────────────────────────────────────── */}
+        {/* ── Barra compacta móvil/tablet (< 1024 px) ───────────────────────── */}
         <header
-          className="brochure-no-print"
+          className="brochure-no-print brochure-mobile-bar"
+          style={{
+            position: "sticky",
+            top: 0,
+            zIndex: 50,
+            background: "rgba(255,255,255,0.95)",
+            backdropFilter: "blur(8px)",
+            WebkitBackdropFilter: "blur(8px)",
+            borderBottom: `1px solid ${T.line}`,
+            color: T.ink,
+            padding: "8px 14px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 10,
+              minHeight: 44,
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+              <img
+                src={data.brandLogoNavUrl}
+                alt="ProgramBI"
+                width={92}
+                height={22}
+                crossOrigin="anonymous"
+                style={{ height: 22, width: "auto", display: "block", flexShrink: 0 }}
+              />
+              <span
+                style={{
+                  fontFamily: FONT_MONO,
+                  fontSize: 11,
+                  fontWeight: 600,
+                  color: T.inkSoft,
+                  background: T.wash,
+                  border: `1px solid ${T.line}`,
+                  borderRadius: 6,
+                  padding: "3px 8px",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {data.pais.toUpperCase()} · {data.moneda}
+              </span>
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+              {mobilePreviewA4 ? (
+                <button
+                  type="button"
+                  onClick={() => setMobilePreviewA4(false)}
+                  className="brochure-secundario"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 5,
+                    minHeight: 44,
+                    padding: "0 12px",
+                    borderRadius: 8,
+                    border: `1px solid ${T.lineStrong}`,
+                    background: T.paper,
+                    color: T.ink,
+                    fontSize: 12.5,
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  <ArrowLeft size={14} aria-hidden="true" /> Lectura
+                </button>
+              ) : null}
+
+              <button
+                type="button"
+                onClick={() => void generar()}
+                disabled={generando}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  minHeight: 44,
+                  padding: "0 14px",
+                  borderRadius: 8,
+                  border: "none",
+                  background: T.obsidian,
+                  color: "#FFFFFF",
+                  fontSize: 13,
+                  fontWeight: 600,
+                  cursor: generando ? "wait" : "pointer",
+                  opacity: generando ? 0.72 : 1,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                <Download size={14} strokeWidth={2.2} aria-hidden="true" />
+                {generando
+                  ? avance && avance.total > 0
+                    ? `Pág. ${avance.current}/${avance.total}…`
+                    : "Generando…"
+                  : "Descargar PDF"}
+              </button>
+            </div>
+          </div>
+
+          {generando ? (
+            <div style={{ margin: "6px -14px 0" }}>
+              <div style={{ height: 2, background: T.line }}>
+                <div
+                  style={{
+                    height: 2,
+                    width: `${porcentaje}%`,
+                    background: acentoCurso,
+                    transition: "width .2s ease",
+                  }}
+                />
+              </div>
+              <div
+                aria-live="polite"
+                style={{
+                  padding: "5px 14px 0",
+                  fontSize: 11,
+                  color: T.mute,
+                  lineHeight: 1.3,
+                }}
+              >
+                {progreso || "Preparando el PDF…"}
+              </div>
+            </div>
+          ) : null}
+
+          {errorPdf ? (
+            <div
+              role="alert"
+              style={{
+                marginTop: 8,
+                padding: "8px 10px",
+                borderRadius: 8,
+                border: "1px solid #F0CFCF",
+                background: "#FDF3F3",
+                color: "#9B2C2C",
+                fontSize: 12,
+                lineHeight: 1.45,
+              }}
+            >
+              {errorPdf}
+            </div>
+          ) : null}
+        </header>
+
+        {/* ── Barra del documento escritorio (>= 1024 px) ──────────────────── */}
+        <header
+          className="brochure-no-print brochure-desktop-bar"
           style={{
             position: "sticky",
             top: 0,
@@ -472,10 +686,10 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
                 style={{
                   ...ESTILO_ZOOM_BOTON,
                   opacity: zoom === ZOOMS[0] ? 0.35 : 1,
-                  cursor: zoom === ZOOMS[0] ? "default" : "pointer",
+                  cursor: zoom === ZOOMS[0] ? "not-allowed" : "pointer",
                 }}
               >
-                <Minus size={12} strokeWidth={2.4} />
+                <Minus size={12} strokeWidth={2.4} aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -510,10 +724,10 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
                 style={{
                   ...ESTILO_ZOOM_BOTON,
                   opacity: zoom === ZOOMS[ZOOMS.length - 1] ? 0.35 : 1,
-                  cursor: zoom === ZOOMS[ZOOMS.length - 1] ? "default" : "pointer",
+                  cursor: zoom === ZOOMS[ZOOMS.length - 1] ? "not-allowed" : "pointer",
                 }}
               >
-                <Plus size={12} strokeWidth={2.4} />
+                <Plus size={12} strokeWidth={2.4} aria-hidden="true" />
               </button>
             </div>
 
@@ -559,7 +773,7 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
                   opacity: generando ? 0.72 : 1,
                 }}
               >
-                <Download size={12} strokeWidth={2.4} />
+                <Download size={12} strokeWidth={2.4} aria-hidden="true" />
                 {generando
                   ? avance && avance.total > 0
                     ? `Generando pág. ${avance.current}/${avance.total}…`
@@ -579,7 +793,7 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
                   color: T.ink,
                 }}
               >
-                <Printer size={12} strokeWidth={2.2} />
+                <Printer size={12} strokeWidth={2.2} aria-hidden="true" />
                 Imprimir
               </button>
 
@@ -598,7 +812,7 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
                     textDecoration: "none",
                   }}
                 >
-                  <FileText size={12} strokeWidth={2.2} />
+                  <FileText size={12} strokeWidth={2.2} aria-hidden="true" />
                   PDF oficial
                 </a>
               ) : null}
@@ -634,11 +848,11 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
                     borderRadius: 8,
                     border: `1px solid ${T.line}`,
                     background: T.paper,
-                    color: T.whatsapp,
+                    color: T.whatsappInk,
                     textDecoration: "none",
                   }}
                 >
-                  <MessageCircle size={14} strokeWidth={2.1} />
+                  <MessageCircle size={14} strokeWidth={2.1} aria-hidden="true" />
                 </a>
               ) : null}
             </div>
@@ -956,17 +1170,73 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
               background: T.canvas,
             }}
           >
-            {/* Resumen legible para teléfonos; las hojas A4 siguen debajo. */}
-            <BrochureMobileSummary data={data} />
+            {/* Lector editorial para teléfonos y tablets (< 1024 px) */}
+            {!mobilePreviewA4 ? (
+              <BrochureMobileReader
+                data={data}
+                totalPages={totalPages}
+                generando={generando}
+                avance={avance}
+                onDownloadPdf={() => void generar()}
+                onPreviewA4={() => setMobilePreviewA4(true)}
+              />
+            ) : (
+              <div
+                className="brochure-preview-banner brochure-no-print"
+                style={{
+                  width: "100%",
+                  maxWidth: 720,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 12,
+                  padding: "10px 14px",
+                  borderRadius: 8,
+                  background: T.paper,
+                  border: `1px solid ${T.lineStrong}`,
+                }}
+              >
+                <span style={{ fontSize: 13, fontWeight: 600, color: T.ink }}>
+                  Vista previa de hojas A4 ({totalPages} páginas)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMobilePreviewA4(false)}
+                  className="brochure-secundario"
+                  style={{
+                    minHeight: 44,
+                    padding: "0 12px",
+                    borderRadius: 8,
+                    border: `1px solid ${T.lineStrong}`,
+                    background: T.paperWarm,
+                    color: T.ink,
+                    fontSize: 13,
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  Volver a vista lectura
+                </button>
+              </div>
+            )}
 
             <div
               ref={sheetsRef}
-              className="brochure-sheets"
+              className={`brochure-sheets${
+                isCompactViewport && !mobilePreviewA4 ? " brochure-sheets--offscreen" : ""
+              }`}
+              aria-hidden={isCompactViewport && !mobilePreviewA4 ? true : undefined}
+              inert={isCompactViewport && !mobilePreviewA4 ? true : undefined}
               style={{ width: "100%" }}
             >
               <div
                 className="brochure-sheet-slot"
-                style={{ width: "100%", height: altoStack, overflow: "hidden" }}
+                style={{
+                  width: "100%",
+                  height: altoStack,
+                  overflowX: zoom > 1 ? "auto" : "hidden",
+                  overflowY: "hidden",
+                }}
               >
                 <div
                   className="brochure-scaler"
@@ -1036,6 +1306,102 @@ export function CourseBrochureClient({ data }: { data: CourseBrochureData }) {
               </div>
             </div>
           </main>
+        </div>
+
+        {/* ── Dock fijo inferior móvil/tablet (< 1024 px) ──────────────────── */}
+        <div
+          className="brochure-no-print brochure-mobile-dock"
+          style={{
+            position: "fixed",
+            left: 0,
+            right: 0,
+            bottom: 0,
+            zIndex: 50,
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 12,
+            padding: "10px 14px calc(10px + env(safe-area-inset-bottom))",
+            background: "rgba(255,255,255,0.96)",
+            backdropFilter: "blur(8px)",
+            WebkitBackdropFilter: "blur(8px)",
+            borderTop: `1px solid ${T.lineStrong}`,
+            boxShadow: "0 -4px 20px rgba(23,23,22,0.08)",
+          }}
+        >
+          <div style={{ minWidth: 0 }}>
+            <div
+              style={{
+                fontSize: 17,
+                lineHeight: 1.15,
+                fontWeight: 700,
+                color: T.ink,
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              {data.precioFormateado}
+            </div>
+            <div
+              style={{
+                fontFamily: FONT_MONO,
+                fontSize: 11,
+                color: T.mute,
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {data.etiquetaCuotas}
+            </div>
+          </div>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <a
+              href={data.inscripcionUrl}
+              className="brochure-cta"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                minHeight: 44,
+                padding: "0 16px",
+                borderRadius: 8,
+                background: acentoFondo,
+                color: "#FFFFFF",
+                fontSize: 13.5,
+                fontWeight: 700,
+                textDecoration: "none",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Inscribirme
+            </a>
+
+            {data.whatsappUrl ? (
+              <a
+                href={data.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Hablar por WhatsApp"
+                title="Hablar por WhatsApp"
+                className="brochure-secundario"
+                style={{
+                  width: 44,
+                  height: 44,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  borderRadius: 8,
+                  border: `1px solid ${T.lineStrong}`,
+                  background: T.paper,
+                  color: T.whatsappInk,
+                  textDecoration: "none",
+                  flexShrink: 0,
+                }}
+              >
+                <MessageCircle size={18} strokeWidth={2.1} aria-hidden="true" />
+              </a>
+            ) : null}
+          </div>
         </div>
       </div>
     </>

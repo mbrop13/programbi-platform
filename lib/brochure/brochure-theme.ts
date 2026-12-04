@@ -27,6 +27,7 @@ export const T = {
   ok: "#0E7A4D",
   okSoft: "#ECF8F2",
   whatsapp: "#128C4A",
+  whatsappInk: "#0E7A4D",
   certNavy: "#0F2C59",
   certGold: "#C5A059",
 } as const;
@@ -86,6 +87,15 @@ export function luminance(hex: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
+/** Relación de contraste WCAG 2.x entre dos colores hexadecimales (1 a 21). */
+export function contrastRatio(hexA: string, hexB: string): number {
+  const lumA = luminance(hexA);
+  const lumB = luminance(hexB);
+  const lighter = Math.max(lumA, lumB);
+  const darker = Math.min(lumA, lumB);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
 /** Acento del curso validado (`#RRGGBB`). */
 export function accentOf(hex: string | null | undefined): string {
   if (typeof hex !== "string") return T.brand;
@@ -93,19 +103,20 @@ export function accentOf(hex: string | null | undefined): string {
   return HEX_6.test(valor) ? valor : T.brand;
 }
 
-/** Mezcla `hex` hacia negro (`#171716`) para obtener contraste AA sobre papel blanco. */
+/** Mezcla `hex` hacia negro (`#171716`) para obtener contraste AA sobre papel cálido y blanco. */
 export function accentInk(hex: string | null | undefined): string {
   const base = accentOf(hex);
-  const L = luminance(base);
-  if (L <= 0.22) return base;
+  if (contrastRatio(base, T.paperWarm) >= 4.6) return base;
   const [r, g, b] = parseHex(base);
-  // Cuanto más luminoso el acento (ej. #F2C811 Power BI), más se profundiza sobre blanco.
-  const mix = L > 0.45 ? 0.56 : 0.34;
-  return toHex(
-    r * (1 - mix) + 23 * mix,
-    g * (1 - mix) + 23 * mix,
-    b * (1 - mix) + 22 * mix
-  );
+  for (let mix = 0.08; mix <= 0.9; mix += 0.04) {
+    const candidate = toHex(
+      r * (1 - mix) + 23 * mix,
+      g * (1 - mix) + 23 * mix,
+      b * (1 - mix) + 22 * mix
+    );
+    if (contrastRatio(candidate, T.paperWarm) >= 4.7) return candidate;
+  }
+  return T.obsidian;
 }
 
 /** Color de texto óptimo encima de un fondo sólido `hex` (botones/chips). */
@@ -113,17 +124,20 @@ export function contrastOn(hex: string | null | undefined): string {
   return luminance(accentOf(hex)) > 0.36 ? T.obsidian : "#FFFFFF";
 }
 
-/** Tinta suave para detalles en fondos oscuros: mantiene el tono vibrante original o aclarado leve. */
+/** Tinta suave para detalles en fondos oscuros (`T.obsidian`): garantiza >= 4.6:1 AA. */
 export function accentOnDark(hex: string | null | undefined): string {
   const base = accentOf(hex);
-  const L = luminance(base);
-  if (L >= 0.16) return base;
+  if (contrastRatio(base, T.obsidian) >= 4.6) return base;
   const [r, g, b] = parseHex(base);
-  return toHex(
-    r + (255 - r) * 0.45,
-    g + (255 - g) * 0.45,
-    b + (255 - b) * 0.45
-  );
+  for (let mix = 0.08; mix <= 0.9; mix += 0.04) {
+    const candidate = toHex(
+      r + (255 - r) * mix,
+      g + (255 - g) * mix,
+      b + (255 - b) * mix
+    );
+    if (contrastRatio(candidate, T.obsidian) >= 4.7) return candidate;
+  }
+  return "#FFFFFF";
 }
 
 /** Fondo suave del acento: `rgba(r,g,b,alpha)`. */
