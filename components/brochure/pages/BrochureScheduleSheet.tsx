@@ -6,7 +6,6 @@ import {
   T,
   accentInk,
   accentOf,
-  accentOnDark,
 } from "@/lib/brochure/brochure-theme";
 import { BrochureA4Sheet } from "@/components/brochure/BrochureA4Sheet";
 import {
@@ -67,9 +66,9 @@ function cleanHora(horario: string): string {
 }
 
 /**
- * Hoja 3 — Calendario y Husos Horarios.
- * Tabla editorial de cohortes + tablero internacional de husos horarios en
- * obsidiana (cero azul #EAF0FF) + logística académica en 3 columnas.
+ * Hoja 3 — Calendario Suizo y Husos Horarios Luminosos.
+ * Tabla tipográfica abierta sin cabecera negra + tablero internacional sobre
+ * piedra cálida (#F5F3EC) + logística académica de 3 columnas abiertas.
  */
 export function BrochureScheduleSheet({
   data,
@@ -78,7 +77,6 @@ export function BrochureScheduleSheet({
 }: BrochureScheduleSheetProps) {
   const accent = accentOf(data.accentColor);
   const accentText = accentInk(data.accentColor);
-  const darkAccent = accentOnDark(data.accentColor);
   const levelInfo = describeCourseLevels(data);
 
   const schedules = (data.schedules ?? []).slice(0, 5);
@@ -102,6 +100,7 @@ export function BrochureScheduleSheet({
         }}
       >
         <SheetTitleBlock
+          sectionNumber="02"
           kicker="Fechas y horarios"
           title="Próximas fechas de inicio"
           subtitle={`Horarios en hora de ${data.paisNombre} (${data.zonaHoraria || data.equivalencias?.offset || "hora local"}). ${
@@ -114,12 +113,11 @@ export function BrochureScheduleSheet({
             <div
               style={{
                 textAlign: "right",
-                fontFamily: FONT_MONO,
-                fontSize: 11,
+                fontSize: 11.5,
                 color: T.mute,
               }}
             >
-              <div style={{ fontWeight: 700, color: T.ink }}>
+              <div style={{ fontWeight: 700, color: T.charcoal }}>
                 {levelInfo.scheduleHoursTitle}
               </div>
               <div>{levelInfo.scheduleHoursSubtitle}</div>
@@ -127,28 +125,21 @@ export function BrochureScheduleSheet({
           }
         />
 
-        {/* Tabla editorial de cohortes */}
-        <div
-          style={{
-            border: `1px solid ${T.obsidian}`,
-            borderRadius: 6,
-            overflow: "hidden",
-            marginBottom: 22,
-          }}
-        >
+        {/* Tabla tipográfica abierta de cohortes */}
+        <div style={{ marginBottom: 24 }}>
           <div
             style={{
               display: "grid",
               gridTemplateColumns: "1.35fr 1.0fr 0.95fr 1.05fr",
               gap: 12,
-              padding: "11px 18px",
-              background: T.obsidian,
-              color: "#FFFFFF",
-              fontFamily: FONT_MONO,
+              padding: "0 4px 9px",
+              borderBottom: `1.5px solid ${T.charcoal}`,
+              fontFamily: FONT_SANS,
               fontSize: 11,
               fontWeight: 600,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
+              color: T.mute,
             }}
           >
             <span>Fecha de inicio</span>
@@ -166,21 +157,35 @@ export function BrochureScheduleSheet({
                   gridTemplateColumns: "1.35fr 1.0fr 0.95fr 1.05fr",
                   gap: 12,
                   alignItems: "center",
-                  padding: "14px 18px",
-                  background: idx % 2 === 0 ? T.paper : T.paperWarm,
-                  borderTop: idx > 0 ? `1px solid ${T.line}` : "none",
+                  padding: "14px 4px",
+                  borderBottom: `1px solid ${T.rule}`,
                 }}
               >
-                <span
-                  style={{
-                    fontSize: 14,
-                    fontWeight: 700,
-                    color: T.ink,
-                    letterSpacing: "-0.01em",
-                  }}
-                >
-                  {row.fecha}
-                </span>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  {idx === 0 ? (
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        width: 6,
+                        height: 6,
+                        borderRadius: 99,
+                        background: accent,
+                        border: accent === "#F2C811" ? `1px solid ${accentText}` : "none",
+                        flexShrink: 0,
+                      }}
+                    />
+                  ) : null}
+                  <span
+                    style={{
+                      fontSize: 14.5,
+                      fontWeight: 700,
+                      color: T.charcoal,
+                      letterSpacing: "-0.01em",
+                    }}
+                  >
+                    {row.fecha}
+                  </span>
+                </div>
                 <span
                   style={{
                     fontSize: 12.5,
@@ -192,9 +197,9 @@ export function BrochureScheduleSheet({
                 <span
                   style={{
                     fontFamily: FONT_MONO,
-                    fontSize: 12.5,
+                    fontSize: 13,
                     fontWeight: 700,
-                    color: T.ink,
+                    color: T.charcoal,
                     fontVariantNumeric: "tabular-nums",
                   }}
                 >
@@ -203,15 +208,10 @@ export function BrochureScheduleSheet({
                 <div style={{ textAlign: "right" }}>
                   <span
                     style={{
-                      display: "inline-block",
-                      fontFamily: FONT_MONO,
-                      fontSize: 11,
+                      fontFamily: FONT_SANS,
+                      fontSize: 12,
                       fontWeight: 600,
                       color: accentText,
-                      background: T.wash,
-                      border: `1px solid ${T.lineStrong}`,
-                      borderRadius: 4,
-                      padding: "2px 8px",
                       whiteSpace: "nowrap",
                     }}
                   >
@@ -223,10 +223,10 @@ export function BrochureScheduleSheet({
           ) : (
             <div
               style={{
-                padding: "18px",
+                padding: "18px 4px",
                 fontSize: 13,
                 color: T.inkSoft,
-                background: T.paper,
+                borderBottom: `1px solid ${T.rule}`,
               }}
             >
               Consulta por fechas de inicio corporativas o próximas cohortes abiertas.
@@ -234,14 +234,13 @@ export function BrochureScheduleSheet({
           )}
         </div>
 
-        {/* Tablero de equivalencias internacionales en contraste obsidiana */}
+        {/* Tablero de equivalencias internacionales luminoso sobre piedra cálida */}
         <div
           style={{
-            background: T.obsidian,
-            color: "#FFFFFF",
-            borderRadius: 6,
-            padding: "22px 24px",
-            borderTop: `3px solid ${accent}`,
+            background: T.stone,
+            borderTop: `2.5px solid ${accent}`,
+            borderBottom: `1px solid ${T.rule}`,
+            padding: "20px 24px",
             marginBottom: 22,
           }}
         >
@@ -251,21 +250,21 @@ export function BrochureScheduleSheet({
               alignItems: "flex-end",
               justifyContent: "space-between",
               gap: 16,
-              paddingBottom: 14,
-              borderBottom: "1px solid rgba(255,255,255,0.14)",
-              marginBottom: 16,
+              paddingBottom: 12,
+              borderBottom: `1px solid ${T.rule}`,
+              marginBottom: 14,
             }}
           >
             <div>
               <div
                 style={{
-                  fontFamily: FONT_MONO,
+                  fontFamily: FONT_SANS,
                   fontSize: 11,
                   fontWeight: 600,
-                  letterSpacing: "0.12em",
+                  letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  color: darkAccent,
-                  marginBottom: 4,
+                  color: accentText,
+                  marginBottom: 3,
                 }}
               >
                 Equivalencias horarias internacionales
@@ -273,10 +272,10 @@ export function BrochureScheduleSheet({
               <h2
                 style={{
                   margin: 0,
-                  fontSize: 19,
+                  fontSize: 20,
                   fontWeight: 700,
                   letterSpacing: "-0.02em",
-                  color: "#FFFFFF",
+                  color: T.charcoal,
                 }}
               >
                 La misma clase en vivo en cada país
@@ -287,7 +286,7 @@ export function BrochureScheduleSheet({
               style={{
                 fontFamily: FONT_MONO,
                 fontSize: 11,
-                color: "#C8C6BE",
+                color: T.mute,
                 textAlign: "right",
               }}
             >
@@ -299,17 +298,15 @@ export function BrochureScheduleSheet({
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-              gap: 10,
+              gap: "12px 24px",
             }}
           >
             {marketHours.map((eq) => (
               <div
                 key={eq.pais}
                 style={{
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.14)",
-                  borderRadius: 5,
-                  padding: "12px 14px",
+                  paddingBottom: 10,
+                  borderBottom: `1px solid ${T.rule}`,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
@@ -319,9 +316,9 @@ export function BrochureScheduleSheet({
                 <div>
                   <div
                     style={{
-                      fontSize: 13,
+                      fontSize: 13.5,
                       fontWeight: 600,
-                      color: "#FFFFFF",
+                      color: T.charcoal,
                     }}
                   >
                     {eq.pais}
@@ -330,8 +327,8 @@ export function BrochureScheduleSheet({
                     style={{
                       fontFamily: FONT_MONO,
                       fontSize: 11,
-                      color: "#A5A39B",
-                      marginTop: 2,
+                      color: T.mute,
+                      marginTop: 1,
                     }}
                   >
                     {eq.zone}
@@ -340,9 +337,9 @@ export function BrochureScheduleSheet({
                 <div
                   style={{
                     fontFamily: FONT_MONO,
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: 700,
-                    color: darkAccent,
+                    color: accentText,
                     fontVariantNumeric: "tabular-nums",
                   }}
                 >
@@ -353,16 +350,16 @@ export function BrochureScheduleSheet({
           </div>
         </div>
 
-        {/* Logística académica en 3 columnas para equilibrar la hoja */}
+        {/* Logística académica abierta en 3 columnas */}
         <div style={{ marginTop: "auto" }}>
           <SectionDividerLabel label="Dinámica de cursado y soporte al estudiante" />
           <div
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-              borderTop: `1px solid ${T.lineStrong}`,
-              borderBottom: `1px solid ${T.line}`,
-              background: T.paperWarm,
+              gap: 20,
+              borderTop: `1.5px solid ${T.charcoal}`,
+              paddingTop: 14,
             }}
           >
             {[
@@ -381,21 +378,15 @@ export function BrochureScheduleSheet({
                 title: "Material y datasets",
                 body: "Recibes los archivos de trabajo antes de cada sesión y consultas directas entre clases.",
               },
-            ].map((item, idx) => (
-              <div
-                key={item.num}
-                style={{
-                  padding: "16px 16px",
-                  borderRight: idx < 2 ? `1px solid ${T.line}` : "none",
-                }}
-              >
+            ].map((item) => (
+              <div key={item.num}>
                 <div
                   style={{
                     fontFamily: FONT_MONO,
                     fontSize: 11,
                     fontWeight: 700,
                     color: accentText,
-                    marginBottom: 5,
+                    marginBottom: 4,
                   }}
                 >
                   {item.num}
@@ -404,7 +395,7 @@ export function BrochureScheduleSheet({
                   style={{
                     fontSize: 13.5,
                     fontWeight: 700,
-                    color: T.ink,
+                    color: T.charcoal,
                     marginBottom: 4,
                   }}
                 >

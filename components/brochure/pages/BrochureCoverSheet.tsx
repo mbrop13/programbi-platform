@@ -7,7 +7,6 @@ import {
   T,
   accentInk,
   accentOf,
-  accentOnDark,
 } from "@/lib/brochure/brochure-theme";
 import { BrochureA4Sheet } from "@/components/brochure/BrochureA4Sheet";
 import { SectionDividerLabel } from "@/components/brochure/BrochurePrimitives";
@@ -20,17 +19,16 @@ export type BrochureCoverSheetProps = {
 
 function computeTitleSize(title: string): number {
   const len = title.trim().length;
-  if (len <= 16) return 46;
-  if (len <= 28) return 38;
-  if (len <= 44) return 32;
-  return 27;
+  if (len <= 16) return 52;
+  if (len <= 28) return 42;
+  if (len <= 44) return 34;
+  return 28;
 }
 
 /**
- * Hoja 1 — Portada Ejecutiva.
- * Diseño Paper & Ink sin píldoras flotantes sobre la foto ni elementos rotos:
- * cabecera institucional nítida, título tipográfico calibrado, grilla de KPIs,
- * imagen panorámica encuadrada con cinta técnica inferior y competencias clave.
+ * Hoja 1 — Portada Editorial Suiza a sangre.
+ * Tipografía monumental, fotografía a ancho completo sin bordes ni cajas,
+ * línea de modalidad/stack, tira suiza de 4 métricas, matriz 2×2 y logos.
  */
 export function BrochureCoverSheet({
   data,
@@ -39,7 +37,6 @@ export function BrochureCoverSheet({
 }: BrochureCoverSheetProps) {
   const accent = accentOf(data.accentColor);
   const accentText = accentInk(data.accentColor);
-  const darkAccent = accentOnDark(data.accentColor);
 
   const logoSrc = data.brandLogoUrl || "/images/logo.png";
   const heroSrc = data.imageUrl || "/images/courses/power-bi.webp";
@@ -87,19 +84,19 @@ export function BrochureCoverSheet({
           display: "flex",
           flexDirection: "column",
           height: "100%",
-          padding: "26px 48px 20px",
+          padding: "24px 48px 18px",
           fontFamily: FONT_SANS,
           boxSizing: "border-box",
         }}
       >
-        {/* Cabecera superior de portada: marca sobre blanco + edición */}
+        {/* Cabecera superior limpia sin pills */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            paddingBottom: 16,
-            borderBottom: `1px solid ${T.line}`,
+            paddingBottom: 14,
+            borderBottom: `1px solid ${T.rule}`,
           }}
         >
           <img
@@ -107,46 +104,32 @@ export function BrochureCoverSheet({
             alt="ProgramBI"
             crossOrigin="anonymous"
             style={{
-              height: 30,
+              height: 28,
               width: "auto",
               display: "block",
               objectFit: "contain",
             }}
           />
 
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span
-              style={{
-                fontFamily: FONT_MONO,
-                fontSize: 11,
-                fontWeight: 600,
-                color: T.mute,
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-              }}
-            >
-              Actualizado {data.actualizado}
-            </span>
-            <span
-              style={{
-                fontFamily: FONT_MONO,
-                fontSize: 11,
-                fontWeight: 600,
-                color: "#FFFFFF",
-                background: T.obsidian,
-                padding: "4px 10px",
-                borderRadius: 4,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-              }}
-            >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              fontSize: 11.5,
+              color: T.mute,
+            }}
+          >
+            <span style={{ fontWeight: 600, color: T.charcoal }}>
               Edición {data.paisNombre}
             </span>
+            <span aria-hidden="true">·</span>
+            <span>Actualizado {data.actualizado}</span>
           </div>
         </div>
 
-        {/* Bloque de título editorial */}
-        <div style={{ paddingTop: 22, paddingBottom: 18 }}>
+        {/* Bloque tipográfico monumental */}
+        <div style={{ paddingTop: 20, paddingBottom: 16 }}>
           <div
             style={{
               display: "flex",
@@ -158,24 +141,23 @@ export function BrochureCoverSheet({
             <span
               aria-hidden="true"
               style={{
-                width: 24,
-                height: 3,
+                width: 28,
+                height: 2.5,
                 background: accent,
-                border: accent === "#F2C811" ? `1px solid ${accentText}` : "none",
                 display: "inline-block",
               }}
             />
             <span
               style={{
-                fontFamily: FONT_MONO,
-                fontSize: 11,
+                fontFamily: FONT_SANS,
+                fontSize: 11.5,
                 fontWeight: 600,
-                letterSpacing: "0.14em",
+                letterSpacing: "0.09em",
                 textTransform: "uppercase",
                 color: accentText,
               }}
             >
-              Temario oficial y condiciones · {data.categoryLabel || "Programa en vivo"}
+              Temario oficial · {data.categoryLabel || "Programa en vivo"}
             </span>
           </div>
 
@@ -183,10 +165,10 @@ export function BrochureCoverSheet({
             style={{
               margin: 0,
               fontSize: heroTitleSize,
-              lineHeight: 1.06,
+              lineHeight: 1.03,
               fontWeight: 700,
-              letterSpacing: "-0.032em",
-              color: T.ink,
+              letterSpacing: "-0.036em",
+              color: T.charcoal,
             }}
           >
             {data.title}
@@ -195,53 +177,110 @@ export function BrochureCoverSheet({
           <p
             style={{
               margin: "12px 0 0",
-              fontSize: 14.5,
-              lineHeight: 1.5,
+              fontSize: 15,
+              lineHeight: 1.48,
               color: T.inkSoft,
-              maxWidth: 660,
+              maxWidth: 620,
             }}
           >
             {data.shortDescription || data.description}
           </p>
         </div>
 
-        {/* Tira arquitectónica de KPIs (sin cajas redondeadas) */}
+        {/* Fotografía a sangre (ancho completo 794px, sin bordes ni cajas) */}
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-            borderTop: `1px solid ${T.obsidian}`,
-            borderBottom: `1px solid ${T.line}`,
-            background: T.paperWarm,
+            margin: "0 -48px",
+            height: 292,
+            overflow: "hidden",
+            background: T.stone,
+            flexShrink: 0,
           }}
         >
-          {metrics.map((m, idx) => (
-            <div
-              key={m.unit}
+          <img
+            src={heroSrc}
+            alt={data.title}
+            crossOrigin="anonymous"
+            style={{
+              width: "100%",
+              height: "100%",
+              display: "block",
+              objectFit: "cover",
+              objectPosition: "center",
+            }}
+          />
+        </div>
+
+        {/* Línea editorial de modalidad y stack (sin chips oscuros) */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 16,
+            padding: "9px 0",
+            borderBottom: `1px solid ${T.rule}`,
+            fontSize: 11.5,
+          }}
+        >
+          <span
+            style={{
+              fontWeight: 600,
+              color: T.charcoal,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {data.modality || "Clases 100% en vivo por Zoom"}
+          </span>
+
+          {stackItems.length > 0 ? (
+            <span
               style={{
-                padding: "13px 14px",
-                borderRight: idx < 3 ? `1px solid ${T.line}` : "none",
+                color: T.mute,
+                fontWeight: 500,
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
               }}
             >
+              {stackItems.join(" · ")}
+            </span>
+          ) : null}
+        </div>
+
+        {/* Tira suiza de 4 métricas sin cajas */}
+        <div
+          style={{
+            marginTop: 14,
+            display: "grid",
+            gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+            borderTop: `1.5px solid ${T.charcoal}`,
+            borderBottom: `1px solid ${T.rule}`,
+            padding: "11px 0",
+            gap: 12,
+          }}
+        >
+          {metrics.map((m) => (
+            <div key={m.unit} style={{ minWidth: 0 }}>
               <div
                 style={{
-                  fontFamily: FONT_MONO,
+                  fontFamily: FONT_SANS,
                   fontSize: 11,
                   fontWeight: 600,
-                  letterSpacing: "0.1em",
+                  letterSpacing: "0.08em",
                   color: accentText,
-                  marginBottom: 4,
+                  marginBottom: 3,
                 }}
               >
                 {m.unit}
               </div>
               <div
                 style={{
-                  fontSize: 25,
+                  fontSize: 28,
                   lineHeight: 1.05,
                   fontWeight: 700,
-                  letterSpacing: "-0.02em",
-                  color: T.ink,
+                  letterSpacing: "-0.025em",
+                  color: T.charcoal,
                   fontVariantNumeric: "tabular-nums",
                 }}
               >
@@ -260,142 +299,23 @@ export function BrochureCoverSheet({
           ))}
         </div>
 
-        {/* Franja aclaratoria de estructura por niveles (2 niveles vs nivel único) */}
+        {/* Línea aclaratoria de estructura por niveles */}
         <div
           style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 12,
-            padding: "9px 14px",
-            background: T.paper,
-            borderBottom: `1px solid ${T.line}`,
+            padding: "8px 0",
+            borderBottom: `1px solid ${T.rule}`,
+            fontSize: 11.8,
+            lineHeight: 1.4,
+            color: T.inkSoft,
           }}
         >
-          <span
-            style={{
-              fontFamily: FONT_MONO,
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              color: "#FFFFFF",
-              background: T.obsidian,
-              padding: "3px 9px",
-              borderRadius: 4,
-              flexShrink: 0,
-            }}
-          >
-            {levelInfo.coverBannerTitle}
-          </span>
-          <span
-            style={{
-              fontSize: 11.8,
-              lineHeight: 1.38,
-              color: T.inkSoft,
-              fontWeight: 500,
-            }}
-          >
-            {levelInfo.coverBannerDetail}
-          </span>
+          <strong style={{ color: T.charcoal }}>{levelInfo.coverBannerTitle}: </strong>
+          {levelInfo.coverBannerDetail}
         </div>
 
-        {/* Marco panorámico limpio + cinta técnica obsidiana debajo (cero solape sobre imagen) */}
-        <div
-          style={{
-            marginTop: 14,
-            border: `1px solid ${T.lineStrong}`,
-            borderRadius: 6,
-            overflow: "hidden",
-            background: T.obsidian,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              height: 300,
-              background: T.obsidian,
-              overflow: "hidden",
-              position: "relative",
-            }}
-          >
-            <img
-              src={heroSrc}
-              alt={data.title}
-              crossOrigin="anonymous"
-              style={{
-                width: "100%",
-                height: "100%",
-                display: "block",
-                objectFit: "cover",
-                objectPosition: "center",
-              }}
-            />
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 12,
-              padding: "11px 16px",
-              background: T.obsidian,
-              color: "#FFFFFF",
-              borderTop: `2px solid ${accent}`,
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 7,
-                  height: 7,
-                  borderRadius: 99,
-                  background: darkAccent,
-                  display: "inline-block",
-                }}
-              />
-              <span
-                style={{
-                  fontFamily: FONT_MONO,
-                  fontSize: 11,
-                  fontWeight: 600,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  color: "#FFFFFF",
-                }}
-              >
-                {data.modality || "Clases 100% en vivo por Zoom"}
-              </span>
-            </div>
-
-            {stackItems.length > 0 ? (
-              <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                {stackItems.map((tech) => (
-                  <span
-                    key={tech}
-                    style={{
-                      fontFamily: FONT_MONO,
-                      fontSize: 11,
-                      fontWeight: 500,
-                      color: "#E7E5DE",
-                      background: "rgba(255,255,255,0.09)",
-                      border: "1px solid rgba(255,255,255,0.16)",
-                      borderRadius: 3,
-                      padding: "2px 8px",
-                    }}
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            ) : null}
-          </div>
-        </div>
-
-        {/* Lo que vas a lograr: matriz numerada 2x2 sin cajas genéricas */}
+        {/* Matriz numerada 2x2: Lo que vas a dominar */}
         {learnItems.length > 0 ? (
-          <div style={{ marginTop: 16 }}>
+          <div style={{ marginTop: 14 }}>
             <SectionDividerLabel
               label="Lo que vas a dominar"
               rightLabel="Enfoque 100% aplicado"
@@ -404,7 +324,7 @@ export function BrochureCoverSheet({
               style={{
                 display: "grid",
                 gridTemplateColumns: "1fr 1fr",
-                gap: "10px 26px",
+                gap: "8px 26px",
               }}
             >
               {learnItems.map((item, idx) => (
@@ -415,7 +335,7 @@ export function BrochureCoverSheet({
                     alignItems: "flex-start",
                     gap: 10,
                     paddingBottom: 6,
-                    borderBottom: `1px solid ${T.line}`,
+                    borderBottom: `1px solid ${T.rule}`,
                   }}
                 >
                   <span
@@ -426,15 +346,16 @@ export function BrochureCoverSheet({
                       color: accentText,
                       paddingTop: 2,
                       flexShrink: 0,
+                      fontVariantNumeric: "tabular-nums",
                     }}
                   >
                     0{idx + 1}
                   </span>
                   <span
                     style={{
-                      fontSize: 12.5,
-                      lineHeight: 1.4,
-                      color: T.ink,
+                      fontSize: 12.2,
+                      lineHeight: 1.38,
+                      color: T.charcoal,
                       fontWeight: 500,
                     }}
                   >
@@ -446,8 +367,8 @@ export function BrochureCoverSheet({
           </div>
         ) : null}
 
-        {/* Franja inferior de respaldo corporativo */}
-        <div style={{ marginTop: "auto", paddingTop: 14 }}>
+        {/* Franja inferior aireada de respaldo corporativo */}
+        <div style={{ marginTop: "auto", paddingTop: 12 }}>
           <SectionDividerLabel label="Equipos que se han capacitado con ProgramBI" />
           <div
             style={{
@@ -462,7 +383,7 @@ export function BrochureCoverSheet({
               <div
                 key={logo.name}
                 style={{
-                  height: 26,
+                  height: 24,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -473,7 +394,7 @@ export function BrochureCoverSheet({
                   alt={logo.name}
                   crossOrigin="anonymous"
                   style={{
-                    maxHeight: 20,
+                    maxHeight: 19,
                     maxWidth: "100%",
                     width: "auto",
                     objectFit: "contain",

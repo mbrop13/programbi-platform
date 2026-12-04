@@ -4,20 +4,21 @@ import {
   FONT_SANS,
   T,
   accentInk,
-  accentOnDark,
   contrastOn,
 } from "@/lib/brochure/brochure-theme";
 
 /**
- * Cabecera editorial reutilizable para las páginas interiores del brochure.
+ * Cabecera editorial suiza para las páginas interiores del brochure.
  */
 export function SheetTitleBlock({
+  sectionNumber,
   kicker,
   title,
   subtitle,
   accentColor,
   rightSlot,
 }: {
+  sectionNumber?: string;
   kicker: string;
   title: string;
   subtitle?: string;
@@ -34,7 +35,7 @@ export function SheetTitleBlock({
         justifyContent: "space-between",
         gap: 20,
         paddingBottom: 14,
-        borderBottom: `1px solid ${T.obsidian}`,
+        borderBottom: `1px solid ${T.rule}`,
         marginBottom: 18,
         fontFamily: FONT_SANS,
       }}
@@ -48,22 +49,25 @@ export function SheetTitleBlock({
             marginBottom: 6,
           }}
         >
+          {sectionNumber ? (
+            <span
+              style={{
+                fontFamily: FONT_MONO,
+                fontSize: 11,
+                fontWeight: 700,
+                color: accentText,
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              {sectionNumber}
+            </span>
+          ) : null}
           <span
-            aria-hidden="true"
             style={{
-              width: 14,
-              height: 2,
-              background: accentText,
-              display: "inline-block",
-              flexShrink: 0,
-            }}
-          />
-          <span
-            style={{
-              fontFamily: FONT_MONO,
-              fontSize: 11,
+              fontFamily: FONT_SANS,
+              fontSize: 11.5,
               fontWeight: 600,
-              letterSpacing: "0.13em",
+              letterSpacing: "0.08em",
               textTransform: "uppercase",
               color: accentText,
             }}
@@ -75,11 +79,11 @@ export function SheetTitleBlock({
         <h1
           style={{
             margin: 0,
-            fontSize: 29,
-            lineHeight: 1.1,
+            fontSize: 32,
+            lineHeight: 1.08,
             fontWeight: 700,
-            letterSpacing: "-0.025em",
-            color: T.ink,
+            letterSpacing: "-0.03em",
+            color: T.charcoal,
           }}
         >
           {title}
@@ -88,11 +92,11 @@ export function SheetTitleBlock({
         {subtitle ? (
           <p
             style={{
-              margin: "6px 0 0",
-              fontSize: 13,
+              margin: "7px 0 0",
+              fontSize: 13.5,
               lineHeight: 1.45,
-              color: T.inkSoft,
-              maxWidth: 540,
+              color: "#3F3E3A",
+              maxWidth: 560,
             }}
           >
             {subtitle}
@@ -106,7 +110,7 @@ export function SheetTitleBlock({
 }
 
 /**
- * Separador de sección editorial en tipografía mono con regla de 1px.
+ * Separador de sección editorial en tipografía sans con regla fina de 1px.
  */
 export function SectionDividerLabel({
   label,
@@ -126,10 +130,10 @@ export function SectionDividerLabel({
     >
       <span
         style={{
-          fontFamily: FONT_MONO,
-          fontSize: 11,
+          fontFamily: FONT_SANS,
+          fontSize: 11.5,
           fontWeight: 600,
-          letterSpacing: "0.12em",
+          letterSpacing: "0.08em",
           textTransform: "uppercase",
           color: T.mute,
           whiteSpace: "nowrap",
@@ -137,12 +141,12 @@ export function SectionDividerLabel({
       >
         {label}
       </span>
-      <span style={{ flex: 1, height: 1, background: T.line }} aria-hidden="true" />
+      <span style={{ flex: 1, height: 1, background: T.rule }} aria-hidden="true" />
       {rightLabel ? (
         <span
           style={{
-            fontFamily: FONT_MONO,
-            fontSize: 11,
+            fontFamily: FONT_SANS,
+            fontSize: 11.5,
             color: T.mute,
             whiteSpace: "nowrap",
           }}
@@ -200,27 +204,27 @@ export function BrochureCtaLink({
   accentColor?: string | null;
   style?: CSSProperties;
 }) {
-  const accent = accentOnDark(accentColor);
+  const accentText = accentInk(accentColor);
   const stylesByVariant: Record<typeof variant, CSSProperties> = {
     primary: {
-      background: T.obsidian,
+      background: T.charcoal,
       color: "#FFFFFF",
-      border: `1px solid ${T.obsidian}`,
+      border: `1px solid ${T.charcoal}`,
     },
     accent: {
-      background: accent,
-      color: contrastOn(accent),
-      border: `1px solid ${accent}`,
+      background: accentText,
+      color: contrastOn(accentText),
+      border: `1px solid ${accentText}`,
     },
     outline: {
       background: "transparent",
-      color: "#FFFFFF",
-      border: "1px solid rgba(255,255,255,0.28)",
+      color: T.charcoal,
+      border: `1px solid ${T.charcoal}`,
     },
     whatsapp: {
-      background: T.paper,
-      color: T.whatsapp,
-      border: `1px solid ${T.whatsapp}`,
+      background: "#FFFFFF",
+      color: T.whatsappInk,
+      border: `1px solid ${T.whatsappInk}`,
     },
   };
 
@@ -236,7 +240,7 @@ export function BrochureCtaLink({
         justifyContent: "center",
         gap: 8,
         padding: "10px 18px",
-        borderRadius: 6,
+        borderRadius: 4,
         fontFamily: FONT_SANS,
         fontSize: 12.5,
         fontWeight: 600,

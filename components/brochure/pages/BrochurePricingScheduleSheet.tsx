@@ -6,7 +6,6 @@ import {
   T,
   accentInk,
   accentOf,
-  accentOnDark,
 } from "@/lib/brochure/brochure-theme";
 import { BrochureA4Sheet } from "@/components/brochure/BrochureA4Sheet";
 import {
@@ -56,9 +55,9 @@ const DEFAULT_INCLUDED_ITEMS = [
 ];
 
 /**
- * Hoja 2 — Inversión y Formas de Pago.
- * Formato Dossier Financiero: placa principal de inversión en obsidiana +
- * tabla de cuotas y medios de pago + matriz de valor en 2 columnas.
+ * Hoja 2 — Prospecto Financiero Luminoso (Editorial Claro Suizo).
+ * Spread principal sobre piedra cálida (#F5F3EC) sin cajas oscuras ni
+ * recuadros redundantes; retícula abierta de niveles y beneficios.
  */
 export function BrochurePricingScheduleSheet({
   data,
@@ -67,7 +66,6 @@ export function BrochurePricingScheduleSheet({
 }: BrochurePricingScheduleSheetProps) {
   const accent = accentOf(data.accentColor);
   const accentText = accentInk(data.accentColor);
-  const darkAccent = accentOnDark(data.accentColor);
   const levelInfo = describeCourseLevels(data);
 
   const hasDiscount =
@@ -100,33 +98,32 @@ export function BrochurePricingScheduleSheet({
         }}
       >
         <SheetTitleBlock
+          sectionNumber="01"
           kicker={`Inversión · Edición ${data.paisNombre}`}
           title="Precio y formas de pago"
-          subtitle={`Arancel oficial vigente y condiciones de pago en ${data.paisNombre} (${data.moneda}).`}
+          subtitle={`Arancel oficial vigente y condiciones de inscripción en ${data.paisNombre} (${data.moneda}).`}
           accentColor={data.accentColor}
         />
 
-        {/* Dossier financiero en 2 columnas asimétricas */}
+        {/* Spread financiero luminoso sobre piedra cálida con filete izquierdo */}
         <div
           style={{
             display: "grid",
             gridTemplateColumns: "1.12fr 0.88fr",
-            border: `1px solid ${T.obsidian}`,
-            borderRadius: 6,
-            overflow: "hidden",
-            marginBottom: 16,
+            background: T.stone,
+            borderLeft: `4px solid ${accent}`,
+            borderTop: `1px solid ${T.rule}`,
+            borderBottom: `1px solid ${T.rule}`,
+            marginBottom: 20,
           }}
         >
-          {/* Izquierda: placa obsidiana de arancel principal */}
+          {/* Columna izquierda: cifra monumental sobre claro */}
           <div
             style={{
-              background: T.obsidian,
-              color: "#FFFFFF",
-              padding: "20px 22px",
+              padding: "22px 24px",
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
-              borderTop: `3px solid ${accent}`,
             }}
           >
             <div>
@@ -135,18 +132,18 @@ export function BrochurePricingScheduleSheet({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  gap: 8,
+                  gap: 10,
                   marginBottom: 10,
                 }}
               >
                 <span
                   style={{
-                    fontFamily: FONT_MONO,
-                    fontSize: 11,
+                    fontFamily: FONT_SANS,
+                    fontSize: 11.5,
                     fontWeight: 600,
-                    letterSpacing: "0.12em",
+                    letterSpacing: "0.08em",
                     textTransform: "uppercase",
-                    color: darkAccent,
+                    color: accentText,
                   }}
                 >
                   {levelInfo.priceKicker}
@@ -157,13 +154,10 @@ export function BrochurePricingScheduleSheet({
                       fontFamily: FONT_MONO,
                       fontSize: 11,
                       fontWeight: 700,
-                      color: T.obsidian,
-                      background: darkAccent,
-                      padding: "2px 8px",
-                      borderRadius: 3,
+                      color: accentText,
                     }}
                   >
-                    -{data.descuentoPct}% OFF
+                    Ahorras {data.descuentoPct}%
                   </span>
                 ) : null}
               </div>
@@ -172,7 +166,7 @@ export function BrochurePricingScheduleSheet({
                 <div
                   style={{
                     fontSize: 14,
-                    color: "#A5A39B",
+                    color: T.mute,
                     textDecoration: "line-through",
                     marginBottom: 4,
                     fontVariantNumeric: "tabular-nums",
@@ -184,11 +178,11 @@ export function BrochurePricingScheduleSheet({
 
               <div
                 style={{
-                  fontSize: 42,
-                  lineHeight: 1.0,
+                  fontSize: 52,
+                  lineHeight: 0.98,
                   fontWeight: 700,
-                  letterSpacing: "-0.03em",
-                  color: "#FFFFFF",
+                  letterSpacing: "-0.035em",
+                  color: T.charcoal,
                   fontVariantNumeric: "tabular-nums",
                 }}
               >
@@ -197,11 +191,11 @@ export function BrochurePricingScheduleSheet({
 
               <p
                 style={{
-                  margin: "8px 0 0",
-                  fontSize: 12,
-                  lineHeight: 1.42,
+                  margin: "10px 0 0",
+                  fontSize: 12.5,
+                  lineHeight: 1.44,
                   fontWeight: 500,
-                  color: "#F0EFE9",
+                  color: T.charcoal,
                 }}
               >
                 {levelInfo.priceScopeNote}
@@ -209,82 +203,50 @@ export function BrochurePricingScheduleSheet({
 
               <p
                 style={{
-                  margin: "5px 0 0",
-                  fontSize: 11.5,
+                  margin: "6px 0 0",
+                  fontSize: 11.8,
                   lineHeight: 1.4,
-                  color: "#B4B2AA",
+                  color: T.mute,
                 }}
               >
                 {data.notaPago ||
                   "Matrícula única, sin costos ocultos ni cobros recurrentes."}
               </p>
             </div>
-
-            <div
-              style={{
-                marginTop: 14,
-                paddingTop: 12,
-                borderTop: "1px solid rgba(255,255,255,0.14)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 8,
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: FONT_MONO,
-                  fontSize: 11,
-                  color: "#C8C6BE",
-                }}
-              >
-                {data.cuotas > 0 ? "PAGA EN CUOTAS" : "FORMA DE PAGO"}
-              </span>
-              <span
-                style={{
-                  fontSize: 13,
-                  fontWeight: 600,
-                  color: darkAccent,
-                  fontVariantNumeric: "tabular-nums",
-                }}
-              >
-                {data.etiquetaCuotas}
-              </span>
-            </div>
           </div>
 
-          {/* Derecha: desglose de financiamiento y medios aceptados */}
+          {/* Columna derecha: financiamiento y medios habilitados */}
           <div
             style={{
-              background: T.paperWarm,
-              padding: "20px 22px",
+              padding: "22px 24px",
+              borderLeft: `1px solid ${T.rule}`,
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
-              borderLeft: `1px solid ${T.line}`,
             }}
           >
             <div>
               <div
                 style={{
-                  fontFamily: FONT_MONO,
-                  fontSize: 11,
+                  fontFamily: FONT_SANS,
+                  fontSize: 11.5,
                   fontWeight: 600,
-                  letterSpacing: "0.11em",
+                  letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  color: accentText,
+                  color: T.mute,
                   marginBottom: 6,
                 }}
               >
-                {data.cuotas > 0 ? "Financiamiento directo" : "Pago"}
+                {data.cuotas > 0 ? "Financiamiento directo" : "Modalidad de pago"}
               </div>
               <div
                 style={{
-                  fontSize: 17,
-                  lineHeight: 1.3,
+                  fontSize: 18,
+                  lineHeight: 1.28,
                   fontWeight: 700,
-                  color: T.ink,
+                  color: accentText,
                   letterSpacing: "-0.015em",
+                  fontVariantNumeric: "tabular-nums",
                 }}
               >
                 {cuotasText}
@@ -293,9 +255,9 @@ export function BrochurePricingScheduleSheet({
                 <p
                   style={{
                     margin: "5px 0 0",
-                    fontSize: 11.5,
+                    fontSize: 11.8,
                     lineHeight: 1.4,
-                    color: T.mute,
+                    color: T.inkSoft,
                   }}
                 >
                   {data.notaCuotas}
@@ -304,17 +266,17 @@ export function BrochurePricingScheduleSheet({
 
               <div
                 style={{
-                  marginTop: 18,
+                  marginTop: 16,
                   paddingTop: 14,
-                  borderTop: `1px solid ${T.line}`,
+                  borderTop: `1px solid ${T.rule}`,
                 }}
               >
                 <div
                   style={{
-                    fontFamily: FONT_MONO,
+                    fontFamily: FONT_SANS,
                     fontSize: 11,
                     fontWeight: 600,
-                    letterSpacing: "0.1em",
+                    letterSpacing: "0.08em",
                     textTransform: "uppercase",
                     color: T.mute,
                     marginBottom: 8,
@@ -331,7 +293,7 @@ export function BrochurePricingScheduleSheet({
                         alignItems: "center",
                         gap: 8,
                         fontSize: 12.5,
-                        color: T.ink,
+                        color: T.charcoal,
                         fontWeight: 500,
                       }}
                     >
@@ -345,8 +307,8 @@ export function BrochurePricingScheduleSheet({
           </div>
         </div>
 
-        {/* Estructura de niveles del curso (2 niveles independientes vs nivel único) */}
-        <div style={{ marginBottom: 15 }}>
+        {/* Estructura de niveles sin cajas cerradas */}
+        <div style={{ marginBottom: 18 }}>
           <SectionDividerLabel
             label={
               levelInfo.isTwoLevel
@@ -363,18 +325,15 @@ export function BrochurePricingScheduleSheet({
             style={{
               display: "grid",
               gridTemplateColumns: levelInfo.levelCards.length > 1 ? "1fr 1fr" : "1fr",
-              gap: 12,
+              gap: 24,
             }}
           >
             {levelInfo.levelCards.map((card) => (
               <div
                 key={card.code}
                 style={{
-                  padding: "10px 13px",
-                  border: `1px solid ${T.lineStrong}`,
-                  borderTop: `2.5px solid ${accent}`,
-                  borderRadius: 6,
-                  background: T.paperWarm,
+                  paddingTop: 10,
+                  borderTop: `2px solid ${accent}`,
                 }}
               >
                 <div
@@ -392,14 +351,12 @@ export function BrochurePricingScheduleSheet({
                       fontSize: 11,
                       fontWeight: 700,
                       color: accentText,
-                      letterSpacing: "0.06em",
                     }}
                   >
                     {card.code} · {card.hoursText}
                   </span>
                   <span
                     style={{
-                      fontFamily: FONT_MONO,
                       fontSize: 11,
                       color: T.mute,
                     }}
@@ -409,9 +366,9 @@ export function BrochurePricingScheduleSheet({
                 </div>
                 <div
                   style={{
-                    fontSize: 14,
+                    fontSize: 14.5,
                     fontWeight: 700,
-                    color: T.ink,
+                    color: T.charcoal,
                     letterSpacing: "-0.01em",
                     marginBottom: 3,
                   }}
@@ -421,8 +378,8 @@ export function BrochurePricingScheduleSheet({
                 <p
                   style={{
                     margin: 0,
-                    fontSize: 11.6,
-                    lineHeight: 1.38,
+                    fontSize: 12,
+                    lineHeight: 1.42,
                     color: T.inkSoft,
                   }}
                 >
@@ -433,7 +390,7 @@ export function BrochurePricingScheduleSheet({
           </div>
         </div>
 
-        {/* Qué incluye tu inscripción: retícula estructurada 2x3 */}
+        {/* Qué incluye tu inscripción: retícula abierta 2x3 con filetes finos */}
         <div>
           <SectionDividerLabel
             label="Qué incluye tu inscripción"
@@ -443,25 +400,23 @@ export function BrochurePricingScheduleSheet({
             style={{
               display: "grid",
               gridTemplateColumns: "1fr 1fr",
-              gap: "8px 18px",
+              gap: "0 26px",
             }}
           >
             {DEFAULT_INCLUDED_ITEMS.map((item) => (
               <div
                 key={item.code}
                 style={{
-                  padding: "10px 12px",
-                  border: `1px solid ${T.line}`,
-                  borderRadius: 6,
-                  background: T.paper,
+                  padding: "10px 0",
+                  borderBottom: `1px solid ${T.rule}`,
                 }}
               >
                 <div
                   style={{
                     display: "flex",
-                    alignItems: "center",
+                    alignItems: "baseline",
                     gap: 8,
-                    marginBottom: 3,
+                    marginBottom: 2,
                   }}
                 >
                   <span
@@ -470,6 +425,7 @@ export function BrochurePricingScheduleSheet({
                       fontSize: 11,
                       fontWeight: 700,
                       color: accentText,
+                      fontVariantNumeric: "tabular-nums",
                     }}
                   >
                     {item.code}
@@ -478,7 +434,7 @@ export function BrochurePricingScheduleSheet({
                     style={{
                       fontSize: 13,
                       fontWeight: 700,
-                      color: T.ink,
+                      color: T.charcoal,
                       letterSpacing: "-0.01em",
                     }}
                   >
@@ -488,8 +444,8 @@ export function BrochurePricingScheduleSheet({
                 <p
                   style={{
                     margin: 0,
-                    fontSize: 11.6,
-                    lineHeight: 1.38,
+                    fontSize: 11.8,
+                    lineHeight: 1.4,
                     color: T.inkSoft,
                   }}
                 >
@@ -500,14 +456,13 @@ export function BrochurePricingScheduleSheet({
           </div>
         </div>
 
-        {/* Banda comercial inferior compacta */}
+        {/* Banda comercial inferior luminosa */}
         <div
           style={{
             marginTop: "auto",
             padding: "14px 18px",
-            border: `1px solid ${T.lineStrong}`,
-            borderRadius: 6,
-            background: T.paperWarm,
+            borderTop: `1.5px solid ${T.charcoal}`,
+            background: T.stone,
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -517,13 +472,13 @@ export function BrochurePricingScheduleSheet({
           <div style={{ minWidth: 0, flex: 1 }}>
             <div
               style={{
-                fontFamily: FONT_MONO,
+                fontFamily: FONT_SANS,
                 fontSize: 11,
                 fontWeight: 600,
-                letterSpacing: "0.1em",
+                letterSpacing: "0.08em",
                 textTransform: "uppercase",
                 color: accentText,
-                marginBottom: 3,
+                marginBottom: 2,
               }}
             >
               Inscripción personal o corporativa
@@ -532,7 +487,7 @@ export function BrochurePricingScheduleSheet({
               style={{
                 fontSize: 14,
                 fontWeight: 700,
-                color: T.ink,
+                color: T.charcoal,
               }}
             >
               Reserva tu cupo hoy o solicita factura para tu equipo

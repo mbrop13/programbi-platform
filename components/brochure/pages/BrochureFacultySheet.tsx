@@ -22,24 +22,21 @@ export type BrochureFacultySheetProps = {
   totalPages: number;
 };
 
-/**
- * Construye una biografía limpia en oraciones completas sin cortes `....`.
- */
-function cleanFacultyBio(prof: BrochureProfesor): string {
+function cleanFacultyBio(prof: BrochureProfesor, maxChars = 420): string {
   if (prof.founderBio) {
     const raw = prof.founderBio.replace(/\s+/g, " ").trim();
-    if (raw.length <= 460) return raw;
+    if (raw.length <= maxChars) return raw;
     const sentences = raw.match(/[^.!?]+[.!?]+/g) ?? [raw];
     let out = "";
     for (const s of sentences) {
       const candidate = out ? `${out} ${s.trim()}` : s.trim();
-      if (candidate.length > 460 && out.length > 180) break;
+      if (candidate.length > maxChars && out.length > 140) break;
       out = candidate;
     }
-    if (out && out.length <= 470) return out;
-    const sliced = raw.slice(0, 440);
+    if (out && out.length <= maxChars + 10) return out;
+    const sliced = raw.slice(0, maxChars - 10);
     const lastSpace = sliced.lastIndexOf(" ");
-    return `${(lastSpace > 200 ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\s]+$/, "")}.`;
+    return `${(lastSpace > 140 ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\s]+$/, "")}.`;
   }
 
   const extras = [
@@ -89,9 +86,9 @@ function cleanCredentialLine(prof: BrochureProfesor): string {
 }
 
 /**
- * Hoja 5 — Claustro Docente y Red Empresarial.
- * Presenta a Manuel Oliva, Emanuel Berrocal y Rodrigo Vega con retrato
- * arquitectónico, credenciales completas sin recortes rotos y los 12 logos.
+ * Hoja 5 — Claustro Docente Asimétrico y Pared de Logos Abierta.
+ * Destaca al director/fundador en formato amplio arriba, co-docentes en 2
+ * columnas debajo y los 12 logos de empresas sin grilla de planilla.
  */
 export function BrochureFacultySheet({
   data,
@@ -102,6 +99,8 @@ export function BrochureFacultySheet({
   const accentText = accentInk(data.accentColor);
 
   const profesores = (data.profesores ?? []).slice(0, 3);
+  const leadProf = profesores[0];
+  const otherProfs = profesores.slice(1);
   const companyLogos = (
     data.companyLogos?.length ? data.companyLogos : BROCHURE_COMPANY_LOGOS
   ).slice(0, 12);
@@ -121,6 +120,7 @@ export function BrochureFacultySheet({
         }}
       >
         <SheetTitleBlock
+          sectionNumber="04"
           kicker="Claustro docente"
           title="Aprende con quienes lideran proyectos de datos"
           subtitle="Profesores en ejercicio activo, con trayectoria comprobada en banca, minería, retail, finanzas y consultoría analítica."
@@ -129,164 +129,251 @@ export function BrochureFacultySheet({
             <div
               style={{
                 textAlign: "right",
-                fontFamily: FONT_MONO,
-                fontSize: 11,
+                fontSize: 11.5,
                 color: T.mute,
               }}
             >
-              <div style={{ fontWeight: 700, color: T.ink }}>
-                0{profesores.length} DOCENTES
+              <div style={{ fontWeight: 700, color: T.charcoal }}>
+                0{profesores.length} docentes
               </div>
               <div>{data.modality || "Zoom en vivo"}</div>
             </div>
           }
         />
 
-        {/* Fichas editoriales del claustro docente */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 14,
-          }}
-        >
-          {profesores.map((prof, idx) => {
-            const bio = cleanFacultyBio(prof);
-            const cred = cleanCredentialLine(prof);
-            const photoSrc = prof.imageUrl || "/images/logo.png";
-            return (
-              <article
-                key={prof.name}
+        {/* Perfil principal asimétrico */}
+        {leadProf ? (
+          <article
+            style={{
+              display: "grid",
+              gridTemplateColumns: "110px 1fr",
+              gap: 20,
+              padding: "16px 18px",
+              background: T.stone,
+              borderLeft: `3px solid ${accent}`,
+              borderTop: `1px solid ${T.rule}`,
+              borderBottom: `1px solid ${T.rule}`,
+              marginBottom: 18,
+            }}
+          >
+            <div
+              style={{
+                width: 110,
+                height: 136,
+                borderRadius: 2,
+                overflow: "hidden",
+                border: `1px solid ${T.rule}`,
+                background: T.wash,
+                flexShrink: 0,
+              }}
+            >
+              <img
+                src={leadProf.imageUrl || "/images/logo.png"}
+                alt={leadProf.name}
+                crossOrigin="anonymous"
                 style={{
-                  display: "grid",
-                  gridTemplateColumns: "86px 1fr",
-                  gap: 18,
-                  padding: "14px 16px",
-                  border: `1px solid ${T.line}`,
-                  borderRadius: 6,
-                  background: idx === 0 ? T.paperWarm : T.paper,
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition: "top center",
+                  display: "block",
+                }}
+              />
+            </div>
+
+            <div style={{ minWidth: 0 }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  justifyContent: "space-between",
+                  gap: 12,
+                  flexWrap: "wrap",
                 }}
               >
-                <div
-                  style={{
-                    width: 86,
-                    height: 104,
-                    borderRadius: 5,
-                    overflow: "hidden",
-                    border: `1px solid ${T.lineStrong}`,
-                    background: T.wash,
-                    flexShrink: 0,
-                  }}
-                >
-                  <img
-                    src={photoSrc}
-                    alt={prof.name}
-                    crossOrigin="anonymous"
+                <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+                  <h2
                     style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      objectPosition: "top center",
-                      display: "block",
+                      margin: 0,
+                      fontSize: 21,
+                      fontWeight: 700,
+                      letterSpacing: "-0.02em",
+                      color: T.charcoal,
                     }}
-                  />
+                  >
+                    {leadProf.name}
+                  </h2>
+                  <span
+                    style={{
+                      fontSize: 11.5,
+                      fontWeight: 600,
+                      color: accentText,
+                    }}
+                  >
+                    {leadProf.role}
+                  </span>
                 </div>
 
-                <div
+                <span
                   style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    minWidth: 0,
+                    fontFamily: FONT_MONO,
+                    fontSize: 11,
+                    fontWeight: 600,
+                    color: T.inkSoft,
+                    whiteSpace: "nowrap",
                   }}
                 >
-                  <div>
+                  +{leadProf.yearsExperience} años · +{leadProf.studentCount.toLocaleString("es-CL")} alumnos
+                </span>
+              </div>
+
+              {cleanCredentialLine(leadProf) ? (
+                <div
+                  style={{
+                    marginTop: 4,
+                    fontSize: 12.2,
+                    fontWeight: 600,
+                    color: T.charcoal,
+                  }}
+                >
+                  {cleanCredentialLine(leadProf)}
+                </div>
+              ) : null}
+
+              {cleanFacultyBio(leadProf, 480) ? (
+                <p
+                  style={{
+                    margin: "8px 0 0",
+                    fontSize: 12.5,
+                    lineHeight: 1.5,
+                    color: T.inkSoft,
+                  }}
+                >
+                  {cleanFacultyBio(leadProf, 480)}
+                </p>
+              ) : null}
+            </div>
+          </article>
+        ) : null}
+
+        {/* Co-docentes lado a lado en 2 columnas limpias */}
+        {otherProfs.length > 0 ? (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: otherProfs.length > 1 ? "1fr 1fr" : "1fr",
+              gap: 22,
+              marginBottom: 18,
+            }}
+          >
+            {otherProfs.map((prof) => {
+              const bio = cleanFacultyBio(prof, 260);
+              const cred = cleanCredentialLine(prof);
+              return (
+                <article
+                  key={prof.name}
+                  style={{
+                    borderTop: `1px solid ${T.rule}`,
+                    paddingTop: 14,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 10,
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
                     <div
                       style={{
-                        display: "flex",
-                        alignItems: "baseline",
-                        justifyContent: "space-between",
-                        gap: 12,
-                        flexWrap: "wrap",
+                        width: 68,
+                        height: 84,
+                        borderRadius: 2,
+                        overflow: "hidden",
+                        border: `1px solid ${T.rule}`,
+                        background: T.wash,
+                        flexShrink: 0,
                       }}
                     >
-                      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                        <h2
-                          style={{
-                            margin: 0,
-                            fontSize: 17.5,
-                            fontWeight: 700,
-                            letterSpacing: "-0.02em",
-                            color: T.ink,
-                          }}
-                        >
-                          {prof.name}
-                        </h2>
-                        <span
-                          style={{
-                            fontFamily: FONT_MONO,
-                            fontSize: 11,
-                            fontWeight: 600,
-                            letterSpacing: "0.06em",
-                            textTransform: "uppercase",
-                            color: accentText,
-                            background: T.wash,
-                            border: `1px solid ${T.line}`,
-                            borderRadius: 3,
-                            padding: "1px 7px",
-                          }}
-                        >
-                          {prof.role}
-                        </span>
-                      </div>
+                      <img
+                        src={prof.imageUrl || "/images/logo.png"}
+                        alt={prof.name}
+                        crossOrigin="anonymous"
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          objectPosition: "top center",
+                          display: "block",
+                        }}
+                      />
+                    </div>
 
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <h3
+                        style={{
+                          margin: 0,
+                          fontSize: 15.5,
+                          fontWeight: 700,
+                          letterSpacing: "-0.015em",
+                          color: T.charcoal,
+                        }}
+                      >
+                        {prof.name}
+                      </h3>
                       <div
                         style={{
+                          marginTop: 2,
+                          fontSize: 11.5,
+                          fontWeight: 600,
+                          color: accentText,
+                        }}
+                      >
+                        {prof.role}
+                      </div>
+                      <div
+                        style={{
+                          marginTop: 3,
                           fontFamily: FONT_MONO,
                           fontSize: 11,
-                          fontWeight: 600,
-                          color: T.inkSoft,
-                          whiteSpace: "nowrap",
+                          color: T.mute,
                         }}
                       >
                         +{prof.yearsExperience} años · +{prof.studentCount.toLocaleString("es-CL")} alumnos
                       </div>
+                      {cred ? (
+                        <div
+                          style={{
+                            marginTop: 4,
+                            fontSize: 11.5,
+                            fontWeight: 600,
+                            color: T.inkSoft,
+                            lineHeight: 1.35,
+                          }}
+                        >
+                          {cred}
+                        </div>
+                      ) : null}
                     </div>
-
-                    {cred ? (
-                      <div
-                        style={{
-                          marginTop: 4,
-                          fontSize: 12,
-                          fontWeight: 600,
-                          color: T.inkSoft,
-                        }}
-                      >
-                        {cred}
-                      </div>
-                    ) : null}
-
-                    {bio ? (
-                      <p
-                        style={{
-                          margin: "7px 0 0",
-                          fontSize: 12.2,
-                          lineHeight: 1.46,
-                          color: T.inkSoft,
-                        }}
-                      >
-                        {bio}
-                      </p>
-                    ) : null}
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
 
-        {/* Red corporativa completa de las 12 empresas */}
-        <div style={{ marginTop: "auto", paddingTop: 18 }}>
+                  {bio ? (
+                    <p
+                      style={{
+                        margin: 0,
+                        fontSize: 12,
+                        lineHeight: 1.46,
+                        color: T.inkSoft,
+                      }}
+                    >
+                      {bio}
+                    </p>
+                  ) : null}
+                </article>
+              );
+            })}
+          </div>
+        ) : null}
+
+        {/* Pared corporativa abierta de los 12 logos (sin bordes de celda) */}
+        <div style={{ marginTop: "auto", paddingTop: 12 }}>
           <SectionDividerLabel
             label="Empresas cuyos equipos y profesionales han confiado en ProgramBI"
             rightLabel={`${companyLogos.length} organizaciones`}
@@ -295,23 +382,20 @@ export function BrochureFacultySheet({
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
-              borderTop: `1px solid ${T.obsidian}`,
-              borderLeft: `1px solid ${T.line}`,
-              background: T.paper,
+              gap: "16px 18px",
+              padding: "12px 0",
+              borderTop: `1px solid ${T.rule}`,
+              borderBottom: `1px solid ${T.rule}`,
             }}
           >
             {companyLogos.map((logo) => (
               <div
                 key={logo.name}
                 style={{
-                  height: 54,
-                  padding: "8px 12px",
-                  borderRight: `1px solid ${T.line}`,
-                  borderBottom: `1px solid ${T.line}`,
+                  height: 30,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  background: T.paperWarm,
                 }}
               >
                 <img
@@ -319,12 +403,12 @@ export function BrochureFacultySheet({
                   alt={logo.name}
                   crossOrigin="anonymous"
                   style={{
-                    maxHeight: 24,
+                    maxHeight: 22,
                     maxWidth: "100%",
                     width: "auto",
                     objectFit: "contain",
                     filter: "grayscale(100%) contrast(1.12)",
-                    opacity: 0.84,
+                    opacity: 0.82,
                     display: "block",
                   }}
                 />
@@ -334,7 +418,7 @@ export function BrochureFacultySheet({
 
           <div
             style={{
-              marginTop: 12,
+              marginTop: 10,
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -348,8 +432,7 @@ export function BrochureFacultySheet({
             </span>
             <span
               style={{
-                fontFamily: FONT_MONO,
-                fontSize: 11,
+                fontSize: 11.5,
                 fontWeight: 600,
                 color: accentText,
                 borderBottom: `2px solid ${accent}`,

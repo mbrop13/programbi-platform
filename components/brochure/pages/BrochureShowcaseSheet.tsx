@@ -45,8 +45,8 @@ const DEFAULT_PILLARS = [
 
 /**
  * Hoja 4 — Metodología, Entregables Reales y Certificado Oficial.
- * Incluye capturas reales ampliadas en formato ventana de aplicación y
- * una maqueta visual fiel del Certificado de Finalización ProgramBI.
+ * Galería limpia sin ventanas falsas con pie editorial `Fig. 01` y
+ * certificado oficial sobre tapete piedra cálida (#F5F3EC).
  */
 export function BrochureShowcaseSheet({
   data,
@@ -62,7 +62,7 @@ export function BrochureShowcaseSheet({
 
   const gallery = (data.galleryImages ?? []).slice(0, 4);
   const galleryCols = gallery.length <= 3 ? Math.max(1, gallery.length) : 2;
-  const galleryHeight = gallery.length === 4 ? 132 : 165;
+  const galleryHeight = gallery.length === 4 ? 146 : 182;
 
   return (
     <BrochureA4Sheet
@@ -79,27 +79,28 @@ export function BrochureShowcaseSheet({
         }}
       >
         <SheetTitleBlock
+          sectionNumber="03"
           kicker="Metodología y resultados"
           title="Proyectos reales y certificado"
           subtitle="Cada sesión combina criterio profesional, práctica guiada sobre casos reales y un entregable verificable."
           accentColor={data.accentColor}
         />
 
-        {/* Los 4 pilares: retícula horizontal limpia con filete superior (sin cajas redondeadas) */}
+        {/* Los 4 pilares: retícula horizontal limpia con regla superior */}
         <div style={{ marginBottom: 18 }}>
           <SectionDividerLabel label="Los cuatro pilares del aprendizaje" />
           <div
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-              gap: 14,
+              gap: 16,
             }}
           >
             {pillars.map((pillar, idx) => (
               <div
                 key={pillar.title}
                 style={{
-                  borderTop: `2px solid ${T.obsidian}`,
+                  borderTop: `1.5px solid ${T.charcoal}`,
                   paddingTop: 9,
                 }}
               >
@@ -110,6 +111,7 @@ export function BrochureShowcaseSheet({
                     fontWeight: 700,
                     color: accentText,
                     marginBottom: 4,
+                    fontVariantNumeric: "tabular-nums",
                   }}
                 >
                   0{idx + 1}
@@ -118,7 +120,7 @@ export function BrochureShowcaseSheet({
                   style={{
                     fontSize: 13,
                     fontWeight: 700,
-                    color: T.ink,
+                    color: T.charcoal,
                     lineHeight: 1.25,
                     marginBottom: 4,
                   }}
@@ -140,7 +142,7 @@ export function BrochureShowcaseSheet({
           </div>
         </div>
 
-        {/* Proyectos y entregables en ventanas de aplicación ampliadas */}
+        {/* Proyectos y entregables en marco editorial limpio (sin barra falsa) */}
         {gallery.length > 0 ? (
           <div style={{ marginBottom: 18 }}>
             <SectionDividerLabel
@@ -151,71 +153,22 @@ export function BrochureShowcaseSheet({
               style={{
                 display: "grid",
                 gridTemplateColumns: `repeat(${galleryCols}, minmax(0, 1fr))`,
-                gap: 12,
+                gap: 14,
               }}
             >
               {gallery.map((item, idx) => (
                 <figure
                   key={`${item.src}-${idx}`}
-                  style={{
-                    margin: 0,
-                    border: `1px solid ${T.lineStrong}`,
-                    borderRadius: 6,
-                    overflow: "hidden",
-                    background: T.paperWarm,
-                  }}
+                  style={{ margin: 0 }}
                 >
                   <div
                     style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "5px 10px",
-                      background: T.obsidian,
-                      color: "#D6D4CC",
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                      <span
-                        aria-hidden="true"
-                        style={{
-                          width: 6,
-                          height: 6,
-                          borderRadius: 99,
-                          background: accent,
-                          display: "inline-block",
-                        }}
-                      />
-                      <span
-                        aria-hidden="true"
-                        style={{
-                          width: 6,
-                          height: 6,
-                          borderRadius: 99,
-                          background: "rgba(255,255,255,0.28)",
-                          display: "inline-block",
-                        }}
-                      />
-                    </div>
-                    <span
-                      style={{
-                        fontFamily: FONT_MONO,
-                        fontSize: 11,
-                        color: "#E5E3DC",
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        maxWidth: galleryCols === 2 ? 250 : 140,
-                      }}
-                    >
-                      {item.title}
-                    </span>
-                  </div>
-                  <div
-                    style={{
                       height: galleryHeight,
+                      padding: 4,
                       background: T.paper,
+                      border: `1px solid ${T.rule}`,
                       overflow: "hidden",
+                      boxSizing: "border-box",
                     }}
                   >
                     <img
@@ -231,13 +184,44 @@ export function BrochureShowcaseSheet({
                       }}
                     />
                   </div>
+                  <figcaption
+                    style={{
+                      marginTop: 5,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 6,
+                      fontSize: 11.2,
+                      color: T.inkSoft,
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily: FONT_MONO,
+                        fontSize: 11,
+                        fontWeight: 700,
+                        color: accentText,
+                        flexShrink: 0,
+                      }}
+                    >
+                      Fig. 0{idx + 1}
+                    </span>
+                    <span
+                      style={{
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
+                      {item.title}
+                    </span>
+                  </figcaption>
                 </figure>
               ))}
             </div>
           </div>
         ) : null}
 
-        {/* Maqueta visual fiel del Certificado Oficial de Finalización */}
+        {/* Maqueta del Certificado Oficial sobre tapete piedra cálida */}
         <div style={{ marginTop: "auto" }}>
           <SectionDividerLabel
             label="Certificación oficial ProgramBI"
@@ -247,16 +231,20 @@ export function BrochureShowcaseSheet({
             style={{
               display: "grid",
               gridTemplateColumns: "1.18fr 0.82fr",
-              gap: 18,
+              gap: 20,
               alignItems: "stretch",
+              background: T.stone,
+              borderTop: `2px solid ${accent}`,
+              borderBottom: `1px solid ${T.rule}`,
+              padding: 16,
             }}
           >
-            {/* Diploma miniatura navy + oro estilo institucional ProgramBI */}
+            {/* Diploma miniatura navy + oro institucional */}
             <div
               style={{
                 background: T.certNavy,
                 padding: 8,
-                borderRadius: 6,
+                borderRadius: 4,
                 boxSizing: "border-box",
               }}
             >
@@ -264,7 +252,7 @@ export function BrochureShowcaseSheet({
                 style={{
                   background: "#FCFBF7",
                   border: `1.5px solid ${T.certGold}`,
-                  padding: "14px 18px",
+                  padding: "13px 16px",
                   height: "100%",
                   boxSizing: "border-box",
                   display: "flex",
@@ -303,7 +291,7 @@ export function BrochureShowcaseSheet({
                   </span>
                 </div>
 
-                <div style={{ textAlign: "center", padding: "8px 0" }}>
+                <div style={{ textAlign: "center", padding: "6px 0" }}>
                   <div
                     style={{
                       fontFamily: FONT_MONO,
@@ -319,9 +307,9 @@ export function BrochureShowcaseSheet({
                   <div
                     style={{
                       fontFamily: FONT_CERT,
-                      fontSize: 24,
+                      fontSize: 23,
                       lineHeight: 1.1,
-                      color: T.obsidian,
+                      color: T.charcoal,
                       marginBottom: 4,
                     }}
                   >
@@ -385,13 +373,10 @@ export function BrochureShowcaseSheet({
               </div>
             </div>
 
-            {/* Respaldo y atributos de certificación */}
+            {/* Respaldo y atributos abiertos */}
             <div
               style={{
-                border: `1px solid ${T.line}`,
-                borderRadius: 6,
-                background: T.paperWarm,
-                padding: "16px 18px",
+                padding: "4px 2px",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
@@ -400,22 +385,22 @@ export function BrochureShowcaseSheet({
               <div>
                 <div
                   style={{
-                    fontFamily: FONT_MONO,
+                    fontFamily: FONT_SANS,
                     fontSize: 11,
                     fontWeight: 600,
-                    letterSpacing: "0.1em",
+                    letterSpacing: "0.08em",
                     textTransform: "uppercase",
                     color: accentText,
-                    marginBottom: 6,
+                    marginBottom: 5,
                   }}
                 >
                   Edición {data.paisNombre}
                 </div>
                 <div
                   style={{
-                    fontSize: 15,
+                    fontSize: 15.5,
                     fontWeight: 700,
-                    color: T.ink,
+                    color: T.charcoal,
                     lineHeight: 1.25,
                     marginBottom: 10,
                   }}
@@ -437,7 +422,7 @@ export function BrochureShowcaseSheet({
                         gap: 8,
                         fontSize: 12.5,
                         fontWeight: 500,
-                        color: T.ink,
+                        color: T.charcoal,
                       }}
                     >
                       <CrispCheckIcon color={T.ok} size={14} />
@@ -451,7 +436,7 @@ export function BrochureShowcaseSheet({
                 style={{
                   marginTop: 12,
                   paddingTop: 10,
-                  borderTop: `1px solid ${T.line}`,
+                  borderTop: `1px solid ${T.rule}`,
                   fontSize: 11.5,
                   lineHeight: 1.4,
                   color: T.mute,

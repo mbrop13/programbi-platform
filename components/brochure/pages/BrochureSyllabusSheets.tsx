@@ -11,7 +11,6 @@ import {
   T,
   accentInk,
   accentOf,
-  accentOnDark,
 } from "@/lib/brochure/brochure-theme";
 import { BrochureA4Sheet } from "@/components/brochure/BrochureA4Sheet";
 import {
@@ -65,7 +64,7 @@ function TopicList({
       style={{
         display: "grid",
         gridTemplateColumns: twoColumns ? "1fr 1fr" : "1fr",
-        gap: "5px 22px",
+        gap: "4px 22px",
       }}
     >
       {topics.map((topic, idx) => (
@@ -76,19 +75,19 @@ function TopicList({
             alignItems: "flex-start",
             gap: 8,
             fontSize: 11.8,
-            lineHeight: 1.42,
+            lineHeight: 1.4,
             color: T.inkSoft,
           }}
         >
           <span
             aria-hidden="true"
             style={{
-              width: 5,
-              height: 5,
+              width: 4,
+              height: 4,
               marginTop: 6,
               borderRadius: 1,
               background: accentText,
-              opacity: 0.72,
+              opacity: 0.75,
               flexShrink: 0,
             }}
           />
@@ -118,10 +117,8 @@ function ModuleBlock({
   return (
     <article
       style={{
-        border: `1px solid ${T.line}`,
-        borderRadius: 6,
-        padding: "13px 16px",
-        background: T.paper,
+        borderBottom: `1px solid ${T.rule}`,
+        padding: "10px 2px 12px",
         display: "flex",
         flexDirection: "column",
         boxSizing: "border-box",
@@ -130,10 +127,10 @@ function ModuleBlock({
       <div
         style={{
           display: "flex",
-          alignItems: "center",
+          alignItems: "baseline",
           justifyContent: "space-between",
           gap: 10,
-          marginBottom: 6,
+          marginBottom: 4,
         }}
       >
         <span
@@ -141,8 +138,9 @@ function ModuleBlock({
             fontFamily: FONT_MONO,
             fontSize: 11,
             fontWeight: 700,
-            letterSpacing: "0.08em",
+            letterSpacing: "0.06em",
             color: accentText,
+            fontVariantNumeric: "tabular-nums",
           }}
         >
           MÓDULO {code}
@@ -153,11 +151,7 @@ function ModuleBlock({
               fontFamily: FONT_MONO,
               fontSize: 11,
               fontWeight: 600,
-              color: T.ink,
-              background: T.wash,
-              border: `1px solid ${T.line}`,
-              borderRadius: 4,
-              padding: "1px 8px",
+              color: T.mute,
               fontVariantNumeric: "tabular-nums",
             }}
           >
@@ -168,14 +162,12 @@ function ModuleBlock({
 
       <h3
         style={{
-          margin: "0 0 9px",
-          paddingBottom: 8,
-          borderBottom: `1px solid ${T.line}`,
+          margin: "0 0 8px",
           fontSize: 14.5,
-          lineHeight: 1.25,
+          lineHeight: 1.24,
           fontWeight: 700,
           letterSpacing: "-0.015em",
-          color: T.ink,
+          color: T.charcoal,
         }}
       >
         {cleanTitle}
@@ -191,9 +183,9 @@ function ModuleBlock({
 }
 
 /**
- * Hojas 6..N — Programa Académico Detallado.
- * Paginación responsiva por altura real con módulos adaptables (`span: 1 | 2`),
- * cero desbordamientos en cursos densos y cierre ejecutivo en placa obsidiana.
+ * Hojas 6..N — Índice Académico Suizo.
+ * Módulos separados por filetes finos sin tarjetas redondeadas y cierre
+ * luminoso sobre piedra cálida (#F5F3EC).
  */
 export function BrochureSyllabusSheets({
   data,
@@ -202,7 +194,6 @@ export function BrochureSyllabusSheets({
 }: BrochureSyllabusSheetsProps) {
   const accent = accentOf(data.accentColor);
   const accentText = accentInk(data.accentColor);
-  const darkAccent = accentOnDark(data.accentColor);
 
   const pages = planBrochureSyllabus(data);
   const levelInfo = describeCourseLevels(data);
@@ -225,7 +216,7 @@ export function BrochureSyllabusSheets({
           firstNum && lastNum
             ? firstNum === lastNum
               ? `Módulo ${String(firstNum).padStart(2, "0")} de ${totalModules}`
-              : `Módulos ${String(firstNum).padStart(2, "0")}–${String(lastNum).padStart(2, "0")} de ${totalModules}`
+              : `Módulos ${String(firstNum).padStart(2, "0")} a ${String(lastNum).padStart(2, "0")} de ${totalModules}`
             : `Cierre del programa`;
 
         return (
@@ -244,6 +235,7 @@ export function BrochureSyllabusSheets({
               }}
             >
               <SheetTitleBlock
+                sectionNumber="05"
                 kicker="Temario módulo a módulo"
                 title="Programa Académico Detallado"
                 accentColor={data.accentColor}
@@ -251,17 +243,14 @@ export function BrochureSyllabusSheets({
                   <div
                     style={{
                       textAlign: "right",
-                      fontFamily: FONT_MONO,
-                      fontSize: 11,
+                      fontSize: 11.5,
                       color: T.mute,
                     }}
                   >
-                    <div style={{ fontWeight: 700, color: T.ink }}>
+                    <div style={{ fontWeight: 700, color: T.charcoal }}>
                       {rangeLabel}
                     </div>
-                    <div>
-                      {levelInfo.syllabusRightNote}
-                    </div>
+                    <div>{levelInfo.syllabusRightNote}</div>
                   </div>
                 }
               />
@@ -271,24 +260,22 @@ export function BrochureSyllabusSheets({
                 <div
                   style={{
                     marginBottom: 12,
-                    padding: "9px 13px",
-                    background: T.paperWarm,
-                    border: `1px solid ${T.lineStrong}`,
+                    padding: "9px 14px",
+                    background: T.stone,
                     borderLeft: `3px solid ${accent}`,
-                    borderRadius: 5,
                     fontSize: 11.8,
                     lineHeight: 1.4,
                     color: T.inkSoft,
                   }}
                 >
-                  <strong style={{ color: T.ink }}>
+                  <strong style={{ color: T.charcoal }}>
                     {levelInfo.isTwoLevel ? "Dos niveles disponibles: " : "Nivel único: "}
                   </strong>
                   {levelInfo.syllabusGuideBanner}
                 </div>
               ) : null}
 
-              {/* Grupos por nivel y filas adaptables de módulos */}
+              {/* Grupos por nivel y filas adaptables */}
               <div
                 style={{
                   display: "flex",
@@ -308,38 +295,36 @@ export function BrochureSyllabusSheets({
                       style={{
                         display: "flex",
                         flexDirection: "column",
-                        gap: 10,
+                        gap: 6,
                       }}
                     >
-                      {/* Banda editorial de nivel */}
+                      {/* Cabecera de nivel editorial (sin barra negra) */}
                       <div
                         style={{
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "space-between",
-                          padding: "8px 14px",
-                          background: T.obsidian,
-                          color: "#FFFFFF",
-                          borderRadius: 5,
-                          borderLeft: `4px solid ${accent}`,
+                          padding: "8px 0 7px 12px",
+                          borderTop: `1.5px solid ${T.charcoal}`,
+                          borderBottom: `1px solid ${T.rule}`,
+                          borderLeft: `3px solid ${accent}`,
                         }}
                       >
                         <span
                           style={{
-                            fontSize: 13,
+                            fontSize: 14.5,
                             fontWeight: 700,
-                            letterSpacing: "-0.01em",
-                            color: "#FFFFFF",
+                            letterSpacing: "-0.015em",
+                            color: T.charcoal,
                           }}
                         >
                           {groupHeader.title}
                         </span>
                         <span
                           style={{
-                            fontFamily: FONT_MONO,
-                            fontSize: 11,
+                            fontSize: 11.5,
                             fontWeight: 600,
-                            color: darkAccent,
+                            color: accentText,
                           }}
                         >
                           {groupHeader.badge}
@@ -360,7 +345,7 @@ export function BrochureSyllabusSheets({
                             style={{
                               display: "grid",
                               gridTemplateColumns: row.right ? "1fr 1fr" : "1fr",
-                              gap: 12,
+                              gap: 22,
                               alignItems: "stretch",
                             }}
                           >
@@ -384,16 +369,15 @@ export function BrochureSyllabusSheets({
                 })}
               </div>
 
-              {/* Placa ejecutiva final de inscripción en última hoja */}
+              {/* Cierre ejecutivo luminoso sobre piedra cálida */}
               {isLastPage ? (
                 <div
                   style={{
                     marginTop: "auto",
-                    background: T.obsidian,
-                    color: "#FFFFFF",
-                    borderRadius: 6,
-                    padding: "20px 24px",
+                    background: T.stone,
                     borderTop: `3px solid ${accent}`,
+                    borderBottom: `1.5px solid ${T.charcoal}`,
+                    padding: "18px 22px",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
@@ -403,12 +387,12 @@ export function BrochureSyllabusSheets({
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div
                       style={{
-                        fontFamily: FONT_MONO,
+                        fontFamily: FONT_SANS,
                         fontSize: 11,
                         fontWeight: 600,
-                        letterSpacing: "0.12em",
+                        letterSpacing: "0.08em",
                         textTransform: "uppercase",
-                        color: darkAccent,
+                        color: accentText,
                         marginBottom: 4,
                       }}
                     >
@@ -416,10 +400,10 @@ export function BrochureSyllabusSheets({
                     </div>
                     <div
                       style={{
-                        fontSize: 19,
+                        fontSize: 20,
                         fontWeight: 700,
                         letterSpacing: "-0.02em",
-                        color: "#FFFFFF",
+                        color: T.charcoal,
                         marginBottom: 4,
                       }}
                     >
@@ -437,9 +421,9 @@ export function BrochureSyllabusSheets({
                     >
                       <span
                         style={{
-                          fontSize: 22,
+                          fontSize: 26,
                           fontWeight: 700,
-                          color: darkAccent,
+                          color: T.charcoal,
                           fontVariantNumeric: "tabular-nums",
                         }}
                       >
@@ -447,9 +431,9 @@ export function BrochureSyllabusSheets({
                       </span>
                       <span
                         style={{
-                          fontFamily: FONT_MONO,
-                          fontSize: 11.5,
-                          color: "#C8C6BE",
+                          fontSize: 12,
+                          fontWeight: 600,
+                          color: accentText,
                         }}
                       >
                         {data.moneda} · {levelInfo.closingScopeLabel} · {cuotasCopy}
@@ -469,7 +453,7 @@ export function BrochureSyllabusSheets({
                     <BrochureCtaLink
                       href={data.inscripcionUrl}
                       label="Inscribirme ahora"
-                      variant="accent"
+                      variant="primary"
                       accentColor={data.accentColor}
                       style={{ width: "100%" }}
                     />
@@ -477,7 +461,7 @@ export function BrochureSyllabusSheets({
                       <BrochureCtaLink
                         href={data.whatsappUrl}
                         label="Hablar por WhatsApp"
-                        variant="outline"
+                        variant="whatsapp"
                         accentColor={data.accentColor}
                         style={{ width: "100%" }}
                       />

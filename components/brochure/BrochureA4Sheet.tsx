@@ -20,7 +20,8 @@ export type BrochureA4SheetProps = {
 
 /**
  * Contenedor A4 fijo a 96 dpi (794 × 1123 px).
- * Garantiza paridad visual 1:1 entre navegador, impresión y PDF descargado.
+ * Estética Editorial Claro Suizo (V4): papel marfil (#FDFCF9), tinta carbón
+ * (#141413), filete superior de acento mínimo y pie tabular limpio.
  */
 export function BrochureA4Sheet({
   pageNumber,
@@ -35,7 +36,7 @@ export function BrochureA4Sheet({
   return (
     <section
       data-brochure-sheet={pageNumber}
-      aria-label={`${data.title} — Página ${pageNumber} de ${totalPages}`}
+      aria-label={`${data.title} · Página ${pageNumber} de ${totalPages}`}
       className={isCover ? "brochure-a4-sheet brochure-cover-sheet" : "brochure-a4-sheet"}
       style={{
         width: A4.w,
@@ -44,8 +45,8 @@ export function BrochureA4Sheet({
         maxWidth: A4.w,
         minHeight: A4.h,
         maxHeight: A4.h,
-        background: T.paper,
-        color: T.ink,
+        background: T.ivory,
+        color: T.charcoal,
         fontFamily: FONT_SANS,
         fontSize: 13,
         lineHeight: 1.5,
@@ -58,13 +59,13 @@ export function BrochureA4Sheet({
         ...style,
       }}
     >
-      {/* Filete superior sutil de marca: 3px de acento + línea estructural */}
+      {/* Filete editorial superior: regla fina + segmento de acento del curso */}
       <div
         aria-hidden="true"
         style={{
-          height: 3,
+          height: 2,
           width: "100%",
-          background: T.obsidian,
+          background: T.rule,
           position: "relative",
           flexShrink: 0,
         }}
@@ -72,10 +73,10 @@ export function BrochureA4Sheet({
         <div
           style={{
             position: "absolute",
-            left: 0,
+            left: 48,
             top: 0,
             bottom: 0,
-            width: 140,
+            width: 112,
             background: accent,
           }}
         />
@@ -89,7 +90,7 @@ export function BrochureA4Sheet({
           minHeight: 0,
           display: "flex",
           flexDirection: "column",
-          padding: isCover ? "0" : "22px 48px 18px",
+          padding: isCover ? "0" : "20px 48px 16px",
           overflow: "hidden",
           boxSizing: "border-box",
         }}
@@ -101,12 +102,12 @@ export function BrochureA4Sheet({
         style={{
           marginTop: "auto",
           padding: "11px 48px 16px",
-          borderTop: `1px solid ${T.line}`,
+          borderTop: `1px solid ${T.rule}`,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           gap: 16,
-          background: isCover ? T.paperWarm : T.paper,
+          background: T.ivory,
           flexShrink: 0,
         }}
       >
@@ -121,12 +122,11 @@ export function BrochureA4Sheet({
             maxWidth: 380,
           }}
         >
-          ProgramBI · Temario oficial · {data.title}
+          ProgramBI · {data.title}
         </span>
 
         <span
           style={{
-            fontFamily: FONT_MONO,
             fontSize: 11,
             color: T.mute,
             whiteSpace: "nowrap",
@@ -140,8 +140,9 @@ export function BrochureA4Sheet({
             fontFamily: FONT_MONO,
             fontSize: 11,
             fontWeight: 600,
-            color: T.ink,
+            color: T.charcoal,
             whiteSpace: "nowrap",
+            fontVariantNumeric: "tabular-nums",
           }}
         >
           Página {pageNumber} de {totalPages}
