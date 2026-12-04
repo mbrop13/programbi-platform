@@ -20,11 +20,23 @@ export const EMPRESAS_FAQS: EmpresaFaq[] = [
   },
   {
     q: "¿Qué duración y niveles tienen los programas?",
-    a: "Cada curso tiene sus niveles —básico-intermedio y avanzado— y su carga horaria. En la propuesta definimos horas, fechas y calendario según el equipo y el objetivo.",
+    a: "Cada curso tiene sus niveles (básico-intermedio y avanzado) y su carga horaria. En la propuesta definimos horas, fechas y calendario según el equipo y el objetivo.",
+  },
+  {
+    q: "¿Cuántas personas pueden participar por grupo y cómo manejan distintos niveles?",
+    a: "Armamos grupos cerrados adaptados al tamaño del área. Si dentro del equipo hay personas con niveles muy distintos, podemos nivelar al inicio con ejercicios guiados o dividir en dos cohortes según el punto de partida.",
+  },
+  {
+    q: "¿Cómo resguardan la confidencialidad si trabajamos con planillas reales?",
+    a: "Podemos trabajar con muestras anonimizadas o firmar un acuerdo de confidencialidad (NDA) previo al inicio del programa para resguardar la información operativa y financiera de la empresa.",
+  },
+  {
+    q: "¿Pueden participar colaboradores conectados desde distintos países?",
+    a: "Sí. Al dictarse en vivo por Zoom, equipos distribuidos en Chile, Perú, Colombia, México, Argentina y otros países de Latinoamérica pueden tomar el mismo programa en un horario laboral coordinado.",
   },
   {
     q: "¿Cómo se cotiza la capacitación in-company?",
-    a: "Conversamos 20–30 minutos para entender el área, el tamaño del grupo y qué necesitan saber hacer. Después llega una propuesta con temas, nivel, fechas y valor. El precio se cotiza según el programa: no hay una tarifa única publicada.",
+    a: "Conversamos 20 a 30 minutos para entender el área, el tamaño del grupo y qué necesitan saber hacer. Después llega una propuesta con temas, nivel, fechas y valor. El precio se cotiza según el programa: no hay una tarifa única publicada.",
   },
   {
     q: "¿Facturan a la empresa?",

@@ -9,7 +9,7 @@ import { trackLeadSubmit } from "@/lib/analytics/marketing";
 import { readBrowserReferralCode } from "@/lib/referrals/cookie";
 import { whatsappHref } from "@/lib/whatsapp";
 import { usePaisRuta } from "@/lib/paises/cliente";
-import { getPais, muestraPrecioDirecto } from "@/config/paises";
+import { muestraPrecioDirecto } from "@/config/paises";
 import { captureAndReadAttribution } from "@/lib/utm";
 
 type Status = "idle" | "error" | "success";
@@ -87,10 +87,6 @@ export function EmpresasContactForm({
   const pais = usePaisRuta();
   const telefonoOpcional = muestraPrecioDirecto(pais);
 
-  // Mismo comportamiento visible que antes, pero resuelto en el cliente: al
-  // montar, `?curso=` marca el tema y `?nivel=` deja la nota en el mensaje.
-  // Se usa window.location.search (no useSearchParams) para no sacar la
-  // página del render estático.
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
@@ -113,8 +109,6 @@ export function EmpresasContactForm({
     }
   }, [curso, nivel]);
 
-  // Configurador del hero: suma los temas elegidos y deja el resumen como
-  // mensaje (solo si la persona todavía no escribió el suyo).
   useEffect(() => {
     const alPreseleccionar = (e: Event) => {
       const detalle = (e as CustomEvent<DetallePreseleccion>).detail;
@@ -212,19 +206,19 @@ export function EmpresasContactForm({
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-line bg-paper px-6 py-8 sm:px-8">
-        <span className="inline-flex size-11 items-center justify-center rounded-full bg-ink text-canvas">
-          <Check size={20} strokeWidth={2.5} />
+      <div className="min-w-0 rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] px-6 py-8 sm:px-8">
+        <span className="inline-flex size-11 items-center justify-center rounded-lg bg-[#0B63C5] text-[#FFFFFF]">
+          <Check size={20} strokeWidth={2.5} aria-hidden="true" />
         </span>
-        <p className="mt-4 text-[11px] font-semibold tracking-[0.16em] text-faint uppercase">
+        <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B63C5]">
           Cotización enviada
         </p>
-        <h3 className="mt-2 text-xl font-semibold tracking-tight text-ink">
+        <h3 className="mt-2 text-xl font-bold tracking-tight text-[#111214]">
           Revisa tu email, {name.split(" ")[0] || "gracias"}.
         </h3>
-        <p className="mt-3 text-sm leading-relaxed text-mute">
+        <p className="mt-3 text-sm leading-relaxed text-[#3F3F46]">
           Te enviamos una copia de tu cotización a{" "}
-          <span className="font-semibold text-ink">{email}</span>. Un asesor
+          <span className="font-semibold text-[#111214]">{email}</span>. Un asesor
           te contactará {telefonoOpcional ? "por correo" : "por WhatsApp"} con la propuesta: temas, formato y valor
           para {company || "tu empresa"}.
         </p>
@@ -233,12 +227,12 @@ export function EmpresasContactForm({
             href={WA}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex h-12 items-center rounded-full bg-ink px-7 text-[14.5px] font-semibold text-canvas no-underline transition-transform active:scale-[0.98]"
+            className="mt-6 inline-flex min-h-[48px] items-center rounded-lg bg-[#111214] px-6 text-[14.5px] font-semibold text-[#FFFFFF] no-underline transition-colors hover:bg-[#27272A]"
           >
             Hablar ahora por WhatsApp
           </a>
         ) : null}
-        <p className="mt-4 text-xs leading-relaxed text-faint">
+        <p className="mt-4 text-xs leading-relaxed text-[#52525B]">
           ¿No ves el correo? Revisa spam o promociones.
         </p>
       </div>
@@ -248,12 +242,12 @@ export function EmpresasContactForm({
   return (
     <form
       onSubmit={onSubmit}
-      className="relative rounded-2xl border border-line bg-paper p-5 sm:p-7"
+      className="relative min-w-0 w-full overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-5 sm:p-7"
       noValidate
     >
       {preset ? (
         <div className="mb-5 flex flex-wrap gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-canvas">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#111214] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF]">
             Para empresas · {preset}
             {nivelPreset ? ` · ${nivelPreset}` : ""}
           </span>
@@ -275,7 +269,7 @@ export function EmpresasContactForm({
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
         <Field
           id="emp-name"
           label="Nombre"
@@ -313,10 +307,10 @@ export function EmpresasContactForm({
         />
       </div>
 
-      <fieldset className="mt-5 flex flex-col gap-2">
-        <legend className="text-sm font-medium text-ink">
+      <fieldset className="mt-5 flex min-w-0 w-full flex-col gap-2">
+        <legend className="text-sm font-semibold text-[#111214]">
           Temas{" "}
-          <span className="font-normal text-mute">(opcional)</span>
+          <span className="font-normal text-[#52525B]">(opcional)</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {Array.from(new Set([...(preset ? [preset] : []), ...TOPICS])).map((topic) => {
@@ -327,10 +321,10 @@ export function EmpresasContactForm({
                 type="button"
                 onClick={() => toggleTopic(topic)}
                 aria-pressed={on}
-                className={`rounded-md border px-3 py-2 text-sm font-semibold transition-colors ${
+                className={`min-h-[44px] cursor-pointer rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111214] ${
                   on
-                    ? "border-ink bg-ink text-canvas"
-                    : "border-line-strong bg-paper text-ink hover:border-ink/40"
+                    ? "border-[#111214] bg-[#111214] text-[#FFFFFF]"
+                    : "border-[#D4D4D8] bg-[#FFFFFF] text-[#111214] hover:border-[#111214] hover:bg-[#F4F4F5]"
                 }`}
               >
                 {topic}
@@ -340,10 +334,10 @@ export function EmpresasContactForm({
         </div>
       </fieldset>
 
-      <div className="mt-5 flex flex-col gap-2">
-        <label htmlFor="emp-message" className="text-sm font-medium text-ink">
+      <div className="mt-5 flex min-w-0 flex-col gap-2">
+        <label htmlFor="emp-message" className="text-sm font-semibold text-[#111214]">
           Qué necesita el equipo{" "}
-          <span className="font-normal text-mute">(opcional)</span>
+          <span className="font-normal text-[#52525B]">(opcional)</span>
         </label>
         <textarea
           id="emp-message"
@@ -351,36 +345,44 @@ export function EmpresasContactForm({
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Ej: área de control de gestión, 8 personas, hoy todo está en Excel."
-          className="rounded-xl border border-line-strong bg-paper px-3 py-3 text-base text-ink placeholder:text-faint"
+          className="w-full rounded-lg border border-[#D4D4D8] bg-[#F8FAFC] px-3 py-3 text-base text-[#111214] placeholder:text-[#71717A]"
         />
       </div>
 
-      <div className="mt-5 flex flex-col gap-2">
-        <label className="flex items-start gap-3 text-sm text-ink">
+      <div className="mt-5 flex min-w-0 flex-col gap-2">
+        <label className="flex cursor-pointer items-start gap-3 text-sm text-[#111214]">
           <input
             type="checkbox"
             checked={privacy}
             onChange={(e) => setPrivacy(e.target.checked)}
-            className="mt-1 size-4 accent-ink"
+            className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[#111214]"
           />
           <span>
             Acepto la{" "}
-            <Link href="/privacidad" className="underline underline-offset-2">
+            <Link href="/privacidad" className="font-medium underline underline-offset-2">
               política de privacidad
             </Link>{" "}
             y que ProgramBI me contacte sobre esta capacitación.
           </span>
         </label>
-        {errors.privacy ? <p className="text-sm text-ink">{errors.privacy}</p> : null}
+        {errors.privacy ? (
+          <p role="alert" className="text-sm font-medium text-[#B91C1C]">
+            {errors.privacy}
+          </p>
+        ) : null}
       </div>
 
-      {errors.form ? <p className="mt-3 text-sm text-ink">{errors.form}</p> : null}
+      {errors.form ? (
+        <p role="alert" className="mt-3 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-sm font-medium text-[#B91C1C]">
+          {errors.form}
+        </p>
+      ) : null}
 
       <button
         type="submit"
         disabled={sending}
         data-analytics-event="click_cotizar_empresas"
-        className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-ink px-8 text-base font-semibold text-canvas transition-transform active:scale-[0.98] disabled:opacity-60 sm:w-auto"
+        className="mt-6 inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#111214] px-8 text-base font-semibold text-[#FFFFFF] transition-colors hover:bg-[#27272A] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111214] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {sending ? "Enviando…" : "Pedir una propuesta"}
       </button>
@@ -410,10 +412,10 @@ function Field({
   optional?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-medium text-ink">
+    <div className="flex min-w-0 flex-col gap-1.5">
+      <label htmlFor={id} className="text-sm font-semibold text-[#111214]">
         {label}
-        {optional ? <span className="font-normal text-mute"> (opcional)</span> : null}
+        {optional ? <span className="font-normal text-[#52525B]"> (opcional)</span> : null}
       </label>
       <input
         id={id}
@@ -421,10 +423,14 @@ function Field({
         value={value}
         autoComplete={autoComplete}
         onChange={(e) => onChange(e.target.value)}
-        className="h-12 rounded-xl border border-line-strong bg-canvas px-3 text-base text-ink placeholder:text-faint"
+        className="h-12 w-full rounded-lg border border-[#D4D4D8] bg-[#F8FAFC] px-3 text-base text-[#111214] placeholder:text-[#71717A]"
       />
-      {helper ? <p className="text-xs text-mute">{helper}</p> : null}
-      {error ? <p className="text-sm text-ink">{error}</p> : null}
+      {helper ? <p className="text-xs text-[#52525B]">{helper}</p> : null}
+      {error ? (
+        <p role="alert" className="text-sm font-medium text-[#B91C1C]">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }
