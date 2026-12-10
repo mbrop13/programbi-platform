@@ -14,6 +14,9 @@ import ComparativaCursosIA from "@/components/marketing/ComparativaCursosIA";
 import PlantillaVentasPowerBi from "@/components/marketing/PlantillaVentasPowerBi";
 import GuiasDelCurso from "@/components/guias/GuiasDelCurso";
 import RecursosRelacionadosCurso from "@/components/marketing/RecursosRelacionadosCurso";
+import TuProfesor from "@/components/equipo/TuProfesor";
+import CourseLocalSeo from "@/components/marketing/CourseLocalSeo";
+import { CourseFaq, isCourseCroSlug } from "@/components/marketing/CourseLeadSections";
 import ExpandibleMovil from "@/components/marketing/ExpandibleMovil";
 import TestimoniosDeCurso from "@/components/marketing/TestimoniosDeCurso";
 import CourseSummaryBox, { faqsResumenCurso } from "@/components/marketing/CourseSummaryBox";
@@ -259,6 +262,7 @@ export default async function CourseDetailPage({ params }: { params: Params }) {
         h1: seo.h1,
         h1Cl: seo.h1Cl,
         intro: seo.intro,
+        audience: seo.audience,
       }
     : undefined;
   const introLocal =
@@ -396,6 +400,18 @@ export default async function CourseDetailPage({ params }: { params: Params }) {
         // oculta sola si no hay testimonios o con NEXT_PUBLIC_TESTIMONIOS=0.
         testimonios={<TestimoniosDeCurso cursoSlug={course.slug} />}
         certificadoEjemplo={<CertificadoEjemploFicha courseTitle={course.title} />}
+        tuProfesor={
+          <ExpandibleMovil etiqueta="Ver todo el equipo">
+            <TuProfesor />
+          </ExpandibleMovil>
+        }
+        faq={
+          isCourseCroSlug(course.slug) ? (
+            <CourseFaq slug={course.slug} extra={detalle.faqs} pais={pais} />
+          ) : detalle.faqs.length > 0 ? (
+            <CourseLocalSeo detalle={detalle} />
+          ) : null
+        }
         comparativa={
           course.slug === "chatgpt" || course.slug === "gemini" ? (
             <ComparativaCursosIA slug={course.slug} pais={pais} />

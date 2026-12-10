@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CtaDatos } from "@/components/datos/CtaDatos";
 import { FuenteLinea } from "@/components/datos/FuenteLinea";
 import { MigasDatos } from "@/components/datos/MigasDatos";
 import { TarjetaInstitucion } from "@/components/datos/TarjetaInstitucion";
@@ -99,7 +100,9 @@ export default function InstitucionesPage() {
         );
       })}
 
-      <div className="mt-14">
+      <CtaDatos pagina={PATH} className="mt-14" />
+
+      <div className="mt-10">
         <FuenteLinea
           fuente={`Fuente: Buscador de Carreras del SIES (Mineduc), oferta 2026, edición ${meta.edicion}. Fotos de campus vía Wikimedia Commons con licencia libre; el crédito está en la ficha de cada institución.`}
           conAviso={false}

@@ -332,6 +332,7 @@ Después de crearlas, ejecuta una consulta DAX de validación por año para comp
         "En primer lugar, el servidor de autoría y modelado trabaja sobre el modelo semántico (tablas, relaciones, DAX, TMDL), no sobre el diseño visual completo de las páginas del informe como posicionamiento milimétrico de tarjetas, paletas de tema o interacciones visuales complejas.",
         "En segundo lugar, las ventanas de contexto de los modelos de lenguaje tienen un límite práctico. En modelos corporativos gigantes con cientos de tablas y miles de medidas, pedirle a Claude que analice todo de una sola vez puede saturar la conversación o generar respuestas incompletas; conviene trabajar por carpetas de medidas o áreas funcionales.",
         "Finalmente, la conectividad local depende de Windows y de que Power BI Desktop esté ejecutándose con el modelo cargado en memoria (o apuntando a archivos PBIP locales). Si trabajas en macOS, no podrás levantar Power BI Desktop de forma nativa para usar el flujo local.",
+        "Si quieres profundizar en conectores MCP, Projects, Skills y flujos profesionales con Anthropic, revisa nuestro [curso de Claude en vivo](/cursos/claude).",
       ],
     },
   ],
@@ -431,7 +432,7 @@ Después de crearlas, ejecuta una consulta DAX de validación por año para comp
       descripcion: "Comparativa práctica para elegir la mejor IA en tareas de BI, código y SQL.",
     },
     {
-      label: "Curso de Claude aplicado a datos y productividad",
+      label: "Curso de Claude en vivo",
       href: "/cursos/claude",
       descripcion: "Domina flujos avanzados con Claude, Projects, artefactos y MCP.",
     },

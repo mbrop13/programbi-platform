@@ -42,7 +42,7 @@ export function generateStaticParams() {
 
 const TITLE = "Carreras tecnológicas mejor pagadas en Colombia (OLE)";
 const DESCRIPTION =
-  "Ranking de 210 carreras tecnológicas y 26 técnicas mejor pagadas en Colombia según el OLE. Destacamos software, sistemas y datos, y comparamos su ingreso frente al universitario.";
+  "Ranking de 210 carreras tecnológicas y 26 técnicas mejor pagadas en Colombia (OLE). Destacamos software, sistemas y datos frente al nivel universitario.";
 
 export async function generateMetadata({
   params,

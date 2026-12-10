@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   analyticsDebugEnabled,
+  captureUtmFromUrl,
+  getStoredUtm,
   isInternalTraffic,
   isProductionAnalyticsHost,
   normalizeWhatsAppCtaPosition,
@@ -11,10 +13,14 @@ import {
   trackDatosCsvDownload,
   trackDatosEmbedCopy,
   trackDatosEmbedView,
+  trackEvent,
   trackGenerateLead,
   trackGuiaCursoClick,
+  trackLeadSubmit,
+  trackPageView,
   trackWhatsAppClick,
 } from "../../lib/analytics/marketing";
+import { captureAndReadAttribution } from "../../lib/utm";
 
 function createStorage() {
   const store = new Map<string, string>();
@@ -328,4 +334,60 @@ test("trackCalculadoraUso y trackGuiaCursoClick emiten eventos en guías", () =>
   assert.equal((guiaCursoCall[2] as Record<string, unknown>).course_slug, "excel");
   assert.equal((guiaCursoCall[2] as Record<string, unknown>).cta_location, "guia_end");
   assert.equal((guiaCursoCall[2] as Record<string, unknown>).pais, "mx");
+});
+
+test("ttclid + gclid + fbclid + UTMs llegan intactos al evento de conversión y course_detail_card no pisa source", () => {
+  const query =
+    "?ttclid=E.C.P.123&gclid=Cj0KCQiA&fbclid=IwAR0&utm_source=tiktok&utm_medium=paid_social&utm_campaign=pbi_dic";
+  const { gtagCalls } = setupBrowserEnv({
+    hostname: "www.programbi.com",
+    pathname: "/",
+    search: query,
+  });
+
+  captureUtmFromUrl();
+  const attr = captureAndReadAttribution();
+  assert.equal(attr.ttclid, "E.C.P.123");
+  assert.equal(attr.gclid, "Cj0KCQiA");
+  assert.equal(attr.fbclid, "IwAR0");
+  assert.equal(attr.utm_source, "tiktok");
+
+  const stored = getStoredUtm();
+  assert.equal(stored.ttclid, "E.C.P.123");
+  assert.equal(stored.gclid, "Cj0KCQiA");
+  assert.equal(stored.fbclid, "IwAR0");
+  assert.equal(stored.utm_source, "tiktok");
+
+  // Simular navegación interna a ficha de curso sin query string
+  window.location.pathname = "/cursos/power-bi";
+  window.location.search = "";
+  window.location.href = "https://www.programbi.com/cursos/power-bi";
+  trackPageView("/cursos/power-bi");
+
+  trackLeadSubmit("personal", "course_detail_card", "power-bi", { country: "cl" });
+
+  // Confirmar que ningún hit envía `source` reservado a gtag (solo `lead_source`)
+  const rawEventCalls = gtagCalls.filter((c) => c[0] === "event");
+  for (const call of rawEventCalls) {
+    const payload = call[2] as Record<string, unknown>;
+    assert.equal(payload.source, undefined, "Nunca debe enviarse `source` crudo a gtag");
+  }
+
+  const leadCall = gtagCalls.find((c) => c[0] === "event" && c[1] === "generate_lead");
+  assert.ok(leadCall, "Debe emitir generate_lead");
+  const leadPayload = leadCall[2] as Record<string, unknown>;
+  assert.equal(leadPayload.lead_source, "course_detail_card");
+  assert.equal(leadPayload.ttclid, "E.C.P.123");
+  assert.equal(leadPayload.gclid, "Cj0KCQiA");
+  assert.equal(leadPayload.fbclid, "IwAR0");
+  assert.equal(leadPayload.utm_source, "tiktok");
+  assert.equal(leadPayload.utm_medium, "paid_social");
+  assert.equal(leadPayload.utm_campaign, "pbi_dic");
+
+  // Si un evento recibe `source` directamente, debe renombrarse a `lead_source`
+  trackEvent("cta_click", { source: "course_detail_card", cta_label: "Test" });
+  const ctaCall = gtagCalls.find((c) => c[0] === "event" && c[1] === "cta_click");
+  assert.ok(ctaCall);
+  assert.equal((ctaCall[2] as Record<string, unknown>).source, undefined);
+  assert.equal((ctaCall[2] as Record<string, unknown>).lead_source, "course_detail_card");
 });

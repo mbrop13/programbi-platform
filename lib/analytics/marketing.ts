@@ -33,6 +33,7 @@ const UTM_KEYS = [
   "utm_term",
   "gclid",
   "fbclid",
+  "ttclid",
 ] as const;
 
 const UTM_STORAGE_KEY = "pb_marketing_utm";
@@ -118,11 +119,17 @@ export function isAnalyticsDisabledPath(path?: string | null): boolean {
   return false;
 }
 
+function parseSearchParams(rawSearch: string): URLSearchParams {
+  const clean = rawSearch.startsWith("?") ? rawSearch.slice(1) : rawSearch;
+  // Normalize a stray second '?' (e.g. duplicated ?ttclid=...) into '&' without altering location.
+  return new URLSearchParams(clean.replace(/\?/g, "&"));
+}
+
 /** Persist first-touch UTM from the current URL (session). */
 export function captureUtmFromUrl(): void {
   if (!isBrowser()) return;
   try {
-    const params = new URLSearchParams(window.location.search);
+    const params = parseSearchParams(window.location.search);
     const found: Record<string, string> = {};
     let hasAny = false;
     for (const key of UTM_KEYS) {
@@ -672,6 +679,13 @@ function buildPageViewTarget(rawPath?: string): PageViewTarget {
     pathname = q >= 0 ? rawPath.slice(0, q) : rawPath;
     search = q >= 0 ? rawPath.slice(q) : "";
   }
+  const hasVolatile = VOLATILE_PAGE_PARAMS.some((key) =>
+    new RegExp(`(?:^|[?&])${key}=`).test(search),
+  );
+  if (!hasVolatile) {
+    const page_path = `${pathname}${search}`;
+    return { key: page_path, page_path, page_location: `${origin}${page_path}` };
+  }
   const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
   for (const key of VOLATILE_PAGE_PARAMS) params.delete(key);
   const qs = params.toString();
@@ -714,6 +728,7 @@ function ensureGa4(rawPath?: string): boolean {
   }
   if (window.__pbGa4Init) return true;
   window.__pbGa4Init = true;
+  captureUtmFromUrl();
   const target = buildPageViewTarget(rawPath);
   rememberLandingPath(target.page_path);
   const debug = analyticsDebugEnabled();

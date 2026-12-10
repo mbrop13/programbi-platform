@@ -70,9 +70,9 @@ export const PRESETS_MAP: Record<PresetSlug, PresetDefinicion> = {
     tituloCorto: "Mejor pagadas",
     h1: "Carreras mejor pagadas en Chile: ranking por tipo de institución",
     h1Marcador: "mejor pagadas",
-    titleSeo: "Carreras mejor pagadas Chile 2026: Medicina $3.828.465",
+    titleSeo: "Las 25 carreras mejor pagadas en Chile 2026 (ranking)",
     descriptionSeo:
-      "Ranking oficial 2026-2027 de las 25 carreras mejor pagadas en Chile en universidades, IP y CFT al 4.º año según mifuturo.cl (SIES), en pesos de sep 2026.",
+      "Ranking 2026-2027 de las 25 carreras mejor pagadas al 4.º año en Chile, en universidades, IP y CFT. Medicina lidera con $3.828.465 (mifuturo.cl, SIES).",
     metodologia: [
       "Este listado ordena las carreras genéricas publicadas por el Servicio de Información de Educación Superior (SIES, edición 2026-2027) según el ingreso promedio bruto mensual al cuarto año de titulación, en pesos de septiembre de 2026.",
       "Dado que las condiciones formativas, la duración y el mercado laboral difieren según el tipo de institución, el ranking separa Universidades, Institutos Profesionales (IP) y Centros de Formación Técnica (CFT). Los ingresos consideran únicamente a titulados con ingresos iguales o superiores al sueldo mínimo.",
@@ -102,9 +102,9 @@ export const PRESETS_MAP: Record<PresetSlug, PresetDefinicion> = {
     tituloCorto: "Más empleabilidad",
     h1: "Carreras con mayor empleabilidad en Chile al primer año",
     h1Marcador: "mayor empleabilidad",
-    titleSeo: "Top 10 carreras con más empleabilidad en Chile 2026",
+    titleSeo: "Carreras con mayor empleabilidad en Chile 2026: ranking",
     descriptionSeo:
-      "Ingeniería en Seguridad Privada (IP) lidera con 98,8 % al 1.er año (mifuturo.cl 2026-2027). Ranking de carreras con mayor empleabilidad en Chile.",
+      "Ranking 2026-2027 de las carreras con mayor empleabilidad al 1.er año en Chile: universidades, IP y CFT. Lidera Ingeniería en Seguridad Privada (98,8 %).",
     metodologia: [
       "El Servicio de Información de Educación Superior (SIES, edición 2026-2027) define la empleabilidad como el porcentaje de titulados con información tributaria que registró ingresos iguales o superiores al sueldo mínimo durante el primer año posterior a su titulación.",
       "Para evitar que carreras con muy pocos egresados dominen el primer lugar por variaciones estadísticas puntuales, esta vista filtra únicamente combinaciones carrera-tipo con al menos 100 titulados en la cohorte más reciente.",
@@ -326,9 +326,9 @@ export const PRESETS_MAP: Record<PresetSlug, PresetDefinicion> = {
     tituloCorto: "Alto sueldo y ≥80% empleo",
     h1: "Carreras mejor pagadas con alta empleabilidad (≥ 80 %) en Chile",
     h1Marcador: "alta empleabilidad (≥ 80 %)",
-    titleSeo: "Carreras mejor pagadas con ≥80% empleabilidad en Chile 2026",
+    titleSeo: "Carreras que pagan bien y tienen pega en Chile 2026",
     descriptionSeo:
-      "Ranking 2026-2027 de las 25 carreras mejor pagadas al 4.º año en Chile que además superan 80 % de empleabilidad al 1.er año (mifuturo.cl, SIES).",
+      "Las 25 carreras mejor pagadas al 4.º año que además superan 80 % de empleabilidad al 1.er año en Chile (mifuturo.cl, SIES 2026-2027).",
     metodologia: [
       "Combina dos criterios clave de decisión en la base SIES 2026-2027: exige al menos un 80,0 % de empleabilidad al primer año de titulación y ordena las carreras clasificadas de mayor a menor ingreso promedio bruto al cuarto año (pesos de septiembre de 2026).",
       "Este cruce evita que aparezcan carreras de sueldos altos pero con inserción inicial lenta o baja proporción de titulados con ingresos formales al primer año.",

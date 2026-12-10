@@ -36,6 +36,9 @@ const leadSchema = z.object({
   utm_campaign: z.string().max(120).optional().nullable(),
   utm_content: z.string().max(120).optional().nullable(),
   utm_term: z.string().max(120).optional().nullable(),
+  gclid: z.string().max(200).optional().nullable(),
+  fbclid: z.string().max(200).optional().nullable(),
+  ttclid: z.string().max(200).optional().nullable(),
   referral_code: z.string().max(16).optional().nullable(),
   // Variante de precio del gate (gate/direct). La columna puede no existir aún
   // en algunos entornos: el insert reintenta sin ella si Supabase la rechaza.
@@ -192,7 +195,7 @@ export async function POST(req: NextRequest) {
     const {
       name, email, message, selectedCourses, sourceCourse, leadType: leadTypeRaw, company, position,
       employeeCount, area, landing_path, utm_source, utm_medium, utm_campaign, utm_content, utm_term,
-      referral_code, pricingVariant,
+      gclid, fbclid, ttclid, referral_code, pricingVariant,
     } = data;
     const leadType = normalizeLeadType(leadTypeRaw);
     const paisNombre = getPais(pais).nombre;
@@ -234,6 +237,9 @@ export async function POST(req: NextRequest) {
       utm_campaign ? `utm_campaign=${utm_campaign}` : null,
       utm_content ? `utm_content=${utm_content}` : null,
       utm_term ? `utm_term=${utm_term}` : null,
+      gclid ? `gclid=${gclid}` : null,
+      fbclid ? `fbclid=${fbclid}` : null,
+      ttclid ? `ttclid=${ttclid}` : null,
       suggestedCode ? `ref=${suggestedCode} (sugerido, confirmar)` : null,
     ].filter(Boolean).join(" | ");
     if (extraInfo) {

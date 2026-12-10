@@ -225,7 +225,7 @@ export const bloqueLocal: DefinicionBloqueLocal = {
     "power-bi": {
       title: "Curso de Power BI en Perú: en vivo y certificado | ProgramBI",
       description:
-        "Curso de Power BI en Perú en vivo por Zoom: horario de Lima, valor referencial en soles (PEN), 3 cuotas sin interés, clase gratis y certificado digital de ProgramBI.",
+        "Curso de Power BI en Perú en vivo por Zoom: horario de Lima, valor en soles (PEN), 3 cuotas sin interés, clase gratis y certificado digital.",
     },
     "analisis-de-datos": {
       title: "Curso de Analista de Datos en Perú (en vivo, 60 h) | ProgramBI",

@@ -4,7 +4,7 @@ import { esIndexable, esIsoPais, getPais, ISO_CHILE } from "@/config/paises";
 import { localeOg, paramsCarpeta } from "@/lib/paises/rutas";
 import { robotsLocal } from "@/lib/paises/metadata";
 import { METADATA_BASE } from "@/lib/seo/metadata-base";
-import RootShell from "@/components/shared/RootShell";
+import MarketingRootShell from "@/components/shared/MarketingRootShell";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import MarketingChrome from "@/components/shared/MarketingChrome";
@@ -54,7 +54,7 @@ export default async function PaisLayout({
   const { pais } = await params;
   if (!esIsoPais(pais) || pais === ISO_CHILE) notFound();
   return (
-    <RootShell lang={getPais(pais).idioma}>
+    <MarketingRootShell lang={getPais(pais).idioma}>
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-canvas"
@@ -67,6 +67,6 @@ export default async function PaisLayout({
       </main>
       <Footer />
       <MarketingChrome />
-    </RootShell>
+    </MarketingRootShell>
   );
 }

@@ -1,5 +1,5 @@
 import type { Course } from "@/lib/data/courses";
-import type { CourseSyllabusData, SyllabusLevelContent } from "./types";
+import { getSyllabusLevel, type CourseSyllabusData, type SyllabusLevelContent } from "./types";
 import { powerBiSyllabus } from "./power-bi";
 import { excelSyllabus } from "./excel";
 import { pythonSyllabus } from "./python";
@@ -87,12 +87,5 @@ export function getCourseSyllabus(course: Course): CourseSyllabusData {
   return dedicatedSyllabuses[course.slug] ?? buildSyllabusFromCourse(course);
 }
 
-export function getSyllabusLevel(
-  data: CourseSyllabusData,
-  selectedLevel: number
-): SyllabusLevelContent {
-  const idx = Math.min(Math.max(selectedLevel, 0), data.levels.length - 1);
-  return data.levels[idx] ?? data.levels[0];
-}
-
+export { getSyllabusLevel };
 export * from "./types";

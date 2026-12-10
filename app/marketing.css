@@ -1,0 +1,31 @@
+@import "tailwindcss" source(none);
+
+@source "../app/(marketing)";
+@source "../app/(pais)";
+@source "../components/marketing";
+@source "../components/shared";
+@source "../components/equipo";
+@source "../components/guias";
+@source "../components/empresas";
+@source "../components/herramientas";
+@source "../components/paises";
+@source "../components/clase-gratis";
+@source "../components/comparativas";
+@source "../components/certificado";
+@source "../components/faq";
+@source "../components/landings";
+@source "../components/pago";
+@source "../components/brochure";
+@source "../components/referrals";
+@source "../components/empleos";
+@source "../components/datos";
+@source "../components/datos-co";
+@source "../components/datos-mx";
+@source "../components/datos-pe";
+@source "../components/datos-ar";
+@source "../components/ui";
+@source "../components/theme-provider.tsx";
+
+@variant dark (&:where(.dark, .dark *));
+
+@import "./shared-styles.css";

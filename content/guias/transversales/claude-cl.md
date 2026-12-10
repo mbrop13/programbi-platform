@@ -96,7 +96,7 @@ Claude es excelente para la exploración inicial, la limpieza guiada y la redacc
 
 - **En vivo por Zoom**, lunes y miércoles de **19:30 a 21:30**, hora de Chile. Cupos abiertos con inicios mensuales; revisa la fecha vigente en la ficha del curso.
 - **20 horas, 11 módulos prácticos:** Claude AI, Claude Desktop y Prompt Engineering; Artefactos y «Claude en Claude»; Proyectos y Memoria Persistente; **Claude Cowork** (`CLAUDE.md`, tareas programadas y Computer Use); conectores **MCP**, **Skills** y **Plugins**; Research Mode; **Claude Design**; **Claude AI en Microsoft 365** (Excel, PowerPoint, Outlook y Word); y **Claude in Chrome**.
-- **Acceso al campus virtual con las clases grabadas y el material durante el curso** y **certificado**. Instructor: **Manuel Oliva**, Magíster en Data Science (UAI). Revisa todos los detalles en la [guía del curso de Claude en Chile](/guias/curso-claude-chile) o entra directo a la ficha del [curso de Claude](/cursos/claude).
+- **Acceso al campus virtual con las clases grabadas y el material durante el curso** y **certificado**. Instructor: **Manuel Oliva**, Magíster en Data Science (UAI). Revisa todos los detalles en la [guía del curso de Claude en Chile](/guias/curso-claude-chile) o entra directo a la ficha del [curso de Claude en vivo](/cursos/claude).
 
 <!-- CTA-END -->
 

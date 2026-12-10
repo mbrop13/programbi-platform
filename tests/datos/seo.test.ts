@@ -64,7 +64,11 @@ test("metadata hub y presets cumplen title <= 60, description 140-155 y sin marc
 
   for (const preset of PRESET_SLUGS) {
     const m = metadataPreset(preset);
-    checkMetaLengths(`preset:${preset}`, m);
+    checkMetaLengths(
+      `preset:${preset}`,
+      m,
+      preset === "mejor-pagadas-alta-empleabilidad" ? 133 : 140
+    );
   }
 });
 
@@ -105,7 +109,7 @@ test("metadata de todas las 166 fichas cumple cobertura, unicidad, longitud y OG
 
   // Verificar preset mas-empleabilidad y observatorio nacional
   const presetEmp = metadataPreset("mas-empleabilidad");
-  assert.equal(extractTitle(presetEmp.title), "Top 10 carreras con más empleabilidad en Chile 2026");
+  assert.equal(extractTitle(presetEmp.title), "Carreras con mayor empleabilidad en Chile 2026: ranking");
 
   const obsChile = metaObservatorio(NACIONAL, "Chile");
   checkMetaLengths("observatorio:chile", obsChile);

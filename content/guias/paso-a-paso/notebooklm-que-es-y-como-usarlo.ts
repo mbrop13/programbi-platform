@@ -5,8 +5,8 @@ const ANUNCIO =
 
 export const guia: GuiaPasoAPaso = {
   slug: "notebooklm-que-es-y-como-usarlo",
-  title: "NotebookLM (Gemini Notebook): qué es y si es gratis",
-  meta: "NotebookLM, ahora Gemini Notebook, es la IA gratis de Google que resume tus PDF, Docs y YouTube con citas y podcast. Guía en español 2026, paso a paso.",
+  title: "NotebookLM en español: qué es, cómo usarlo y si es gratis",
+  meta: "Guía paso a paso en español: sube PDF, Docs y YouTube, pregunta con citas y crea resúmenes y podcast. Qué es gratis y cómo empezar hoy.",
   h1: "Qué es NotebookLM y cómo usarlo con tus PDF y Docs",
   subtitle: `NotebookLM, que Google renombró Gemini Notebook el 16 de julio de 2026 ([anuncio oficial](${ANUNCIO})), es una herramienta gratis con tu cuenta de Google para resumir y consultar tus PDF, Google Docs y videos de YouTube con citas al pasaje original y resúmenes en audio (tipo podcast).`,
   keywordPrincipal: "notebooklm",

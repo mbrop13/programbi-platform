@@ -243,6 +243,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entrada("/plantillas", 0.85, "weekly"),
     ...PLANTILLAS.map((p) => entrada(`/plantillas/${p.slug}`, 0.8, "monthly")),
     entrada("/simulador-pl-300", 0.85, "monthly"),
+    entrada("/herramientas", 0.8, "monthly"),
     entrada("/herramientas/excel-a-dax", 0.8, "monthly"),
     entrada("/sueldos-analista-datos-chile", 0.8, "monthly"),
     entrada("/verificar-certificado", 0.5, "monthly"),

@@ -31,12 +31,9 @@ import {
   syllabusIndexForLevel,
   type CourseOfferView,
 } from "@/lib/data/course-views";
-import { createClient } from "@/lib/supabase/client";
-import TuProfesor from "@/components/equipo/TuProfesor";
 import TemarioSection from "@/components/marketing/temario/TemarioSection";
-import NotifyNextDate from "@/components/marketing/NotifyNextDate";
-import { getAntiBotFields, honeypotStyle } from "@/lib/antibot";
-import { captureAndReadAttribution } from "@/lib/utm";
+const NotifyNextDate = dynamic(() => import("@/components/marketing/NotifyNextDate"));
+const CourseContactForm = dynamic(() => import("@/components/marketing/CourseContactForm"));
 import {
   type CourseSchedule,
   OPEN_COHORT_LABEL,
@@ -47,24 +44,21 @@ import { conHoraPais, zonaDe } from "@/lib/paises/horarios";
 import {
   trackCourseView,
   trackCtaClick,
-  trackLeadSubmit,
   trackTemario,
 } from "@/lib/analytics/marketing";
-import { readClientPricingVariant } from "@/lib/experiments/cookie";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
-import ExpandibleMovil from "@/components/marketing/ExpandibleMovil";
 import { CourseCohortFacts, CourseCohortStrip } from "@/components/marketing/CourseCohortStrip";
 import {
   CourseAudienceAndResults,
-  CourseFaq,
-  isCourseCroSlug,
   renderInternalLinks,
-} from "@/components/marketing/CourseLeadSections";
+} from "@/components/marketing/CourseAudienceClient";
+import {
+  courseCheckoutUrl,
+  whatsappTextoCursoIA,
+} from "@/components/marketing/course-lead-helpers";
 import { etiquetaBoton } from "@/config/textos";
 import { usePaisRuta } from "@/lib/paises/cliente";
 import { rutaLocal } from "@/lib/paises/rutas";
-import { BLACK_FRIDAY, ventanaBlackFriday } from "@/lib/campanas/black-friday";
-import { CuentaRegresiva } from "@/components/campanas/CuentaRegresiva";
 import {
   descuentoPublico,
   formatMoneda,
@@ -75,14 +69,12 @@ import {
 } from "@/lib/paises/precios";
 import { monedaPublica } from "@/config/pricing";
 import type { DetalleCursoLocal } from "@/lib/paises/detalle-curso";
-import CourseLocalSeo from "@/components/marketing/CourseLocalSeo";
 import { getPais, ISO_CHILE, muestraPrecioDirecto } from "@/config/paises";
 import {
   OFERTA_CLASE_GRATIS_CURSO_ACTIVA,
   OFERTA_CLASE_GRATIS_CURSO_TEXTO,
 } from "@/config/flags";
 import { cuotasSinInteres, textoCuotas } from "@/config/cuotas";
-import { COUNTRIES } from "@/lib/context/CountryContext";
 import { usePriceUnlock } from "@/hooks/usePriceUnlock";
 import { courseBrochureUrl } from "@/lib/pricing-gate";
 import { BrochureGateForm } from "@/components/marketing/BrochureGateForm";
@@ -102,17 +94,8 @@ export type CourseSeoSummary = {
   h1?: string;
   h1Cl?: string;
   intro?: string;
+  audience?: string;
 };
-
-function phoneCodeFor(iso: string) {
-  return COUNTRIES.find((country) => country.iso === iso)?.phoneCode || "+56";
-}
-
-function withDialCode(raw: string, code: string) {
-  const trimmed = raw.trim();
-  if (trimmed.startsWith("+")) return trimmed.replace(/\s/g, "");
-  return `${code}${trimmed.replace(/\D/g, "")}`;
-}
 
 function calcularMontoCuotaPais(iso: string, precio: number, numCuotas: number): number {
   if (numCuotas <= 0) return precio;
@@ -121,79 +104,6 @@ function calcularMontoCuotaPais(iso: string, precio: number, numCuotas: number):
   return decimales > 0
     ? Math.round((precio / numCuotas) * 100) / 100
     : Math.round(precio / numCuotas);
-}
-
-type CourseLeadType = "personal" | "empresa";
-
-/**
- * POST compartido por el formulario completo (#cotizar) y por el mini form de la
- * tarjeta lateral: mismo endpoint (`/api/leads/create`), mismo payload y mismo
- * evento de medición. No inventar campos nuevos.
- */
-async function submitCourseLead({
-  course,
-  pais,
-  leadType,
-  name,
-  email,
-  whatsapp = null,
-  message = null,
-  company = null,
-  position = null,
-  selectedCourses,
-  formLoadedAt,
-  honeypot = "",
-  source,
-}: {
-  course: Course;
-  pais: string;
-  leadType: CourseLeadType;
-  name: string;
-  email: string;
-  whatsapp?: string | null;
-  message?: string | null;
-  company?: string | null;
-  position?: string | null;
-  selectedCourses?: string[];
-  formLoadedAt: number;
-  honeypot?: string;
-  source: string;
-}) {
-  const payload: Record<string, unknown> = {
-    name,
-    email,
-    whatsapp: whatsapp || null,
-    message: message || null,
-    sourceCourse: course.title,
-    selectedCourses:
-      selectedCourses && selectedCourses.length > 0 ? selectedCourses : [course.title],
-    leadType,
-    pricingVariant: readClientPricingVariant(),
-    pais,
-    ...captureAndReadAttribution(),
-    ...getAntiBotFields(formLoadedAt, honeypot),
-  };
-  if (leadType === "empresa") {
-    payload.company = company || null;
-    payload.position = position || null;
-  }
-  const res = await fetch("/api/leads/create", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) throw new Error("Error submitting form");
-  trackLeadSubmit(leadType, source, course.slug, {
-    form_name: source,
-    country: pais,
-  });
-}
-
-function courseCheckoutUrl(slug: string, levelName?: string, pais?: string) {
-  const params = new URLSearchParams({ curso: slug });
-  if (levelName) params.set("nivel", levelName);
-  if (pais && pais !== ISO_CHILE) params.set("pais", pais);
-  return `/pago?${params.toString()}`;
 }
 
 /**
@@ -310,12 +220,6 @@ function readOfferFromUrl(): { para: CourseOfferView | null; nivel: string | nul
   return { para, nivel };
 }
 
-function whatsappTextoCursoIA(course: Course, pais: string): string | undefined {
-  if (course.slug !== "chatgpt" && course.slug !== "gemini") return undefined;
-  const nombrePais = getPais(pais).nombre;
-  return `Hola, quiero info del curso ${course.title} (${rutaLocal(pais, `/cursos/${course.slug}`)}) desde ${nombrePais} [ref:${course.slug}]`;
-}
-
 export default function CourseDetailClient({
   course,
   syllabus,
@@ -331,6 +235,8 @@ export default function CourseDetailClient({
   resumen,
   testimonios,
   certificadoEjemplo,
+  tuProfesor,
+  faq,
   comparativa,
   h1Override,
 }: {
@@ -358,6 +264,10 @@ export default function CourseDetailClient({
   testimonios?: ReactNode;
   /** Ejemplo ilustrativo de certificado, renderizado en el servidor. */
   certificadoEjemplo?: ReactNode;
+  /** Equipo docente renderizado en el servidor. */
+  tuProfesor?: ReactNode;
+  /** Preguntas frecuentes renderizadas en el servidor. */
+  faq?: ReactNode;
   /** Tabla comparativa de cursos de IA (Server Component), para ChatGPT y Gemini. */
   comparativa?: ReactNode;
   /** H1 específico de mercado para evitar canibalización en vistas públicas. */
@@ -408,10 +318,6 @@ export default function CourseDetailClient({
   const precioLocalCliente = precioVenta(pais, course.slug, promotions);
   const precioListaCliente = precioListaVenta(pais, course.slug, promotions);
   const descuentoLocalCliente = descuentoPublico(pais, course.slug, promotions);
-  // Black Friday: destaca el descuento que el curso ya tiene (no cambia el precio).
-  // Va con .bf-on: el script del <head> lo oculta fuera de la ventana de campaña.
-  const bfDescuento = !isEmpresa && descuentoLocalCliente > 0 ? descuentoLocalCliente : 0;
-  const bfFinMs = ventanaBlackFriday(pais).finMs;
   const brochureUrl = courseBrochureUrl(course.slug, pais);
   const numCuotas = cuotasSinInteres(pais);
 
@@ -470,39 +376,52 @@ export default function CourseDetailClient({
   }, [course, startingView]);
 
   useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(async ({ data }) => {
-      setIsLoggedIn(!!data.user);
-      if (data.user) {
-        try {
-          const { data: profile } = await supabase
-            .from("profiles")
-            .select("subscription_plan, subscription_start_at")
-            .eq("id", data.user.id)
-            .single();
-          if (profile) {
-            if (profile.subscription_start_at) {
+    const hasSessionCookie =
+      typeof document !== "undefined" &&
+      document.cookie.split(";").some((cookie) => cookie.trim().startsWith("sb-"));
+    if (!hasSessionCookie) return;
+
+    let cancelled = false;
+    let subscription: { unsubscribe: () => void } | null = null;
+
+    import("@/lib/supabase/client").then(({ createClient }) => {
+      if (cancelled) return;
+      const supabase = createClient();
+      supabase.auth.getUser().then(async ({ data }) => {
+        if (cancelled) return;
+        setIsLoggedIn(!!data.user);
+        if (data.user) {
+          try {
+            const { data: profile } = await supabase
+              .from("profiles")
+              .select("subscription_plan, subscription_start_at")
+              .eq("id", data.user.id)
+              .single();
+            if (profile?.subscription_start_at && !cancelled) {
               const daysSinceStart =
                 (Date.now() - new Date(profile.subscription_start_at).getTime()) / (1000 * 60 * 60 * 24);
               if (daysSinceStart <= 7) setIsFreeTrial(true);
             }
+          } catch {
+            /* profile optional */
           }
-        } catch {
-          /* profile optional */
         }
-      }
+      });
+      const authSub = supabase.auth.onAuthStateChange((event) => {
+        if (event === "SIGNED_IN") {
+          setIsLoggedIn(true);
+          setShowAuthModal(false);
+        } else if (event === "SIGNED_OUT") {
+          setIsLoggedIn(false);
+        }
+      });
+      subscription = authSub.data.subscription;
     });
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "SIGNED_IN") {
-        setIsLoggedIn(true);
-        setShowAuthModal(false);
-      } else if (event === "SIGNED_OUT") {
-        setIsLoggedIn(false);
-      }
-    });
-    return () => subscription.unsubscribe();
+
+    return () => {
+      cancelled = true;
+      subscription?.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
@@ -577,7 +496,6 @@ export default function CourseDetailClient({
     precioLocalCliente != null && hours > 0 ? Math.round(precioLocalCliente / hours) : null;
   const outcomes = activeLevel?.whatYouLearn?.length ? activeLevel.whatYouLearn : course.whatYouLearn;
   const nextStart = levelSchedule ? formatSchedule(levelSchedule, scheduleZone, pais) : null;
-  const isCroTemplate = isCourseCroSlug(course.slug) && view === "publico";
   const h1Base = (pais === ISO_CHILE && courseSeo?.h1Cl) || courseSeo?.h1 || course.title;
   const heading =
     view === "publico" && h1Override
@@ -721,17 +639,6 @@ export default function CourseDetailClient({
                 {activeLevel ? <li>{activeLevel.name}</li> : null}
               </ul>
 
-              {bfDescuento > 0 ? (
-                <a
-                  href="#inscripcion"
-                  className="bf-on mt-4 inline-flex min-h-[44px] max-w-full flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-xl border border-[#1890ff]/35 bg-[#1890ff]/[0.07] px-3.5 py-2 text-sm font-semibold text-ink no-underline transition-colors hover:border-[#1890ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b63c5]"
-                >
-                  <span>Black Friday:</span>
-                  <span className="text-[#0b6fd6] tabular-nums">{bfDescuento}&nbsp;% de descuento</span>
-                  <span className="font-normal text-mute">hasta el viernes 4</span>
-                </a>
-              ) : null}
-
               {pais === "co" && course.slug === "power-bi" && view === "publico" ? (
                 <p className="mt-3 inline-flex flex-wrap items-center gap-2 rounded-xl border border-line bg-paper px-3.5 py-2 text-xs font-medium text-ink">
                   <span>Valor referencial en COP (en el PDF «Temario y precios»)</span>
@@ -801,10 +708,11 @@ export default function CourseDetailClient({
               />
             </div>
 
-            <div className="order-4 min-w-0 max-lg:-mt-12 lg:order-none">
+            <div className="cv-auto order-4 min-w-0 max-lg:-mt-12 lg:order-none">
               {resumen}
               <CourseAudienceAndResults
                 course={course}
+                syllabus={syllabus}
                 selectedLevel={syllabusIndex}
                 results={outcomes}
                 levelLabel={
@@ -812,6 +720,7 @@ export default function CourseDetailClient({
                 }
                 levelContent={offerSyllabus ?? undefined}
                 showLadderNote={view === "empresas" || !tiered}
+                seoAudience={courseSeo?.audience}
               />
             </div>
           </div>
@@ -819,28 +728,6 @@ export default function CourseDetailClient({
           <aside id="inscripcion" className="order-3 min-w-0 scroll-mt-24 lg:order-none lg:col-span-5 lg:row-span-2">
             <span id="precios" className="scroll-mt-24" aria-hidden="true" />
             <div className="rounded-[26px] border border-line bg-paper p-5 shadow-[0_20px_60px_rgba(23,23,22,0.06)] sm:p-6 lg:sticky lg:top-[var(--sticky-below-nav,6rem)] lg:max-h-[calc(100vh_-_var(--sticky-below-nav,6rem)_-_1.5rem)] lg:overflow-y-auto lg:overscroll-contain [scrollbar-width:thin] lg:transition-[top] lg:duration-300 lg:ease-out motion-reduce:transition-none">
-              {bfDescuento > 0 ? (
-                <div className="bf-on mb-5 rounded-2xl border border-[#1890ff]/35 bg-[#1890ff]/[0.06] p-4 sm:p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                    <p className="text-[13px] font-semibold tracking-tight text-ink">Black Friday</p>
-                    <CuentaRegresiva
-                      finMs={bfFinMs}
-                      fallback="Termina el viernes 4"
-                      className="text-xs font-medium text-mute tabular-nums"
-                    />
-                  </div>
-                  <p className="mt-2 flex flex-wrap items-baseline gap-x-2 leading-none">
-                    <span className="text-[2.75rem] font-extrabold tracking-[-0.045em] text-[#1890ff] tabular-nums">
-                      {bfDescuento}&nbsp;%
-                    </span>
-                    <span className="text-lg font-bold tracking-tight text-ink">de descuento en este curso</span>
-                  </p>
-                  <p className="mt-3 text-[13px] leading-relaxed text-mute">
-                    Vale para inscripciones hasta {BLACK_FRIDAY.finTexto} a medianoche, hora de{" "}
-                    {getPais(pais).nombre}.
-                  </p>
-                </div>
-              ) : null}
               <div className="mb-4 flex justify-start">
                 {isEmpresa ? (
                   <button
@@ -983,7 +870,7 @@ export default function CourseDetailClient({
                     {!precioDirecto || precioLocalCliente == null ? (
                       <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-xs">
                         {!precioDirecto && descuentoLocalCliente > 0 ? (
-                          <div className={`${bfDescuento > 0 ? "bf-alt " : ""}flex w-full items-center gap-2`}>
+                          <div className="flex w-full items-center gap-2">
                             <span className="rounded-full bg-[#15803D]/10 px-2.5 py-0.5 text-xs font-semibold text-[#126c34]">
                               {descuentoLocalCliente}% off
                             </span>
@@ -1146,7 +1033,7 @@ export default function CourseDetailClient({
             </div>
           </aside>
 
-          <div className="order-5 min-w-0 lg:order-none lg:col-span-7">
+          <div className="cv-auto order-5 min-w-0 lg:order-none lg:col-span-7">
             <TemarioSection
               course={course}
               syllabus={syllabus}
@@ -1160,28 +1047,24 @@ export default function CourseDetailClient({
         </div>
       </section>
 
-      <ExpandibleMovil etiqueta="Ver todo el equipo">
-        <TuProfesor />
-      </ExpandibleMovil>
+      <div className="cv-auto">
+        {tuProfesor}
 
-      {testimonios}
+        {testimonios}
 
-      {certificadoEjemplo ? (
-        <div className="border-t border-line bg-canvas px-4 pb-16 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-[1400px]">{certificadoEjemplo}</div>
-        </div>
-      ) : null}
+        {certificadoEjemplo ? (
+          <div className="border-t border-line bg-canvas px-4 pb-16 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1400px]">{certificadoEjemplo}</div>
+          </div>
+        ) : null}
 
-      {isCroTemplate ? (
-        <CourseFaq slug={course.slug} extra={detalleLocal?.faqs} pais={pais} />
-      ) : detalleLocal && detalleLocal.faqs.length > 0 ? (
-        <CourseLocalSeo detalle={detalleLocal} />
-      ) : null}
+        {view === "publico" ? faq : null}
 
-      <CourseContactForm course={course} />
+        <CourseContactForm course={course} />
+      </div>
 
       {relatedCourses.length > 0 && (
-        <section className="border-t border-line bg-canvas px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <section className="cv-auto border-t border-line bg-canvas px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="mx-auto max-w-[1400px]">
             <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Otros cursos</h2>
             {/* En celular, carrusel horizontal: tres tarjetas apiladas ocupaban
@@ -1225,7 +1108,6 @@ export default function CourseDetailClient({
           curso={course.title}
           cursoSlug={course.slug}
           pais={pais}
-          descuento={bfDescuento}
           resumen={[
             descuentoLocalCliente > 0 ? `${descuentoLocalCliente}% dcto.` : null,
             // "Lunes, 7 de diciembre de 2026" → "Inicia 7 dic": la barra es angosta.
@@ -1240,12 +1122,14 @@ export default function CourseDetailClient({
         />
       ) : null}
 
-      <AuthModal
-        isOpen={showAuthModal}
-        onClose={() => setShowAuthModal(false)}
-        defaultTab="register"
-        redirectUrl={authRedirect}
-      />
+      {showAuthModal ? (
+        <AuthModal
+          isOpen={showAuthModal}
+          onClose={() => setShowAuthModal(false)}
+          defaultTab="register"
+          redirectUrl={authRedirect}
+        />
+      ) : null}
     </>
   );
 }
@@ -1271,363 +1155,6 @@ function CourseCardDescription({ lead, more, pais }: { lead: string; more: strin
   );
 }
 
-function CourseContactForm({ course }: { course: Course }) {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [formError, setFormError] = useState<string | null>(null);
-  const [submittedEmail, setSubmittedEmail] = useState("");
-  const [contactType, setContactType] = useState<"personal" | "empresa">("personal");
-  const [selectedServices, setSelectedServices] = useState<string[]>(["Capacitación In-Company"]);
-  const [honeypot, setHoneypot] = useState("");
-  const [showPrefixDropdown, setShowPrefixDropdown] = useState(false);
-  const formLoadedAt = useRef(Date.now());
-  const pais = usePaisRuta();
-  const { unlock } = usePriceUnlock();
-  const [phonePrefix, setPhonePrefix] = useState(() => phoneCodeFor(pais));
-
-  useEffect(() => {
-    setPhonePrefix(phoneCodeFor(pais));
-  }, [pais]);
-
-  const COUNTRIES = [
-    { code: "+56", iso: "cl", name: "Chile" },
-    { code: "+52", iso: "mx", name: "México" },
-    { code: "+54", iso: "ar", name: "Argentina" },
-    { code: "+57", iso: "co", name: "Colombia" },
-    { code: "+51", iso: "pe", name: "Perú" },
-    { code: "+593", iso: "ec", name: "Ecuador" },
-    { code: "+507", iso: "pa", name: "Panamá" },
-    { code: "+58", iso: "ve", name: "Venezuela" },
-    { code: "+598", iso: "uy", name: "Uruguay" },
-    { code: "+595", iso: "py", name: "Paraguay" },
-    { code: "+591", iso: "bo", name: "Bolivia" },
-    { code: "+502", iso: "gt", name: "Guatemala" },
-    { code: "+506", iso: "cr", name: "Costa Rica" },
-    { code: "+503", iso: "sv", name: "El Salvador" },
-    { code: "+504", iso: "hn", name: "Honduras" },
-    { code: "+505", iso: "ni", name: "Nicaragua" },
-    { code: "+1", iso: "do", name: "Rep. Dominicana" },
-    { code: "+34", iso: "es", name: "España" },
-    { code: "+1", iso: "us", name: "EE.UU." },
-  ];
-
-  const enterpriseServices = [
-    "Capacitación In-Company",
-    "Dashboards Personalizados",
-    "Automatización de Procesos",
-    "Consultoría en Datos",
-    "Mentoría Corporativa",
-  ];
-
-  const fieldClass =
-    "h-12 w-full rounded-xl border border-line-strong bg-paper px-3 text-base text-ink placeholder:text-faint";
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const formData = new FormData(e.target as HTMLFormElement);
-    const rawWhatsapp = String(formData.get("whatsapp") || "").trim();
-    const whatsapp = rawWhatsapp ? withDialCode(rawWhatsapp, phonePrefix) : "";
-    const nombre = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim();
-    const company = String(formData.get("company") || "").trim();
-
-    if (nombre.length < 2) {
-      setFormError("Escribe tu nombre completo.");
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      setFormError("Escribe un correo electrónico válido.");
-      return;
-    }
-    // Obligatorio en todos los países.
-    if (rawWhatsapp.replace(/\D/g, "").length < 7) {
-      setFormError("Escribe tu teléfono o WhatsApp con al menos 7 dígitos.");
-      return;
-    }
-    if (contactType === "empresa" && company.length < 2) {
-      setFormError("Indica el nombre de tu empresa.");
-      return;
-    }
-
-    setFormError(null);
-    setIsSubmitting(true);
-    try {
-
-      // Particular: abrir el brochure y desbloquear precios de inmediato, de
-      // forma sincrónica dentro del handler para que el navegador no lo trate
-      // como popup.
-      if (contactType === "personal") {
-        window.open(courseBrochureUrl(course.slug, pais), "_blank", "noopener,noreferrer");
-        unlock({ name: nombre, email, whatsapp });
-      }
-
-      await submitCourseLead({
-        course,
-        pais,
-        leadType: contactType,
-        name: nombre,
-        email,
-        whatsapp: whatsapp || null,
-        message: formData.get("message")
-          ? String(formData.get("message"))
-          : contactType === "personal"
-            ? "Descargó Brochure PDF con precios"
-            : null,
-        company: formData.get("company") ? String(formData.get("company")) : null,
-        position: formData.get("position") ? String(formData.get("position")) : null,
-        selectedCourses: contactType === "personal" ? [course.title] : selectedServices,
-        formLoadedAt: formLoadedAt.current,
-        honeypot,
-        source: "course_detail_cotizar",
-      });
-      setSubmittedEmail(email);
-      setIsSuccess(true);
-    } catch {
-      alert("Hubo un problema al enviar tu solicitud. Inténtalo de nuevo.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const isPersonal = contactType === "personal";
-
-  return (
-    <section id="cotizar" className="border-t border-line bg-canvas">
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 lg:grid-cols-2">
-        <div className="px-4 py-16 sm:px-6 lg:px-16 lg:py-24">
-          <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            {isPersonal ? "¿Necesitas ayuda?" : "Para empresas"}
-          </h2>
-          <p className="mt-4 max-w-[36rem] text-base leading-relaxed text-mute">
-            {isPersonal
-              ? "Escríbenos si tienes dudas del curso. Al enviar el formulario abrimos el temario con precios, fechas y docentes, y te llega el detalle por correo."
-              : "Programas in-company, dashboards y automatización para tu equipo."}
-          </p>
-        </div>
-
-        <div className="border-t border-line px-4 py-16 sm:px-6 lg:border-t-0 lg:border-l lg:px-16 lg:py-24">
-          {isSuccess ? (
-            <div className="rounded-2xl border border-line bg-paper px-5 py-6">
-              <p className="text-[11px] font-semibold tracking-[0.16em] text-faint uppercase">
-                {isPersonal ? "Correo enviado" : "Cotización enviada"}
-              </p>
-              <p className="mt-2 text-base font-semibold text-ink">
-                {isPersonal ? "Te enviamos un correo" : "Revisa tu correo"}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-mute">
-                {isPersonal
-                  ? `Revisa ${submittedEmail || "tu correo"}. Ahí va la información del curso.`
-                  : `Te enviamos la confirmación${submittedEmail ? ` a ${submittedEmail}` : ""}. Un asesor te escribe con la propuesta para tu equipo.`}
-              </p>
-              {isPersonal ? (
-                <>
-                  <a
-                    href={courseBrochureUrl(course.slug, pais)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      trackTemario({
-                        action: "view",
-                        course: course.slug,
-                        country: pais,
-                        location: "ficha_contacto",
-                      })
-                    }
-                    className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink text-sm font-semibold text-canvas no-underline"
-                  >
-                    <FileText size={16} /> Abrir temario y precios (PDF)
-                  </a>
-                  <Link
-                    href={courseCheckoutUrl(course.slug, undefined, pais)}
-                    className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-line bg-canvas text-sm font-medium text-ink no-underline hover:bg-wash"
-                  >
-                    Ir a Inscripción / Pago <ArrowRight size={16} />
-                  </Link>
-                </>
-              ) : null}
-              <WhatsAppCta
-                page={`/cursos/${course.slug}`}
-                intent={isPersonal ? "curso" : "empresas"}
-                course={course.title}
-                courseSlug={course.slug}
-                country={pais}
-                ctaPosition="curso_ayuda"
-                customText={isPersonal ? whatsappTextoCursoIA(course, pais) : undefined}
-                className="mt-4 inline-flex h-11 items-center rounded-full bg-ink px-6 text-sm font-semibold text-canvas no-underline"
-              >
-                Escribir por WhatsApp
-              </WhatsAppCta>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="max-w-[36rem] space-y-5" noValidate>
-              <div className="flex gap-1 rounded-full border border-line bg-wash p-1">
-                <button
-                  type="button"
-                  onClick={() => setContactType("personal")}
-                  className={`flex-1 rounded-full py-2 text-sm font-semibold ${isPersonal ? "bg-ink text-canvas" : "text-mute"}`}
-                >
-                  Particular
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setContactType("empresa")}
-                  className={`flex-1 rounded-full py-2 text-sm font-semibold ${!isPersonal ? "bg-ink text-canvas" : "text-mute"}`}
-                >
-                  Empresa
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="course-name" className="text-sm font-medium text-ink">
-                    Nombre
-                  </label>
-                  <input id="course-name" name="name" required autoComplete="name" className={fieldClass} />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="course-email" className="text-sm font-medium text-ink">
-                    Email
-                  </label>
-                  <input id="course-email" name="email" type="email" required autoComplete="email" className={fieldClass} />
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label htmlFor="course-whatsapp" className="text-sm font-medium text-ink">
-                  Teléfono o WhatsApp
-                </label>
-                <div className="flex">
-                  <div className="relative">
-                    <button
-                      type="button"
-                      onClick={() => setShowPrefixDropdown((v) => !v)}
-                      className="inline-flex h-12 items-center gap-1.5 rounded-l-xl border border-r-0 border-line-strong bg-paper px-3 text-sm text-ink"
-                    >
-                      {phonePrefix}
-                      <ChevronDown size={14} className="text-faint" />
-                    </button>
-                    {showPrefixDropdown && (
-                      <>
-                        <div className="fixed inset-0 z-10" onClick={() => setShowPrefixDropdown(false)} />
-                        <div className="absolute top-full left-0 z-20 mt-1 max-h-56 w-52 overflow-y-auto rounded-xl border border-line bg-paper py-1">
-                          {COUNTRIES.map((c, idx) => (
-                            <button
-                              key={`${c.iso}-${idx}`}
-                              type="button"
-                              onClick={() => {
-                                setPhonePrefix(c.code);
-                                setShowPrefixDropdown(false);
-                              }}
-                              className="flex w-full items-center justify-between px-3 py-2 text-left text-sm text-ink hover:bg-wash"
-                            >
-                              <span>{c.name}</span>
-                              <span className="text-mute">{c.code}</span>
-                            </button>
-                          ))}
-                        </div>
-                      </>
-                    )}
-                  </div>
-                  <input
-                    id="course-whatsapp"
-                    name="whatsapp"
-                    type="tel"
-                    required
-                    autoComplete="tel"
-                    className="h-12 min-w-0 flex-1 rounded-r-xl border border-line-strong bg-paper px-3 text-base text-ink"
-                  />
-                </div>
-              </div>
-
-              {!isPersonal && (
-                <>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="company" className="text-sm font-medium text-ink">
-                        Empresa
-                      </label>
-                      <input id="company" name="company" required className={fieldClass} />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="position" className="text-sm font-medium text-ink">
-                        Cargo <span className="font-normal text-mute">(opcional)</span>
-                      </label>
-                      <input id="position" name="position" className={fieldClass} />
-                    </div>
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <p className="text-sm font-medium text-ink">Servicios <span className="font-normal text-mute">(opcional)</span></p>
-                    <div className="flex flex-wrap gap-2">
-                      {enterpriseServices.map((service) => {
-                        const selected = selectedServices.includes(service);
-                        return (
-                          <button
-                            key={service}
-                            type="button"
-                            onClick={() =>
-                              setSelectedServices((prev) =>
-                                prev.includes(service) ? prev.filter((s) => s !== service) : [...prev, service]
-                              )
-                            }
-                            className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
-                              selected ? "bg-ink text-canvas" : "border border-line bg-paper text-ink"
-                            }`}
-                          >
-                            {service}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </>
-              )}
-
-              {!isPersonal ? (
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="course-message" className="text-sm font-medium text-ink">
-                    Mensaje <span className="font-normal text-mute">(opcional)</span>
-                  </label>
-                  <textarea
-                    id="course-message"
-                    name="message"
-                    rows={4}
-                    className="rounded-xl border border-line-strong bg-paper px-3 py-3 text-base text-ink"
-                  />
-                </div>
-              ) : null}
-
-              <div style={honeypotStyle} aria-hidden>
-                <input
-                  type="text"
-                  name="_website"
-                  autoComplete="off"
-                  tabIndex={-1}
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
-                />
-              </div>
-
-              {formError ? (
-                <p role="alert" className="text-sm font-medium text-red-700">
-                  {formError}
-                </p>
-              ) : null}
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="inline-flex h-12 items-center justify-center rounded-full bg-ink px-8 text-base font-semibold text-canvas transition-transform active:scale-[0.98] disabled:opacity-60"
-              >
-                {isSubmitting ? "Enviando…" : isPersonal ? "Enviar" : "Solicitar propuesta"}
-              </button>
-            </form>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /**
  * Barra fija inferior de la ficha, solo en móvil y tablet (en escritorio la
  * columna derecha ya es fija). Está visible desde que se abre la ficha y solo
@@ -1642,7 +1169,6 @@ function BarraFijaFicha({
   curso,
   cursoSlug,
   pais,
-  descuento,
   resumen,
   brochureUrl,
   whatsappCustomText,
@@ -1650,8 +1176,6 @@ function BarraFijaFicha({
   curso: string;
   cursoSlug: string;
   pais: string;
-  /** Descuento vigente del curso; durante Black Friday se muestra en negro y amarillo. */
-  descuento: number;
   resumen: string;
   /** URL del brochure si el visitante ya puede ver precios; si no, null. */
   brochureUrl: string | null;
@@ -1713,13 +1237,8 @@ function BarraFijaFicha({
       <div aria-hidden className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-line-strong" />
       <div className="mb-3 flex items-center justify-between gap-3">
         <p className="min-w-0 truncate text-[15px] font-bold tracking-tight text-ink">{curso}</p>
-        {descuento > 0 ? (
-          <p className="bf-on inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#0d0e10] px-2.5 py-1 text-xs font-semibold text-white">
-            Black Friday <span className="text-[#1890ff] tabular-nums">{descuento}&nbsp;%</span>
-          </p>
-        ) : null}
         {resumen ? (
-          <p className={`${descuento > 0 ? "bf-alt " : ""}inline-flex max-w-[62%] shrink-0 items-center gap-1.5 truncate rounded-full bg-[#15803D]/10 px-2.5 py-1 text-xs font-semibold text-[#126c34]`}>
+          <p className="inline-flex max-w-[62%] shrink-0 items-center gap-1.5 truncate rounded-full bg-[#15803D]/10 px-2.5 py-1 text-xs font-semibold text-[#126c34]">
             <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#15803D]" />
             <span className="truncate">{resumen}</span>
           </p>

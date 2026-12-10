@@ -180,7 +180,7 @@ export default function Navbar() {
     isMobileOpen || authModal.isOpen || profileModal.isOpen || isSupportModalOpen;
 
   useEffect(() => {
-    let lastY = window.scrollY;
+    let lastY = 0;
     const onScroll = () => {
       const y = window.scrollY;
       setIsScrolled(y > 20);
@@ -201,7 +201,6 @@ export default function Navbar() {
       }
       lastY = y;
     };
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [keepVisible]);
@@ -223,15 +222,28 @@ export default function Navbar() {
   }, [isHidden]);
 
   useEffect(() => {
+    const hasSessionCookie =
+      typeof document !== "undefined" &&
+      document.cookie.split(";").some((cookie) => cookie.trim().startsWith("sb-"));
+    if (!hasSessionCookie && !authModal.isOpen) {
+      setLoading(false);
+      return;
+    }
+
+    let cancelled = false;
     let unsub = () => {};
     import("@/lib/supabase/client").then(({ createClient }) => {
+      if (cancelled) return;
       const supabase = createClient();
       supabase.auth.getSession().then(({ data: { session } }) => {
+        if (cancelled) return;
         setUser(session?.user ?? null);
         if (session?.user) {
           import("@/lib/supabase/comunidad")
             .then((m) => m.isCurrentUserAdmin())
-            .then((admin) => setIsAdmin(admin))
+            .then((admin) => {
+              if (!cancelled) setIsAdmin(admin);
+            })
             .catch(() => {});
         } else {
           setIsAdmin(false);
@@ -253,8 +265,11 @@ export default function Navbar() {
       });
       unsub = () => subscription.unsubscribe();
     });
-    return () => unsub();
-  }, []);
+    return () => {
+      cancelled = true;
+      unsub();
+    };
+  }, [authModal.isOpen]);
 
   useEffect(() => {
     if (!isNewsletter) return;
@@ -402,7 +417,6 @@ export default function Navbar() {
               width={150}
               height={32}
               sizes="150px"
-              loading="eager"
               className="h-8 w-[150px] object-contain object-left"
             />
           </Link>

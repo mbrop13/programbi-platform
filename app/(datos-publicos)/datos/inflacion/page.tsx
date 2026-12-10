@@ -60,18 +60,15 @@ export function generateMetadata(): Metadata {
   const serie = getIpcSeries();
   const ultimo = getUltimoIpc();
   const [ultimoY, ultimoM] = ultimo.m.split("-");
-  const mesHace12 = ultimoY && ultimoM ? `${Number(ultimoY) - 1}-${ultimoM}` : "2025-10";
+  const mesHace12 = ultimoY && ultimoM ? `${Number(ultimoY) - 1}-${ultimoM}` : "2025-11";
   const var12Meses = variacionIpc(mesHace12, ultimo.m, serie);
-  const mesSinDe = mesLargo(ultimo.m).replace(" de ", " ");
-  const indiceStr = ultimo.v.toFixed(2).replace(".", ",");
+  const mesCorto = mesLargo(ultimo.m).replace(" de ", " ").replace(/^([a-z]{3})[a-z]+\s+/i, "$1 ");
   const tasa12m = var12Meses !== null ? `${cifra(var12Meses * 100)} %` : null;
 
-  const title = tasa12m
-    ? `IPC Chile ${mesSinDe}: ${tasa12m} y calculadora del INE`
-    : "Calculadora de IPC Chile: serie oficial del INE";
+  const title = "Calculadora IPC Chile 2026: ajusta tu plata con el INE";
   const description = tasa12m
-    ? `IPC Chile ${mesSinDe}: ${tasa12m} a 12 meses e índice ${indiceStr} (INE, base 2023=100). Calculadora oficial para ajustar sueldos y contratos a pesos de hoy.`
-    : `Calcula el ajuste por inflación en Chile con la serie oficial del IPC (INE, base 2023=100, índice ${indiceStr}). Actualiza sueldos y montos a pesos de hoy.`;
+    ? `Calculadora de IPC para ajustar sueldos, arriendos y contratos a pesos de hoy. IPC a 12 meses ${tasa12m} (${mesCorto}) e índice oficial del INE.`
+    : "Calculadora de IPC para ajustar sueldos, arriendos y contratos a pesos de hoy. Serie mensual e índice oficial del INE Chile (base 2023=100).";
 
   return metadataSimpleDatos({
     path: PATH,

@@ -23,7 +23,7 @@ import { jsonLdString } from "@/lib/seo";
 
 const TITLE = "Carreras en México: sueldo y campo laboral (IMCO 2026)";
 const DESCRIPTION =
-  "Índice de las 75 carreras en México con datos verificados de ingreso mensual promedio, rango P25–P75, desocupación, informalidad y matrícula según IMCO 2026 e INEGI.";
+  "Índice de 75 carreras en México: ingreso mensual promedio, rango P25–P75, desocupación, informalidad y matrícula según IMCO 2026 e INEGI.";
 
 export async function metadataMxCarreras({
   params,

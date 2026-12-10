@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/datos/EnlaceNavegacionDatos";
 import { Badge } from "@/components/ui/badge";
 import { CalculadoraPonderado } from "@/components/datos/CalculadoraPonderado";
+import { CtaDatos } from "@/components/datos/CtaDatos";
 import { FaqDatos } from "@/components/datos/FaqDatos";
 import { FuenteLinea } from "@/components/datos/FuenteLinea";
 import { MigasDatos } from "@/components/datos/MigasDatos";
@@ -93,6 +94,8 @@ export default function PuntajePonderadoPage() {
       <CalculadoraPonderado />
 
       <FaqDatos faqs={FAQS} />
+
+      <CtaDatos pagina="/datos/carreras/puntaje-ponderado" />
 
       <div className="flex flex-wrap gap-4 text-sm">
         <Link href="/datos/carreras" className="font-medium text-blue-700 hover:underline">

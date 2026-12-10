@@ -92,10 +92,11 @@ export async function metadataCoInflacion({
   if (pais !== "co") return {};
   const { meta } = getInflacionCo();
   const { mes, anio } = mesAnioLargoCo(meta.periodo_actual);
+  const mesCorto = mes.slice(0, 3);
   const tasa = tasaCo(meta.var_12m_actual_pct, 2).replace("\u00a0", " ");
   return metadataDatosCo({
-    title: `Inflación Colombia ${mes} ${anio}: ${tasa} interanual`,
-    description: `Inflación en Colombia: ${tasa} en ${mes} de ${anio} y calculadora de IPC DANE (base ${meta.base}). Ajusta salarios y montos en pesos colombianos.`,
+    title: `Calculadora de inflación Colombia ${anio}: IPC DANE ${tasa}`,
+    description: `Calcula cuánto vale hoy tu dinero con el IPC del DANE. Inflación de ${tasa} interanual (${mesCorto} ${anio}): ajusta salarios, arriendos y contratos en pesos.`,
     path: PATH,
     rutaHreflang: "/datos/inflacion",
     keywords: [

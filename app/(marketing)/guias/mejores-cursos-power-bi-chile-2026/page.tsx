@@ -7,7 +7,7 @@ export const revalidate = false;
 
 const title = "Mejores cursos de Power BI en Chile 2026";
 const description =
-  "Revisamos precio, horas en vivo, formato y certificado de 7 cursos de Power BI en Chile: ProgramBI, Coderhouse, Crenn, UC Teleduc, Qualitymas, Platzi e IPS DATAX.";
+  "Comparamos precio, horas en vivo, formato y certificado de 7 cursos de Power BI en Chile: ProgramBI, Coderhouse, Crenn, UC Teleduc, Platzi y más.";
 
 const share = pageOg({
   title,

@@ -1,12 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import CourseImage from "@/components/shared/CourseImage";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { getCourseGallery } from "@/lib/data/course-gallery";
 import { cn } from "@/lib/utils";
+
+const CourseGalleryLightbox = dynamic(() => import("./CourseGalleryLightbox"), { ssr: false });
 
 function pad(value: number) {
   return String(value).padStart(2, "0");
@@ -42,8 +44,15 @@ export default function CourseGallery({
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
   const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(false);
+  const [canNext, setCanNext] = useState(shots.length > 0);
   const [lightbox, setLightbox] = useState<number | null>(null);
+  // Only mount off-screen slide images (index >= 1) after interaction or post-LCP idle so they do not compete with hero LCP on Slow 4G.
+  const [loadOffscreenSlides, setLoadOffscreenSlides] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoadOffscreenSlides(true), 2500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const total = shots.length === 0 ? 0 : shots.length + 1;
 
@@ -52,6 +61,7 @@ export default function CourseGallery({
     if (!track) return;
 
     const maxScroll = track.scrollWidth - track.clientWidth;
+    if (track.scrollLeft > 8) setLoadOffscreenSlides(true);
     setProgress(maxScroll > 0 ? (track.scrollLeft / maxScroll) * 100 : 0);
     setCanPrev(track.scrollLeft > 4);
     setCanNext(track.scrollLeft < maxScroll - 4);
@@ -73,13 +83,9 @@ export default function CourseGallery({
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
-    // El primer sync se difiere un frame: un setState síncrono dentro del
-    // body del effect provoca un render en cascada.
-    const frame = requestAnimationFrame(syncFromScroll);
     track.addEventListener("scroll", syncFromScroll, { passive: true });
     window.addEventListener("resize", syncFromScroll);
     return () => {
-      cancelAnimationFrame(frame);
       track.removeEventListener("scroll", syncFromScroll);
       window.removeEventListener("resize", syncFromScroll);
     };
@@ -99,6 +105,7 @@ export default function CourseGallery({
 
   const go = useCallback(
     (index: number) => {
+      setLoadOffscreenSlides(true);
       const next = Math.min(Math.max(index, 0), total - 1);
       scrollToIndex(next);
       setActive(next);
@@ -171,7 +178,8 @@ export default function CourseGallery({
             fill
             preload
             fetchPriority="high"
-            sizes="(max-width: 1024px) 86vw, 52vw"
+            decoding="sync"
+            sizes="(max-width: 640px) 72vw, (max-width: 1024px) 80vw, 52vw"
             className="object-cover object-center"
           />
         </div>
@@ -187,13 +195,16 @@ export default function CourseGallery({
             aria-label={`Ampliar: ${item.caption}`}
             className={cn(slideClass, "cursor-pointer text-left")}
           >
-            <Image
-              src={item.src}
-              alt={item.caption}
-              fill
-              sizes="(max-width: 1024px) 86vw, 52vw"
-              className="object-cover object-top"
-            />
+            {index === 0 || loadOffscreenSlides ? (
+              <Image
+                src={item.src}
+                alt={item.caption}
+                fill
+                loading="lazy"
+                sizes="(max-width: 640px) 72vw, (max-width: 1024px) 80vw, 52vw"
+                className="object-cover object-top"
+              />
+            ) : null}
           </button>
         ))}
       </div>
@@ -230,78 +241,15 @@ export default function CourseGallery({
         </button>
       </div>
 
-      {/* ── Vista ampliada ──────────────────────────────────────────── */}
-      <Dialog
-        open={lightbox !== null}
-        onOpenChange={(open) => {
-          if (!open) closeLightbox();
-        }}
-      >
-        <DialogContent
-          showCloseButton={false}
-          overlayClassName="z-[9999] bg-black/92"
-          className="z-[10000] flex h-[92vh] max-w-[min(1280px,94vw)] flex-col gap-3 border-0 bg-transparent p-0 shadow-none ring-0 sm:max-w-[min(1280px,94vw)]"
-        >
-          <DialogTitle className="sr-only">
-            {shot ? shot.caption : "Clase del curso"}
-          </DialogTitle>
-
-          <div className="flex shrink-0 items-center justify-between gap-4 px-1">
-            <p className="min-w-0 truncate text-sm font-semibold text-white">
-              {shot?.caption}
-            </p>
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                onClick={() => stepLightbox(-1)}
-                aria-label="Captura anterior"
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/25 text-white transition-colors hover:bg-white/10"
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button
-                type="button"
-                onClick={() => stepLightbox(1)}
-                aria-label="Captura siguiente"
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/25 text-white transition-colors hover:bg-white/10"
-              >
-                <ChevronRight size={18} />
-              </button>
-              <button
-                type="button"
-                onClick={closeLightbox}
-                aria-label="Cerrar"
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/25 text-white transition-colors hover:bg-white/10"
-              >
-                <X size={18} />
-              </button>
-            </div>
-          </div>
-
-          <div className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-black/40">
-            {shot ? (
-              <Image
-                src={shot.src}
-                alt={shot.caption}
-                fill
-                sizes="(max-width: 1024px) 94vw, 1280px"
-                className="object-contain"
-              />
-            ) : null}
-          </div>
-
-          <div className="flex shrink-0 items-center justify-between gap-4 px-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white">
-              {shot?.tool}
-            </span>
-            <p className="font-mono text-xs tabular-nums text-white/60">
-              {lightbox !== null ? pad(lightbox + 1) : "01"}
-              <span className="mx-1">/</span>
-              {pad(shots.length)}
-            </p>
-          </div>
-        </DialogContent>
-      </Dialog>
+      {lightbox !== null && shot ? (
+        <CourseGalleryLightbox
+          shot={shot}
+          index={lightbox}
+          total={shots.length}
+          onClose={closeLightbox}
+          onStep={stepLightbox}
+        />
+      ) : null}
     </section>
   );
 }

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "@/components/datos/EnlaceNavegacionDatos";
 import { Badge } from "@/components/ui/badge";
+import { CtaDatos } from "@/components/datos/CtaDatos";
 import { FaqDatos } from "@/components/datos/FaqDatos";
 import { FuenteLinea } from "@/components/datos/FuenteLinea";
 import { MigasDatos } from "@/components/datos/MigasDatos";
@@ -101,6 +102,8 @@ export default function TestCarrerasPage() {
       </Suspense>
 
       <FaqDatos faqs={FAQS} />
+
+      <CtaDatos pagina="/datos/carreras/test" />
 
       <div className="flex flex-wrap gap-4 text-sm">
         <Link href="/datos/carreras" className="font-medium text-blue-700 hover:underline">

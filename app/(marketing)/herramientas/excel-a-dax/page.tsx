@@ -75,7 +75,7 @@ export default function ExcelADaxPage() {
       },
       breadcrumbJsonLd([
         { name: "Inicio", path: "/" },
-        { name: "Herramientas", path },
+        { name: "Herramientas", path: "/herramientas" },
         { name: "Conversor Excel a DAX", path },
       ]),
     ],

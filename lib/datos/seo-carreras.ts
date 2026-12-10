@@ -8,13 +8,13 @@ import {
   type CarreraRecord,
   type TipoIesKey,
 } from "./carreras";
-import { millonesCorto, pesos, porcentaje } from "./formato";
+import { pesos, porcentaje } from "./formato";
 import {
   CARRERAS_SEO_MAPA,
   nombreCortoCarrera,
   tituloFichaCarreraConFormato,
 } from "./carreras-seo-mapa";
-import { filasPreset, PRESETS_MAP, type PresetSlug } from "./presets";
+import { PRESETS_MAP, type PresetSlug } from "./presets";
 
 export interface MigajaDatos {
   label: string;
@@ -247,18 +247,11 @@ export function metadataPreset(preset: PresetSlug): Metadata {
   const def = PRESETS_MAP[preset];
   const path = `/datos/carreras/${preset}`;
   const url = `${SITE_URL}${path}`;
-  let rawTitle = def.titleSeo;
-  if (preset === "mejor-pagadas") {
-    const top = filasPreset("mejor-pagadas")[0];
-    if (top?.ing4) {
-      const candidato = `Carreras mejor pagadas Chile 2026: ${top.nombre} ${pesos(top.ing4)}`;
-      if (candidato.length <= 60) {
-        rawTitle = candidato;
-      }
-    }
-  }
-  const title = ajustarTitulo(rawTitle, false);
-  const description = ajustarDescripcion([def.descriptionSeo], def.descriptionSeo);
+  const title = ajustarTitulo(def.titleSeo, false);
+  const description =
+    def.descriptionSeo.length <= 155
+      ? def.descriptionSeo
+      : ajustarDescripcion([def.descriptionSeo], def.descriptionSeo);
   const ogImg = ogUrlDe(path, meta.edicion);
   const languages = hreflangDatosDe(path);
   return {

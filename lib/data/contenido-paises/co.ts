@@ -227,9 +227,9 @@ export const bloqueLocal: DefinicionBloqueLocal = {
         "Cursos de datos en vivo en Colombia: Power BI, SQL, Python y análisis de datos. Horario de Bogotá, valor referencial en COP, clase gratis y certificado.",
     },
     "power-bi": {
-      title: "Curso de Power BI en vivo en Colombia (COP y 3 cuotas) | ProgramBI",
+      title: "Curso de Power BI en vivo en Colombia | ProgramBI",
       description:
-        "Curso de Power BI en vivo para Colombia: Power Query, modelo estrella y DAX en 20 horas. Horario de Bogotá, valor referencial en COP en el PDF «Temario y precios» y 3 cuotas sin interés.",
+        "Curso de Power BI en vivo en Colombia: Power Query, DAX y tableros en 20 h. Horario de Bogotá, clase gratis, 3 cuotas sin interés y certificado.",
     },
     "analisis-de-datos": {
       title: "Curso de análisis de datos en Colombia | ProgramBI",

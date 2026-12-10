@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/datos/EnlaceNavegacionDatos";
 import { ArrowRight } from "lucide-react";
+import { CtaDatos } from "@/components/datos/CtaDatos";
 import { FaqDatos } from "@/components/datos/FaqDatos";
 import { FuenteLinea } from "@/components/datos/FuenteLinea";
 import { MetodologiaRanking } from "@/components/datos/MetodologiaRanking";
@@ -406,7 +407,9 @@ export default async function InstitucionPage({ params }: { params: Promise<{ sl
         titulo={`Preguntas frecuentes sobre ${pagina.visual.nombreCorto}`}
       />
 
-      <div className="mt-14">
+      <CtaDatos pagina={`/datos/carreras/instituciones/${slug}`} className="mt-14" />
+
+      <div className="mt-10">
         <FuenteLinea
           fuente={`Fuente: Buscador de Carreras del SIES (Mineduc, ${meta.aranceles_edicion}) y Estadísticas por Carrera (${meta.edicion}, pesos de septiembre de 2026).`}
           conAviso={false}

@@ -88,9 +88,6 @@ export default async function CursosPage({
   ]);
   const promotions = pais === ISO_CHILE ? promotionsRaw : [];
   const schedules = schedulesData as CourseSchedule[];
-  const featuredImage =
-    courses.find((c) => c.slug === "analisis-de-datos")?.imageUrl ??
-    "/images/courses/analisis-de-datos-card.webp";
 
   const itemListJsonLd = {
     "@context": "https://schema.org",
@@ -127,7 +124,6 @@ export default async function CursosPage({
 
   return (
     <>
-      <link rel="preload" as="image" href={featuredImage} fetchPriority="high" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(itemListJsonLd) }}

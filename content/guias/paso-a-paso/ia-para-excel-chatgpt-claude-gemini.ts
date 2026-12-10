@@ -100,6 +100,7 @@ export const guia: GuiaPasoAPaso = {
         "En la práctica diaria de oficina en Chile, las herramientas externas gratuitas o de pago individual resuelven cerca del noventa por ciento de los cuellos de botella: traducir una regla de negocio en una fórmula anidada sin equivocarse de paréntesis, diagnosticar por qué un BUSCARV devuelve #N/D, redactar una macro VBA para exportar PDFs por sucursal o escribir los pasos en lenguaje M de Power Query.",
         "Lo que ninguna IA externa hace de forma mágica es actualizar tus conexiones locales a SQL Server, reparar referencias circulares ocultas en veinte hojas interconectadas sin ver todo el modelo, ni garantizar que una fórmula escrita en inglés funcione al pegarla directamente en un Excel configurado en español de Chile (donde además cambian los nombres de función y el punto y coma).",
         "Por eso, el secreto de productividad no está en pedirle «hazme el reporte entero», sino en darle contexto exacto de tu versión de Excel, idioma de interfaz, nombres de tabla y formato esperado de salida.",
+        "Si quieres dominar el trabajo con Anthropic para planillas, documentos, proyectos y flujos con datos, revisa nuestro [curso de Claude en vivo](/cursos/claude).",
       ],
       tabla: {
         caption:

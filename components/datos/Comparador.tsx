@@ -257,11 +257,10 @@ export function Comparador({
   const sincronizarUrl = React.useCallback((next: Seleccion[]) => {
     const c = next.map((s) => s.slug).join(",");
     const t = next.map((s) => s.tipo).join(",");
-    window.history.replaceState(
-      null,
-      "",
-      `/datos/carreras/comparar?c=${encodeURIComponent(c)}&t=${encodeURIComponent(t)}`
-    );
+    const url = new URL(window.location.href);
+    url.searchParams.set("c", c);
+    url.searchParams.set("t", t);
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
     if (next.length >= 2) {
       trackEvent("datos_compare", {
         slugs: c,

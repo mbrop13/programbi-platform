@@ -67,9 +67,9 @@ const SEO: Record<string, Partial<Record<RutaSeo, SeoLocal>>> = {
         "Cursos de datos en vivo en Colombia: Power BI, SQL, Python y análisis de datos. Horario de Bogotá, precios en COP, clase gratis y certificado.",
     },
     "curso:power-bi": {
-      title: "Curso de Power BI en vivo en Colombia (COP y 3 cuotas) | ProgramBI",
+      title: "Curso de Power BI en vivo en Colombia | ProgramBI",
       description:
-        `Curso de Power BI en vivo para Colombia: Power Query, modelo estrella y DAX en ${courseDurationHours("power-bi")} horas. Horario de Bogotá, valor referencial en COP en el PDF «Temario y precios» y {cuotas}.`,
+        `Curso de Power BI en vivo en Colombia: Power Query, DAX y tableros en ${courseDurationHours("power-bi")} h. Horario de Bogotá, clase gratis, {cuotas} y certificado.`,
     },
     "curso:excel": {
       title: "Curso de Excel en vivo en Colombia | ProgramBI",

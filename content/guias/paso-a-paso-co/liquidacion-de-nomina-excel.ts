@@ -101,7 +101,7 @@ export const guia: GuiaPasoAPaso = {
         "Registra el SMMLV 2026, el auxilio de transporte, los porcentajes de aportes y la tabla escalonada del Fondo de Solidaridad Pensional.",
       parrafos: [
         "En la hoja Parametros centraliza las cifras vigentes de 2026 (ver [salario mínimo Colombia 2026](/co/datos/salario-minimo)): SMMLV $1.750.905, auxilio de transporte $249.095 y tope de 2 SMMLV $3.501.810.",
-        "Además, en el rango D2:E8 arma la tabla de tramos del Fondo de Solidaridad Pensional (FSP), que aplica cuando el Ingreso Base de Cotización (IBC) es igual o superior a 4 SMMLV ($7.003.620 COP en 2026).",
+        "Además, en el rango D2:E8 arma la tabla de tramos del Fondo de Solidaridad Pensional (FSP), que aplica cuando el Ingreso Base de Cotización (IBC) es igual o superior a 4 SMMLV ($7.003.620 COP en 2026). Las provisiones mensuales de prestaciones se complementan con nuestras guías de [cesantías 2026 en Excel](/co/guias/cesantias-2026) e [intereses de cesantías en Excel](/co/guias/intereses-de-cesantias-excel).",
       ],
       tabla: {
         caption: "Tabla de parámetros y tramos FSP para nómina Colombia 2026",
@@ -245,8 +245,8 @@ export const guia: GuiaPasoAPaso = {
     },
   ],
   relacionadas: [
-    "prima-de-servicios-excel",
     "cesantias-2026",
+    "intereses-de-cesantias-excel",
     "liquidacion-de-contrato-excel",
   ],
   enlacesExternos: [

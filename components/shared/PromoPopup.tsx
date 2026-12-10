@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { getActivePopups } from "@/lib/supabase/comunidad-ai";
-import { createClient } from "@/lib/supabase/client";
 import type { PromoPopupData } from "./PromoPopupView";
 
 const PromoPopupView = dynamic(() => import("./PromoPopupView"), { ssr: false });
@@ -14,11 +13,21 @@ export default function PromoPopup() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
     async function loadPopups() {
       try {
-        const supabase = createClient();
-        const { data: { user } } = await supabase.auth.getUser();
+        let user: { id?: string } | null = null;
+        const hasSessionCookie =
+          typeof document !== "undefined" &&
+          document.cookie.split(";").some((cookie) => cookie.trim().startsWith("sb-"));
+        if (hasSessionCookie) {
+          const { createClient } = await import("@/lib/supabase/client");
+          const supabase = createClient();
+          const res = await supabase.auth.getUser();
+          user = res.data.user;
+        }
         const all = await getActivePopups();
+        if (cancelled) return;
 
         const filtered = all.filter((p: PromoPopupData) => {
           if (p.show_to === "all") return true;
@@ -42,7 +51,13 @@ export default function PromoPopup() {
         setPopups([]);
       }
     }
-    loadPopups();
+    const timer = setTimeout(() => {
+      void loadPopups();
+    }, 2800);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, []);
 
   useEffect(() => {

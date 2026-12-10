@@ -13,7 +13,7 @@ export function getIpcSeries(): readonly PuntoIpc[] {
 }
 
 export function getUltimoIpc(): PuntoIpc {
-  return IPC_SERIE[IPC_SERIE.length - 1] ?? { m: "2026-10", v: 114.13 };
+  return IPC_SERIE[IPC_SERIE.length - 1] ?? { m: "2026-11", v: 114.77 };
 }
 
 export function getIpcMes(ym: string): number | null {

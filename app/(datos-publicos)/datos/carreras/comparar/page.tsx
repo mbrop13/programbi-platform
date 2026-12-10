@@ -3,6 +3,7 @@ import Link from "@/components/datos/EnlaceNavegacionDatos";
 import { Badge } from "@/components/ui/badge";
 import { CarrerasAltaAfinidad } from "@/components/datos/CarrerasAltaAfinidad";
 import { ComparadorActivador } from "@/components/datos/ComparadorActivador";
+import { CtaDatos } from "@/components/datos/CtaDatos";
 import { EnResumen } from "@/components/datos/EnResumen";
 import { FaqDatos } from "@/components/datos/FaqDatos";
 import { FuenteLinea } from "@/components/datos/FuenteLinea";
@@ -181,6 +182,8 @@ export default function CompararCarrerasPage() {
       <CarrerasAltaAfinidad />
 
       <FaqDatos faqs={FAQS} />
+
+      <CtaDatos pagina="/datos/carreras/comparar" />
 
       <div className="flex flex-wrap gap-4 text-sm">
         <Link href="/datos/carreras" className="font-medium text-blue-700 hover:underline">

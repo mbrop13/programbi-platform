@@ -1,6 +1,8 @@
 const STORAGE_KEY = "pb_first_touch_utm";
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
+const CLICK_ID_KEYS = ["gclid", "fbclid", "ttclid"] as const;
+const ATTRIBUTION_KEYS = [...UTM_KEYS, ...CLICK_ID_KEYS] as const;
 
 export type PageAttribution = {
   landing_path: string;
@@ -9,15 +11,19 @@ export type PageAttribution = {
   utm_campaign?: string;
   utm_content?: string;
   utm_term?: string;
+  gclid?: string;
+  fbclid?: string;
+  ttclid?: string;
 };
 
-function pick(params: URLSearchParams, key: string): string | undefined {
+function pick(params: URLSearchParams, key: string, maxLen = 120): string | undefined {
   const v = params.get(key)?.trim();
-  return v ? v.slice(0, 120) : undefined;
+  return v ? v.slice(0, maxLen) : undefined;
 }
 
 function fromSearch(search: string, path: string): PageAttribution {
-  const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
+  const raw = search.startsWith("?") ? search.slice(1) : search;
+  const params = new URLSearchParams(raw.replace(/\?/g, "&"));
   return {
     landing_path: path.slice(0, 256) || "/",
     utm_source: pick(params, "utm_source"),
@@ -25,11 +31,23 @@ function fromSearch(search: string, path: string): PageAttribution {
     utm_campaign: pick(params, "utm_campaign"),
     utm_content: pick(params, "utm_content"),
     utm_term: pick(params, "utm_term"),
+    gclid: pick(params, "gclid", 200),
+    fbclid: pick(params, "fbclid", 200),
+    ttclid: pick(params, "ttclid", 200),
   };
 }
 
 function hasUtm(a: PageAttribution): boolean {
-  return Boolean(a.utm_source || a.utm_medium || a.utm_campaign || a.utm_content || a.utm_term);
+  return Boolean(
+    a.utm_source ||
+      a.utm_medium ||
+      a.utm_campaign ||
+      a.utm_content ||
+      a.utm_term ||
+      a.gclid ||
+      a.fbclid ||
+      a.ttclid,
+  );
 }
 
 /** First-touch UTM: se guarda en sessionStorage y sobrevive navegación interna. */
@@ -58,7 +76,7 @@ export function captureAndReadAttribution(): PageAttribution {
 export function formatAttributionLine(a: PageAttribution): string {
   const bits = [
     a.landing_path ? `page=${a.landing_path}` : null,
-    ...UTM_KEYS.map((k) => (a[k] ? `${k}=${a[k]}` : null)),
+    ...ATTRIBUTION_KEYS.map((k) => (a[k] ? `${k}=${a[k]}` : null)),
   ].filter((v): v is string => Boolean(v));
   return bits.length ? `Atribución: ${bits.join(" | ")}` : "";
 }

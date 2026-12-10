@@ -35,10 +35,35 @@ export default function ExpandibleMovil({
   useEffect(() => {
     const el = caja.current;
     if (!el) return;
-    const medir = () => setRecorta(el.scrollHeight > el.clientHeight + 24);
-    medir();
-    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(medir);
-    ro?.observe(el);
+    const medir = () => {
+      const next = el.scrollHeight > el.clientHeight + 24;
+      setRecorta((prev) => (prev === next ? prev : next));
+    };
+
+    let ro: ResizeObserver | null = null;
+    const activarMedicion = () => {
+      medir();
+      if (!ro && typeof ResizeObserver !== "undefined") {
+        ro = new ResizeObserver(medir);
+        ro.observe(el);
+      }
+    };
+
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            activarMedicion();
+            io?.disconnect();
+          }
+        },
+        { rootMargin: "200px 0px" }
+      );
+      io.observe(el);
+    } else {
+      activarMedicion();
+    }
 
     const abrirSiAncla = () => {
       const id = decodeURIComponent(window.location.hash.slice(1));
@@ -47,6 +72,7 @@ export default function ExpandibleMovil({
     abrirSiAncla();
     window.addEventListener("hashchange", abrirSiAncla);
     return () => {
+      io?.disconnect();
       ro?.disconnect();
       window.removeEventListener("hashchange", abrirSiAncla);
     };
@@ -55,7 +81,7 @@ export default function ExpandibleMovil({
   const cerrado = !abierto && recorta;
 
   return (
-    <div className="relative" style={{ "--expandible-alto": alto, "--expandible-fondo": fondo } as CSSProperties}>
+    <div className="cv-auto relative" style={{ "--expandible-alto": alto, "--expandible-fondo": fondo } as CSSProperties}>
       <div
         ref={caja}
         className={abierto ? undefined : "max-lg:max-h-[var(--expandible-alto)] max-lg:overflow-hidden"}

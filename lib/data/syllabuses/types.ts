@@ -104,3 +104,11 @@ export function parseHoursFromTitle(title: string): number | undefined {
   const m = title.match(/\((\d+)\s*horas?\)/i) || title.match(/\((\d+)\s*h\)/i);
   return m ? Number(m[1]) : undefined;
 }
+
+export function getSyllabusLevel(
+  data: CourseSyllabusData,
+  selectedLevel: number
+): SyllabusLevelContent {
+  const idx = Math.min(Math.max(selectedLevel, 0), data.levels.length - 1);
+  return data.levels[idx] ?? data.levels[0];
+}

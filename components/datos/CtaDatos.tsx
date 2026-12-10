@@ -148,12 +148,17 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
   const waBase = recomendacion && slug
     ? whatsappHref({
         page: pagePath,
-        customText: `Hola, vengo de /datos/carreras/${slug} (final de la ficha) y quiero información del curso de ${recomendacion.principal.nombre}.`,
+        customText: OFERTA_CLASE_GRATIS_WHATSAPP
+          ? `Hola, vengo de /datos/carreras/${slug} (final de la ficha) y quiero la clase gratis o información del curso de ${recomendacion.principal.nombre}.`
+          : `Hola, vengo de /datos/carreras/${slug} (final de la ficha) y quiero información del curso de ${recomendacion.principal.nombre}.`,
       })
     : whatsappHref({
         page: pagePath,
-        intent: "general",
         country: "cl",
+        customText: OFERTA_CLASE_GRATIS_WHATSAPP
+          ? `Hola, soy de Chile y vengo de ${pagePath}. Quiero pedir una clase gratis o más información de los cursos de datos.`
+          : undefined,
+        intent: OFERTA_CLASE_GRATIS_WHATSAPP ? undefined : "general",
       });
 
   const handleWhatsApp = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -217,7 +222,7 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
                   : recomendacion.banda === "mineria"
                     ? `Para ${nombreCorto ?? slug} te recomendamos Análisis de Datos para la Minería y ${recomendacion.secundario.nombre} para aplicar datos, Power BI y SQL en faena minera. Clases en vivo con proyectos reales, ${CUOTAS_SIN_INTERES} cuotas sin interés${OFERTA_CLASE_GRATIS_WHATSAPP ? " y clase gratis." : "."}`
                     : `Para ${nombreCorto ?? slug} te recomendamos ${recomendacion.principal.nombre} y ${recomendacion.secundario.nombre}. Clases en vivo con proyectos reales, ${CUOTAS_SIN_INTERES} cuotas sin interés${OFERTA_CLASE_GRATIS_WHATSAPP ? " y clase gratis." : "."}`
-                : `Aprende herramientas prácticas de análisis, visualización y bases de datos con clases en vivo y proyectos reales. Disponible en ${CUOTAS_SIN_INTERES} cuotas sin interés.`}
+                : `Aprende herramientas prácticas de análisis, visualización y bases de datos con clases en vivo y proyectos reales. Disponible en ${CUOTAS_SIN_INTERES} cuotas sin interés${OFERTA_CLASE_GRATIS_WHATSAPP ? " y clase gratis para probar." : "."}`}
             </p>
 
             <div className="flex flex-wrap gap-2 pt-1.5">
@@ -261,7 +266,9 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
               )}
             >
               <MessageCircle className="size-4" aria-hidden="true" />
-              Consultar por WhatsApp
+              {OFERTA_CLASE_GRATIS_WHATSAPP
+                ? "Pedir clase gratis por WhatsApp"
+                : "Consultar por WhatsApp"}
             </a>
             {CLASE_GRATIS_HABILITADA && OFERTA_CLASE_GRATIS_WHATSAPP ? (
               <Link

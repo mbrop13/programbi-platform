@@ -15,6 +15,7 @@ import { EnResumen } from "@/components/datos/EnResumen";
 import { FaqDatos } from "@/components/datos/FaqDatos";
 import { KpiCard } from "@/components/datos/KpiCard";
 import { MigasDatos } from "@/components/datos/MigasDatos";
+import { CalculadoraSmmlvCo } from "@/components/datos-co/macro/CalculadoraSmmlvCo";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -77,9 +78,9 @@ export async function generateMetadata({
   const { pais } = await params;
   if (pais !== "co") return {};
   return metadataDatosCo({
-    title: "SMMLV 2026 Colombia: $1.750.905 + auxilio $249.095",
+    title: "Salario mínimo 2026 Colombia: cuánto es 1, 2, 3 y 4 SMMLV",
     description:
-      "SMMLV 2026 en Colombia: $1.750.905 + auxilio de transporte $249.095 ($2.000.000). Aportes a salud, pensión, FSP, cesantías, prima y guías en Excel.",
+      "SMMLV 2026: $1.750.905 + auxilio de transporte $249.095. Tabla de 1 a 10 salarios mínimos en pesos, aportes, cesantías y prima.",
     path: PATH,
     keywords: [
       "salario minimo 2026 colombia",
@@ -104,6 +105,24 @@ export default async function SalarioMinimoColombiaPage({
   const netoSmmlvSinAux = sm.smmlv_cop - descuentoSalud - descuentoPension;
   const netoSmmlvConAux = netoSmmlvSinAux + sm.auxilio_transporte_cop;
   const topeFspCop = sm.smmlv_cop * sm.fsp_desde_smmlv;
+
+  const multiplosSmmlv = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 50, 100] as const;
+  const tablaSmmlv = multiplosSmmlv.map((n) => {
+    const valorCop = n * sm.smmlv_cop;
+    const tieneAux = n <= sm.tope_auxilio_transporte_smmlv;
+    const tieneFsp = n >= sm.fsp_desde_smmlv;
+    const detalle = tieneAux
+      ? `Con auxilio: ${pesosCo(valorCop + sm.auxilio_transporte_cop)}`
+      : tieneFsp
+        ? `Aplica FSP (≥ ${sm.fsp_desde_smmlv} SMMLV)`
+        : "Sin auxilio de transporte";
+    return {
+      n,
+      etiqueta: n === 1 ? "1 salario mínimo (1 SMMLV)" : `${n} salarios mínimos (${n} SMMLV)`,
+      valor: pesosCo(valorCop),
+      detalle,
+    };
+  });
 
   const filasAportes = [
     {
@@ -218,6 +237,48 @@ export default async function SalarioMinimoColombiaPage({
           subtitulo={`Tras descontar ${pesosCo(descuentoSalud + descuentoPension)} de salud (4 %) y pensión (4 %).`}
           fuente="Cálculo nómina 2026"
           icono={<Wallet className="size-4" aria-hidden="true" />}
+        />
+      </section>
+
+      <section
+        aria-labelledby="tabla-smmlv-titulo"
+        className="grid items-start gap-6 lg:grid-cols-[1.15fr_0.85fr]"
+      >
+        <Card className="rounded-xl border border-border bg-card shadow-xs ring-0">
+          <CardHeader className="border-b border-border/60 pb-4">
+            <CardTitle id="tabla-smmlv-titulo" className="text-lg font-semibold text-foreground">
+              Tabla de 1 a 100 SMMLV en pesos colombianos (2026)
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="overflow-x-auto p-0">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-muted/70 text-xs text-muted-foreground">
+                <tr>
+                  <th className="px-4 py-2.5 font-medium">Salarios mínimos</th>
+                  <th className="px-4 py-2.5 font-medium">Valor mensual (COP)</th>
+                  <th className="px-4 py-2.5 font-medium">Referencia legal</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/70">
+                {tablaSmmlv.map((fila) => (
+                  <tr key={fila.n} className="hover:bg-muted/30">
+                    <td className="px-4 py-2.5 font-medium text-foreground">{fila.etiqueta}</td>
+                    <td className="px-4 py-2.5 font-semibold tabular-nums text-foreground">
+                      {fila.valor}
+                    </td>
+                    <td className="px-4 py-2.5 text-xs text-muted-foreground">{fila.detalle}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </CardContent>
+        </Card>
+
+        <CalculadoraSmmlvCo
+          smmlv={sm.smmlv_cop}
+          auxilioTransporte={sm.auxilio_transporte_cop}
+          topeAuxilioSmmlv={sm.tope_auxilio_transporte_smmlv}
+          fspDesdeSmmlv={sm.fsp_desde_smmlv}
         />
       </section>
 
