@@ -3,87 +3,77 @@ import { esIsoPais } from "@/config/paises";
 /**
  * Fechas reales de última modificación para el sitemap.
  *
- * Cada fecha es el día del último commit que tocó el archivo de la página:
+ * Cada fecha es el día del último commit que tocó el archivo de la página o sus
+ * datos propios (`git log -1 --format=%cs -- <archivo>`).
  *
- *   git log -1 --format=%cs -- "app/(marketing)/precios/page.tsx"
- *
- * Las páginas de país usan la plantilla de `app/(pais)/[pais]/...`, que es el
- * archivo que de verdad se renderiza en `/{iso}/...`. Los cursos comparten
- * `lib/data/courses.ts`.
- *
- * No se usa `new Date()` como lastModified: una fecha que cambia en cada
- * request le dice a Google que todo el sitio se modificó y le resta valor a la
- * señal. Cuando una ruta no tiene fecha propia (por ejemplo una landing recién
- * integrada), se devuelve `SITE_ACTUALIZADO`, una constante estable que solo se
- * sube a mano cuando se revisa el sitio completo.
+ * No se usa `new Date()` ni una fecha común de despliegue: si una ruta no
+ * tiene una fecha de edición conocida, `lastmodDe()` devuelve `undefined` para
+ * que el sitemap omita `<lastmod>` en lugar de publicar una fecha inventada o
+ * repetida en bloque.
  */
 
-/** Última revisión global del sitio. Se actualiza a mano, nunca por request. */
-export const SITE_ACTUALIZADO = "2026-11-05";
+/** Fecha de `lib/data/courses.ts`: contenido base de fichas de curso en Chile. */
+const LASTMOD_CURSOS = "2026-12-01";
 
-/** Fecha de `lib/data/courses.ts`: contenido de todas las fichas de curso. */
-const LASTMOD_CURSOS = "2026-11-04";
-
-/** Rutas de Chile y páginas compartidas. */
+/** Rutas de Chile y páginas compartidas con fecha real conocida. */
 const LASTMOD: Record<string, string> = {
-  "/": "2026-11-03",
-  "/empresas": "2026-11-04",
-  "/implementacion-power-bi": "2026-11-03",
-  "/migrar-excel-a-power-bi": "2026-11-03",
-  "/por-que-fallan-proyectos-power-bi": "2026-11-03",
-  "/curso-power-bi-vs-pack-adopcion": "2026-11-03",
-  "/curso-sql-online": "2026-11-03",
-  "/curso-python": "2026-11-03",
-  "/power-bi-mineria-chile": "2026-09-25",
-  "/cursos": "2026-11-04",
-  "/precios": "2026-11-04",
-  "/verificar-certificado": "2026-11-04",
-  "/test-nivel": "2026-11-04",
-  "/test-nivel/sql": "2026-11-04",
-  "/test-nivel/excel": "2026-11-04",
-  "/nosotros": "2026-11-03",
-  // Fase 5
-  "/casos": "2026-11-05",
-  "/profesores": "2026-11-05",
+  "/": "2026-11-17",
+  "/empresas": "2026-12-04",
+  "/empresas/diagnostico": "2026-11-10",
+  "/empresas/calculadora-capacitacion": "2026-11-10",
+  "/implementacion-power-bi": "2026-12-02",
+  "/migrar-excel-a-power-bi": "2026-12-02",
+  "/por-que-fallan-proyectos-power-bi": "2026-12-02",
+  "/curso-power-bi-vs-pack-adopcion": "2026-12-02",
+  "/power-bi-mineria-chile": "2026-11-26",
+  "/cursos": "2026-12-11",
+  "/precios": "2026-11-26",
+  "/plantillas": "2026-11-19",
+  "/simulador-pl-300": "2026-11-19",
+  "/herramientas": "2026-12-10",
+  "/herramientas/excel-a-dax": "2026-12-10",
+  "/sueldos-analista-datos-chile": "2026-12-11",
+  "/verificar-certificado": "2026-11-14",
+  "/test-nivel": "2026-11-14",
+  "/nosotros": "2026-11-19",
   "/power-bi-para-finanzas": "2026-11-05",
   "/power-bi-sql-server-python": "2026-11-05",
-  "/analisis-de-datos-mineria": "2026-11-05",
   "/capacitacion-empresas": "2026-11-05",
-  "/referidos": "2026-09-27",
-  "/referidos/terminos": "2026-09-27",
-  "/faq": "2026-11-03",
-  "/glosario": "2026-09-12",
-  "/blog": "2026-11-03",
-  "/empleos": "2026-09-12",
-  "/empleos/vacantes": "2026-09-12",
-  "/empleos/para-empresas": "2026-08-22",
-  "/empleos/talento": "2026-08-22",
-  "/versus": "2026-11-04",
+  "/casos": "2026-11-24",
+  "/profesores": "2026-11-14",
+  "/referidos": "2026-09-06",
+  "/referidos/terminos": "2026-09-06",
+  "/glosario": "2026-11-14",
+  "/blog": "2026-11-19",
+  "/versus": "2026-11-14",
+  "/us/miami": "2026-12-02",
+  "/empleos": "2026-11-24",
+  "/empleos/talento": "2026-11-24",
+  "/empleos/para-empresas": "2026-11-24",
   "/privacidad": "2026-09-12",
   "/terminos": "2026-11-03",
-  "/guias": "2026-11-04",
-  "/preguntas-frecuentes": "2026-11-04",
+  "/guias": "2026-11-21",
+  "/preguntas-frecuentes": "2026-11-14",
+  "/cursos/power-bi": "2026-12-11",
+  "/cursos/python": "2026-12-11",
+  "/cursos/analisis-de-datos": "2026-12-11",
+  "/cursos/claude": "2026-12-11",
+  "/cursos/mercado-financiero": "2026-12-11",
+  "/cursos/analitica-mineria": "2026-12-11",
 };
 
-/** Versiones por país: ruta sin el prefijo `/{iso}`, fecha de su plantilla. */
-const LASTMOD_PAIS: Record<string, string> = {
-  "/": "2026-11-03",
-  "/empresas": "2026-10-21",
-  "/implementacion-power-bi": "2026-11-03",
-  "/migrar-excel-a-power-bi": "2026-11-03",
-  "/por-que-fallan-proyectos-power-bi": "2026-11-03",
-  "/curso-power-bi-vs-pack-adopcion": "2026-10-21",
-  "/curso-sql-online": "2026-11-03",
-  "/curso-python": "2026-11-03",
-  "/cursos": "2026-11-03",
-  "/precios": "2026-11-03",
-  "/test-nivel": "2026-11-04",
-  "/test-nivel/sql": "2026-11-03",
-  "/test-nivel/excel": "2026-11-03",
-  "/nosotros": "2026-11-03",
-  "/faq": "2026-11-03",
-  "/guias": "2026-11-04",
-  "/preguntas-frecuentes": "2026-11-04",
+/** Rutas con fecha real específica por país (ediciones comprobadas). */
+const LASTMOD_EXACTO: Record<string, string> = {
+  "/pe/cursos": "2026-12-11",
+  "/co/cursos/power-bi": "2026-12-11",
+  "/co/guias": "2026-12-11",
+  "/pe/guias": "2026-12-11",
+  "/mx/guias": "2026-12-11",
+  "/uy/guias": "2026-12-11",
+  "/py/guias": "2026-12-11",
+  "/ar/guias": "2026-12-11",
+  "/mx/cursos/analisis-de-datos": "2026-12-11",
+  "/ar/cursos/analisis-de-datos": "2026-12-11",
 };
 
 function normalizarRuta(path: string): string {
@@ -93,30 +83,35 @@ function normalizarRuta(path: string): string {
 }
 
 function fechaDeRuta(ruta: string): string | undefined {
+  const exacta = LASTMOD_EXACTO[ruta];
+  if (exacta) return exacta;
   const propia = LASTMOD[ruta];
   if (propia) return propia;
-  // Cualquier ficha de curso: /cursos/<slug>.
+  // Fichas de curso en raíz (Chile): comparten lib/data/courses.ts.
   if (ruta.startsWith("/cursos/")) return LASTMOD_CURSOS;
-  // Perfiles del equipo: la fecha la marca el archivo de datos del equipo.
+  // Plantillas en raíz: comparten lib/data/plantillas.ts.
+  if (ruta.startsWith("/plantillas/")) return "2026-11-19";
+  // Perfiles del equipo: la fecha la marca lib/data/equipo.ts.
   if (ruta.startsWith("/profesores/")) return LASTMOD["/profesores"];
   return undefined;
 }
 
 /**
- * Devuelve la fecha ISO `YYYY-MM-DD` de una ruta del sitemap.
- * Acepta la ruta con o sin prefijo de país (`/mx/precios` o `/precios`).
+ * Devuelve la fecha ISO `YYYY-MM-DD` real de una ruta del sitemap, o
+ * `undefined` si no tiene fecha de edición propia conocida (en ese caso
+ * el sitemap omite `<lastmod>`).
  */
-export function lastmodDe(path: string): string {
+export function lastmodDe(path: string): string | undefined {
   const ruta = normalizarRuta(path);
   const propia = fechaDeRuta(ruta);
   if (propia) return propia;
 
-  const [primero, ...resto] = ruta.slice(1).split("/");
+  const [primero] = ruta.slice(1).split("/");
   if (esIsoPais(primero)) {
-    const sinPais = resto.length ? `/${resto.join("/")}` : "/";
-    const pais = LASTMOD_PAIS[sinPais] ?? fechaDeRuta(sinPais);
-    if (pais) return pais;
+    // Las rutas localizadas sin fecha propia conocida omiten lastmod
+    // para no publicar una fecha común en bloque.
+    return undefined;
   }
 
-  return SITE_ACTUALIZADO;
+  return undefined;
 }

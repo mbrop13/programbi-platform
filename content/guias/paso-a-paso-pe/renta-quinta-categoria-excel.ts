@@ -98,7 +98,7 @@ export const guia: GuiaPasoAPaso = {
       parrafos: [
         "El cálculo de la renta de quinta categoría en Perú depende directamente del valor de la Unidad Impositiva Tributaria (UIT) del ejercicio fiscal. Para el año 2026, el Decreto Supremo N.° 301-2025-EF fijó la UIT en S/ 5.500, lo que eleva la deducción anual fija de 7 UIT a S/ 38.500.",
         "En una hoja llamada Parametros, coloca en la parte superior la fecha de vigencia (2026), el valor de la UIT (5.500) y el cálculo automático de 7 UIT (=B3*7). Debajo, crea dos tablas pequeñas: tblTramos5ta con los cinco tramos acumulativos de SUNAT (8 %, 14 %, 17 %, 20 % y 30 %) y tblDivisores5ta con el divisor reglamentario correspondiente a cada mes del año.",
-        "Centralizar la UIT y los tramos en Parametros asegura que, cuando cambie la UIT en años futuros, solo debas actualizar una celda para recalcular toda la planilla de la empresa.",
+        "Centralizar la UIT y los tramos en Parametros asegura que, cuando cambie la UIT en años futuros, solo debas actualizar una celda para recalcular toda la planilla de la empresa, tal como hacemos en nuestra [planilla de sueldos en Excel para Perú](/pe/guias/planilla-de-sueldos-excel-peru) y al proyectar la [gratificación trunca en Excel](/pe/guias/gratificacion-trunca-excel).",
       ],
       tabla: {
         caption: "Parámetros tributarios de Renta de Quinta Categoría (Perú 2026)",

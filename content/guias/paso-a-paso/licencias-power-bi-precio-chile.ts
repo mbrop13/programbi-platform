@@ -170,6 +170,15 @@ export const guia: GuiaPasoAPaso = {
           ],
         ],
       },
+      subsecciones: [
+        {
+          id: "dudas-licencia-power-bi",
+          titulo: "¿Dudas sobre qué licencia usar en tu empresa?",
+          parrafos: [
+            "Si quieres ver en vivo cómo se publica y comparte en Power BI Service antes de pagar licencias de más, agenda una [clase gratis de Power BI en vivo](/clase-gratis) (con opción de 3 cuotas sin interés si decides tomar el curso).",
+          ],
+        },
+      ],
       captura: {
         id: "licencias-power-bi-precio-chile-paso-2",
         alt: "Tabla comparativa visual de licencias Power BI Free, Pro, Premium por usuario y capacidades Microsoft Fabric.",

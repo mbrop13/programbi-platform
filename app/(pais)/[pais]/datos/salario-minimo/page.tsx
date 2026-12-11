@@ -426,6 +426,17 @@ export default async function SalarioMinimoColombiaPage({
 
       <FaqDatos faqs={FAQS} />
 
+      <p className="text-sm text-muted-foreground">
+        ¿Calculas turnos nocturnos, dominicales o jornada de 42 horas? Revisa nuestra guía de{" "}
+        <Link
+          href="/co/guias/horas-extras-recargos-excel"
+          className="font-semibold text-foreground underline underline-offset-4"
+        >
+          horas extras y recargos en Excel (Colombia)
+        </Link>{" "}
+        con el SMMLV vigente.
+      </p>
+
       <p className="text-xs text-muted-foreground">
         Referencia normativa:{" "}
         <a

@@ -24,7 +24,9 @@ export type CursoGuiaSlug =
   | "claude"
   | "chatgpt"
   | "gemini"
-  | "machine-learning";
+  | "machine-learning"
+  | "mercado-financiero"
+  | "analitica-mineria";
 
 export type IconoPaso =
   | "database"
@@ -218,6 +220,10 @@ export interface GuiaPasoAPaso {
     recurso: string;
     archivoUrl: string;
     nombreArchivo: string;
+    /** Etiqueta superior de la tarjeta (por defecto "Plantilla gratis · Excel (.xlsx)"). */
+    etiquetaTipo?: string;
+    /** Texto del botón de descarga (por defecto "Descargar plantilla Excel (.xlsx)"). */
+    etiquetaBoton?: string;
   };
   /** 4 a 6 preguntas reales; mismas en acordeón UI y `FAQPage`. */
   faqs: { q: string; a: string }[];

@@ -1,4 +1,5 @@
 import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
+import { PLANTILLAS_GUIAS } from "@/lib/leads-magnet";
 
 export const guia: GuiaPasoAPaso = {
   slug: "prompts-para-excel",
@@ -472,9 +473,13 @@ Reglas estrictas:
     },
   ],
   plantilla: {
-    titulo: "Plantilla descargable con los 50 prompts y casos de prueba",
+    titulo: "Plantilla descargable con los prompts de la guía para Excel",
     descripcion:
-      "Próximamente podrás descargar aquí un libro .xlsx de práctica con las tablas ficticias y las 50 fórmulas y scripts listos para probar.",
+      "Libro .xlsx con los prompts estructurados de fórmulas, Power Query, auditoría y reportes listos para copiar y verificar.",
+  },
+  plantillaArchivo: {
+    ...PLANTILLAS_GUIAS.promptsParaExcel,
+    etiquetaBoton: "Descargar plantilla (.xlsx)",
   },
   faqs: [
     {

@@ -481,7 +481,7 @@ export default function ListiclePowerBiChile() {
                   href="/cursos/power-bi"
                   className="group flex min-h-[44px] items-center justify-between gap-3 rounded-2xl border border-[var(--g-border)] bg-[var(--g-surface)] px-4 py-3.5 text-sm font-semibold text-[var(--g-ink)] no-underline shadow-[var(--g-card-shadow)] transition-all hover:-translate-y-0.5 hover:border-[var(--g-border-strong)] hover:text-[var(--g-accent)] hover:shadow-[var(--g-card-shadow-hover)]"
                 >
-                  Curso de Power BI en vivo
+                  Curso de Power BI en Chile
                   <ArrowUpRight size={15} aria-hidden className="text-[var(--g-subtle)] group-hover:text-[var(--g-accent)]" />
                 </Link>
               </li>
@@ -525,7 +525,14 @@ export default function ListiclePowerBiChile() {
             </h2>
             <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-[var(--g-muted)]">
               20 horas en vivo, dos clases por semana, grabaciones y certificado. Precio:{" "}
-              {sinMontosProgrambi(programbi?.precio ?? "consulta por WhatsApp")}.
+              {sinMontosProgrambi(programbi?.precio ?? "consulta por WhatsApp")}. Si todavía estás comparando contra un programa universitario, revisa nuestra guía{" "}
+              <Link
+                href="/guias/diplomado-power-bi-chile"
+                className="font-semibold text-[var(--g-ink)] underline underline-offset-4 hover:text-[var(--g-accent)]"
+              >
+                diplomado de Power BI vs curso en vivo en Chile
+              </Link>
+              .
             </p>
 
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">

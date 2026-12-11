@@ -2,7 +2,7 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
 export const guia: GuiaPasoAPaso = {
   slug: "copilot-studio-crear-agente",
-  title: "Copilot Studio: qué es y cómo crear tu primer agente",
+  title: "Copilot Studio: qué es, precio y cómo crear un agente",
   meta: "Qué es Microsoft Copilot Studio, cuánto cuesta según Microsoft y cómo crear paso a paso un agente que responde con tus documentos y automatiza tareas.",
   h1: "Cómo crear un agente con Copilot Studio paso a paso",
   subtitle:
@@ -17,7 +17,7 @@ export const guia: GuiaPasoAPaso = {
   curso: "copilot",
   herramienta: "IA",
   nivel: "Intermedio",
-  updated: "2026-11-21",
+  updated: "2026-12-11",
   published: "2026-11-21",
   totalTimeIso: "PT35M",
   esGuiaIA: true,

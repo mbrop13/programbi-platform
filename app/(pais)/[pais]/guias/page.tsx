@@ -285,6 +285,30 @@ export default async function GuiasPaisPage({ params }: { params: Promise<Params
               Fuentes oficiales y formación en vivo en Colombia
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--g-muted)]">
+              Si estás armando la nómina completa en tu empresa, puedes empezar por el cálculo de{" "}
+              <Link
+                href="/co/guias/cesantias-2026"
+                className="font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)]"
+              >
+                cesantías 2026 en Excel
+              </Link>
+              , revisar cómo liquidar los{" "}
+              <Link
+                href="/co/guias/intereses-de-cesantias-excel"
+                className="font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)]"
+              >
+                intereses de cesantías en Excel
+              </Link>{" "}
+              y cerrar el proceso con nuestra plantilla de{" "}
+              <Link
+                href="/co/guias/liquidacion-de-contrato-excel"
+                className="font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)]"
+              >
+                liquidación de prestaciones sociales en Excel
+              </Link>
+              .
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--g-muted)]">
               Consulta el detalle de indicadores laborales y macroeconómicos en{" "}
               <Link
                 href="/co/datos"
@@ -441,6 +465,23 @@ export default async function GuiasPaisPage({ params }: { params: Promise<Params
         <div className="mt-14 flex flex-wrap items-center gap-6 border-t border-[var(--g-border)] pt-8 text-sm">
           {pais === "pe" ? (
             <>
+              <p className="w-full text-sm leading-relaxed text-[var(--g-muted)]">
+                Para gestionar los pagos laborales en Perú paso a paso, revisa cómo calcular la{" "}
+                <Link
+                  href="/pe/guias/gratificacion-trunca-excel"
+                  className="font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)]"
+                >
+                  gratificación trunca en Excel
+                </Link>{" "}
+                y cómo armar la{" "}
+                <Link
+                  href="/pe/guias/planilla-de-sueldos-excel-peru"
+                  className="font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)]"
+                >
+                  planilla de sueldos en Excel para Perú
+                </Link>
+                .
+              </p>
               <Link
                 href="/pe/cursos/power-bi"
                 className="inline-flex min-h-[44px] items-center font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)] sm:min-h-0"
@@ -457,6 +498,23 @@ export default async function GuiasPaisPage({ params }: { params: Promise<Params
           ) : null}
           {pais === "mx" ? (
             <>
+              <p className="w-full text-sm leading-relaxed text-[var(--g-muted)]">
+                Si buscas plantillas fiscales y laborales de México listas para usar, consulta la{" "}
+                <Link
+                  href="/mx/guias/tabla-isr-2026-excel"
+                  className="font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)]"
+                >
+                  tabla ISR 2026 en Excel
+                </Link>{" "}
+                y la guía para el{" "}
+                <Link
+                  href="/mx/guias/calcular-ptu-excel"
+                  className="font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)]"
+                >
+                  cálculo de PTU en Excel
+                </Link>
+                .
+              </p>
               <Link
                 href="/mx/cursos/power-bi"
                 className="inline-flex min-h-[44px] items-center font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)] sm:min-h-0"
@@ -470,6 +528,30 @@ export default async function GuiasPaisPage({ params }: { params: Promise<Params
                 Ver datos salariales y carreras en México
               </Link>
             </>
+          ) : null}
+          {pais === "uy" ? (
+            <p className="w-full text-sm leading-relaxed text-[var(--g-muted)]">
+              Si quieres dar el salto de las planillas a la automatización con código en Uruguay, revisa nuestra guía para{" "}
+              <Link
+                href="/uy/guias/curso-python-uruguay"
+                className="font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)]"
+              >
+                aprender Python para datos en Uruguay
+              </Link>
+              .
+            </p>
+          ) : null}
+          {pais === "py" ? (
+            <p className="w-full text-sm leading-relaxed text-[var(--g-muted)]">
+              Si trabajas con planillas comerciales o financieras en Paraguay, revisa nuestra ruta para{" "}
+              <Link
+                href="/py/guias/curso-excel-paraguay"
+                className="font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)]"
+              >
+                aprender Excel avanzado en Paraguay
+              </Link>
+              .
+            </p>
           ) : null}
           {pais === "ar" ? (
             <>

@@ -153,4 +153,4 @@ Cada clase queda grabada y tienes acceso al campus virtual con las clases grabad
 Sí, un certificado digital de ProgramBI al completar el curso.
 
 **¿Sirve para trabajar remoto con empresas de Estados Unidos?**
-Las herramientas (SQL Server, Power BI y Python) son las mismas que piden esas vacantes; además, normalmente te van a pedir inglés y un portafolio que puedas presentar.
+Las herramientas (SQL Server, Power BI y Python) son las mismas que piden esas vacantes; además, normalmente te van a pedir inglés y un portafolio que puedas presentar. Revisa nuestra guía sobre [cuánto gana un analista de datos en México](/mx/guias/cuanto-gana-un-analista-de-datos-mexico) para ver bandas salariales por nivel y ciudad.

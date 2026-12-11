@@ -7,6 +7,7 @@ import guiaCts from "@/content/guias/paso-a-paso-pe/calcular-cts-excel";
 import guiaLiquidacion from "@/content/guias/paso-a-paso-pe/liquidacion-beneficios-sociales-excel";
 import guiaQuinta from "@/content/guias/paso-a-paso-pe/renta-quinta-categoria-excel";
 import guiaBoleta from "@/content/guias/paso-a-paso-pe/boleta-de-pago-excel";
+import guiaVacacionesTruncas from "@/content/guias/paso-a-paso-pe/vacaciones-truncas-no-gozadas-excel";
 
 /**
  * Guías paso a paso de Excel laboral para Perú (`/pe/guias/<slug>`).
@@ -20,6 +21,7 @@ export const GUIAS_PASO_A_PASO_PE: GuiaPasoAPaso[] = [
   guiaLiquidacion,
   guiaQuinta,
   guiaBoleta,
+  guiaVacacionesTruncas,
 ];
 
 const POR_SLUG_PE = new Map(GUIAS_PASO_A_PASO_PE.map((g) => [g.slug, g]));

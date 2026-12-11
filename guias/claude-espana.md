@@ -5,10 +5,10 @@ pais: es
 hreflang: es-ES
 curso: claude
 url_curso: https://www.programbi.com/es/cursos/claude
-title: "Curso de Claude AI en España: uso y RGPD | ProgramBI"
-meta: "Aprende a trabajar con Claude de Anthropic en España cumpliendo el RGPD y la LOPDGDD: Excel, Holded, Sage, AEAT y 20 horas prácticas con campus virtual."
+title: "Claude en España: disponibilidad, precio y cómo usarlo"
+meta: "¿Claude está disponible en España? Planes y precio, cómo usarlo para análisis de datos y el curso de Claude en vivo con clase gratis."
 h1: "Curso de Claude en España: análisis de datos, finanzas y administración bajo RGPD"
-updated: 2026-11-21
+updated: 2026-12-11
 sources:
   - https://www.programbi.com/es/cursos/claude
   - https://www.aepd.es/
@@ -62,6 +62,10 @@ Las emisiones en directo por Zoom se realizan los lunes y miércoles de 19:30 a 
 La matrícula vigente para España es **{{precio}}** en dólares estadounidenses (pago único con tarjeta internacional). Este programa **no es bonificable mediante FUNDAE**, aunque emitimos **factura internacional** deducible para autónomos y sociedades en España.
 
 <!-- CTA-END -->
+
+##### Planes y precios de Claude (referencia oficial)
+
+Según la tabla oficial de Anthropic ([claude.com/pricing](https://claude.com/pricing), consultado el 11 de diciembre de 2026), los planes vigentes son **Free** ( USD/mes), **Pro** ( USD/mes o  USD/mes en pago anual), **Max** ( USD/mes 5x y  USD/mes 20x) y **Team** (desde  USD/usuario/mes o /mes anual), en dólares antes de impuestos locales. Revisa el detalle completo en nuestra guía de [cuánto cuesta Claude: planes y precios](/guias/cuanto-cuesta-claude-planes-precios) o conoce el [curso de Claude en España](/es/cursos/claude).
 
 ##### Preguntas frecuentes
 

@@ -5,10 +5,10 @@ pais: uy
 hreflang: es-UY
 curso: claude
 url_curso: https://www.programbi.com/uy/cursos/claude
-title: Curso de Claude en Uruguay: guía práctica y clases en vivo
-meta: "Aprende a usar Claude (Anthropic) en tu trabajo en Uruguay: prompts, Projects, Artifacts y Excel sin programar. Guía práctica y curso en vivo de 20 h."
+title: "Claude en Uruguay: disponibilidad, precio y cómo usarlo"
+meta: "¿Claude está disponible en Uruguay? Planes y precio, cómo usarlo para análisis de datos y el curso de Claude en vivo con clase gratis."
 h1: Cómo usar Claude AI para trabajo administrativo en Uruguay
-updated: 2026-11-14
+updated: 2026-12-11
 sources:
   - https://www.programbi.com/uy/cursos/claude
   - https://www.impo.com.uy/bases/leyes/18331-2008
@@ -88,7 +88,7 @@ La [Ley 18.331 de Protección de Datos Personales](https://www.impo.com.uy/bases
 
 ## Claude y Power BI conviven
 
-Claude no reemplaza a Power BI. Sirve para explorar una planilla, ordenarla y redactar hallazgos; Power BI, para publicar tableros que se actualizan y que el equipo consulta cuando lo necesita. Si querés sumar esa parte, mirá el [curso de Power BI en Uruguay](https://www.programbi.com/uy/cursos/power-bi) y la [guía para aprender Power BI en Uruguay](/uy/guias/como-aprender-power-bi-en-uruguay).
+Claude no reemplaza a Power BI. Sirve para explorar una planilla, ordenarla y redactar hallazgos; Power BI, para publicar tableros que se actualizan y que el equipo consulta cuando lo necesita. Si querés sumar esa parte, mirá el [curso de Power BI en Uruguay](https://www.programbi.com/uy/cursos/power-bi) y la [guía para aprender Power BI en Uruguay](/uy/guias/como-aprender-power-bi-en-uruguay). Y si además querés automatizar análisis con código, revisá nuestra guía para [aprender Python para datos en Uruguay](/uy/guias/curso-python-uruguay).
 
 ## Tropiezos habituales y cómo evitarlos
 
@@ -122,6 +122,10 @@ La ficha lo enfoca en **trabajo administrativo**, con el mismo temario para part
 Elegí un proceso concreto de tu oficina —el control mensual, una respuesta que mandás seguido, un informe que se repite— y llevalo como caso desde la primera clase. Cada módulo le suma una capa: el pedido bien armado, el Project con los documentos, la planilla ordenada y, al final, la automatización liviana. Así el proyecto final no es un ejercicio aparte, sino algo que ya vas a estar usando.
 
 **[CTA-END]** — {precio_local} · Cupos abiertos · «Inscribirme» · «Escribinos por WhatsApp».
+
+##### Planes y precios de Claude (referencia oficial)
+
+Según la tabla oficial de Anthropic ([claude.com/pricing](https://claude.com/pricing), consultado el 11 de diciembre de 2026), los planes vigentes son **Free** ( USD/mes), **Pro** ( USD/mes o  USD/mes en pago anual), **Max** ( USD/mes 5x y  USD/mes 20x) y **Team** (desde  USD/usuario/mes o /mes anual), en dólares antes de impuestos locales. Revisa el detalle completo en nuestra guía de [cuánto cuesta Claude: planes y precios](/guias/cuanto-cuesta-claude-planes-precios) o conoce el [curso de Claude en Uruguay](/uy/cursos/claude).
 
 ## Preguntas frecuentes
 

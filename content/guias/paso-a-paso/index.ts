@@ -52,6 +52,14 @@ import guia46 from "./copilot-studio-crear-agente";
 import guia47 from "./automatizar-tareas-con-ia";
 import guia48 from "./preguntas-entrevista-analista-de-datos";
 import guia49 from "./calcular-finiquito-chile-excel";
+// Tanda 3 — 11 dic
+import guia50 from "./clases-de-power-bi-online-en-vivo";
+import guia51 from "./cuanto-cuesta-claude-planes-precios";
+import guia52 from "./diplomado-power-bi-chile";
+import guia53 from "./reajuste-arriendo-ipc-excel";
+import guia54 from "./sumar-si-conjunto-excel-ventas";
+import guia55 from "./analitica-financiera-power-bi-python";
+import guia56 from "./power-bi-mineria-dashboard-oee";
 
 export const GUIAS_PASO_A_PASO: GuiaPasoAPaso[] = [
   guia01,
@@ -103,6 +111,13 @@ export const GUIAS_PASO_A_PASO: GuiaPasoAPaso[] = [
   guia47,
   guia48,
   guia49,
+  guia50,
+  guia51,
+  guia52,
+  guia53,
+  guia54,
+  guia55,
+  guia56,
 ];
 
 const POR_SLUG = new Map(GUIAS_PASO_A_PASO.map((g) => [g.slug, g]));

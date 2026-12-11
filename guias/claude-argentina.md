@@ -5,10 +5,10 @@ pais: ar
 hreflang: es-AR
 curso: claude
 url_curso: https://www.programbi.com/ar/cursos/claude
-title: Cómo usar Claude AI en el trabajo en Argentina | ProgramBI
-meta: "Guía práctica para usar Claude (Anthropic) en Argentina: prompts, Projects, Artifacts, Excel y flujos administrativos sin programar."
+title: "Claude en Argentina: disponibilidad, precio y cómo usarlo"
+meta: "¿Claude está disponible en Argentina? Planes y precio, cómo usarlo para análisis de datos y el curso de Claude en vivo con clase gratis."
 h1: Cómo usar Claude AI para trabajo administrativo en Argentina
-updated: 2026-11-14
+updated: 2026-12-11
 sources:
   - https://www.programbi.com/ar/cursos/claude
   - https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/texto
@@ -127,6 +127,10 @@ La ficha lo orienta a **trabajo administrativo**, con el mismo temario para part
 Anotá durante una semana cada tarea repetitiva que hacés y cuánto tiempo te lleva. Elegí las tres que más te pesan y juntá los archivos que usás para cada una. Con eso vas a practicar desde el módulo 2 y probablemente sea el punto de partida de tu proyecto final.
 
 **[CTA-END]** — {precio_local} · Cupos abiertos · «Inscribirme» · «Escribinos por WhatsApp».
+
+##### Planes y precios de Claude (referencia oficial)
+
+Según la tabla oficial de Anthropic ([claude.com/pricing](https://claude.com/pricing), consultado el 11 de diciembre de 2026), los planes vigentes son **Free** ( USD/mes), **Pro** ( USD/mes o  USD/mes en pago anual), **Max** ( USD/mes 5x y  USD/mes 20x) y **Team** (desde  USD/usuario/mes o /mes anual), en dólares antes de impuestos locales. Revisa el detalle completo en nuestra guía de [cuánto cuesta Claude: planes y precios](/guias/cuanto-cuesta-claude-planes-precios) o conoce el [curso de Claude en Argentina](/ar/cursos/claude).
 
 ## Preguntas frecuentes
 

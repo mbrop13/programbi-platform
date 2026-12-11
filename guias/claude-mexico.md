@@ -5,10 +5,10 @@ pais: mx
 hreflang: es-MX
 curso: claude
 url_curso: https://www.programbi.com/mx/cursos/claude
-title: Curso de Claude en México: guía práctica y clases en vivo
-meta: "Aprende a usar Claude (Anthropic) en tu trabajo en México: prompts, Projects, Artifacts y Excel sin programar. Guía práctica y curso en vivo de 20 h."
+title: "Claude en México: disponibilidad, precio y cómo usarlo"
+meta: "¿Claude está disponible en México? Planes y precio, cómo usarlo para análisis de datos y el curso de Claude en vivo con clase gratis."
 h1: Cómo usar Claude AI para trabajo administrativo en México
-updated: 2026-11-14
+updated: 2026-12-11
 sources:
   - https://www.programbi.com/mx/cursos/claude
 nota_hermes: |
@@ -137,6 +137,10 @@ Claude no reemplaza a Power BI: ayuda a explorar, limpiar y redactar, mientras P
 - **Precio:** {precio_local}. Puedes pagar en 3 cuotas sin interés.
 
 **[CTA-END]** — {precio_local} · Nuevas cohortes cada mes · «Inscribirme» · «Hablar por WhatsApp».
+
+##### Planes y precios de Claude (referencia oficial)
+
+Según la tabla oficial de Anthropic ([claude.com/pricing](https://claude.com/pricing), consultado el 11 de diciembre de 2026), los planes vigentes son **Free** ( USD/mes), **Pro** ( USD/mes o  USD/mes en pago anual), **Max** ( USD/mes 5x y  USD/mes 20x) y **Team** (desde  USD/usuario/mes o /mes anual), en dólares antes de impuestos locales. Revisa el detalle completo en nuestra guía de [cuánto cuesta Claude: planes y precios](/guias/cuanto-cuesta-claude-planes-precios) o conoce el [curso de Claude en México](/mx/cursos/claude).
 
 ## Preguntas frecuentes
 

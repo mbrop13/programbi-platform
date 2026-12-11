@@ -98,4 +98,4 @@ No. Ambas actúan como aceleradores para explorar, limpiar, redactar código y s
 Sí. Muchos analistas usan ChatGPT Data Analysis para explorar rápidamente un CSV crudo con Python y luego trabajan en Claude Projects para documentar métricas, revisar lógica DAX y redactar la presentación para gerencia.
 
 **¿Cuántos niveles tiene el curso de Claude de ProgramBI?**
-Tiene **1 único nivel de 20 horas** (11 módulos prácticos) en vivo por Zoom, diseñado para dominar todo el ecosistema de Claude AI sin necesidad de saber programar.
+Tiene **1 único nivel de 20 horas** (11 módulos prácticos) en vivo por Zoom, diseñado para dominar todo el ecosistema de Claude AI sin necesidad de saber programar. Si quieres comparar antes los planes de suscripción, revisa [cuánto cuesta Claude, sus planes y precios](/guias/cuanto-cuesta-claude-planes-precios).

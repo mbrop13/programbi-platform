@@ -2,7 +2,7 @@
 
 import Link from "@/components/datos/EnlaceNavegacionDatos";
 import { ArrowUpRight, GraduationCap } from "lucide-react";
-import { trackCtaCursoClick } from "@/lib/analytics/marketing";
+import { trackClickCtaDatos, trackCtaCursoClick } from "@/lib/analytics/marketing";
 import type { PresetAreaContexto } from "@/lib/datos/presets";
 
 const RECOMENDACION_POR_AREA: Record<
@@ -90,13 +90,20 @@ export function CtaContextualRanking({
 
       <Link
         href={rec.cursoHref}
-        onClick={() =>
+        onClick={() => {
           trackCtaCursoClick({
             cta_location: "ranking_contextual",
             course_slug: rec.cursoSlug,
             ranking: rankingSlug,
-          })
-        }
+          });
+          trackClickCtaDatos({
+            cta_type: "curso",
+            cta_location: "ranking_contextual",
+            course_slug: rec.cursoSlug,
+            ranking: rankingSlug,
+            href: rec.cursoHref,
+          });
+        }}
         className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
       >
         Ver temario y precios

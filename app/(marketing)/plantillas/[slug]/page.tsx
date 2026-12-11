@@ -324,6 +324,14 @@ export default async function PlantillaDetailPage({ params }: Props) {
                   >
                     {item.relatedGuideLabel}
                   </Link>
+                  {item.slug === "oee-mantenimiento-mineria-power-bi" ? (
+                    <Link
+                      href="/guias/power-bi-mineria-dashboard-oee"
+                      className="inline-flex items-center justify-center rounded-lg border border-line-strong bg-paper px-4 py-2 text-xs font-semibold text-ink no-underline transition-colors hover:border-ink"
+                    >
+                      Guía paso a paso: Dashboard OEE en minería →
+                    </Link>
+                  ) : null}
                 </div>
               </div>
             </aside>

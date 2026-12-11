@@ -87,7 +87,7 @@ export const guia: GuiaPasoAPaso = {
         "Identifica qué conceptos corresponden en un finiquito (renuncia) frente a una liquidación (despido injustificado).",
       parrafos: [
         "En México se suele confundir finiquito con liquidación. El finiquito corresponde cuando la relación termina por renuncia voluntaria, mutuo acuerdo o fin de contrato temporal, e incluye las partes devengadas y proporcionales.",
-        "La liquidación aplica ante un despido injustificado o rescisión imputable al patrón, sumando al finiquito las indemnizaciones constitucionales (3 meses, 20 días por año cuando procede y prima de antigüedad).",
+        "La liquidación aplica ante un despido injustificado o rescisión imputable al patrón, sumando al finiquito las indemnizaciones constitucionales (3 meses, 20 días por año cuando procede y prima de antigüedad). Si además necesitas calcular la retención mensual sobre ingresos gravados o el reparto anual, revisa la [tabla ISR 2026 en Excel](/mx/guias/tabla-isr-2026-excel) y el [cálculo de PTU en Excel](/mx/guias/calcular-ptu-excel).",
       ],
       tabla: {
         caption: "Finiquito vs Liquidación conforme a la Ley Federal del Trabajo",
@@ -191,6 +191,15 @@ export const guia: GuiaPasoAPaso = {
 
 // B14: Seniority premium (12 days/year capped at 2 SM)
 =IF(OR(B1="Liquidacion", B7>=15), ROUND(12 * (B7 + (B4-DATE(YEAR(B3)+B7,MONTH(B3),DAY(B3)))/365) * MIN(B5, B13), 2), 0)`,
+        },
+      ],
+      subsecciones: [
+        {
+          id: "otras-guias-nomina-mexico",
+          titulo: "Otras guías de nómina y prestaciones en México",
+          parrafos: [
+            "Para calcular correctamente los días pendientes de descanso y su prima en tu finiquito, revisa nuestra guía de [vacaciones y prima vacacional en Excel](/mx/guias/vacaciones-prima-vacacional-excel) y la plantilla completa para [calcular nómina en Excel en México (ISR e IMSS)](/mx/guias/calcular-nomina-excel-mexico).",
+          ],
         },
       ],
     },

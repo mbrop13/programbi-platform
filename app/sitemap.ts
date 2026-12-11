@@ -17,7 +17,7 @@ import {
 } from "@/lib/seo/indexabilidad";
 import { TESTIMONIOS_PUBLICADOS } from "@/lib/data/testimonials";
 import { casesOfUse } from "@/lib/data/cases";
-import { SITE_ACTUALIZADO, lastmodDe } from "@/lib/seo/lastmod";
+import { lastmodDe } from "@/lib/seo/lastmod";
 import { PAISES_CARPETA, esIndexable, esIsoPais } from "@/config/paises";
 import { GUIAS } from "@/lib/guias/generado";
 import { GUIAS_PASO_A_PASO } from "@/content/guias/paso-a-paso";
@@ -111,7 +111,7 @@ function entrada(
   path: string,
   priority: number,
   changeFrequency: CambioFrecuencia,
-  lastModified: string = lastmodDe(path),
+  lastModified: string | undefined = lastmodDe(path),
   images?: string[]
 ): EntradaPosible {
   if (!esRutaAnunciable(path)) return null;
@@ -119,7 +119,12 @@ function entrada(
   if (!url) return null;
 
   const languages = hreflangDe(path);
-  const entry: EntradaSitemap = { url, lastModified, changeFrequency, priority };
+  const entry: EntradaSitemap = {
+    url,
+    ...(lastModified ? { lastModified } : {}),
+    changeFrequency,
+    priority,
+  };
   if (Object.keys(languages).length > 0) {
     entry.alternates = { languages };
   } else {
@@ -186,12 +191,11 @@ async function publishedBlogUrls(): Promise<MetadataRoute.Sitemap> {
     return data.flatMap((row) => {
       const slug = typeof row.slug === "string" ? blogSlug(row.slug) : null;
       if (!slug) return [];
+      const published = fechaIso(row.published_at);
       return [
         {
           url: sitemapLoc(`/blog/${slug}`) ?? "",
-          // `published_at` es la fecha real del artículo; si viene vacía o
-          // inválida se usa la constante estable del sitio, nunca `new Date()`.
-          lastModified: fechaIso(row.published_at) ?? SITE_ACTUALIZADO,
+          ...(published ? { lastModified: published } : {}),
           changeFrequency: "weekly" as const,
           priority: 0.4,
         },
@@ -429,12 +433,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   ];
 
-  const RAD33_SEO_LASTMOD = "2026-12-03";
   const metaCarrerasPe = getMetaCarrerasPe();
   const carrerasPeLastmod = metaCarrerasPe.fechaCorte;
   const datosPePages: EntradaPosible[] = [
     entrada("/pe/datos", 0.8, "monthly", carrerasPeLastmod),
-    entrada("/pe/datos/carreras", 0.8, "weekly", RAD33_SEO_LASTMOD),
+    entrada("/pe/datos/carreras", 0.8, "weekly", carrerasPeLastmod),
     entrada("/pe/datos/carreras/mejor-pagadas", 0.8, "weekly", carrerasPeLastmod),
     entrada("/pe/datos/carreras/tecnicas-mejor-pagadas", 0.7, "weekly", carrerasPeLastmod),
     ...getCarrerasPe().map((c) =>
@@ -451,8 +454,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const datosColombiaPages: EntradaPosible[] = [
     entrada("/co/datos", 0.8, "monthly", coDatosLastmod),
     entrada("/co/datos/desempleo", 0.8, "monthly", coDesempleoLastmod),
-    entrada("/co/datos/inflacion", 0.8, "monthly", RAD33_SEO_LASTMOD),
-    entrada("/co/datos/salario-minimo", 0.8, "monthly", RAD33_SEO_LASTMOD),
+    entrada("/co/datos/inflacion", 0.8, "monthly", "2026-12-11"),
+    entrada("/co/datos/salario-minimo", 0.8, "monthly", coDatosLastmod),
     entrada("/co/datos/carreras", 0.8, "weekly", coDatosLastmod),
     entrada("/co/datos/carreras/mejor-pagadas", 0.8, "weekly", coDatosLastmod),
     entrada("/co/datos/carreras/tecnologicas-mejor-pagadas", 0.8, "monthly", coDatosLastmod),
@@ -501,7 +504,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entrada("/ar/datos/carreras/mejor-pagadas", 0.8, "monthly", carrerasArLastmod),
     entrada("/ar/datos/carreras/salida-laboral", 0.8, "monthly", carrerasArLastmod),
     entrada("/ar/datos/carreras/mas-demandadas", 0.7, "monthly", carrerasArLastmod),
-    entrada("/ar/datos/inflacion", 0.8, "monthly", RAD33_SEO_LASTMOD),
+    entrada("/ar/datos/inflacion", 0.8, "monthly", "2026-12-11"),
     entrada("/ar/datos/desempleo", 0.8, "monthly", desempleoArLastmod),
   ];
 

@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { Card, CardContent } from "@/components/ui/card";
 import { CUOTAS_SIN_INTERES } from "@/config/cuotas";
 import { OFERTA_CLASE_GRATIS_WHATSAPP } from "@/config/flags";
-import { trackCtaCursoClick, trackWhatsAppClick } from "@/lib/analytics/marketing";
+import { trackClickCtaDatos, trackCtaCursoClick, trackWhatsAppClick } from "@/lib/analytics/marketing";
 import { cursosParaCarrera } from "@/lib/datos/carreras-cursos";
 import { cn } from "@/lib/utils";
 import { whatsappHref, withPageUtms } from "@/lib/whatsapp";
@@ -49,11 +49,27 @@ export function CtaCarreraSueldo({
       course_slug: principal.slug,
       page_path: pagePath,
     });
+    trackClickCtaDatos({
+      cta_type: "curso",
+      cta_location: "ficha_sueldo",
+      carrera_slug: slug,
+      course_slug: principal.slug,
+      page_path: pagePath,
+      href: principal.href,
+    });
   };
 
   const handleWhatsAppClick = (e: MouseEvent<HTMLAnchorElement>) => {
     const hrefConUtm = withPageUtms(waHref);
     e.currentTarget.href = hrefConUtm;
+    trackClickCtaDatos({
+      cta_type: "whatsapp_clase_gratis",
+      cta_location: "ficha_sueldo",
+      carrera_slug: slug,
+      course_slug: principal.slug,
+      page_path: pagePath,
+      href: hrefConUtm,
+    });
     trackWhatsAppClick({
       cta_location: "ficha_sueldo",
       cta_position: "ficha_sueldo",

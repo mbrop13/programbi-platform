@@ -172,7 +172,7 @@ export default function GuiasDelCurso({ curso, pais }: Props) {
                 path: `/mx/guias/${g.slug}`,
                 h1: g.h1,
                 description: g.subtitle,
-                badge: "México · Excel",
+                badge: `México · ${g.herramienta || "Excel"}`,
                 esLocal: true,
               }))
             : iso === "ar"

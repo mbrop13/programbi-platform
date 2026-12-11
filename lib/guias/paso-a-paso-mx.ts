@@ -3,6 +3,9 @@ import { guia as aguinaldo } from "@/content/guias/paso-a-paso-mx/plantilla-agui
 import { guia as finiquitoLiquidacion } from "@/content/guias/paso-a-paso-mx/finiquito-liquidacion-excel";
 import { guia as tablaIsr2026 } from "@/content/guias/paso-a-paso-mx/tabla-isr-2026-excel";
 import { guia as calcularPtu } from "@/content/guias/paso-a-paso-mx/calcular-ptu-excel";
+import { guia as vacacionesPrima } from "@/content/guias/paso-a-paso-mx/vacaciones-prima-vacacional-excel";
+import { guia as nominaMexico } from "@/content/guias/paso-a-paso-mx/calcular-nomina-excel-mexico";
+import { guia as sueldoAnalistaMx } from "@/content/guias/paso-a-paso-mx/cuanto-gana-un-analista-de-datos-mexico";
 
 /** Guías paso a paso exclusivas de México (orden editorial: aguinaldo primero). */
 export const GUIAS_PASO_A_PASO_MX: GuiaPasoAPaso[] = [
@@ -10,6 +13,9 @@ export const GUIAS_PASO_A_PASO_MX: GuiaPasoAPaso[] = [
   finiquitoLiquidacion,
   tablaIsr2026,
   calcularPtu,
+  vacacionesPrima,
+  nominaMexico,
+  sueldoAnalistaMx,
 ];
 
 export function guiaPasoAPasoMxPorSlug(slug: string): GuiaPasoAPaso | undefined {

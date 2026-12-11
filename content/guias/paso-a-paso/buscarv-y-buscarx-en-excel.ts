@@ -317,6 +317,15 @@ export const guia: GuiaPasoAPaso = {
           ["SI.ND", "IFNA", "; vs ,", "Manejar únicamente errores #N/A"],
         ],
       },
+      subsecciones: [
+        {
+          id: "resumir-montos-por-criterio",
+          titulo: "Después de cruzar tablas, resume montos por criterio",
+          parrafos: [
+            "Una vez que traes precios o categorías con BUSCARX, el siguiente paso habitual es sumar ventas por producto, mes y vendedor: revisa nuestra guía práctica de [SUMAR.SI y SUMAR.SI.CONJUNTO en Excel](/guias/sumar-si-conjunto-excel-ventas).",
+          ],
+        },
+      ],
     },
   ],
   erroresComunes: [

@@ -86,7 +86,7 @@ En una empresa uruguaya mediana, la misma persona puede necesitar ventas por dep
 
 ## De Excel a Power BI: el paso siguiente
 
-Cuando tus planillas ya se combinan con Power Query, Power BI te permite publicar un tablero con ventas por departamento y cobros atrasados que la dirección consulta cuando quiere. Mirá el [curso de Power BI](https://www.programbi.com/uy/cursos/power-bi) y la [guía de Power BI en Uruguay](/uy/guias/como-aprender-power-bi-en-uruguay). Para consultar bases de datos, el [curso de SQL Server](https://www.programbi.com/uy/cursos/sql-server); y para todo junto, el [curso de Análisis de datos](https://www.programbi.com/uy/cursos/analisis-de-datos).
+Cuando tus planillas ya se combinan con Power Query, Power BI te permite publicar un tablero con ventas por departamento y cobros atrasados que la dirección consulta cuando quiere. Mirá el [curso de Power BI](https://www.programbi.com/uy/cursos/power-bi) y la [guía de Power BI en Uruguay](/uy/guias/como-aprender-power-bi-en-uruguay). Para consultar bases de datos, el [curso de SQL Server](https://www.programbi.com/uy/cursos/sql-server); si preferís automatizar reportes con scripts, mirá cómo [aprender Python para datos en Uruguay](/uy/guias/curso-python-uruguay); y para todo junto, el [curso de Análisis de datos](https://www.programbi.com/uy/cursos/analisis-de-datos).
 
 ## Un ejercicio para esta semana
 

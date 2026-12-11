@@ -11,7 +11,7 @@ const contenido: ContenidoPais = {
   },
   seoPaginas: {
     cursos: {
-      title: "Curso de Power BI y datos en vivo en Perú | ProgramBI",
+      title: "Cursos de datos en vivo en Perú: SQL, Python, Excel y más",
       description:
         "Cursos en vivo de análisis de datos, Power BI, Excel, SQL, Python e IA en Perú: horario de Lima, valor referencial en soles (PEN), 3 cuotas sin interés y certificado.",
     },
@@ -218,7 +218,7 @@ export const bloqueLocal: DefinicionBloqueLocal = {
         "Cursos en vivo por Zoom para Perú: análisis de datos, Power BI, SQL y Python. Horario de Lima, valor referencial en soles, 3 cuotas sin interés y certificado.",
     },
     cursos: {
-      title: "Curso de Power BI y datos en vivo en Perú | ProgramBI",
+      title: "Cursos de datos en vivo en Perú: SQL, Python, Excel y más",
       description:
         "Cursos en vivo de análisis de datos, Power BI, Excel, SQL, Python e IA en Perú: horario de Lima, valor referencial en soles, 3 cuotas sin interés y certificado.",
     },

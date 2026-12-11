@@ -187,6 +187,17 @@ export async function PageMxCarreras({
         />
       </section>
 
+      <p className="text-sm leading-relaxed text-muted">
+        ¿Te interesa el sector de analítica y Business Intelligence? Consulta nuestra guía sobre{" "}
+        <Link
+          href="/mx/guias/cuanto-gana-un-analista-de-datos-mexico"
+          className="font-semibold text-ink underline underline-offset-4"
+        >
+          cuánto gana un analista de datos en México
+        </Link>{" "}
+        por nivel y ciudad.
+      </p>
+
       <CtaDatosMx page="/mx/datos/carreras" ctaPosition="datos_mx_carreras_index_cta" />
     </div>
   );

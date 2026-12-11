@@ -5,10 +5,10 @@ pais: cl
 hreflang: es-CL
 curso: claude
 url_curso: https://www.programbi.com/cursos/claude
-title: "Cómo elegir un curso de Claude en Chile (guía 2026)"
-meta: "Guía para elegir un curso de Claude en Chile: qué revisar en el temario, la modalidad en vivo y la ficha oficial de inscripción. Actualizada 2026."
+title: "Claude en Chile: disponibilidad, precio y cómo usarlo"
+meta: "¿Claude está disponible en Chile? Planes y precio, cómo usarlo para análisis de datos y el curso de Claude en vivo con clase gratis."
 h1: Cómo elegir un curso de Claude en Chile
-updated: 2026-11-14
+updated: 2026-12-11
 sources:
   - https://www.programbi.com/cursos/claude
   - https://www.bcn.cl/leychile/navegar?idNorma=1209272
@@ -134,6 +134,10 @@ Claude no reemplaza a Power BI. Claude te ayuda a explorar, limpiar y redactar; 
 - **Valor:** $169.000 CLP. Puedes pagar en 3 cuotas sin interés.
 
 **[CTA-END]** — {precio_local} · Inicios mensuales · «Inscribirme» · «Hablar por WhatsApp».
+
+##### Planes y precios de Claude (referencia oficial)
+
+Según la tabla oficial de Anthropic ([claude.com/pricing](https://claude.com/pricing), consultado el 11 de diciembre de 2026), los planes vigentes son **Free** ( USD/mes), **Pro** ( USD/mes o  USD/mes en pago anual), **Max** ( USD/mes 5x y  USD/mes 20x) y **Team** (desde  USD/usuario/mes o /mes anual), en dólares antes de impuestos locales. Revisa el detalle completo en nuestra guía de [cuánto cuesta Claude: planes y precios](/guias/cuanto-cuesta-claude-planes-precios) o conoce el [curso de Claude en Chile](/cursos/claude).
 
 ## Preguntas frecuentes
 

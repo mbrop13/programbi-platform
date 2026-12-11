@@ -620,7 +620,7 @@ export default function GuiaPasoAPasoLayout({
                           {pasos.length >= 2 && idx === Math.floor(pasos.length / 2) - 1 ? (
                             <aside
                               aria-label={`Aplica ${curso.nombre} en vivo`}
-                              className="mt-8 rounded-2xl border border-[var(--g-border-strong)] bg-[var(--g-surface)] p-5 sm:p-6 xl:hidden"
+                              className="mt-8 rounded-2xl border border-[var(--g-border-strong)] bg-[var(--g-surface)] p-5 sm:p-6"
                             >
                               <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--g-subtle)]">
                                 Siguiente paso práctico
@@ -715,7 +715,9 @@ export default function GuiaPasoAPasoLayout({
                     aria-labelledby="descarga-plantilla-titulo"
                     className="mt-16 scroll-mt-24 rounded-3xl border border-[var(--g-border)] bg-[var(--g-surface)] p-6 sm:p-8"
                   >
-                    <p className="text-sm font-medium text-[var(--g-muted)]">Plantilla gratis · Excel (.xlsx)</p>
+                    <p className="text-sm font-medium text-[var(--g-muted)]">
+                      {guia.plantillaArchivo.etiquetaTipo ?? "Plantilla gratis · Excel (.xlsx)"}
+                    </p>
                     <h2
                       id="descarga-plantilla-titulo"
                       className="mt-1 text-2xl font-bold tracking-[-0.02em] text-[var(--g-ink)]"
@@ -723,7 +725,7 @@ export default function GuiaPasoAPasoLayout({
                       {guia.plantilla.titulo}
                     </h2>
                     <p className="mt-2 text-base leading-relaxed text-[var(--g-muted)]">
-                      {guia.plantilla.descripcion}
+                      {renderTextoConEnlaces(guia.plantilla.descripcion)}
                     </p>
                     {guia.plantillaVistaPrevia ? (
                       <div className="mt-5">
@@ -739,7 +741,7 @@ export default function GuiaPasoAPasoLayout({
                         country={pais}
                         location={`guia:${guia.slug}`}
                         page={rutaGuia}
-                        label="Descargar plantilla Excel (.xlsx)"
+                        label={guia.plantillaArchivo.etiquetaBoton ?? "Descargar plantilla Excel (.xlsx)"}
                         recurso={guia.plantillaArchivo.recurso}
                         archivoUrl={guia.plantillaArchivo.archivoUrl}
                         nombreArchivo={guia.plantillaArchivo.nombreArchivo}

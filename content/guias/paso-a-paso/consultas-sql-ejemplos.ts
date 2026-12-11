@@ -1,4 +1,5 @@
 import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
+import { PLANTILLAS_GUIAS } from "@/lib/leads-magnet";
 
 export const guia: GuiaPasoAPaso = {
   slug: "consultas-sql-ejemplos",
@@ -654,9 +655,14 @@ ORDER BY FechaPedido;`,
     },
   ],
   plantilla: {
-    titulo: "Pack de ejercicios SQL Server para entrevistas técnicas",
+    titulo: "Archivo con 20 consultas SQL listas para copiar",
     descripcion:
-      "Próximamente podrás descargar aquí el script .sql completo con enunciados adicionales, soluciones comentadas y datos de prueba ampliados.",
+      "Script .sql con esquema de práctica y 20 consultas comentadas: filtros, agregaciones, JOINs, CTEs, CASE y funciones de ventana.",
+  },
+  plantillaArchivo: {
+    ...PLANTILLAS_GUIAS.consultasSql20,
+    etiquetaTipo: "Archivo gratis · Script SQL (.sql)",
+    etiquetaBoton: "Descargar consultas SQL (.sql)",
   },
   faqs: [
     {

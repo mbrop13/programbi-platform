@@ -163,4 +163,4 @@ Las herramientas son las mismas que piden esas búsquedas. Además vas a necesit
 Sí. Al terminar el curso recibes un certificado de ProgramBI. Puedes sumarlo a tu CV junto con el proyecto final del curso.
 
 **¿Puedo pagar en cuotas?**
-Sí. El curso se puede pagar en 3 cuotas sin interés. Escribe por WhatsApp para confirmar el valor vigente, las fechas de inicio y los medios de pago disponibles en tu país.
+Sí. El curso se puede pagar en 3 cuotas sin interés. Escribe por WhatsApp para confirmar el valor vigente, las fechas de inicio y los medios de pago disponibles en tu país. También podés consultar nuestra guía actualizada sobre [cuánto gana un analista de datos en Argentina](/ar/guias/cuanto-gana-un-analista-de-datos-argentina).

@@ -121,7 +121,7 @@ Hay mucho material gratis, y si eres constante puedes avanzar solo. Pero la mayo
 
 - **En vivo por Zoom**, lunes y miércoles de **17:30 a 19:30, hora de Colombia**.
 - **20 horas, 8 módulos**, básico-intermedio. Abrimos grupos cada mes; consulta la próxima fecha en la ficha del programa.
-- Valores en COP y medios de pago locales incluidos al abrir el temario del [curso de Power BI para Colombia](/co/cursos/power-bi).
+- Valores en COP y medios de pago locales incluidos al abrir el temario del [curso de Power BI en Colombia](/co/cursos/power-bi).
 - Temario: Power Query y M, modelo estrella, CALCULATE y FILTER, Time Intelligence, RANKX, tabla de métricas con SWITCH e IA en Power BI.
 - **Acceso al campus virtual con las clases grabadas y el material durante el curso** y **certificado**.
 - Instructor: **Manuel Oliva**, Magíster en Data Science (UAI), más de 5.000 profesionales formados.

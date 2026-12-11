@@ -20,7 +20,7 @@ if (!refDatos?.montoClp || !refBi?.montoClp) {
   throw new Error("Faltan referencias de Chiletrabajos en REFERENCIAS_SUELDO_CHILE");
 }
 
-const title = "¿Cuánto gana un analista de datos en Chile? Sueldo 2026";
+const title = "¿Cuánto gana un analista de datos en Chile? (2027)";
 const description = `Un analista de datos en Chile pretende en promedio ${formatClp(refDatos.montoClp)} al mes y un analista BI ${formatClp(refBi.montoClp)} (Chiletrabajos, nov 2026). Calcula tu sueldo líquido.`;
 
 const share = pageOg({
@@ -57,7 +57,7 @@ export default function SueldosAnalistaDatosChilePage() {
         headline: "Sueldo de Analista de Datos y BI en Chile 2026: referencias y calculadora",
         url: absoluteUrl(path),
         inLanguage: "es-CL",
-        dateModified: "2026-11-18",
+        dateModified: "2026-12-11",
         author: {
           "@type": "Organization",
           name: "ProgramBI",

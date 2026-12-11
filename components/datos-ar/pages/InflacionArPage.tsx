@@ -56,11 +56,11 @@ export async function metadataArInflacion({
   const vMensual = tasaAr(inflacion.actual.variacionMensual);
   const vInteranual = tasaAr(inflacion.actual.variacionInteranual);
   const vAcumulada = tasaAr(inflacion.actual.variacionAcumuladaAnio);
-  const titleCandidato = `Inflación Argentina ${mesCorto}: ${vMensual} y ${vInteranual} interanual`;
+  const titleCandidato = `Calculadora de inflación Argentina: IPC ${mesLargo} (INDEC)`;
   const title =
     titleCandidato.length <= 60
       ? titleCandidato
-      : `Inflación Argentina ${mesCorto}: ${vMensual} mensual (INDEC)`;
+      : `Calculadora de inflación Argentina: IPC ${mesCorto} (INDEC)`;
   return metadataDatosAr({
     subpath: "inflacion",
     title,

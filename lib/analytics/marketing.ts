@@ -258,6 +258,7 @@ export const GA_LEAD_EVENTS = {
   VIEW_CURSO: "view_curso",
   VIEW_EMPRESAS: "view_empresas",
   CLICK_CTA_PRIMARY: "click_cta_primary",
+  CLICK_CTA_DATOS: "click_cta_datos",
   CLICK_REGISTRO: "click_registro",
   SUBMIT_REGISTRO: "submit_registro",
   SIGN_UP: "sign_up",
@@ -1476,6 +1477,26 @@ export function trackDatosEmbedView(opts: {
     seccion: opts.seccion,
     recurso: opts.recurso,
     referrer_host: opts.referrer_host,
+  });
+}
+
+export function trackClickCtaDatos(opts: {
+  cta_type: "curso" | "clase_gratis" | "whatsapp_clase_gratis";
+  cta_location: string;
+  course_slug?: string;
+  carrera_slug?: string;
+  ranking?: string;
+  page_path?: string;
+  href?: string;
+}): void {
+  trackEvent(GA_LEAD_EVENTS.CLICK_CTA_DATOS, {
+    cta_type: opts.cta_type,
+    cta_location: opts.cta_location,
+    course_slug: opts.course_slug,
+    carrera_slug: opts.carrera_slug,
+    ranking: opts.ranking,
+    page_path: opts.page_path,
+    href: opts.href,
   });
 }
 

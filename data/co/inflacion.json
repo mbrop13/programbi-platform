@@ -1,10 +1,10 @@
 {
   "meta": {
     "base": "dic-2018=100",
-    "periodo_actual": "2026-10",
-    "indice_actual": 161.32,
-    "var_12m_actual_pct": 6.3,
-    "fuente_ipc": "DANE, Índice de Precios al Consumidor (IPC), anex-IPC-Indices-oct2026.xlsx (actualizado 9-nov-2026).",
+    "periodo_actual": "2026-11",
+    "indice_actual": 161.92,
+    "var_12m_actual_pct": 6.62,
+    "fuente_ipc": "DANE, Índice de Precios al Consumidor (IPC), Boletín Técnico noviembre 2026 (publicado en diciembre de 2026).",
     "fuente_ipc_url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc",
     "tasa_intervencion_pct": 12.25,
     "tasa_intervencion_fecha": "2026-11-24",
@@ -2304,6 +2304,14 @@
       "mes_nombre": "Octubre",
       "indice_base_dic2018": 161.32,
       "var_12m_pct": 6.3
+    },
+    {
+      "anio": 2026,
+      "mes": 11,
+      "periodo": "2026-11",
+      "mes_nombre": "Noviembre",
+      "indice_base_dic2018": 161.92,
+      "var_12m_pct": 6.62
     }
   ]
 }

@@ -98,7 +98,7 @@ Solo se puede: la documentación de Microsoft es buena y hay mucho video. El pro
 - Temario: Power Query, parámetros y funciones M, modelo estrella, CALCULATE y FILTER, Time Intelligence, RANKX e iteradores, tabla de métricas con SWITCH y funciones de IA de Power BI (preguntas en lenguaje natural e insights automáticos).
 - **Acceso al campus virtual con las clases grabadas y el material durante el curso** y **certificado** al completar.
 - Instructor: **Manuel Oliva**, Magíster en Data Science (UAI), con capacitaciones en Anglo American, CAP, Deloitte y SQM.
-- Recursos y rutas relacionadas: ficha del [curso de Power BI en vivo](/cursos/power-bi), referencia práctica de [funciones DAX](/guias/funciones-dax-mas-importantes), comparativa [Power BI vs Excel](/guias/power-bi-vs-excel) y el programa de [Análisis de datos completo](/cursos/analisis-de-datos).
+- Recursos y rutas relacionadas: ficha del [curso de Power BI en Chile](/cursos/power-bi), referencia práctica de [funciones DAX](/guias/funciones-dax-mas-importantes), comparativa [Power BI vs Excel](/guias/power-bi-vs-excel) y el programa de [Análisis de datos completo](/cursos/analisis-de-datos).
 - Para equipos corporativos, revisa [capacitación para empresas](/empresas).
 
 <!-- CTA-END -->
@@ -121,4 +121,4 @@ Power BI Desktop no tiene versión para Mac. Se usa con una máquina virtual con
 Sí, un certificado digital de ProgramBI al completar el curso, además del acceso al campus virtual con las clases grabadas y el material durante el curso.
 
 **¿Qué pide un aviso de analista BI en Chile además de Power BI?**
-Con frecuencia SQL, Excel avanzado y, en empresas grandes, experiencia con un ERP como SAP. Por eso el curso trabaja conexión a bases de datos y modelamiento, no solo visualización.
+Con frecuencia SQL, Excel avanzado y, en empresas grandes, experiencia con un ERP como SAP. Por eso el curso trabaja conexión a bases de datos y modelamiento, no solo visualización. Si todavía estás evaluando formatos, compara nuestras [clases de Power BI online en vivo](/guias/clases-de-power-bi-online-en-vivo) y revisa cuándo conviene un [diplomado de Power BI en Chile frente a un curso en vivo](/guias/diplomado-power-bi-chile).

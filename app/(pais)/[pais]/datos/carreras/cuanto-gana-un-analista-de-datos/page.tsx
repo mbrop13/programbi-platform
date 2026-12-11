@@ -185,7 +185,14 @@ export default async function CuantoGanaAnalistaDatosCoPage({
             El Observatorio Laboral para la Educación (OLE) no registra un programa titulado
             «Analista de datos», porque mide egresados por título oficial SNIES y no por cargo.
             Para estimar con rigor el ingreso de entrada, reunimos las 9 carreras y tecnologías
-            colombianas que nutren los equipos de analítica e inteligencia de negocios.
+            colombianas que nutren los equipos de analítica e inteligencia de negocios, junto con nuestro{" "}
+            <Link
+              href="/co/cursos/analisis-de-datos"
+              className="font-semibold text-blue-700 hover:underline"
+            >
+              curso de Análisis de Datos en Colombia
+            </Link>
+            .
           </p>
         </header>
 

@@ -364,6 +364,15 @@ export const guia: GuiaPasoAPaso = {
         caption: "Cierre completo de la liquidación con resumen de haberes, descuentos y alcance líquido.",
         ratio: "16/9",
       },
+      subsecciones: [
+        {
+          id: "reajustes-sueldo-ipc",
+          titulo: "Reajustes de sueldo o contratos por IPC",
+          parrafos: [
+            "Si además necesitas calcular aumentos periódicos según variación oficial del INE, revisa nuestra guía de [reajuste de arriendo y sueldos por IPC en Excel](/guias/reajuste-arriendo-ipc-excel).",
+          ],
+        },
+      ],
     },
   ],
   erroresComunes: [

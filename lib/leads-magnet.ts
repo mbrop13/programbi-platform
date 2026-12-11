@@ -91,6 +91,114 @@ export const RECURSO_PLANTILLA_AGUINALDO_AR = "aguinaldo-sac-argentina-2026";
 export const ARCHIVO_PLANTILLA_AGUINALDO_AR = "/ar/plantillas/aguinaldo-sac-argentina-2026.xlsx";
 export const NOMBRE_PLANTILLA_AGUINALDO_AR = "aguinaldo-sac-argentina-2026.xlsx";
 
+export const PLANTILLAS_GUIAS = {
+  formulasExcel30: {
+    recurso: "formulas-excel-30-ejercicios",
+    archivoUrl: "/plantillas/guias/30-formulas-excel-ejercicios.xlsx",
+    nombreArchivo: "30-formulas-excel-ejercicios.xlsx",
+  },
+  consultasSql20: {
+    recurso: "consultas-sql-20-ejemplos",
+    archivoUrl: "/plantillas/guias/20-consultas-sql-ejemplos.sql",
+    nombreArchivo: "20-consultas-sql-ejemplos.sql",
+  },
+  controlVentasExcel: {
+    recurso: "control-ventas-excel-plantilla",
+    archivoUrl: "/plantillas/guias/control-de-ventas-excel.xlsx",
+    nombreArchivo: "control-de-ventas-excel.xlsx",
+  },
+  promptsParaExcel: {
+    recurso: "prompts-para-excel-plantilla",
+    archivoUrl: "/plantillas/guias/plantilla-prompts-excel.xlsx",
+    nombreArchivo: "plantilla-prompts-excel.xlsx",
+  },
+  mcpPowerBiClaude: {
+    recurso: "checklist-mcp-power-bi-claude",
+    archivoUrl: "/plantillas/guias/checklist-mcp-power-bi-claude.pdf",
+    nombreArchivo: "checklist-mcp-power-bi-claude.pdf",
+  },
+  geminiAnalisisDatos: {
+    recurso: "prompts-gemini-excel-csv",
+    archivoUrl: "/plantillas/guias/plantilla-prompts-gemini-datos.xlsx",
+    nombreArchivo: "plantilla-prompts-gemini-datos.xlsx",
+  },
+  iaParaExcelMulti: {
+    recurso: "prompts-ia-excel-chatgpt-claude-gemini",
+    archivoUrl: "/plantillas/guias/plantilla-prompts-ia-excel.xlsx",
+    nombreArchivo: "plantilla-prompts-ia-excel.xlsx",
+  },
+  clasesPowerBiEnVivo: {
+    recurso: "plan-estudio-power-bi-en-vivo",
+    archivoUrl: "/plantillas/guias/plan-estudio-power-bi-en-vivo.xlsx",
+    nombreArchivo: "plan-estudio-power-bi-en-vivo.xlsx",
+  },
+  vacacionesPrimaMx2027: {
+    recurso: "vacaciones-prima-vacacional-mx-2027",
+    archivoUrl: "/mx/plantillas/vacaciones-prima-vacacional-mexico-2027.xlsx",
+    nombreArchivo: "vacaciones-prima-vacacional-mexico-2027.xlsx",
+  },
+  cuantoCuestaClaude: {
+    recurso: "comparador-planes-claude-ia",
+    archivoUrl: "/plantillas/guias/comparador-planes-claude-ia.xlsx",
+    nombreArchivo: "comparador-planes-claude-ia.xlsx",
+  },
+  nominaMx2027: {
+    recurso: "nomina-excel-mexico-2027",
+    archivoUrl: "/mx/plantillas/nomina-excel-mexico-2027.xlsx",
+    nombreArchivo: "nomina-excel-mexico-2027.xlsx",
+  },
+  diplomadoPowerBiChile: {
+    recurso: "matriz-decision-diplomado-vs-curso-pbi",
+    archivoUrl: "/plantillas/guias/matriz-decision-diplomado-vs-curso-pbi.xlsx",
+    nombreArchivo: "matriz-decision-diplomado-vs-curso-pbi.xlsx",
+  },
+  reajusteArriendoIpc: {
+    recurso: "reajuste-arriendo-ipc-chile",
+    archivoUrl: "/plantillas/guias/reajuste-arriendo-ipc-chile.xlsx",
+    nombreArchivo: "reajuste-arriendo-ipc-chile.xlsx",
+  },
+  sumarSiConjuntoVentas: {
+    recurso: "sumar-si-conjunto-ventas-excel",
+    archivoUrl: "/plantillas/guias/ejercicios-sumar-si-conjunto-ventas.xlsx",
+    nombreArchivo: "ejercicios-sumar-si-conjunto-ventas.xlsx",
+  },
+  analiticaFinancieraStarter: {
+    recurso: "modelo-analitica-financiera-starter",
+    archivoUrl: "/plantillas/guias/modelo-analitica-financiera-starter.xlsx",
+    nombreArchivo: "modelo-analitica-financiera-starter.xlsx",
+  },
+  sueldoAnalistaMx: {
+    recurso: "ruta-salarial-analista-datos-mx",
+    archivoUrl: "/mx/plantillas/ruta-salarial-analista-datos-mexico.xlsx",
+    nombreArchivo: "ruta-salarial-analista-datos-mexico.xlsx",
+  },
+  reciboSueldoAr: {
+    recurso: "recibo-de-sueldo-argentina-2026",
+    archivoUrl: "/ar/plantillas/recibo-de-sueldo-argentina.xlsx",
+    nombreArchivo: "recibo-de-sueldo-argentina.xlsx",
+  },
+  horasExtrasRecargosCo: {
+    recurso: "horas-extras-recargos-colombia-2026",
+    archivoUrl: "/co/plantillas/horas-extras-recargos-colombia.xlsx",
+    nombreArchivo: "horas-extras-recargos-colombia.xlsx",
+  },
+  oeeMineriaPowerBi: {
+    recurso: "oee-mantenimiento-mineria-pbi",
+    archivoUrl: "/plantillas/dataset-mineria-oee-flota.csv",
+    nombreArchivo: "dataset-mineria-oee-flota.csv",
+  },
+  vacacionesTruncasPe: {
+    recurso: "vacaciones-truncas-peru-2026",
+    archivoUrl: "/pe/plantillas/vacaciones-truncas-peru-2026.xlsx",
+    nombreArchivo: "vacaciones-truncas-peru-2026.xlsx",
+  },
+  sueldoAnalistaAr: {
+    recurso: "ruta-salarial-analista-datos-ar",
+    archivoUrl: "/ar/plantillas/ruta-salarial-analista-datos-argentina.xlsx",
+    nombreArchivo: "ruta-salarial-analista-datos-argentina.xlsx",
+  },
+} as const satisfies Record<string, PlantillaLeadMagnet>;
+
 const RECURSOS_PERMITIDOS = new Set<string>([
   RECURSO_PLANTILLA_VENTAS,
   "test-sql",
@@ -98,6 +206,7 @@ const RECURSOS_PERMITIDOS = new Set<string>([
   ...Object.values(PLANTILLAS_PERU).map((item) => item.recurso),
   ...Object.values(PLANTILLAS_COLOMBIA_2026).map((item) => item.recurso),
   ...Object.values(PLANTILLAS_MX).map((item) => item.recurso),
+  ...Object.values(PLANTILLAS_GUIAS).map((item) => item.recurso),
   RECURSO_PLANTILLA_AGUINALDO_AR,
 ]);
 

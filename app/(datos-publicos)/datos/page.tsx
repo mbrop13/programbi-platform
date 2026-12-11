@@ -385,6 +385,16 @@ export default function DatosPage() {
               <p key={texto}>{texto}</p>
             ))}
             <div className="pt-2 text-sm text-muted-foreground">
+              <p className="mb-2 text-slate-700">
+                ¿Necesitas calcular el ajuste de un contrato o sueldo en planilla? Revisa la guía de{" "}
+                <Link
+                  href="/guias/reajuste-arriendo-ipc-excel"
+                  className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+                >
+                  reajuste de arriendo por IPC en Excel
+                </Link>{" "}
+                con la serie oficial del INE.
+              </p>
               <Fuente edicion />
             </div>
           </div>

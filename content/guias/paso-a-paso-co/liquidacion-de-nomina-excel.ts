@@ -101,7 +101,7 @@ export const guia: GuiaPasoAPaso = {
         "Registra el SMMLV 2026, el auxilio de transporte, los porcentajes de aportes y la tabla escalonada del Fondo de Solidaridad Pensional.",
       parrafos: [
         "En la hoja Parametros centraliza las cifras vigentes de 2026 (ver [salario mínimo Colombia 2026](/co/datos/salario-minimo)): SMMLV $1.750.905, auxilio de transporte $249.095 y tope de 2 SMMLV $3.501.810.",
-        "Además, en el rango D2:E8 arma la tabla de tramos del Fondo de Solidaridad Pensional (FSP), que aplica cuando el Ingreso Base de Cotización (IBC) es igual o superior a 4 SMMLV ($7.003.620 COP en 2026). Las provisiones mensuales de prestaciones se complementan con nuestras guías de [cesantías 2026 en Excel](/co/guias/cesantias-2026) e [intereses de cesantías en Excel](/co/guias/intereses-de-cesantias-excel).",
+        "Además, en el rango D2:E8 arma la tabla de tramos del Fondo de Solidaridad Pensional (FSP), que aplica cuando el Ingreso Base de Cotización (IBC) es igual o superior a 4 SMMLV ($7.003.620 COP en 2026). Las provisiones mensuales de prestaciones se complementan con nuestras guías de [cesantías 2026 en Excel](/co/guias/cesantias-2026), [intereses de cesantías en Excel](/co/guias/intereses-de-cesantias-excel) y [liquidación de prestaciones sociales en Excel](/co/guias/liquidacion-de-contrato-excel).",
       ],
       tabla: {
         caption: "Tabla de parámetros y tramos FSP para nómina Colombia 2026",
@@ -198,6 +198,15 @@ export const guia: GuiaPasoAPaso = {
       },
       verificaResultado:
         "Para un trabajador con 1 SMMLV ($1.750.905) y 30 días laborados: Total devengado $2.000.000, Salud $70.036, Pensión $70.036, FSP $0 y Neto a pagar $1.859.928 COP.",
+      subsecciones: [
+        {
+          id: "novedades-horas-extras-recargos",
+          titulo: "Novedades de horas extras y recargos",
+          parrafos: [
+            "Para sumar al IBC y al devengado mensual los turnos adicionales con divisor de 210 horas y recargos de la Ley 2466, revisa nuestra guía dedicada de [horas extras y recargos en Excel (Colombia)](/co/guias/horas-extras-recargos-excel).",
+          ],
+        },
+      ],
     },
   ],
   erroresComunes: [

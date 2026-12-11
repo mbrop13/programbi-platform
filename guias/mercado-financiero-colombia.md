@@ -147,4 +147,4 @@ Sí. El curso trabaja casos de banca, corredoras, fondos y seguros, que aplican 
 Sí. El temario incluye VaR histórico y paramétrico, drawdown, beta y correlaciones.
 
 **¿Necesito saber programar?**
-Ayuda tener base en Excel; el curso incluye la configuración del entorno y entrega scripts base. Si nunca usaste Python o SQL, conviene reforzar antes con esos cursos.
+Ayuda tener base en Excel; el curso incluye la configuración del entorno y entrega scripts base. Si nunca usaste Python o SQL, conviene reforzar antes con esos cursos o consultar nuestra guía de [analítica financiera con Power BI, SQL y Python](/guias/analitica-financiera-power-bi-python).

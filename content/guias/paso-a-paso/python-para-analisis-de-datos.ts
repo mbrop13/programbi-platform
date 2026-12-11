@@ -494,7 +494,7 @@ if __name__ == "__main__":
       lista: [
         "Verifica siempre el shape inicial y final del DataFrame (df.shape vs df_validas.shape) para documentar cuántas filas se excluyeron por duplicados, nulos críticos o pedidos anulados.",
         "Confirma que el tipo de dato de fechas (datetime64[ns]) y montos (int64 o float64) sea consistente antes de calcular totales o promedios ponderados.",
-        "Si el resultado alimentará un tablero en Power BI o Excel, guarda el archivo resumen en una carpeta fija y evita cambiar los nombres de columnas entre corridas.",
+        "Si el resultado alimentará un tablero en Power BI o Excel, guarda el archivo resumen en una carpeta fija y evita cambiar los nombres de columnas entre corridas. Y si quieres aplicar Pandas junto con SQL y Power BI a finanzas, riesgo y portafolios, revisa nuestra guía de [analítica financiera con Power BI y Python](/guias/analitica-financiera-power-bi-python).",
       ],
     },
   ],

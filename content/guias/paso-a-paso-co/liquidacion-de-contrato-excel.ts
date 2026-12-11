@@ -4,9 +4,9 @@ import { PLANTILLAS_COLOMBIA_2026 } from "@/lib/leads-magnet";
 export const guia: GuiaPasoAPaso = {
   slug: "liquidacion-de-contrato-excel",
   pais: "co",
-  title: "Liquidación de contrato en Excel (Colombia 2026): guía",
-  meta: "Haz una liquidación de contrato laboral en Excel (Colombia 2026): salario, prima, cesantías, intereses, vacaciones (Salario*Dias/720) y neto.",
-  h1: "Cómo hacer una liquidación de contrato laboral en Excel (Colombia 2026)",
+  title: "Liquidación de prestaciones sociales en Excel (Colombia)",
+  meta: "Liquidación de prestaciones sociales en Excel para Colombia: salario, prima, cesantías, intereses, vacaciones y neto. Plantilla y fórmulas.",
+  h1: "Cómo hacer una liquidación de prestaciones sociales en Excel (Colombia 2026)",
   subtitle:
     "Estructura una planilla completa en Excel con hoja Parametros 2026, salario pendiente, prima proporcional, cesantías, intereses, vacaciones con fórmula Salario * Dias / 720 y criterios de indemnización según modalidad de contrato.",
   keywordPrincipal: "liquidacion de contrato laboral en excel",
@@ -20,7 +20,7 @@ export const guia: GuiaPasoAPaso = {
   cursoSecundario: "power-bi",
   herramienta: "Excel",
   nivel: "Intermedio",
-  updated: "2026-12-03",
+  updated: "2026-12-11",
   published: "2026-11-25",
   totalTimeIso: "PT30M",
   en30Segundos: {

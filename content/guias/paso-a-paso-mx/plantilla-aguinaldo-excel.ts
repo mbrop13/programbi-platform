@@ -245,7 +245,7 @@ export const guia: GuiaPasoAPaso = {
       titulo: "Otras guías de pagos laborales en México y Latinoamérica",
       esPasoHowTo: false,
       parrafos: [
-        "Si además necesitas calcular tu salida laboral o el reparto de utilidades en México, revisa nuestras guías de [finiquito y liquidación en Excel](/mx/guias/finiquito-liquidacion-excel) y [cálculo de PTU en Excel](/mx/guias/calcular-ptu-excel). Para comparar prestaciones equivalentes de diciembre en otros países, consulta también [gratificación en Perú](/pe/guias/calcular-gratificacion-excel), [prima de servicios en Colombia](/co/guias/prima-de-servicios-excel) y [aguinaldo (SAC) en Argentina](/ar/guias/calcular-aguinaldo-excel).",
+        "Si además necesitas calcular tu salida laboral o el reparto de utilidades en México, revisa nuestras guías de [finiquito y liquidación en Excel](/mx/guias/finiquito-liquidacion-excel), [cálculo de PTU en Excel](/mx/guias/calcular-ptu-excel), [vacaciones y prima vacacional en Excel](/mx/guias/vacaciones-prima-vacacional-excel) y [cómo calcular la nómina en Excel en México](/mx/guias/calcular-nomina-excel-mexico). Para comparar prestaciones equivalentes de diciembre en otros países, consulta también [gratificación en Perú](/pe/guias/calcular-gratificacion-excel), [prima de servicios en Colombia](/co/guias/prima-de-servicios-excel) y [aguinaldo (SAC) en Argentina](/ar/guias/calcular-aguinaldo-excel).",
       ],
     },
   ],

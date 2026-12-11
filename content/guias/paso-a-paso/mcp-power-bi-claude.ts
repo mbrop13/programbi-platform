@@ -1,4 +1,5 @@
 import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
+import { PLANTILLAS_GUIAS } from "@/lib/leads-magnet";
 
 export const guia: GuiaPasoAPaso = {
   slug: "mcp-power-bi-claude",
@@ -367,9 +368,14 @@ Después de crearlas, ejecuta una consulta DAX de validación por año para comp
     },
   ],
   plantilla: {
-    titulo: "Checklist de auditoría y configuración MCP para Power BI",
+    titulo: "Checklist de configuración MCP para Power BI y Claude (.pdf)",
     descripcion:
-      "Próximamente: plantilla descargable con el archivo base claude_desktop_config.json comentado y lista de verificación de seguridad para equipos de BI.",
+      "Guía descargable en PDF con requisitos previos, estructura de claude_desktop_config.json, verificación de seguridad y pruebas de humo.",
+  },
+  plantillaArchivo: {
+    ...PLANTILLAS_GUIAS.mcpPowerBiClaude,
+    etiquetaTipo: "Guía descargable · PDF (.pdf)",
+    etiquetaBoton: "Descargar checklist MCP (.pdf)",
   },
   faqs: [
     {

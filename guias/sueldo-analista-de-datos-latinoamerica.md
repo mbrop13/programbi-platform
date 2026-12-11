@@ -41,10 +41,10 @@ Para Ecuador, República Dominicana, Bolivia, Costa Rica, Uruguay, Paraguay y Ve
 | País | Cifra mensual (moneda local) | Muestra | Rango informado | Tipo de dato | Fuente |
 |---|---|---|---|---|---|
 | Chile | $979.205 | 58.686 sueldos pretendidos (12 meses) | $906.243 a $1.045.880 | Lo que **piden** los postulantes | [Chiletrabajos](https://www.chiletrabajos.cl/sueldos/analista/datos) · [Ver sueldo detallado y calculadora para Chile](/sueldos-analista-datos-chile) |
-| México | $13,098 | 5,647 salarios | $2,999 a $26,200 | Estimación de empresas, usuarios y empleados | [Computrabajo México](https://mx.computrabajo.com/salarios/analista-de-datos) |
+| México | $13,098 | 5,647 salarios | $2,999 a $26,200 | Estimación de empresas, usuarios y empleados | [Computrabajo México](https://mx.computrabajo.com/salarios/analista-de-datos) · [Sueldo analista de datos en México](/mx/guias/cuanto-gana-un-analista-de-datos-mexico) |
 | Colombia | $2.416.855 | 7.156 salarios | $1.000.000 a $8.000.000 | Estimación de empresas, usuarios y empleados | [Computrabajo Colombia](https://co.computrabajo.com/salarios/analista-de-datos) |
 | Perú | S/ 2.224 | 467 salarios | S/ 500 a S/ 5.000 | Estimación de empresas, usuarios y empleados | [Computrabajo Perú](https://pe.computrabajo.com/salarios/analista-de-datos) |
-| Argentina | $890.632 | 37 salarios | $222.222 a $2.222.222 | Estimación; **muestra pequeña** | [Computrabajo Argentina](https://ar.computrabajo.com/salarios/analista-de-datos) |
+| Argentina | $890.632 | 37 salarios | $222.222 a $2.222.222 | Estimación; **muestra pequeña** | [Computrabajo Argentina](https://ar.computrabajo.com/salarios/analista-de-datos) · [Sueldo analista de datos en Argentina](/ar/guias/cuanto-gana-un-analista-de-datos-argentina) |
 | Guatemala | Q 8,414 | 305 salarios | Q 1,496 a Q 18,000 | Estimación de empresas, usuarios y empleados | [Computrabajo Guatemala](https://gt.computrabajo.com/salarios/analista-de-datos) |
 | El Salvador | US$ 807 | 62 salarios | US$ 202 a US$ 1,700 | Estimación; muestra pequeña | [Computrabajo El Salvador](https://sv.computrabajo.com/salarios/analista-de-datos) |
 

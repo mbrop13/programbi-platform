@@ -102,7 +102,7 @@ export const guia: GuiaPasoAPaso = {
       parrafos: [
         "En Colombia, la prima de servicios equivale a 30 días de salario por año laborado, pagaderos en dos contados semestrales de 15 días cada uno: el primero a más tardar el 30 de junio y el segundo a más tardar el 20 de diciembre (artículo 306 del Código Sustantivo del Trabajo).",
         "Para 2026, el Salario Mínimo Mensual Legal Vigente (SMMLV) es de $1.750.905 COP y el auxilio de transporte es de $249.095 COP. El auxilio de transporte se incluye en la base de la prima únicamente cuando el trabajador devenga hasta 2 SMMLV ($3.501.810 COP) y recibe dicho auxilio.",
-        "Para las demás prestaciones sociales que comparten esta misma base salarial en Colombia, revisa nuestras guías de [cesantías 2026 en Excel](/co/guias/cesantias-2026) e [intereses de cesantías en Excel](/co/guias/intereses-de-cesantias-excel).",
+        "Para las demás prestaciones sociales que comparten esta misma base salarial en Colombia, revisa nuestras guías de [cesantías 2026 en Excel](/co/guias/cesantias-2026), [intereses de cesantías en Excel](/co/guias/intereses-de-cesantias-excel) y [liquidación de prestaciones sociales en Excel](/co/guias/liquidacion-de-contrato-excel).",
       ],
       tabla: {
         caption: "Parámetros y fechas clave de la prima de servicios en Colombia (2026)",
@@ -202,7 +202,7 @@ export const guia: GuiaPasoAPaso = {
       titulo: "Guías hermanas de pagos de fin de año en Latinoamérica",
       esPasoHowTo: false,
       parrafos: [
-        "Si liquidas nóminas regionales o comparas las prestaciones equivalentes a la prima de diciembre en otros países, revisa nuestras plantillas en Excel para [aguinaldo en México](/mx/guias/plantilla-aguinaldo-excel), [gratificación en Perú](/pe/guias/calcular-gratificacion-excel) y [aguinaldo (SAC) en Argentina](/ar/guias/calcular-aguinaldo-excel).",
+        "Si liquidas nóminas regionales o comparas las prestaciones equivalentes a la prima de diciembre en otros países, revisa nuestras plantillas en Excel para [aguinaldo en México](/mx/guias/plantilla-aguinaldo-excel), [gratificación en Perú](/pe/guias/calcular-gratificacion-excel) y [aguinaldo (SAC) en Argentina](/ar/guias/calcular-aguinaldo-excel). Para incluir recargos nocturnos o dominicales en el promedio de la prima en Colombia, consulta [horas extras y recargos en Excel](/co/guias/horas-extras-recargos-excel).",
       ],
     },
   ],

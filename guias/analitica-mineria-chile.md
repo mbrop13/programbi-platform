@@ -129,4 +129,4 @@ Sí. Los ejemplos de turnos, flota, mantención y combustible aplican tanto a la
 Cada sesión queda grabada en el campus virtual con el material durante el curso, así que puedes verla al bajar de faena y llegar al día a la siguiente clase con tus dudas anotadas.
 
 **¿Qué recibo al terminar?**
-Certificado digital de ProgramBI y acceso al campus virtual con las clases grabadas y el material durante el curso.
+Certificado digital de ProgramBI y acceso al campus virtual con las clases grabadas y el material durante el curso. Para ver un ejemplo aplicado del curso, revisa nuestra guía de [dashboard de OEE para minería en Power BI](/guias/power-bi-mineria-dashboard-oee).

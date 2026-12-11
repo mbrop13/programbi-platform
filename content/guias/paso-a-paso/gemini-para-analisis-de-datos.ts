@@ -1,9 +1,10 @@
 import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
+import { PLANTILLAS_GUIAS } from "@/lib/leads-magnet";
 
 export const guia: GuiaPasoAPaso = {
   slug: "gemini-para-analisis-de-datos",
-  title: "Gemini para Excel y datos: cómo usarlo paso a paso",
-  meta: "Usa Gemini de Google para analizar archivos Excel y CSV, trabajar con Google Sheets, crear gráficos y validar fórmulas. Prompts y límites reales 2026.",
+  title: "Gemini para análisis de datos: analiza Excel y CSV",
+  meta: "Usa Gemini para analizar archivos Excel y CSV, crear gráficos en Google Sheets y validar fórmulas. Prompts listos para copiar y límites reales.",
   h1: "Cómo usar Gemini para análisis de datos",
   subtitle:
     "Aprovecha el ecosistema de Google para inspeccionar planillas Excel o CSV directamente en Gemini, conectar tus hojas desde Google Drive, usar fórmulas en Google Sheets, generar gráficos exploratorios y comprobar cada cálculo con rigor.",
@@ -18,7 +19,7 @@ export const guia: GuiaPasoAPaso = {
   cursoSecundario: "analisis-de-datos",
   herramienta: "IA",
   nivel: "Básico",
-  updated: "2026-12-03",
+  updated: "2026-12-11",
   published: "2026-11-21",
   totalTimeIso: "PT20M",
   esGuiaIA: true,
@@ -289,9 +290,13 @@ Devuelve una tabla con la observación original, la categoría asignada y un con
     },
   ],
   plantilla: {
-    titulo: "Checklist de prompts para Gemini + plantilla de validación en Google Sheets",
+    titulo: "Plantilla de prompts para analizar Excel y CSV con Gemini",
     descripcion:
-      "Próximamente podrás descargar aquí una hoja base en Google Sheets con fórmulas QUERY listas y el set de prompts secuenciales.",
+      "Libro .xlsx con prompts secuenciales para limpiar CSV, generar fórmulas en Google Sheets, elegir gráficos y validar totales.",
+  },
+  plantillaArchivo: {
+    ...PLANTILLAS_GUIAS.geminiAnalisisDatos,
+    etiquetaBoton: "Descargar plantilla (.xlsx)",
   },
   faqs: [
     {

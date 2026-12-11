@@ -106,7 +106,7 @@ El portal de datos abiertos (datos.gov.py) y los datos de contrataciones públic
 
 ##### Qué estudiar después de Power BI
 
-Cuando ya domines el tablero, el siguiente paso con más retorno en Paraguay es **SQL**: muchos bancos, financieras y cooperativas guardan su información en bases de datos, y poder consultar directamente sin pedir exportaciones a sistemas te hace independiente. Después, según tu rol, **Excel avanzado con Power Pivot** (para quienes siguen trabajando mucho con planillas) o **Python** (si te interesa ir hacia modelos de riesgo o proyecciones). Un orden razonable: Power BI → SQL → automatización. Así cada paso construye sobre el anterior y lo podés aplicar en tu trabajo actual desde la primera semana.
+Cuando ya domines el tablero, el siguiente paso con más retorno en Paraguay es **SQL**: muchos bancos, financieras y cooperativas guardan su información en bases de datos, y poder consultar directamente sin pedir exportaciones a sistemas te hace independiente. Después, según tu rol, podés [aprender Excel avanzado en Paraguay](/py/guias/curso-excel-paraguay) con Power Pivot (para quienes siguen trabajando mucho con planillas) o **Python** (si te interesa ir hacia modelos de riesgo o proyecciones). Un orden razonable: Power BI → SQL → automatización. Así cada paso construye sobre el anterior y lo podés aplicar en tu trabajo actual desde la primera semana.
 
 Un detalle que suma en entrevistas: mostrá que sabés explicar cifras grandes. Presentá tus resultados en millones de guaraníes y, cuando corresponda, en dólares, y aclará qué tipo de cambio usaste. Ese cuidado transmite criterio.
 

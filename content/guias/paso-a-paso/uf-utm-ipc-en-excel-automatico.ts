@@ -268,6 +268,15 @@ in
         texto:
           "Al 21-nov-2026, mindicador.cl/api/ipc entregaba como último dato dic-2025 (-0,2). Para cálculos reales de sueldos, arriendos o contratos que dependan del IPC del mes en curso, obtén la serie mensual desde la API BDE del Banco Central (SearchSeries) o desde el portal oficial del INE.",
       },
+      subsecciones: [
+        {
+          id: "reajuste-arriendo-ipc-practica",
+          titulo: "Aplicación práctica: reajuste de arriendo por IPC",
+          parrafos: [
+            "Si necesitas aplicar la variación acumulada del IPC a un contrato de arriendo o sueldo con plantilla lista, revisa nuestra guía de [reajuste de arriendo por IPC en Excel](/guias/reajuste-arriendo-ipc-excel).",
+          ],
+        },
+      ],
     },
   ],
   erroresComunes: [

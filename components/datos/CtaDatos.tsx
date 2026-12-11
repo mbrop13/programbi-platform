@@ -11,6 +11,7 @@ import {
 } from "@/config/flags";
 import { CUOTAS_SIN_INTERES } from "@/config/cuotas";
 import {
+  trackClickCtaDatos,
   trackCtaCursoClick,
   trackEvent,
   trackWhatsAppClick,
@@ -50,6 +51,14 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
     const handleSoftWhatsApp = (e: MouseEvent<HTMLAnchorElement>) => {
       const hrefConUtm = withPageUtms(softWaHref);
       e.currentTarget.href = hrefConUtm;
+      trackClickCtaDatos({
+        cta_type: "whatsapp_clase_gratis",
+        cta_location: "datos_soft",
+        carrera_slug: slug,
+        course_slug: "excel",
+        page_path: pagePath,
+        href: hrefConUtm,
+      });
       trackWhatsAppClick({
         cta_location: "datos_soft",
         cta_position: "datos_soft",
@@ -91,14 +100,22 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
                   <Link
                     key={curso.href}
                     href={curso.href}
-                    onClick={() =>
+                    onClick={() => {
                       trackCtaCursoClick({
                         cta_location: "datos_soft",
                         carrera_slug: slug ?? "",
                         course_slug: curso.slug,
                         page_path: pagePath,
-                      })
-                    }
+                      });
+                      trackClickCtaDatos({
+                        cta_type: "curso",
+                        cta_location: "datos_soft",
+                        carrera_slug: slug,
+                        course_slug: curso.slug,
+                        page_path: pagePath,
+                        href: curso.href,
+                      });
+                    }}
                     className={cn(
                       buttonVariants({ variant: "secondary", size: "sm" }),
                       "h-7 gap-1 rounded-md px-2.5 text-xs font-medium",
@@ -166,6 +183,14 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
     e.currentTarget.href = hrefConUtm;
 
     if (esFichaCarrera && recomendacion && slug) {
+      trackClickCtaDatos({
+        cta_type: "whatsapp_clase_gratis",
+        cta_location: "ficha_final",
+        carrera_slug: slug,
+        course_slug: recomendacion.principal.slug,
+        page_path: pagePath,
+        href: hrefConUtm,
+      });
       trackWhatsAppClick({
         cta_location: "ficha_final",
         cta_position: "ficha_final",
@@ -179,6 +204,14 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
       return;
     }
 
+    trackClickCtaDatos({
+      cta_type: "whatsapp_clase_gratis",
+      cta_location: "datos_carreras",
+      carrera_slug: slug,
+      course_slug: slug ?? "general",
+      page_path: pagePath,
+      href: hrefConUtm,
+    });
     trackWhatsAppClick({
       cta_position: "datos_carreras",
       course_slug: slug ?? "general",
@@ -230,17 +263,24 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
                 <Link
                   key={curso.href}
                   href={curso.href}
-                  onClick={
-                    esFichaCarrera && slug
-                      ? () =>
-                          trackCtaCursoClick({
-                            cta_location: "ficha_final",
-                            carrera_slug: slug,
-                            course_slug: curso.slug,
-                            page_path: pagePath,
-                          })
-                      : undefined
-                  }
+                  onClick={() => {
+                    if (esFichaCarrera && slug) {
+                      trackCtaCursoClick({
+                        cta_location: "ficha_final",
+                        carrera_slug: slug,
+                        course_slug: curso.slug,
+                        page_path: pagePath,
+                      });
+                    }
+                    trackClickCtaDatos({
+                      cta_type: "curso",
+                      cta_location: esFichaCarrera ? "ficha_final" : "datos_carreras",
+                      carrera_slug: slug,
+                      course_slug: curso.slug,
+                      page_path: pagePath,
+                      href: curso.href,
+                    });
+                  }}
                   className={cn(
                     buttonVariants({ variant: "secondary", size: "sm" }),
                     "h-7 gap-1 rounded-md px-2.5 text-xs font-medium"
@@ -273,6 +313,16 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
             {CLASE_GRATIS_HABILITADA && OFERTA_CLASE_GRATIS_WHATSAPP ? (
               <Link
                 href="/clase-gratis"
+                onClick={() =>
+                  trackClickCtaDatos({
+                    cta_type: "clase_gratis",
+                    cta_location: esFichaCarrera ? "ficha_final" : "datos_carreras",
+                    carrera_slug: slug,
+                    course_slug: recomendacion?.principal.slug ?? "general",
+                    page_path: pagePath,
+                    href: "/clase-gratis",
+                  })
+                }
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
                   "min-h-11 w-full justify-center gap-1.5 rounded-lg bg-card px-4 text-sm font-medium sm:w-auto"

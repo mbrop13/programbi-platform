@@ -340,11 +340,11 @@ Para cada término: una definición de máximo 2 líneas y la fuente donde apare
     },
     {
       id: "limites-y-privacidad",
-      titulo: "7. Límites y privacidad según la documentación oficial",
+      titulo: "¿Es gratis? límites y precio",
       esPasoHowTo: false,
       parrafos: [
         "Conocer los topes evita quedarse corto a mitad de un proyecto. Según el centro de ayuda de Gemini Notebook, con la versión gratis tienes 100 cuadernos, cada uno con hasta 50 fuentes y 500.000 palabras, y un límite diario de 50 consultas de chat y 3 resúmenes en audio. Cada fuente admite hasta 500.000 palabras o 200 MB si la subes desde tu equipo, sin límite de páginas.",
-        "Los planes de pago suben esos topes: con Google AI Plus llegas a 100 fuentes por cuaderno, con AI Pro a 300 y con AI Ultra a 600, además de límites de uso más altos. Google aclara que estos planes solo están disponibles en algunos países, y las organizaciones lo contratan a través de Google Workspace, Gemini Enterprise o Workspace for Education.",
+        "Los planes de pago suben esos topes: con Google AI Plus llegas a 100 fuentes por cuaderno, con AI Pro a 300 y con AI Ultra a 600, además de límites de uso más altos. Google aclara que estos planes solo están disponibles en algunos países, y las organizaciones lo contratan a través de Google Workspace, Gemini Enterprise o Workspace for Education. Si quieres sacar partido a todo el ecosistema de Google en tu trabajo diario, revisa nuestro [curso de Gemini en vivo](/cursos/gemini).",
         "Sobre la privacidad, Google indica que no usa los datos de organizaciones ni de instituciones educativas para entrenar el modelo, y que en cuentas personales tampoco lo hace salvo que envíes comentarios. Aun así, revisa siempre qué cuenta estás usando antes de subir un documento confidencial.",
       ],
       tabla: {

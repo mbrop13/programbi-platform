@@ -143,4 +143,4 @@ Sí. BUSCARX, tablas dinámicas y Power Query son las herramientas que más se u
 BUSCARX está en Microsoft 365 y versiones recientes; si tenés una anterior, el temario incluye INDICE-COINCIDIR.
 
 **¿Después puedo seguir con Power BI?**
-Sí. Power Query es el mismo en Excel y en Power BI.
+Sí. Power Query es el mismo en Excel y en Power BI. Si buscás plantillas laborales listas para aplicar en Recursos Humanos, revisá cómo armar un [recibo de sueldo en Excel en Argentina](/ar/guias/recibo-de-sueldo-excel-argentina).

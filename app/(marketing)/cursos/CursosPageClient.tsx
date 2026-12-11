@@ -52,7 +52,7 @@ function courseHeadingLabel(course: CourseCatalogItem, pais: string): string {
     if (pais === "pe") return "Curso de Power BI en Perú";
     if (pais === "cl") return "Curso de Power BI en Chile";
     if (pais === "ar") return "Curso de Power BI en Argentina";
-    if (pais === "co") return "Curso Power BI en vivo en Colombia";
+    if (pais === "co") return "Curso de Power BI en Colombia";
     if (pais === "mx") return "Curso de Power BI en México";
     return "Curso de Power BI";
   }
@@ -65,7 +65,7 @@ function courseHeadingLabel(course: CourseCatalogItem, pais: string): string {
 function courseDetailAnchor(course: CourseCatalogItem, pais: string): string {
   if (course.slug === "power-bi") {
     if (pais === "pe") return "Curso de Power BI en Perú →";
-    if (pais === "cl") return "Ver curso de Power BI en Chile →";
+    if (pais === "cl") return "Curso de Power BI en Chile →";
     if (pais === "ar") return "Curso de Power BI en Argentina →";
     if (pais === "co") return "Curso de Power BI en Colombia →";
     if (pais === "mx") return "Curso de Power BI en México →";
@@ -264,14 +264,16 @@ export default function CursosPageClient({
         <div className="mx-auto max-w-3xl">
           <h1 className="text-center text-[1.7rem] font-bold leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-[2.65rem]">
             {pais === "pe"
-              ? "Curso de Power BI y cursos de datos en vivo en Perú"
+              ? "Cursos de datos en vivo en Perú: SQL, Python, Excel y más"
               : pais === "co"
                 ? "Catálogo de cursos en vivo de datos, Excel e IA en Colombia"
                 : pais === "mx"
                   ? "Cursos en vivo de análisis de datos, Excel e IA en México"
                   : pais === "ar"
                     ? "Cursos en vivo de análisis de datos, Excel e IA en Argentina"
-                    : `Cursos de Power BI, SQL y análisis de datos en ${paisNombre}`}
+                    : pais === "cl"
+                      ? "Cursos de datos en vivo en Chile: Excel, SQL y Python"
+                      : `Cursos de datos en vivo en ${paisNombre}: Excel, SQL y Python`}
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-mute sm:text-base">
             {pais === "pe" ? (
@@ -582,6 +584,19 @@ export default function CursosPageClient({
               <p className="mt-1 text-sm leading-relaxed text-mute">
                 Cuéntanos tu objetivo y te recomendamos el nivel y la fecha que te sirven.
                 {cuotas ? ` Clase gratis y ${cuotas}.` : " Clase gratis disponible."}
+                {pais === "cl" ? (
+                  <>
+                    {" "}
+                    Si buscas Power BI, revisa también nuestra guía de{" "}
+                    <Link
+                      href="/guias/clases-de-power-bi-online-en-vivo"
+                      className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+                    >
+                      clases de Power BI online en vivo
+                    </Link>
+                    .
+                  </>
+                ) : null}
               </p>
             </div>
             <WhatsAppCta

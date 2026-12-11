@@ -4,6 +4,7 @@ import { guia as interesesDeCesantiasExcel } from "@/content/guias/paso-a-paso-c
 import { guia as liquidacionDeContratoExcel } from "@/content/guias/paso-a-paso-co/liquidacion-de-contrato-excel";
 import { guia as liquidacionDeNominaExcel } from "@/content/guias/paso-a-paso-co/liquidacion-de-nomina-excel";
 import { guia as primaDeServiciosExcel } from "@/content/guias/paso-a-paso-co/prima-de-servicios-excel";
+import { guia as horasExtrasRecargosExcel } from "@/content/guias/paso-a-paso-co/horas-extras-recargos-excel";
 
 export const GUIAS_PASO_A_PASO_CO: GuiaPasoAPaso[] = [
   primaDeServiciosExcel,
@@ -11,6 +12,7 @@ export const GUIAS_PASO_A_PASO_CO: GuiaPasoAPaso[] = [
   cesantias2026,
   liquidacionDeContratoExcel,
   liquidacionDeNominaExcel,
+  horasExtrasRecargosExcel,
 ];
 
 const POR_SLUG_CO = new Map(GUIAS_PASO_A_PASO_CO.map((guia) => [guia.slug, guia]));

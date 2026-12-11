@@ -1,9 +1,10 @@
 import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
+import { PLANTILLAS_GUIAS } from "@/lib/leads-magnet";
 
 export const guia: GuiaPasoAPaso = {
   slug: "formulas-de-excel-mas-usadas",
-  title: "Fórmulas de Excel más usadas: 30 ejemplos por nivel",
-  meta: "Las fórmulas de Excel más usadas, de básicas a avanzadas: SUMAR.SI, CONTAR.SI, SI, BUSCARX, FILTRAR, UNICOS, LET y más, con ejemplos para copiar.",
+  title: "Fórmulas de Excel más usadas: ejemplos y Excel descargable",
+  meta: "Las fórmulas de Excel más usadas, de básicas a avanzadas, con ejemplos para copiar y un Excel descargable con ejercicios: SUMAR.SI, SI, BUSCARX y más.",
   h1: "Las fórmulas de Excel más usadas (con ejemplos)",
   subtitle:
     "Domina 30 fórmulas esenciales de Excel organizadas por nivel —desde suma y promedios hasta BUSCARX, matrices dinámicas, LET y LAMBDA—, con sintaxis en español (;), equivalente en inglés (,) y tabla de equivalencias.",
@@ -17,7 +18,7 @@ export const guia: GuiaPasoAPaso = {
   curso: "excel",
   herramienta: "Excel",
   nivel: "Básico",
-  updated: "2026-11-21",
+  updated: "2026-12-11",
   published: "2026-11-21",
   totalTimeIso: "PT30M",
   en30Segundos: {
@@ -420,6 +421,15 @@ export const guia: GuiaPasoAPaso = {
           ["Avanzado", "LET / LAMBDA / SI.ERROR", "LET / LAMBDA / IFERROR", "Variables, funciones propias y control"],
         ],
       },
+      subsecciones: [
+        {
+          id: "sumas-condicionales-ventas",
+          titulo: "Profundiza en sumas condicionales con ventas",
+          parrafos: [
+            "Si quieres practicar con un archivo comercial descargable por producto, mes y vendedor, revisa nuestra guía dedicada de [SUMAR.SI y SUMAR.SI.CONJUNTO en Excel con ejemplos de ventas](/guias/sumar-si-conjunto-excel-ventas).",
+          ],
+        },
+      ],
     },
   ],
   erroresComunes: [
@@ -453,9 +463,13 @@ export const guia: GuiaPasoAPaso = {
     },
   ],
   plantilla: {
-    titulo: "Libro de práctica con las 30 fórmulas de Excel por nivel",
+    titulo: "Libro de práctica con las 30 fórmulas de Excel y ejercicios",
     descripcion:
-      "Próximamente: archivo .xlsx descargable con hojas separadas para Básicas, Condicionales, Búsqueda, Texto/Fechas, Matrices y Avanzadas.",
+      "Archivo .xlsx descargable con índice de 30 fórmulas (español e inglés), tabla de datos y ejercicios resueltos con fórmulas vivas.",
+  },
+  plantillaArchivo: {
+    ...PLANTILLAS_GUIAS.formulasExcel30,
+    etiquetaBoton: "Descargar plantilla (.xlsx)",
   },
   faqs: [
     {

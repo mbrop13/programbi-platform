@@ -47,6 +47,10 @@ function loadTsGuia(filePath) {
   const mod = { exports: {} };
   const fn = new Function("exports", "require", "module", transpiled.outputText);
   fn(mod.exports, (id) => {
+    if (id === "@/lib/leads-magnet") {
+      const proxy = new Proxy({}, { get: () => ({}) });
+      return { PLANTILLAS_GUIAS: proxy, PLANTILLAS_COLOMBIA_2026: proxy };
+    }
     if (id.startsWith("@/")) {
       return {};
     }

@@ -22,6 +22,8 @@ Claude, el asistente de IA de Anthropic, puede leer una planilla, explicarte qu�
 
 <!-- CTA-TOP -->
 
+¿Quieres aprender este flujo en vivo con profesor y aplicarlo a tus propios archivos? Revisa el [curso de Claude en vivo en Chile](/cursos/claude) (clase gratis disponible) o consulta [cuánto cuesta Claude y sus planes](/guias/cuanto-cuesta-claude-planes-precios).
+
 ##### Qué puede hacer Claude con tus datos
 
 - **Entender una planilla desconocida**: «¿Qué columnas tiene, qué significan y qué problemas ves?».
@@ -57,6 +59,8 @@ Restricciones: No inventes cifras ni supongas reglas de negocio; si falta una co
 ```
 
 <!-- CTA-MID -->
+
+Si quieres dominar Proyectos, Artefactos, Claude Cowork y la integración en Excel y PowerPoint en clases prácticas por Zoom, conoce el [programa completo del curso de Claude en vivo](/cursos/claude).
 
 ##### Un caso completo, paso a paso: el informe mensual de ventas
 

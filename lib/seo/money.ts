@@ -60,8 +60,8 @@ export const COURSE_SEO: Record<
   }
 > = {
   "power-bi": {
-    title: "Curso Power BI en Chile: en vivo, certificado y clase gratis",
-    titleCl: "Curso Power BI en Chile: en vivo, certificado y clase gratis",
+    title: "Curso de Power BI en Chile: en vivo y clase gratis",
+    titleCl: "Curso de Power BI en Chile: en vivo y clase gratis",
     description:
       "Curso de Power BI en Chile, en vivo: Power Query, DAX y dashboards. Clase gratis, 3 cuotas sin interés y certificado. Consulta temario y precios.",
     descriptionCl:
@@ -219,20 +219,24 @@ export const COURSE_SEO: Record<
     ],
   },
   python: {
-    title: "Curso de Python en Chile: desde cero, en vivo y clase gratis",
-    titleCl: "Curso de Python en Chile: desde cero, en vivo y clase gratis",
+    title: "Curso Python Chile: desde cero, en vivo y clase gratis",
+    titleCl: "Curso Python Chile: desde cero, en vivo y clase gratis",
     description:
-      "Curso de Python para datos en Chile, desde cero y en vivo: Pandas y automatización. Agenda tu clase gratis, 3 cuotas sin interés y certificado.",
+      "Curso Python Chile desde cero y en vivo para datos: Pandas y automatización. Agenda tu clase gratis, 3 cuotas sin interés y certificado.",
     descriptionCl:
-      "Curso de Python para datos en Chile, desde cero y en vivo: Pandas y automatización. Agenda tu clase gratis, 3 cuotas sin interés y certificado.",
+      "Curso Python Chile desde cero y en vivo para datos: Pandas y automatización. Agenda tu clase gratis, 3 cuotas sin interés y certificado.",
     h1: "Curso Python para datos en vivo en Chile",
     h1Cl: "Curso de Python desde cero para datos, en vivo en Chile",
     audience:
       "Para profesionales que quieren analizar datos con Python y Pandas, sin un programa de ciencia de datos de meses.",
     faqs: [
       {
-        q: "¿Hay un curso de Python en Chile, en vivo?",
+        q: "¿Hay cursos de Python en vivo en Chile?",
         a: "Sí. ProgramBI dicta el curso de Python para datos en vivo por Zoom, en horario vespertino hora de Chile, con 20 horas por nivel, grabaciones en el campus, clase gratis, 3 cuotas sin interés y certificado digital al completar.",
+      },
+      {
+        q: "¿Qué incluye el curso de Python?",
+        a: "Incluye 20 horas de clases en vivo por Zoom en horario vespertino de Chile, acceso al campus virtual con grabaciones y archivos de práctica, acompañamiento del profesor para resolver dudas con tus datos, clase gratis de prueba, pago en 3 cuotas sin interés y certificado digital al completar.",
       },
       {
         q: "¿El curso Python es para análisis de datos?",

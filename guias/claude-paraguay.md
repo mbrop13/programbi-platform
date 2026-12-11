@@ -5,10 +5,10 @@ pais: py
 hreflang: es-PY
 curso: claude
 url_curso: https://www.programbi.com/py/cursos/claude
-title: Cómo usar Claude AI en el trabajo en Paraguay | ProgramBI
-meta: "Guía práctica para usar Claude (Anthropic) en Paraguay: prompts, Projects, Artifacts, Excel y flujos administrativos sin programar."
+title: "Claude en Paraguay: disponibilidad, precio y cómo usarlo"
+meta: "¿Claude está disponible en Paraguay? Planes y precio, cómo usarlo para análisis de datos y el curso de Claude en vivo con clase gratis."
 h1: Cómo usar Claude AI para trabajo administrativo en Paraguay
-updated: 2026-11-14
+updated: 2026-12-11
 sources:
   - https://www.programbi.com/py/cursos/claude
 nota_hermes: |
@@ -88,7 +88,7 @@ Y tres hábitos que el curso repite en cada clase:
 
 ## ¿Claude, IA en Productividad o Power BI?
 
-Si tu empresa ya usa Claude o lo está evaluando, este curso te da profundidad en sus funciones. Si preferís comparar varias herramientas, está el [curso de IA en Productividad](https://www.programbi.com/py/cursos/ia-productividad). Y si lo que necesitás son tableros que se actualicen solos, el camino es el [curso de Power BI](https://www.programbi.com/py/cursos/power-bi): Claude no reemplaza a Power BI, lo complementa a la hora de explorar datos y redactar conclusiones. Para arrancar con esa herramienta, tenés la [guía para aprender Power BI en Paraguay](/py/guias/como-aprender-power-bi-en-paraguay).
+Si tu empresa ya usa Claude o lo está evaluando, este curso te da profundidad en sus funciones. Si preferís comparar varias herramientas, está el [curso de IA en Productividad](https://www.programbi.com/py/cursos/ia-productividad). Y si lo que necesitás son tableros que se actualicen solos, el camino es el [curso de Power BI](https://www.programbi.com/py/cursos/power-bi): Claude no reemplaza a Power BI, lo complementa a la hora de explorar datos y redactar conclusiones. Para arrancar con esa herramienta, tenés la [guía para aprender Power BI en Paraguay](/py/guias/como-aprender-power-bi-en-paraguay), y si trabajás todo el día con planillas, también te conviene [aprender Excel avanzado en Paraguay](/py/guias/curso-excel-paraguay).
 
 ## Cómo saber si el curso te sirvió
 
@@ -122,6 +122,10 @@ La ficha lo dirige a **trabajo administrativo**, con el mismo temario para parti
 **Formas de pago:** los cursos de ProgramBI se pueden pagar en 3 cuotas sin interés, en todos los países.
 
 **[CTA-END]** — {precio_local} · Cohortes mensuales · «Inscribirme» · «Consultar por WhatsApp».
+
+##### Planes y precios de Claude (referencia oficial)
+
+Según la tabla oficial de Anthropic ([claude.com/pricing](https://claude.com/pricing), consultado el 11 de diciembre de 2026), los planes vigentes son **Free** ( USD/mes), **Pro** ( USD/mes o  USD/mes en pago anual), **Max** ( USD/mes 5x y  USD/mes 20x) y **Team** (desde  USD/usuario/mes o /mes anual), en dólares antes de impuestos locales. Revisa el detalle completo en nuestra guía de [cuánto cuesta Claude: planes y precios](/guias/cuanto-cuesta-claude-planes-precios) o conoce el [curso de Claude en Paraguay](/py/cursos/claude).
 
 ## Preguntas frecuentes
 

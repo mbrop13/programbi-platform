@@ -96,7 +96,7 @@ export const guia: GuiaPasoAPaso = {
       resumenHowTo:
         "Centraliza las tasas legales, el tope de 12 remuneraciones de la indemnización y los datos de identificación del cese (motivo, contrato y régimen).",
       parrafos: [
-        "La liquidación de beneficios sociales en Perú reúne en un solo documento los derechos devengados y pendientes de pago al término de la relación laboral. Como cada concepto sigue reglas distintas en materia de cómputo de días, inclusión de 1/6 de gratificación y afectación a AFP/ONP, el diseño de la planilla debe mantener cada bloque separado antes de sumar el total neto.",
+        "La liquidación de beneficios sociales en Perú reúne en un solo documento los derechos devengados y pendientes de pago al término de la relación laboral. Como cada concepto sigue reglas distintas en materia de cómputo de días, inclusión de 1/6 de gratificación y afectación a AFP/ONP, el diseño de la planilla debe mantener cada bloque separado antes de sumar el total neto; para ello puedes apoyarte en la [planilla de sueldos en Excel para Perú](/pe/guias/planilla-de-sueldos-excel-peru) y en el cálculo específico de la [gratificación trunca en Excel](/pe/guias/gratificacion-trunca-excel).",
         "Crea una hoja Parametros donde registres la fecha de vigencia, la RMV vigente (gob.pe/mtpe), los divisores comerciales (12 meses y 360 días), las tasas de bonificación extraordinaria (9 % EsSalud y 6,75 % EPS), la tasa ONP (13 %) y los parámetros de indemnización por despido arbitrario del D.S. 003-97-TR (1,5 remuneraciones por año con tope de 12 remuneraciones).",
         "En la hoja principal Liquidacion, coloca una cabecera con la fecha de ingreso, fecha de cese, tipo de contrato («Indeterminado» o «Plazo fijo»), fecha de término pactada del contrato (si es a plazo fijo) y motivo de salida («Renuncia», «Vencimiento», «Despido arbitrario»).",
       ],
@@ -271,6 +271,15 @@ export const guia: GuiaPasoAPaso = {
           ],
         ],
       },
+      subsecciones: [
+        {
+          id: "vacaciones-truncas-vencidas-pe",
+          titulo: "Vacaciones truncas, vencidas e indemnización vacacional",
+          parrafos: [
+            "Para revisar el detalle de regímenes (General, MYPE y CAS) y la triple remuneración vacacional, consulta nuestra guía específica de [vacaciones truncas y no gozadas en Excel (Perú)](/pe/guias/vacaciones-truncas-no-gozadas-excel).",
+          ],
+        },
+      ],
     },
   ],
   erroresComunes: [

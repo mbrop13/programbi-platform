@@ -1,9 +1,10 @@
 import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
+import { PLANTILLAS_GUIAS } from "@/lib/leads-magnet";
 
 export const guia: GuiaPasoAPaso = {
   slug: "control-de-ventas-en-excel",
-  title: "Control de ventas en Excel: registro, reporte y metas",
-  meta: "Registra tus ventas en Excel y obtén reportes por mes, producto y vendedor con tablas dinámicas, metas y ranking. Paso a paso, listo para pasar a Power BI.",
+  title: "Control de ventas en Excel: plantilla gratis",
+  meta: "Plantilla gratis de control de ventas en Excel: registro, reportes por mes, producto y vendedor, metas y ranking. Paso a paso, lista para Power BI.",
   h1: "Cómo llevar el control de ventas en Excel",
   subtitle:
     "Construye un registro comercial limpio con validaciones, arma reportes por mes y vendedor en segundos con tablas dinámicas, compara metas contra ventas reales y genera un ranking automático.",
@@ -17,7 +18,7 @@ export const guia: GuiaPasoAPaso = {
   curso: "excel",
   herramienta: "Excel",
   nivel: "Básico",
-  updated: "2026-11-21",
+  updated: "2026-12-11",
   published: "2026-11-21",
   totalTimeIso: "PT25M",
   en30Segundos: {
@@ -309,7 +310,7 @@ export const guia: GuiaPasoAPaso = {
       lista: [
         "Mantén los nombres de columnas sin tildes ni espacios raros si planeas automatizar la carga luego.",
         "Guarda el libro en OneDrive o SharePoint para que Power BI pueda actualizarlo en la nube sin depender de tu computador encendido.",
-        "Continúa con la guía /guias/dashboard-de-ventas-en-power-bi-paso-a-paso para construir el tablero completo.",
+        "Continúa con la guía /guias/dashboard-de-ventas-en-power-bi-paso-a-paso para construir el tablero completo. Si necesitas sumar ventas por producto, mes y vendedor con fórmulas antes de pasar a tablas dinámicas, revisa nuestra guía de [SUMAR.SI y SUMAR.SI.CONJUNTO en Excel](/guias/sumar-si-conjunto-excel-ventas).",
       ],
     },
   ],
@@ -346,7 +347,11 @@ export const guia: GuiaPasoAPaso = {
   plantilla: {
     titulo: "Plantilla de control de ventas, metas y ranking en Excel",
     descripcion:
-      "Libro listo para usar con hojas Ventas (tblVentas), Catalogos, Reporte con tablas dinámicas y segmentadores, y seguimiento de metas con ranking Top 5.",
+      "Libro .xlsx listo para usar con registro de ventas, resumen automático por vendedor con SUMAR.SI, cumplimiento de metas y ranking.",
+  },
+  plantillaArchivo: {
+    ...PLANTILLAS_GUIAS.controlVentasExcel,
+    etiquetaBoton: "Descargar plantilla (.xlsx)",
   },
   faqs: [
     {

@@ -74,4 +74,4 @@ Sí. Muchos contadores ya usan tablas dinámicas simples, pero pierden horas lim
 
 ### ¿Cómo puedo conocer el horario y el precio en Colombia?
 
-Ingresa a la ficha del [curso de excel](/co/cursos/excel) para descargar el documento de Temario y precios, o escríbenos por WhatsApp para coordinar una clase gratis sin fecha fija y resolver tus dudas antes de inscribirte.
+Ingresa a la ficha del [curso de excel](/co/cursos/excel) para descargar el documento de Temario y precios, o escríbenos por WhatsApp para coordinar una clase gratis sin fecha fija y resolver tus dudas antes de inscribirte. Si además liquidas nómina colombiana, revisa nuestra guía de [horas extras y recargos en Excel](/co/guias/horas-extras-recargos-excel).

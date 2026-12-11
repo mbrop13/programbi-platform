@@ -153,4 +153,4 @@ Cada 12 meses, con una evaluación en línea gratuita en Microsoft Learn.
 Puedes volver a rendirlo 24 horas después del primer intento; los siguientes reintentos siguen la política de repetición de Microsoft.
 
 **¿El curso de Power BI de ProgramBI es oficial de Microsoft?**
-No. Es un curso práctico que cubre fundamentos que la PL-300 evalúa; para el examen, usa también la guía de estudio oficial.
+No. Es un curso práctico que cubre fundamentos que la PL-300 evalúa; para el examen, usa también la guía de estudio oficial. Si estás comparando opciones de formación para prepararlo, revisa nuestra comparativa de [diplomado de Power BI vs curso en vivo en Chile](/guias/diplomado-power-bi-chile).

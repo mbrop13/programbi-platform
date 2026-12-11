@@ -5,10 +5,10 @@ pais: co
 hreflang: es-CO
 curso: claude
 url_curso: https://www.programbi.com/co/cursos/claude
-title: Curso de Claude en Colombia: guía práctica y clases en vivo
-meta: "Aprende a usar Claude (Anthropic) en tu trabajo en Colombia: prompts, Projects, Artifacts y Excel sin programar. Guía práctica y curso en vivo de 20 h."
+title: "Claude en Colombia: disponibilidad, precio y cómo usarlo"
+meta: "¿Claude está disponible en Colombia? Planes y precio, cómo usarlo para análisis de datos y el curso de Claude en vivo con clase gratis."
 h1: Cómo usar Claude AI para trabajo administrativo en Colombia
-updated: 2026-11-14
+updated: 2026-12-11
 sources:
   - https://www.programbi.com/co/cursos/claude
   - https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981
@@ -121,6 +121,10 @@ El valor no está en que Claude "haga" el proceso, sino en que la persona sale c
 Haga una lista de las cinco tareas que más tiempo le quitan cada semana. Para cada una, anote qué documentos usa y qué entrega al final. Esa lista se convierte en el insumo práctico para trabajar Artefactos, Proyectos, Claude Cowork, Skills y Microsoft 365 durante el curso.
 
 **[CTA-END]** — {precio_local} · Próxima cohorte mensual · «Inscribirme» · «Escribir por WhatsApp».
+
+##### Planes y precios de Claude (referencia oficial)
+
+Según la tabla oficial de Anthropic ([claude.com/pricing](https://claude.com/pricing), consultado el 11 de diciembre de 2026), los planes vigentes son **Free** ( USD/mes), **Pro** ( USD/mes o  USD/mes en pago anual), **Max** ( USD/mes 5x y  USD/mes 20x) y **Team** (desde  USD/usuario/mes o /mes anual), en dólares antes de impuestos locales. Revisa el detalle completo en nuestra guía de [cuánto cuesta Claude: planes y precios](/guias/cuanto-cuesta-claude-planes-precios) o conoce el [curso de Claude en Colombia](/co/cursos/claude).
 
 ## Preguntas frecuentes
 

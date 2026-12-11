@@ -293,6 +293,22 @@ export function VistaPreset({ slug }: { slug: PresetSlug }) {
 
       <CtaContextualRanking areaContexto={def.areaContexto} rankingSlug={slug} />
 
+      {slug === "mas-empleabilidad" ? (
+        <Card className="rounded-xl border border-border bg-card py-4 shadow-xs ring-0">
+          <CardContent className="px-5 text-sm leading-relaxed text-muted-foreground">
+            ¿Buscas entrar a un área con alta demanda laboral sin cursar otra carrera larga? Revisa nuestra guía sobre{" "}
+            <Link href="/guias/como-ser-analista-de-datos" className="font-semibold text-blue-700 hover:underline">
+              cómo ser analista de datos
+            </Link>{" "}
+            y conoce el{" "}
+            <Link href="/cursos/analisis-de-datos" className="font-semibold text-blue-700 hover:underline">
+              curso de análisis de datos en vivo
+            </Link>
+            .
+          </CardContent>
+        </Card>
+      ) : null}
+
       <section aria-labelledby="ranking-titulo" className="space-y-4">
         <div className="space-y-1">
           <h2 id="ranking-titulo" className="h2-datos text-foreground">

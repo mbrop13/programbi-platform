@@ -5,10 +5,10 @@ pais: pe
 hreflang: es-PE
 curso: claude
 url_curso: https://www.programbi.com/pe/cursos/claude
-title: Curso de Claude en Perú: guía práctica y clases en vivo
-meta: "Aprende a usar Claude (Anthropic) en tu trabajo en Perú: prompts, Projects, Artifacts y Excel sin programar. Guía práctica y curso en vivo de 20 h."
+title: "Claude en Perú: disponibilidad, precio y cómo usarlo"
+meta: "¿Claude está disponible en Perú? Planes y precio, cómo usarlo para análisis de datos y el curso de Claude en vivo con clase gratis."
 h1: Cómo usar Claude AI para trabajo administrativo en Perú
-updated: 2026-11-26
+updated: 2026-12-11
 sources:
   - https://www.programbi.com/pe/cursos/claude
   - https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/243470-29733
@@ -149,6 +149,10 @@ De acuerdo con la ficha, el curso apunta al **trabajo administrativo**, con el m
 Durante la semana previa, anota las tareas repetitivas que haces y cuánto tiempo te toma cada una. Escoge tres y reúne los archivos que usas para ellas. Serán tu material de práctica desde el segundo módulo y la base natural para tu proyecto final.
 
 **[CTA-END]** — {precio_local} · Inicios todos los meses · «Inscribirme» · «Consultar por WhatsApp».
+
+##### Planes y precios de Claude (referencia oficial)
+
+Según la tabla oficial de Anthropic ([claude.com/pricing](https://claude.com/pricing), consultado el 11 de diciembre de 2026), los planes vigentes son **Free** ( USD/mes), **Pro** ( USD/mes o  USD/mes en pago anual), **Max** ( USD/mes 5x y  USD/mes 20x) y **Team** (desde  USD/usuario/mes o /mes anual), en dólares antes de impuestos locales. Revisa el detalle completo en nuestra guía de [cuánto cuesta Claude: planes y precios](/guias/cuanto-cuesta-claude-planes-precios) o conoce el [curso de Claude en Perú](/pe/cursos/claude).
 
 ## Preguntas frecuentes
 

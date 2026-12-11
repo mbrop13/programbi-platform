@@ -143,4 +143,4 @@ Sí. Los casos del curso incluyen banca, corredoras, AGF y seguros, según la fi
 El curso trabaja con tipos de cambio diarios de bancos centrales; en Chile, la fuente es el Banco Central de Chile.
 
 **¿Necesito saber programar?**
-Ayuda tener base en Excel; el curso incluye la configuración del entorno y entrega scripts base. Si nunca usaste Python o SQL, conviene reforzar antes con esos cursos.
+Ayuda tener base en Excel; el curso incluye la configuración del entorno y entrega scripts base. Si nunca usaste Python o SQL, conviene reforzar antes con esos cursos o revisar nuestra guía de [analítica financiera con Power BI, SQL y Python](/guias/analitica-financiera-power-bi-python).

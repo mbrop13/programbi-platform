@@ -165,7 +165,15 @@ export default function InflacionPage() {
                 </>
               ) : null}
               Mira cuánto rinde hoy un sueldo, arriendo o ahorro de antes si no se reajustó, y cuánto
-              necesitarías para comprar lo mismo.
+              necesitarías para comprar lo mismo. Si quieres llevar este cálculo a una planilla propia,
+              revisa nuestra guía paso a paso de{" "}
+              <Link
+                href="/guias/reajuste-arriendo-ipc-excel"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                reajuste de arriendo por IPC en Excel
+              </Link>
+              .
             </p>
           </div>
 

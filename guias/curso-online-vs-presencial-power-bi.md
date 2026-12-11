@@ -181,4 +181,4 @@ El valor es {precio_local}. Escríbenos por WhatsApp para conocer el precio vige
 Hay inicios nuevos todos los meses, con sesiones dos veces por semana (lunes y miércoles o martes y jueves, según el programa). El horario se ajusta a cada país; confírmalo en la ficha o por WhatsApp.
 
 **¿Necesito experiencia previa para el curso online?**
-El nivel básico-intermedio de Power BI parte desde los fundamentos. Si tienes dudas sobre tu nivel, consulta por WhatsApp antes de inscribirte.
+El nivel básico-intermedio de Power BI parte desde los fundamentos. Si tienes dudas sobre tu nivel, consulta por WhatsApp antes de inscribirte o revisa nuestra guía de [clases de Power BI online en vivo](/guias/clases-de-power-bi-online-en-vivo) con horarios, modalidades y clase gratis.

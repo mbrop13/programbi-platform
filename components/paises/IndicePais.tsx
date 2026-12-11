@@ -74,14 +74,16 @@ export default function IndicePais({ pais }: { pais: string }) {
                           className="text-sm leading-snug text-ink no-underline underline-offset-4 hover:text-mute hover:underline"
                         >
                           {pais === "ar" && curso.slug === "power-bi"
-                            ? "curso de Power BI"
-                            : pais === "pe" && curso.slug === "power-bi"
-                              ? "curso de Power BI en Perú"
-                              : pais === "co" && curso.slug === "power-bi"
-                                ? "curso de Power BI en Colombia"
-                                : pais === "mx" && curso.slug === "power-bi"
-                                  ? "curso de Power BI en México"
-                                  : curso.title}
+                            ? "curso de Power BI en Argentina"
+                            : pais === "cl" && curso.slug === "power-bi"
+                              ? "curso de Power BI en Chile"
+                              : pais === "pe" && curso.slug === "power-bi"
+                                ? "curso de Power BI en Perú"
+                                : pais === "co" && curso.slug === "power-bi"
+                                  ? "curso de Power BI en Colombia"
+                                  : pais === "mx" && curso.slug === "power-bi"
+                                    ? "curso de Power BI en México"
+                                    : curso.title}
                         </Link>
                       </li>
                     ))}

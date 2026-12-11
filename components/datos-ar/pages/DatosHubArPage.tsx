@@ -239,6 +239,24 @@ export async function PageArHub({
         </Link>
       </section>
 
+      <div className="rounded-xl border border-border bg-card px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+        Guías prácticas para Argentina: revisá{" "}
+        <Link
+          href="/ar/guias/recibo-de-sueldo-excel-argentina"
+          className="font-semibold text-foreground underline underline-offset-4"
+        >
+          cómo armar un recibo de sueldo en Excel
+        </Link>{" "}
+        y{" "}
+        <Link
+          href="/ar/guias/cuanto-gana-un-analista-de-datos-argentina"
+          className="font-semibold text-foreground underline underline-offset-4"
+        >
+          cuánto gana un analista de datos en Argentina
+        </Link>
+        .
+      </div>
+
       {/* Subrutas de carreras */}
       <section aria-labelledby="subrutas-carreras" className="space-y-4">
         <div className="flex items-baseline justify-between gap-4">

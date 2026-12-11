@@ -223,6 +223,15 @@ export const guia: GuiaPasoAPaso = {
           ],
         ],
       },
+      subsecciones: [
+        {
+          id: "cese-vacaciones-truncas-pe",
+          titulo: "Completa el cálculo de cese con vacaciones truncas",
+          parrafos: [
+            "Al momento del cese laboral, además de la gratificación trunca corresponde liquidar las [vacaciones truncas y no gozadas en Excel (Perú)](/pe/guias/vacaciones-truncas-no-gozadas-excel).",
+          ],
+        },
+      ],
     },
   ],
   erroresComunes: [

@@ -269,6 +269,15 @@ export const guia: GuiaPasoAPaso = {
         texto:
           "Si compartes el archivo con clientes o jefaturas que usan Excel 2019 o 2021, quédate con la Tabla dinámica clásica: AGRUPARPOR y PIVOTARPOR mostrarán el error #¿NOMBRE? en versiones perpetuas antiguas.",
       },
+      subsecciones: [
+        {
+          id: "alternativa-formulas-resumen",
+          titulo: "Alternativa con fórmulas de resumen",
+          parrafos: [
+            "Cuando necesites reportes de diseño fijo que no cambian de estructura, complementa tus tablas dinámicas con [SUMAR.SI y SUMAR.SI.CONJUNTO en Excel](/guias/sumar-si-conjunto-excel-ventas).",
+          ],
+        },
+      ],
     },
   ],
   erroresComunes: [

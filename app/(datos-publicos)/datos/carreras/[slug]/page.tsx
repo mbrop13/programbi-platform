@@ -70,6 +70,14 @@ export async function generateMetadata({
   return metadataFichaCarrera(carrera, indexable);
 }
 
+const CARRERAS_CON_GUIA_DATOS = new Set([
+  "tecnico-en-enfermeria",
+  "medicina",
+  "psicologia",
+  "kinesiologia",
+  "ingenieria-civil-en-computacion-e-informatica",
+]);
+
 export default async function FichaCarreraPage({
   params,
 }: {
@@ -307,6 +315,35 @@ export default async function FichaCarreraPage({
       </div>
 
       {/* CTA ProgramBI */}
+      {CARRERAS_CON_GUIA_DATOS.has(carrera.slug) ? (
+        <Card className="rounded-xl border border-border bg-card py-4 shadow-xs ring-0">
+          <CardContent className="px-5 text-sm leading-relaxed text-muted-foreground">
+            <Link
+              href="/guias/como-ser-analista-de-datos"
+              className="font-semibold text-blue-700 hover:underline"
+            >
+              ¿Quieres trabajar con datos en {carrera.nombre}?
+            </Link>{" "}
+            Revisa la ruta práctica para sumar SQL, Power BI y Python a tu perfil profesional.
+          </CardContent>
+        </Card>
+      ) : null}
+
+      {carrera.slug === "ingenieria-civil-en-minas" || carrera.slug === "tecnico-en-mineria" ? (
+        <Card className="rounded-xl border border-border bg-card py-4 shadow-xs ring-0">
+          <CardContent className="px-5 text-sm leading-relaxed text-muted-foreground">
+            ¿Trabajas con reportes de flota, turnos o mantenimiento? Revisa nuestra guía paso a paso de{" "}
+            <Link
+              href="/guias/power-bi-mineria-dashboard-oee"
+              className="font-semibold text-blue-700 hover:underline"
+            >
+              dashboard de OEE para minería en Power BI
+            </Link>{" "}
+            (incluye medidas DAX y plantilla descargable).
+          </CardContent>
+        </Card>
+      ) : null}
+
       <CtaDatos
         slug={carrera.slug}
         area={carrera.area}

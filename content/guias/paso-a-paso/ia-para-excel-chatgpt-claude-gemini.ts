@@ -1,4 +1,5 @@
 import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
+import { PLANTILLAS_GUIAS } from "@/lib/leads-magnet";
 
 export const guia: GuiaPasoAPaso = {
   slug: "ia-para-excel-chatgpt-claude-gemini",
@@ -17,7 +18,7 @@ export const guia: GuiaPasoAPaso = {
     "automatizar excel con ia",
   ],
   curso: "excel",
-  cursosSecundarios: ["chatgpt", "gemini"],
+  cursosSecundarios: ["claude", "chatgpt", "gemini"],
   herramienta: "IA",
   nivel: "Básico",
   updated: "2026-11-21",
@@ -168,7 +169,7 @@ export const guia: GuiaPasoAPaso = {
         "Redacta prompts que obliguen a la IA a respetar tu versión de Excel, el idioma español y el separador de punto y coma.",
       parrafos: [
         "El motivo número uno por el que una fórmula copiada desde ChatGPT, Claude o Gemini falla al pegarla en Excel en Chile es la mezcla de idiomas y separadores. Por defecto, los modelos suelen responder en inglés (`XLOOKUP`, `SUMIFS`, `IF`) y usando coma `,` entre argumentos, lo que provoca un error de sintaxis inmediato en un Excel configurado en español.",
-        "La solución consiste en incluir siempre cuatro datos en tu prompt: versión de Excel (por ejemplo, Microsoft 365 o Excel 2019), idioma de las funciones (español), separador de listas (`;`) y rango o nombres exactos de columnas. A continuación tienes un prompt maestro y ocho casos reales con sus fórmulas verificadas tanto en español como en inglés.",
+        "La solución consiste en incluir siempre cuatro datos en tu prompt: versión de Excel (por ejemplo, Microsoft 365 o Excel 2019), idioma de las funciones (español), separador de listas (`;`) y rango o nombres exactos de columnas. Si quieres profundizar en prompts, Proyectos e integración con Excel y Microsoft 365 usando Anthropic, revisa nuestro [curso de Claude en vivo](/cursos/claude). A continuación tienes un prompt maestro y ocho casos reales con sus fórmulas verificadas tanto en español como en inglés.",
       ],
       codigos: [
         {
@@ -396,9 +397,13 @@ Devuélveme el bloque completo let ... in listo para pegar en el Editor avanzado
     },
   ],
   plantilla: {
-    titulo: "Guía rápida de prompts para Excel (Fórmulas, VBA y Power Query)",
+    titulo: "Plantilla de prompts para Excel (ChatGPT, Claude y Gemini)",
     descripcion:
-      "Próximamente podrás descargar aquí el recetario completo de prompts y un libro .xlsx de práctica con errores preparados para depurar.",
+      "Libro .xlsx con la matriz de prompts para fórmulas, Power Query, Google Sheets y checklist de anonimización. Si quieres profundizar en Claude para Excel y datos, revisa el [curso de Claude](/cursos/claude).",
+  },
+  plantillaArchivo: {
+    ...PLANTILLAS_GUIAS.iaParaExcelMulti,
+    etiquetaBoton: "Descargar plantilla (.xlsx)",
   },
   faqs: [
     {
