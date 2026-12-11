@@ -81,7 +81,7 @@ export default function HeroPreview({
   const activeFile = ARCHIVOS[active];
 
   return (
-    <div className="flex w-full flex-col overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-[0_24px_60px_-24px_rgba(17,24,39,0.16)] dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]">
+    <div className="flex w-full flex-col overflow-hidden rounded-[20px] border border-black/[0.06] bg-surface shadow-[0_1px_2px_rgba(10,10,10,0.04),0_16px_36px_-18px_rgba(10,10,10,0.16)] lg:rounded-[22px] dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]">
       {/* Cabecera limpia con selector de herramientas */}
       <div className="flex items-center justify-between gap-3 border-b border-border bg-surface px-3 sm:px-4">
         <div
@@ -191,7 +191,7 @@ function BarraCurso({
       <Link
         href={curso.href}
         onClick={() => trackCourseCardClick(tab.slug, "home_hero_panel")}
-        className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#111214] no-underline transition-colors hover:bg-[#eff0f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa]"
+        className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-white px-5 text-sm font-medium text-[#111214] no-underline transition-colors hover:bg-[#eff0f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa]"
       >
         Ver curso
       </Link>

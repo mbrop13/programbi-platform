@@ -6,6 +6,7 @@ import { COURSE_FILTER_GROUPS } from "@/lib/data/course-nav";
 import { guiasDePais, indiceGuias } from "@/lib/guias";
 import { esGuiaPublicada } from "@/lib/guias/relacionadas";
 import { rutaLocal } from "@/lib/paises/rutas";
+import { CONTENEDOR, EncabezadoSeccion } from "@/components/marketing/home/estilo";
 
 /**
  * Índice del mercado para la home de cada país: todas las fichas de curso y
@@ -29,23 +30,15 @@ export default function IndicePais({ pais }: { pais: string }) {
   return (
     <section
       aria-labelledby="indice-pais"
-      className="cv-auto border-t border-line bg-wash/30 px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
+      className="cv-auto py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1400px]">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-mute">
-          Índice de {info.nombre}
-        </p>
-        <h2
+      <div className={CONTENEDOR}>
+        <EncabezadoSeccion
+          etiqueta={`Índice de ${info.nombre}`}
           id="indice-pais"
-          className="mt-3 max-w-[30ch] text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl"
-        >
-          Todas las fichas y guías de {info.nombre}
-        </h2>
-        <p className="mt-4 max-w-[70ch] text-sm leading-relaxed text-mute">
-          Cada curso tiene su ficha con precio en {info.moneda}, horario en hora local y
-          preguntas del mercado. Las guías profundizan en el mismo tema con ejemplos y
-          ejercicios.
-        </p>
+          titulo={`Todas las fichas y guías de ${info.nombre}`}
+          bajada={`Cada curso tiene su ficha con precio en ${info.moneda}, horario en hora local y preguntas del mercado. Las guías profundizan en el mismo tema con ejemplos y ejercicios.`}
+        />
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div>
@@ -63,7 +56,7 @@ export default function IndicePais({ pais }: { pais: string }) {
             <div className="mt-5 space-y-6">
               {grupos.map((grupo) => (
                 <div key={grupo.id}>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-mute">
+                  <p className="text-[13px] font-medium text-mute">
                     {grupo.label}
                   </p>
                   <ul className="mt-2 grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
@@ -272,7 +265,7 @@ export default function IndicePais({ pais }: { pais: string }) {
 
         {pais === "mx" ? (
           <div className="mt-10 border-t border-line pt-6">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-mute">
+            <p className="text-[13px] font-medium text-mute">
               Datos y herramientas de México
             </p>
             <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">

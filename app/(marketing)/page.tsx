@@ -134,10 +134,11 @@ export default async function HomePage({
         }
       : null;
   return (
-    <>
+    // Estilo claro de la home: fondo hueso común y secciones que aparecen al hacer scroll.
+    <div className="home-claro bg-hc-bg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(homeJsonLd) }} />
       <HeroSection pais={pais} contenido={contenido} proximo={proximo} schedules={schedules} promotions={promotions} />
-      <LogoSlider />
+      <LogoSlider monocromo className="border-hc-line bg-hc-bg" />
       <Programs
         schedules={schedules}
         promotions={promotions}
@@ -172,6 +173,6 @@ export default async function HomePage({
           tarjetas visibles de «Cursos». */}
       {pais === ISO_CHILE ? <RecursosDatos /> : null}
       <IndicePais pais={pais} />
-    </>
+    </div>
   );
 }

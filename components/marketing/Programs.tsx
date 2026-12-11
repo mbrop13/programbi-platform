@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Clock } from "lucide-react";
 import CourseImage from "@/components/shared/CourseImage";
+import { BOTON_SECUNDARIO, CONTENEDOR, EncabezadoSeccion } from "@/components/marketing/home/estilo";
 import { COURSE_FILTER_GROUPS } from "@/lib/data/course-nav";
 import {
   OPEN_COHORT_LABEL,
@@ -100,36 +101,31 @@ export default function Programs({
     grupoActivo ? !grupoActivo.slugs.includes(slug) : !expanded && idx >= VISIBLE_COUNT;
 
   const pastilla = (activa: boolean) =>
-    `inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors ${
+    `inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
       activa
-        ? "border-ink bg-ink text-paper"
-        : "border-line bg-paper text-mute hover:border-ink/25 hover:text-ink"
+        ? "bg-ink text-white"
+        : "text-mute shadow-[inset_0_0_0_1px_rgb(10_10_10/0.12)] hover:bg-ink/[0.04] hover:text-ink"
     }`;
 
   return (
-    <section id="programas" className="cv-auto border-t border-line py-20 lg:py-28">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">Cursos</h2>
-            <p className="mt-4 max-w-[40rem] text-base leading-relaxed text-mute">
-              {ALL.length} programas en vivo por Zoom. Herramientas, especializaciones y análisis de datos
-              en básico-intermedio.
-            </p>
-          </div>
-          <Link
-            href={hrefLocal("/cursos")}
-            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-ink no-underline hover:text-mute"
-          >
-            Ver catálogo
-            <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
-          </Link>
-        </div>
+    <section id="programas" className="cv-auto py-20 lg:py-28">
+      <div className={CONTENEDOR}>
+        <EncabezadoSeccion
+          etiqueta="Programas en vivo"
+          titulo="Cursos"
+          grande
+          bajada={`${ALL.length} programas en vivo por Zoom. Herramientas, especializaciones y análisis de datos en básico-intermedio.`}
+          accion={
+            <Link href={hrefLocal("/cursos")} className={BOTON_SECUNDARIO}>
+              Ver catálogo
+            </Link>
+          }
+        />
 
         <div
           role="group"
           aria-label="Filtrar cursos por categoría"
-          className="scrollbar-hide -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0"
+          className="scrollbar-hide -mx-5 mt-10 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0"
         >
           <button
             type="button"
@@ -154,7 +150,7 @@ export default function Programs({
           ))}
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {ALL.map((course, idx) => {
             const descuento = descuentoPublico(pais, course.slug, promotions);
             const cohorte = schedules.length ? nextCohortForCourse(course.slug, schedules, timeZone) : null;
@@ -163,11 +159,11 @@ export default function Programs({
                 key={course.slug}
                 href={hrefLocal(`/cursos/${course.slug}`)}
                 onClick={() => trackCourseCardClick(course.slug, "home_programs")}
-                className={`group flex-col overflow-hidden rounded-[26px] border border-line bg-paper no-underline transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-ink/20 hover:shadow-[0_18px_40px_-22px_rgba(23,23,22,0.45)] ${
+                className={`group flex-col rounded-[28px] bg-hc-card p-2 no-underline transition-colors duration-200 hover:bg-hc-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                   oculta(course.slug, idx) ? "hidden" : "flex"
                 }`}
               >
-                <div className="relative aspect-[16/9] overflow-hidden bg-wash">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[22px] bg-wash">
                   <CourseImage
                     src={course.imageUrl}
                     alt={course.title}
@@ -192,7 +188,7 @@ export default function Programs({
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
+                <div className="flex flex-1 flex-col px-4 pt-5 pb-4">
                   <p
                     className="flex items-center gap-2 text-[13px] font-semibold text-ink"
                     data-cohort-strip=""
@@ -204,16 +200,18 @@ export default function Programs({
                     />
                     {cohorte ? `Inicia ${fechaCorta(cohorte.date)}` : OPEN_COHORT_LABEL}
                   </p>
-                  <h3 className="mt-2.5 text-xl font-bold tracking-tight text-ink">{courseTitle(course)}</h3>
-                  <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-mute">{course.shortDescription}</p>
+                  <h3 className="mt-3 text-[22px] leading-[1.15] font-[540] tracking-[-0.02em] text-ink">
+                    {courseTitle(course)}
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-[14.5px] leading-[1.5] text-ink/70">{course.shortDescription}</p>
                   {cohorte ? (
                     <p className="mt-3 text-[13px] text-mute">
                       {cohorte.days} · {cohorte.time}
                     </p>
                   ) : null}
 
-                  <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-                    <span className="inline-flex items-center gap-1.5 border-t border-transparent text-xs text-faint">
+                  <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                    <span className="inline-flex items-center gap-1.5 text-xs text-mute">
                       <Clock size={13} aria-hidden /> {course.durationHours} h · En vivo
                       {course.levelsCount > 1 ? ` · ${course.levelsCount} niveles` : ""}
                     </span>
@@ -238,7 +236,7 @@ export default function Programs({
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/30"
+              className={BOTON_SECUNDARIO}
             >
               {expanded ? "Ver menos" : `Ver todos los cursos (${ALL.length})`}
               <ChevronDown size={16} className={`transition-transform ${expanded ? "rotate-180" : ""}`} />

@@ -1,5 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CONTENEDOR, EncabezadoSeccion } from "@/components/marketing/home/estilo";
+
+/** En la home usa el contenedor común; en /cursos conserva el ancho del catálogo. */
+const anchoDe = (contexto: "home" | "cursos") =>
+  contexto === "home" ? CONTENEDOR : "mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8";
 
 /**
  * Enlaces de entrada a las landings de nicho de la fase 5.
@@ -54,33 +59,26 @@ export function ObjetivosCursos({ contexto = "home" }: { contexto?: Contexto }) 
   return (
     <section
       aria-labelledby="cursos-por-objetivo"
-      className="cv-auto border-t border-line bg-canvas px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
+      className="cv-auto py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1400px]">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-mute">
-          Cursos por objetivo
-        </p>
-        <h2
+      <div className={anchoDe(contexto)}>
+        <EncabezadoSeccion
+          etiqueta="Cursos por objetivo"
           id="cursos-por-objetivo"
-          className="mt-3 max-w-[28ch] text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl"
-        >
-          {contexto === "cursos"
-            ? "Elige por el problema que quieres resolver"
-            : "No todos llegan por el mismo motivo"}
-        </h2>
-        <p className="mt-4 max-w-[62ch] text-sm leading-relaxed text-mute">
-          Cuatro rutas armadas según lo que necesitas hacer en el trabajo, no según la
-          herramienta de moda. Cada una enlaza a la ficha o al programa que corresponde.
-        </p>
+          titulo={
+            contexto === "cursos"
+              ? "Elige por el problema que quieres resolver"
+              : "No todos llegan por el mismo motivo"
+          }
+          bajada="Cuatro rutas armadas según lo que necesitas hacer en el trabajo, no según la herramienta de moda. Cada una enlaza a la ficha o al programa que corresponde."
+        />
 
         {contexto === "home" ? (
           <nav
             aria-label="Cursos principales"
-            className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-line pt-5"
+            className="mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-2"
           >
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-mute">
-              Cursos principales
-            </span>
+            <span className="text-[13px] font-medium text-mute">Cursos principales</span>
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-ink">
               {CURSOS_PRINCIPALES.map((item) => (
                 <li key={item.href}>
@@ -97,25 +95,24 @@ export function ObjetivosCursos({ contexto = "home" }: { contexto?: Contexto }) 
           </nav>
         ) : null}
 
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:gap-6">
           {OBJETIVOS.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="group flex h-full flex-col rounded-2xl border border-line bg-paper p-5 no-underline transition-colors hover:border-ink/25"
+                className="group flex h-full min-h-[200px] flex-col rounded-[28px] bg-hc-card p-6 no-underline transition-colors hover:bg-hc-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:p-7"
               >
-                <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-faint">
-                  {item.kicker}
-                </span>
-                <span className="mt-1.5 flex items-start justify-between gap-3 text-base font-semibold leading-snug text-ink">
+                <span className="text-[13px] font-medium text-mute">{item.kicker}</span>
+                <span className="mt-3 text-[22px] leading-[1.15] font-[540] tracking-[-0.02em] text-ink sm:text-2xl">
                   {item.title}
-                  <ArrowRight
-                    size={15}
-                    className="mt-1 shrink-0 text-mute transition-transform group-hover:translate-x-0.5"
-                    aria-hidden
-                  />
                 </span>
-                <span className="mt-2 text-sm leading-relaxed text-mute">{item.text}</span>
+                <span className="mt-2 max-w-[46ch] text-[14.5px] leading-[1.55] text-ink/70">{item.text}</span>
+                {/* Solo el ícono: el texto del enlace se queda con el título de la ruta. */}
+                <span className="mt-auto flex pt-6" aria-hidden>
+                  <span className="grid size-9 place-items-center rounded-full bg-hc-bg text-ink transition-transform group-hover:translate-x-0.5">
+                    <ArrowRight size={16} />
+                  </span>
+                </span>
               </Link>
             </li>
           ))}
@@ -208,28 +205,23 @@ export function RecursosDatos({ contexto = "home" }: { contexto?: Contexto }) {
   return (
     <section
       aria-labelledby="recursos-datos"
-      className="cv-auto border-t border-line bg-canvas px-4 py-14 sm:px-6 lg:px-8 lg:py-16"
+      className="cv-auto py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-[1400px]">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-mute">
-          Para decidir con datos
-        </p>
-        <h2
+      <div className={anchoDe(contexto)}>
+        <EncabezadoSeccion
+          etiqueta="Para decidir con datos"
           id="recursos-datos"
-          className="mt-3 max-w-[30ch] text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl"
-        >
-          {contexto === "cursos"
-            ? "Compara, consulta y sigue con tu carrera"
-            : "Plantillas, herramientas gratuitas y comparativas"}
-        </h2>
-        <p className="mt-4 max-w-[62ch] text-sm leading-relaxed text-mute">
-          Recursos gratuitos para practicar con datasets reales, simular el PL-300, comparar
-          herramientas o resolver dudas sobre el programa.
-        </p>
+          titulo={
+            contexto === "cursos"
+              ? "Compara, consulta y sigue con tu carrera"
+              : "Plantillas, herramientas gratuitas y comparativas"
+          }
+          bajada="Recursos gratuitos para practicar con datasets reales, simular el PL-300, comparar herramientas o resolver dudas sobre el programa."
+        />
 
-        <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {RECURSOS.map((item) => (
-            <li key={item.href}>
+            <li key={item.href} className="border-t border-hc-line py-5">
               <Link href={item.href} className="group block no-underline">
                 <span className="inline-flex items-start gap-1.5 text-[15px] font-semibold leading-snug text-ink underline-offset-4 group-hover:underline">
                   {item.title}

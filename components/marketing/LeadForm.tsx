@@ -194,24 +194,26 @@ export default function LeadForm() {
   };
 
   return (
-    <section id="cotizar" className="border-t border-border bg-bg">
-      <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24 xl:px-10">
+    // La sección pone el ancho de la home; la tarjeta gris contiene todo el bloque.
+    <section id="cotizar" className="mx-auto w-full max-w-[1200px] scroll-mt-20 px-3 py-8 sm:px-8 lg:py-12">
+      <div className="rounded-[28px] bg-hc-card px-4 py-10 sm:px-8 lg:rounded-[32px] lg:px-12 lg:py-14">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 xl:gap-14">
           <div className="lg:col-span-5">
-            <h2 className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
+            <p className="text-[13px] font-medium text-mute">Cotización</p>
+            <h2 className="mt-3 text-[32px] leading-[1.06] font-[540] tracking-[-0.03em] text-ink sm:text-[44px]">
               Cotiza ahora
             </h2>
-            <p className="mt-2 text-lg font-medium text-text-primary">
+            <p className="mt-3 text-lg font-medium tracking-[-0.01em] text-ink">
               Recibe temario, fechas y valores
             </p>
-            <p className="mt-3 max-w-[34rem] text-[15px] leading-relaxed text-text-secondary">
+            <p className="mt-3 max-w-[34rem] text-[15px] leading-relaxed text-mute">
               {telefonoOpcional
                 ? "Completa tu nombre y correo para abrir el brochure PDF del programa con fechas en tu horario."
                 : "Selecciona el programa que te interesa y abre al instante el brochure PDF con fechas, cupos y valores."}
             </p>
 
             <div className="mt-7">
-              <figure className="overflow-hidden rounded-2xl border border-border bg-surface">
+              <figure className="overflow-hidden rounded-[22px] bg-surface">
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f0f1f4] dark:bg-[#181920]">
                   <CourseImage
                     src={currentPhoto.url}
@@ -281,7 +283,7 @@ export default function LeadForm() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-border-strong bg-surface p-6 shadow-[0_18px_48px_-24px_rgba(17,24,39,0.10)] dark:shadow-[0_18px_48px_-24px_rgba(0,0,0,0.45)] sm:p-8 lg:p-9">
+            <div className="rounded-[24px] bg-surface p-5 shadow-[0_1px_2px_rgba(10,10,10,0.04)] sm:p-8 lg:p-9">
               {status === "success" ? (
                 <div className="space-y-6">
                   <div className="flex items-start gap-3.5">
@@ -486,7 +488,7 @@ export default function LeadForm() {
                   <button
                     type="submit"
                     disabled={sending}
-                    className="inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center rounded-xl bg-text-primary px-6 text-[15px] font-medium text-surface transition-opacity hover:opacity-92 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b63c5] dark:focus-visible:outline-[#60a5fa]"
+                    className="inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center rounded-full bg-text-primary px-6 text-[15px] font-medium text-surface transition-opacity hover:opacity-92 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b63c5] dark:focus-visible:outline-[#60a5fa]"
                   >
                     {sending ? "Enviando solicitud..." : "Recibir temario y valores"}
                   </button>

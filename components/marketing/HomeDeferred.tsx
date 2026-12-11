@@ -10,9 +10,9 @@ const LeadForm = dynamic(() => import("@/components/marketing/LeadForm"), {
     <section
       aria-busy="true"
       aria-label="Formulario de cotización"
-      className="border-t border-border bg-bg"
+      className="mx-auto w-full max-w-[1200px] px-3 py-8 sm:px-8 lg:py-12"
     >
-      <div className="mx-auto flex min-h-[680px] max-w-[1440px] items-center justify-center px-4 py-16 sm:px-6 lg:px-8 xl:px-10">
+      <div className="flex min-h-[680px] items-center justify-center rounded-[28px] bg-hc-card px-4 py-16 lg:rounded-[32px]">
         <p className="text-sm text-text-muted">Cargando formulario de cotización...</p>
       </div>
     </section>

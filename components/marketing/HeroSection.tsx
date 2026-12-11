@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import HeroPreview from "@/components/marketing/HeroPreview";
 import { HERO_TABS, type HeroCursos } from "@/components/marketing/hero-demo";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
+import { BOTON_PRIMARIO, BOTON_SECUNDARIO, CONTENEDOR } from "@/components/marketing/home/estilo";
 import { stats } from "@/components/marketing/Metrics";
 import { mentors } from "@/lib/data/mentors";
 import { courses } from "@/lib/data/courses";
@@ -51,9 +52,26 @@ function HomeH1({ h1, nombre }: { h1: string; nombre: string }) {
   return (
     <>
       <SinCorte texto={h1.slice(0, marca)} />
-      <em className="italic font-semibold">{nombre}</em>
+      <em className="not-italic">{nombre}</em>
       {h1.slice(marca + nombre.length)}
     </>
+  );
+}
+
+/**
+ * Bajada del hero en dos tonos: la primera idea completa en tinta y el resto
+ * en gris, para que se lea primero lo esencial. Corta en la primera coma que
+ * deja al menos 35 caracteres delante (las listas «Power BI, SQL» no cuentan).
+ */
+function Lede({ texto }: { texto: string }) {
+  const corte = texto.indexOf(", ", 35);
+  const fuerte = corte > 0 ? texto.slice(0, corte + 1) : texto;
+  const resto = corte > 0 ? texto.slice(corte + 1) : "";
+  return (
+    <p className="max-w-[34rem] text-pretty text-[17px] leading-[1.6] text-mute sm:text-[18px]">
+      <span className="font-medium text-ink">{fuerte}</span>
+      {resto}
+    </p>
   );
 }
 
@@ -116,131 +134,127 @@ export default function HeroSection({
   const h1 = contenido?.hero.h1 ?? localizarMercado(PAGE_SEO.home.h1, pais);
   const profesor = mentors.find((m) => m.isFounder && m.imageUrl) ?? null;
   const cuotas = textoCuotas(pais);
+  const parrafo =
+    contenido?.hero.parrafo ??
+    "Aprende Power BI, SQL y Python en clases en vivo por Zoom, con profesores que trabajan con datos en banca, retail y minería.";
 
   return (
-    <section id="inicio" className="bg-bg text-text-primary">
-      {/*
-        Tres celdas: texto + botones, panel y prueba (checks + cifras). En móvil van en ese
-        orden para que el panel entre en la primera pantalla; en escritorio el texto y la
-        prueba comparten la columna izquierda y el panel ocupa la derecha, como antes.
-      */}
-      <div className="mx-auto grid max-w-[1440px] gap-8 px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-14 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-x-10 lg:gap-y-0 lg:px-8 lg:pt-10 lg:pb-16 xl:gap-x-14 xl:px-10">
-        <div className="min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end" data-oculta-wa-flotante>
+    <section id="inicio" className="bg-hc-bg text-ink">
+      <div className={`${CONTENEDOR} pt-10 pb-16 sm:pt-16 lg:pt-24 lg:pb-24`}>
+        {/* Marca y próxima cohorte. El punto verde marca inscripciones abiertas. */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]" data-oculta-wa-flotante>
+          <span className="font-semibold tracking-[0.02em] text-ink uppercase">ProgramBI</span>
+          <span aria-hidden="true" className="h-4 w-px bg-line-strong" />
           {proximo ? (
             <Link
               href={proximo.href}
-              className="mb-5 inline-flex min-h-[44px] max-w-full items-center gap-2.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-[13px] font-medium text-text-secondary no-underline transition-colors hover:border-border-strong hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b63c5]"
+              className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2 text-mute no-underline transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
-              <span className="size-2 shrink-0 rounded-full bg-ok" aria-hidden="true" />
+              <span className="size-1.5 shrink-0 rounded-full bg-ok" aria-hidden="true" />
               <span className="truncate">
-                <span className="font-semibold text-text-primary tabular-nums">
-                  Próximo inicio: {proximo.fecha}
-                </span>
+                <span className="font-medium text-ink tabular-nums">Próximo inicio: {proximo.fecha}</span>
                 {" · "}
                 {proximo.curso}
               </span>
             </Link>
           ) : (
-            <p className="mb-5 inline-flex min-h-[40px] items-center gap-2.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-[13px] font-medium text-text-secondary">
-              <span className="size-2 shrink-0 rounded-full bg-ok" aria-hidden="true" />
-              <span className="font-semibold text-text-primary">Inscripciones abiertas</span>
+            <p className="inline-flex min-h-[44px] items-center gap-2 text-mute">
+              <span className="size-1.5 shrink-0 rounded-full bg-ok" aria-hidden="true" />
+              Inscripciones abiertas
             </p>
           )}
+        </div>
 
-          <h1 className="max-w-[18ch] text-balance text-[2.35rem] font-bold leading-[1.08] tracking-[-0.03em] text-text-primary sm:text-5xl sm:leading-[1.06] xl:text-[3.5rem]">
-            <HomeH1 h1={h1} nombre={nombre} />
-          </h1>
-
-          <p className="mt-5 max-w-[34rem] text-pretty text-base leading-relaxed text-text-secondary sm:text-lg">
-            {contenido?.hero.parrafo ??
-              "Aprende Power BI, SQL y Python en clases en vivo por Zoom, con profesores que trabajan con datos en banca, retail y minería."}
-          </p>
-
-          {contenido ? (
-            <p className="mt-3 text-xs font-medium text-text-muted">{contenido.hero.nota}</p>
-          ) : null}
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link
-              href={rutaLocal(pais, "/cursos")}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-text-primary px-6 text-[15px] font-semibold text-surface no-underline transition-colors hover:bg-text-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b63c5]"
-            >
-              Ver cursos y fechas
-            </Link>
-            {muestraPrecioDirecto(pais) ? (
-              <a
-                href="#cotizar"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-border-strong bg-surface px-5 text-[15px] font-semibold text-text-primary no-underline transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b63c5]"
-              >
-                Cotizar o recibir temario
-              </a>
-            ) : (
-              <WhatsAppCta
-                page="/"
-                intent="general"
-                country={pais}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl border border-border-strong bg-surface px-5 text-[15px] font-semibold text-text-primary no-underline transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b63c5]"
-              >
-                <WhatsAppGlyph />
-                Hablar por WhatsApp
-              </WhatsAppCta>
-            )}
+        <div className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-12 lg:items-end lg:gap-x-12">
+          <div className="lg:col-span-8">
+            <h1 className="max-w-[17ch] text-balance text-[40px] leading-[1.04] font-[540] tracking-[-0.035em] text-ink sm:text-[56px] lg:text-[68px] lg:leading-[1.02]">
+              <HomeH1 h1={h1} nombre={nombre} />
+            </h1>
           </div>
-          <p className="mt-3 text-sm text-text-muted">
+          <div className="lg:col-span-4 lg:pb-2">
+            <Lede texto={parrafo} />
+            {contenido ? <p className="mt-3 text-xs font-medium text-mute">{contenido.hero.nota}</p> : null}
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:mt-10">
+          <Link href={rutaLocal(pais, "/cursos")} className={BOTON_PRIMARIO}>
+            Ver cursos y fechas
+          </Link>
+          {muestraPrecioDirecto(pais) ? (
+            <a href="#cotizar" className={BOTON_SECUNDARIO}>
+              Cotizar o recibir temario
+            </a>
+          ) : (
+            <WhatsAppCta page="/" intent="general" country={pais} className={BOTON_SECUNDARIO}>
+              <WhatsAppGlyph />
+              Hablar por WhatsApp
+            </WhatsAppCta>
+          )}
+          <p className="text-[13px] text-mute sm:ml-3">
             Clase gratis · {cuotas ? `${cuotas} · ` : ""}Te respondemos con fechas y valores.
           </p>
         </div>
 
-        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
-          <HeroPreview cursos={cursosDelPanel(pais, schedules, promotions)}>
-            {profesor?.imageUrl ? (
-              <div className="flex shrink-0 items-center gap-2.5">
-                <div className="relative size-10 shrink-0 overflow-hidden rounded-full border border-white/20 bg-white/10">
-                  <Image
-                    src={profesor.imageUrl}
-                    alt={`${profesor.name}, profesor de ProgramBI`}
-                    width={40}
-                    height={40}
-                    className="size-full object-cover object-[center_18%]"
-                  />
-                </div>
-                <div className="hidden min-w-0 sm:block">
-                  <p className="truncate text-xs font-medium text-white">{profesor.name}</p>
-                  <p className="inline-flex items-center gap-1.5 text-[11px] text-[#b4b7c0]">
-                    <span className="size-1.5 rounded-full bg-[#4ade80]" aria-hidden="true" />
-                    En vivo
-                  </p>
-                </div>
-              </div>
-            ) : null}
-          </HeroPreview>
-        </div>
+        {/*
+          Vitrina del producto: el panel interactivo dentro de un marco de tarjeta, con las
+          cifras y lo que incluye cada curso en una columna lateral (debajo en móvil).
+        */}
+        <div className="mt-12 rounded-[28px] bg-hc-card p-2 sm:p-3 lg:mt-16 lg:rounded-[32px] lg:p-4">
+          <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_232px] lg:gap-4">
+            <div className="min-w-0">
+              <HeroPreview cursos={cursosDelPanel(pais, schedules, promotions)}>
+                {profesor?.imageUrl ? (
+                  <div className="flex shrink-0 items-center gap-2.5">
+                    <div className="relative size-10 shrink-0 overflow-hidden rounded-full border border-white/20 bg-white/10">
+                      <Image
+                        src={profesor.imageUrl}
+                        alt={`${profesor.name}, profesor de ProgramBI`}
+                        width={40}
+                        height={40}
+                        className="size-full object-cover object-[center_18%]"
+                      />
+                    </div>
+                    <div className="hidden min-w-0 sm:block">
+                      <p className="truncate text-xs font-medium text-white">{profesor.name}</p>
+                      <p className="inline-flex items-center gap-1.5 text-[11px] text-[#b4b7c0]">
+                        <span className="size-1.5 rounded-full bg-[#4ade80]" aria-hidden="true" />
+                        En vivo
+                      </p>
+                    </div>
+                  </div>
+                ) : null}
+              </HeroPreview>
+            </div>
 
-        <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start">
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-text-primary lg:mt-6">
-            {BENEFICIOS.map((item) => (
-              <li key={item} className="inline-flex items-center gap-2">
-                <span className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-text-primary text-surface">
-                  <Check size={11} strokeWidth={3} aria-hidden="true" />
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
+            <aside
+              aria-label="ProgramBI en cifras"
+              className="flex flex-col justify-between gap-6 px-3 pt-3 pb-4 sm:px-4 lg:px-3 lg:py-4"
+            >
+              <dl className="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-0">
+                {stats.map((s, i) => (
+                  <div
+                    key={s.label}
+                    className={`flex flex-col-reverse ${i > 0 ? "lg:mt-5 lg:border-t lg:border-hc-line lg:pt-5" : ""}`}
+                  >
+                    <dt className="mt-1.5 text-[12px] leading-snug text-mute sm:text-[13px]">{s.label}</dt>
+                    <dd className="text-[26px] leading-none font-[540] tracking-[-0.03em] text-ink tabular-nums sm:text-[32px] lg:text-[40px]">
+                      {s.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
 
-          <dl className="mt-6 grid max-w-[34rem] grid-cols-3 border-t border-border pt-6 lg:mt-8">
-            {stats.map((s, i) => (
-              <div
-                key={s.label}
-                className={`flex flex-col-reverse ${i > 0 ? "border-l border-border pl-4 sm:pl-6" : "pr-2"}`}
-              >
-                <dt className="mt-1 text-xs leading-snug text-text-secondary">{s.label}</dt>
-                <dd className="text-2xl font-semibold tracking-tight text-text-primary tabular-nums sm:text-3xl">
-                  {s.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2.5 border-t border-hc-line pt-5 text-[13px] font-medium text-ink lg:flex-col">
+                {BENEFICIOS.map((item) => (
+                  <li key={item} className="inline-flex items-center gap-2">
+                    <Check size={14} strokeWidth={2.5} className="shrink-0 text-ink" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
         </div>
       </div>
     </section>

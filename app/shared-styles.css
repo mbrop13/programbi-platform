@@ -122,6 +122,12 @@
   --color-line: rgb(17 24 39 / 8%);
   --color-line-strong: rgb(17 24 39 / 16%);
 
+  /* Home estilo claro: fondo hueso, tarjetas un paso más oscuras y sin borde. */
+  --color-hc-bg: #f8f8f6;
+  --color-hc-card: #efefec;
+  --color-hc-card-hover: #e8e8e4;
+  --color-hc-line: #e3e3df;
+
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius: 10px;
@@ -1455,5 +1461,30 @@ body:has([data-oculta-wa-flotante]) .wa-flotante:not([data-libre]) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Home estilo claro: las secciones aparecen al entrar en pantalla.
+   Solo donde el navegador soporta animaciones ligadas al scroll y el usuario
+   no pidió reducir movimiento; en el resto se ven siempre, sin JavaScript. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hc-revela,
+    .home-claro > section:not(#inicio) {
+      animation: hc-revela linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes hc-revela {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
