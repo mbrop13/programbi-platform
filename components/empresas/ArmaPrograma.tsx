@@ -24,7 +24,7 @@ const GRUPOS: { titulo: string; temas: (typeof TOPICS)[number][] }[] = [
   { titulo: "Datos y analítica", temas: ["Power BI", "Excel", "SQL Server", "Python"] },
   {
     titulo: "IA y automatización",
-    temas: ["IA en Productividad", "Copilot", "ChatGPT", "Claude", "Gemini", "Power Automate"],
+    temas: ["IA en Productividad", "Copilot", "Claude", "Power Automate"],
   },
 ];
 

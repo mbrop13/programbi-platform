@@ -32,10 +32,10 @@ const dancing = Dancing_Script({
 function buildJsonLd(lang: string) {
   const description =
     lang === "es-CL"
-      ? "ProgramBI (Chile) dicta cursos en vivo de Power BI, SQL, Python e Inteligencia Artificial (Claude, ChatGPT y Gemini), y trabaja con empresas en capacitación e implementación de Business Intelligence."
+      ? "ProgramBI (Chile) dicta cursos en vivo de Power BI, SQL, Python e Inteligencia Artificial (Claude, Copilot e IA en Productividad), y trabaja con empresas en capacitación e implementación de Business Intelligence."
       : lang === "es-ES"
-        ? "ProgramBI imparte formación online en directo de Power BI, SQL Server, Python, análisis de datos e Inteligencia Artificial (Claude, ChatGPT y Gemini) para profesionales y empresas en España, con proyectos de Business Intelligence."
-        : "ProgramBI dicta cursos en vivo de Power BI, SQL, Python e Inteligencia Artificial (Claude, ChatGPT y Gemini) para profesionales y empresas en Latinoamérica, junto con proyectos de implementación de Business Intelligence.";
+        ? "ProgramBI imparte formación online en directo de Power BI, SQL Server, Python, análisis de datos e Inteligencia Artificial (Claude, Copilot e IA en Productividad) para profesionales y empresas en España, con proyectos de Business Intelligence."
+        : "ProgramBI dicta cursos en vivo de Power BI, SQL, Python e Inteligencia Artificial (Claude, Copilot e IA en Productividad) para profesionales y empresas en Latinoamérica, junto con proyectos de implementación de Business Intelligence.";
 
   return {
     "@context": "https://schema.org",
@@ -58,7 +58,7 @@ function buildJsonLd(lang: string) {
         knowsAbout: [
           "Power BI", "DAX", "SQL Server", "Python", "Pandas",
           "Business Intelligence", "Control de gestión",
-          "Inteligencia Artificial", "Claude", "ChatGPT", "Gemini",
+          "Inteligencia Artificial", "Claude", "Copilot",
           "Excel a Power BI", "Minería", "Retail", "Finanzas",
         ],
         founder: getPersonaJsonLd(fundadorEquipo()),

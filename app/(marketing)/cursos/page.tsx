@@ -185,7 +185,7 @@ export default async function CursosPage({
                 </li>
                 <li>
                   <strong className="font-semibold">Duración:</strong> Cursos de 20 h por nivel
-                  (Power BI, Python, SQL Server, Excel, Claude, ChatGPT, Gemini, Copilot, Power
+                  (Power BI, Python, SQL Server, Excel, Claude, Copilot, Power
                   Automate, Access, IA en Productividad), 60 h por nivel (Análisis de Datos y
                   Analítica para Minería) y 30 h (Mercado Financiero).
                 </li>

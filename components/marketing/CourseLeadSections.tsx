@@ -14,8 +14,6 @@ export const COURSE_CRO_SLUGS = [
   "power-automate",
   "python",
   "sql-server",
-  "chatgpt",
-  "gemini",
 ] as const;
 
 export function isCourseCroSlug(slug: string): boolean {
@@ -107,30 +105,12 @@ export function CourseAudienceAndResults({
         <div className="mt-12">
           <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">En este nivel</h2>
           <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-            {results.map((item) => {
-              const notebookTarget = "Gemini Notebook (NotebookLM)";
-              const linkNotebook = course.slug === "gemini" && item.includes(notebookTarget);
-              const [before, after] = linkNotebook ? item.split(notebookTarget) : [item, ""];
-              return (
-                <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
-                  <Check size={16} className="mt-0.5 shrink-0" strokeWidth={2.2} />
-                  {linkNotebook ? (
-                    <span>
-                      {before}
-                      <Link
-                        href="/guias/notebooklm-que-es-y-como-usarlo"
-                        className="underline decoration-line-strong underline-offset-4 hover:text-mute"
-                      >
-                        {notebookTarget}
-                      </Link>
-                      {after}
-                    </span>
-                  ) : (
-                    item
-                  )}
-                </li>
-              );
-            })}
+            {results.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
+                <Check size={16} className="mt-0.5 shrink-0" strokeWidth={2.2} />
+                {item}
+              </li>
+            ))}
           </ul>
         </div>
       ) : null}
@@ -258,16 +238,6 @@ const COURSE_RESOURCE_LINKS: Record<string, { href: string; label: string }[]> =
   python: [
     { href: "/versus/python-vs-r", label: "Comparativa: Python vs. R" },
     { href: "/casos", label: "Testimonios de alumnos" },
-  ],
-  chatgpt: [
-    { href: "/guias/chatgpt-para-analisis-de-datos", label: "Guía: ChatGPT para análisis de datos" },
-    { href: "/guias/curso-chatgpt-chile", label: "Guía: curso de ChatGPT en Chile" },
-    { href: "/empresas", label: "Capacitación para empresas" },
-  ],
-  gemini: [
-    { href: "/guias/gemini-para-analisis-de-datos", label: "Guía: Gemini para análisis de datos" },
-    { href: "/guias/curso-gemini-chile", label: "Guía: curso de Gemini en Chile" },
-    { href: "/empresas", label: "Capacitación para empresas" },
   ],
 };
 

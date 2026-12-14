@@ -63,8 +63,6 @@ const HEROES = [
   "analisis-de-datos",
   "copilot",
   "claude",
-  "chatgpt",
-  "gemini",
   "power-automate",
   "analitica-mineria",
   "ia-productividad",

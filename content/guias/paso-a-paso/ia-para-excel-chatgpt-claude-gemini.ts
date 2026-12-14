@@ -18,7 +18,7 @@ export const guia: GuiaPasoAPaso = {
     "automatizar excel con ia",
   ],
   curso: "excel",
-  cursosSecundarios: ["claude", "chatgpt", "gemini"],
+  cursosSecundarios: ["claude", "ia-productividad"],
   herramienta: "IA",
   nivel: "Básico",
   updated: "2026-11-21",

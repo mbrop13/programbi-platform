@@ -497,6 +497,66 @@ const nextConfig: NextConfig = {
         destination: "/guias/curso-online-vs-presencial-power-bi",
         statusCode: 301,
       },
+      {
+        source: "/cursos/chatgpt",
+        destination: "/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/cursos/chatgpt/:rest*",
+        destination: "/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/cursos/gemini",
+        destination: "/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/cursos/gemini/:rest*",
+        destination: "/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/guias/curso-chatgpt-chile",
+        destination: "/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/guias/curso-gemini-chile",
+        destination: "/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/co/guias/curso-chatgpt-colombia",
+        destination: "/co/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/co/guias/curso-gemini-colombia",
+        destination: "/co/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/mx/guias/curso-chatgpt-mexico",
+        destination: "/mx/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/mx/guias/curso-gemini-mexico",
+        destination: "/mx/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/pe/guias/curso-chatgpt-peru",
+        destination: "/pe/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/pe/guias/curso-gemini-peru",
+        destination: "/pe/cursos/ia-productividad",
+        statusCode: 301,
+      },
 
       // ── 301 directos (espejo de vercel.json): van ANTES de los genéricos
       // `/:pais/...` para evitar cadenas de 2 saltos y ahorro de Fluid CPU.
@@ -553,6 +613,26 @@ const nextConfig: NextConfig = {
       {
         source: "/cl/analitica-financiera",
         destination: "/cursos/mercado-financiero",
+        statusCode: 301,
+      },
+      {
+        source: "/cl/cursos/chatgpt",
+        destination: "/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/cl/cursos/chatgpt/:rest*",
+        destination: "/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/cl/cursos/gemini",
+        destination: "/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/cl/cursos/gemini/:rest*",
+        destination: "/cursos/ia-productividad",
         statusCode: 301,
       },
       {
@@ -690,6 +770,26 @@ const nextConfig: NextConfig = {
       {
         source: "/:pais/cursos/analitica-financiera/:rest*",
         destination: "/:pais/cursos/mercado-financiero",
+        statusCode: 301,
+      },
+      {
+        source: "/:pais(ar|bo|co|cr|ec|sv|gt|hn|mx|ni|pa|py|pe|do|uy|ve|us|es)/cursos/chatgpt",
+        destination: "/:pais/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/:pais(ar|bo|co|cr|ec|sv|gt|hn|mx|ni|pa|py|pe|do|uy|ve|us|es)/cursos/chatgpt/:rest*",
+        destination: "/:pais/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/:pais(ar|bo|co|cr|ec|sv|gt|hn|mx|ni|pa|py|pe|do|uy|ve|us|es)/cursos/gemini",
+        destination: "/:pais/cursos/ia-productividad",
+        statusCode: 301,
+      },
+      {
+        source: "/:pais(ar|bo|co|cr|ec|sv|gt|hn|mx|ni|pa|py|pe|do|uy|ve|us|es)/cursos/gemini/:rest*",
+        destination: "/:pais/cursos/ia-productividad",
         statusCode: 301,
       },
 

@@ -18,8 +18,7 @@ export const guia: GuiaPasoAPaso = {
     "NotebookLM en español",
     "Gemini Notebook",
   ],
-  curso: "gemini",
-  cursoSecundario: "ia-productividad",
+  curso: "ia-productividad",
   herramienta: "IA",
   nivel: "Básico",
   updated: "2026-12-03",
@@ -137,7 +136,7 @@ export const guia: GuiaPasoAPaso = {
       parrafos: [
         "NotebookLM es el asistente de investigación de Google que responde a partir de los documentos que tú le entregas. Desde julio de 2026 se llama Gemini Notebook: Google aclara en su página oficial que es el mismo producto y que conservas todos tus cuadernos. En esta guía usamos los dos nombres, porque la mayoría lo sigue buscando como NotebookLM.",
         "Su idea central es responder desde tus fuentes. En vez de contestar con lo que el modelo sabe de internet, cada respuesta se arma con lo que subiste al cuaderno y te muestra de dónde sacó cada afirmación.",
-        "Por eso se confunde con Gemini: los dos son de Google y usan modelos Gemini por debajo, pero cumplen roles distintos. Para una lluvia de ideas, un correo desde cero o una duda de programación sin documentos, el chat de Gemini es lo natural. Cuando tienes quince PDF de normativa, tres manuales técnicos y seis actas, y necesitas saber en qué página está cada regla sin que la herramienta invente, NotebookLM baja mucho el riesgo de respuestas inventadas. Si quieres dominar Gemini junto a Google Workspace en tu trabajo diario, puedes verlo en nuestro [curso de Gemini en vivo](/cursos/gemini).",
+        "Por eso se confunde con Gemini: los dos son de Google y usan modelos Gemini por debajo, pero cumplen roles distintos. Para una lluvia de ideas, un correo desde cero o una duda de programación sin documentos, el chat de Gemini es lo natural. Cuando tienes quince PDF de normativa, tres manuales técnicos y seis actas, y necesitas saber en qué página está cada regla sin que la herramienta invente, NotebookLM baja mucho el riesgo de respuestas inventadas. Si quieres dominar Gemini y otras herramientas de IA en tu trabajo diario, puedes verlo en nuestro [curso de IA en Productividad en vivo](/cursos/ia-productividad).",
       ],
       tabla: {
         caption:
@@ -344,7 +343,7 @@ Para cada término: una definición de máximo 2 líneas y la fuente donde apare
       esPasoHowTo: false,
       parrafos: [
         "Conocer los topes evita quedarse corto a mitad de un proyecto. Según el centro de ayuda de Gemini Notebook, con la versión gratis tienes 100 cuadernos, cada uno con hasta 50 fuentes y 500.000 palabras, y un límite diario de 50 consultas de chat y 3 resúmenes en audio. Cada fuente admite hasta 500.000 palabras o 200 MB si la subes desde tu equipo, sin límite de páginas.",
-        "Los planes de pago suben esos topes: con Google AI Plus llegas a 100 fuentes por cuaderno, con AI Pro a 300 y con AI Ultra a 600, además de límites de uso más altos. Google aclara que estos planes solo están disponibles en algunos países, y las organizaciones lo contratan a través de Google Workspace, Gemini Enterprise o Workspace for Education. Si quieres sacar partido a todo el ecosistema de Google en tu trabajo diario, revisa nuestro [curso de Gemini en vivo](/cursos/gemini).",
+        "Los planes de pago suben esos topes: con Google AI Plus llegas a 100 fuentes por cuaderno, con AI Pro a 300 y con AI Ultra a 600, además de límites de uso más altos. Google aclara que estos planes solo están disponibles en algunos países, y las organizaciones lo contratan a través de Google Workspace, Gemini Enterprise o Workspace for Education. Si quieres sacar partido a la IA en tu trabajo diario, revisa nuestro [curso de IA en Productividad en vivo](/cursos/ia-productividad).",
         "Sobre la privacidad, Google indica que no usa los datos de organizaciones ni de instituciones educativas para entrenar el modelo, y que en cuentas personales tampoco lo hace salvo que envíes comentarios. Aun así, revisa siempre qué cuenta estás usando antes de subir un documento confidencial.",
       ],
       tabla: {

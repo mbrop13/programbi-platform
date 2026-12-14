@@ -6,7 +6,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import CourseImage from "@/components/shared/CourseImage";
 import CourseGallery from "@/components/marketing/CourseGallery";
+import CourseHeroVideo from "@/components/marketing/CourseHeroVideo";
 import { hasCourseGallery } from "@/lib/data/course-gallery";
+import { getCourseHeroVideo } from "@/lib/data/course-videos";
 import {
   ArrowRight,
   BookOpen,
@@ -52,10 +54,7 @@ import {
   CourseAudienceAndResults,
   renderInternalLinks,
 } from "@/components/marketing/CourseAudienceClient";
-import {
-  courseCheckoutUrl,
-  whatsappTextoCursoIA,
-} from "@/components/marketing/course-lead-helpers";
+import { courseCheckoutUrl } from "@/components/marketing/course-lead-helpers";
 import { etiquetaBoton } from "@/config/textos";
 import { usePaisRuta } from "@/lib/paises/cliente";
 import { rutaLocal } from "@/lib/paises/rutas";
@@ -70,10 +69,6 @@ import {
 import { monedaPublica } from "@/config/pricing";
 import type { DetalleCursoLocal } from "@/lib/paises/detalle-curso";
 import { getPais, ISO_CHILE, muestraPrecioDirecto } from "@/config/paises";
-import {
-  OFERTA_CLASE_GRATIS_CURSO_ACTIVA,
-  OFERTA_CLASE_GRATIS_CURSO_TEXTO,
-} from "@/config/flags";
 import { cuotasSinInteres, textoCuotas } from "@/config/cuotas";
 import { usePriceUnlock } from "@/hooks/usePriceUnlock";
 import { courseBrochureUrl } from "@/lib/pricing-gate";
@@ -237,7 +232,6 @@ export default function CourseDetailClient({
   certificadoEjemplo,
   tuProfesor,
   faq,
-  comparativa,
   h1Override,
 }: {
   course: Course;
@@ -268,8 +262,6 @@ export default function CourseDetailClient({
   tuProfesor?: ReactNode;
   /** Preguntas frecuentes renderizadas en el servidor. */
   faq?: ReactNode;
-  /** Tabla comparativa de cursos de IA (Server Component), para ChatGPT y Gemini. */
-  comparativa?: ReactNode;
   /** H1 específico de mercado para evitar canibalización en vistas públicas. */
   h1Override?: string;
 }) {
@@ -301,8 +293,6 @@ export default function CourseDetailClient({
   const [selectedScheduleIndex, setSelectedScheduleIndex] = useState(0);
   const [isScheduleDropdownOpen, setIsScheduleDropdownOpen] = useState(false);
   const pais = usePaisRuta();
-  const esChatgptOGemini = course.slug === "chatgpt" || course.slug === "gemini";
-  const whatsappTextoIA = whatsappTextoCursoIA(course, pais);
   const scheduleZone = zonaDe(pais);
   const tiered = isTieredCourse(course);
   const isEmpresa = view === "empresas";
@@ -544,6 +534,7 @@ export default function CourseDetailClient({
   ];
 
   const hasGallery = hasCourseGallery(course.slug);
+  const heroVideo = getCourseHeroVideo(course.slug);
 
   // Estados Unidos muestra el precio sin formulario y arriba del PDF de
   // temario; el resto de los mercados lo muestra debajo, tras el gate.
@@ -684,6 +675,15 @@ export default function CourseDetailClient({
                   coverSrc={course.imageUrl}
                   coverAlt={course.title}
                 />
+              ) : heroVideo ? (
+                <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[26px] border border-line bg-wash">
+                  <CourseHeroVideo
+                    slug={course.slug}
+                    title={course.title}
+                    video={heroVideo}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                  />
+                </div>
               ) : (
                 <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[26px] border border-line bg-wash">
                   <CourseImage
@@ -914,7 +914,6 @@ export default function CourseDetailClient({
                           courseSlug={course.slug}
                           country={pais}
                           ctaPosition="curso_ayuda"
-                          customText={whatsappTextoIA}
                           className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink text-sm font-semibold text-canvas no-underline"
                         >
                           <MessageCircle size={16} />
@@ -949,21 +948,6 @@ export default function CourseDetailClient({
                     )}
                   </>
                 )}
-                {esChatgptOGemini && OFERTA_CLASE_GRATIS_CURSO_ACTIVA && !isEmpresa ? (
-                  <WhatsAppCta
-                    page={`/cursos/${course.slug}`}
-                    intent="curso"
-                    course={course.title}
-                    courseSlug={course.slug}
-                    country={pais}
-                    ctaPosition="curso_ayuda"
-                    customText={whatsappTextoIA}
-                    className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-line-strong bg-canvas text-sm font-semibold text-ink no-underline transition-colors hover:bg-wash"
-                  >
-                    <MessageCircle size={16} aria-hidden />
-                    {OFERTA_CLASE_GRATIS_CURSO_TEXTO}
-                  </WhatsAppCta>
-                ) : null}
               </div>
 
               {isEmpresa ? (
@@ -1042,7 +1026,6 @@ export default function CourseDetailClient({
               embedded
               levelOverride={offerSyllabus ?? undefined}
             />
-            {comparativa}
           </div>
         </div>
       </section>
@@ -1118,7 +1101,6 @@ export default function CourseDetailClient({
             .filter(Boolean)
             .join(" · ")}
           brochureUrl={canSeePrice ? brochureUrl : null}
-          whatsappCustomText={whatsappTextoIA}
         />
       ) : null}
 

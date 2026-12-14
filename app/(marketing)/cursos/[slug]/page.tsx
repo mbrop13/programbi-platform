@@ -10,7 +10,6 @@ import BloquePaisFicha from "@/components/paises/BloquePaisFicha";
 import BloqueLocalPais from "@/components/paises/BloqueLocalPais";
 import BloqueLocalContenido from "@/components/paises/BloqueLocalContenido";
 import FichaSeoExtra from "@/components/marketing/FichaSeoExtra";
-import ComparativaCursosIA from "@/components/marketing/ComparativaCursosIA";
 import PlantillaVentasPowerBi from "@/components/marketing/PlantillaVentasPowerBi";
 import GuiasDelCurso from "@/components/guias/GuiasDelCurso";
 import RecursosRelacionadosCurso from "@/components/marketing/RecursosRelacionadosCurso";
@@ -70,8 +69,6 @@ const FICHA_CON_FAQ_CURSO = new Set<string>([
   "power-automate",
   "python",
   "sql-server",
-  "chatgpt",
-  "gemini",
 ]);
 
 /**
@@ -226,10 +223,8 @@ export default async function CourseDetailPage({ params }: { params: Params }) {
   const syllabus = getCourseSyllabus(course);
 
   const PRIORIDAD_RELACIONADOS: Record<string, readonly string[]> = {
-    chatgpt: ["gemini", "claude", "ia-productividad"],
-    gemini: ["chatgpt", "claude", "ia-productividad"],
-    claude: ["chatgpt", "gemini", "ia-productividad"],
-    "ia-productividad": ["chatgpt", "gemini", "claude"],
+    claude: ["ia-productividad", "copilot", "power-automate"],
+    "ia-productividad": ["claude", "copilot", "power-automate"],
   };
   const disponibles = courses.filter((c) => c.slug !== course.slug);
   const prioridad = PRIORIDAD_RELACIONADOS[course.slug];
@@ -301,16 +296,12 @@ export default async function CourseDetailPage({ params }: { params: Params }) {
           a: localizarMercado(faq.a, pais),
         }))
     : [];
-  const esChatgptOGemini = slug === "chatgpt" || slug === "gemini";
   const preguntasExistentes = new Set(
     [...faqsCursoRaw, ...detalle.faqs].map((faq) => faq.q.toLowerCase())
   );
-  // ChatGPT y Gemini muestran exactamente 8 FAQs (2 dinámicas + 6 específicas), sin faqsResumen extra.
-  const faqsResumen = esChatgptOGemini
-    ? []
-    : faqsResumenCurso(course, pais, detalle.horario).filter(
-        (faq) => !preguntasExistentes.has(faq.q.toLowerCase())
-      );
+  const faqsResumen = faqsResumenCurso(course, pais, detalle.horario).filter(
+    (faq) => !preguntasExistentes.has(faq.q.toLowerCase())
+  );
   detalle.faqs = [...detalle.faqs, ...faqsResumen];
 
   const vistosFaq = new Set<string>();
@@ -412,11 +403,6 @@ export default async function CourseDetailPage({ params }: { params: Params }) {
             <CourseLocalSeo detalle={detalle} />
           ) : null
         }
-        comparativa={
-          course.slug === "chatgpt" || course.slug === "gemini" ? (
-            <ComparativaCursosIA slug={course.slug} pais={pais} />
-          ) : null
-        }
       />
       <PeruPowerBiSection pais={pais} slug={course.slug} />
       {/* Bloque propio del mercado: texto, horario, FAQ y enlaces internos.
@@ -461,14 +447,6 @@ export default async function CourseDetailPage({ params }: { params: Params }) {
       <ExpandibleMovil etiqueta="Ver más recursos">
         <RecursosRelacionadosCurso slug={course.slug} pais={pais} />
       </ExpandibleMovil>
-      {course.slug === "chatgpt" || course.slug === "gemini" ? (
-        <div className="border-t border-line bg-canvas px-4 py-6 sm:px-6 lg:px-8">
-          <p className="mx-auto max-w-[1400px] text-xs leading-relaxed text-faint">
-            ProgramBI no está afiliado a OpenAI ni a Google. ChatGPT es marca de OpenAI; Gemini y
-            Google Workspace son marcas de Google.
-          </p>
-        </div>
-      ) : null}
     </>
   );
 }

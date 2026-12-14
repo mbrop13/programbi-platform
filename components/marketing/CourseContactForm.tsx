@@ -13,7 +13,7 @@ import { usePaisRuta } from "@/lib/paises/cliente";
 import { COUNTRIES as COUNTRY_CONFIGS } from "@/lib/context/CountryContext";
 import { usePriceUnlock } from "@/hooks/usePriceUnlock";
 import { courseBrochureUrl } from "@/lib/pricing-gate";
-import { courseCheckoutUrl, whatsappTextoCursoIA } from "./course-lead-helpers";
+import { courseCheckoutUrl } from "./course-lead-helpers";
 
 type CourseLeadType = "personal" | "empresa";
 
@@ -269,7 +269,6 @@ export default function CourseContactForm({ course }: { course: Course }) {
                 courseSlug={course.slug}
                 country={pais}
                 ctaPosition="curso_ayuda"
-                customText={isPersonal ? whatsappTextoCursoIA(course, pais) : undefined}
                 className="mt-4 inline-flex h-11 items-center rounded-full bg-ink px-6 text-sm font-semibold text-canvas no-underline"
               >
                 Escribir por WhatsApp

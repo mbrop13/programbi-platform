@@ -76,7 +76,7 @@ Antes de adjuntar planillas reales:
 
 ## Aprende flujos reales con Claude en vivo en ProgramBI
 
-Si quieres llevar Claude del uso casual a procesos confiables en oficina, el [curso de Claude en vivo](/cursos/claude) de ProgramBI dura **20 horas en 1 solo nivel completo (11 módulos)**. Cubre Claude Chat y Desktop, Prompt Engineering, Artefactos y «Claude en Claude», Proyectos y memoria persistente, Claude Cowork (`CLAUDE.md`, tareas programadas y Computer Use), conectores MCP, Skills, Plugins, Research Mode, Claude Design, integración con **Microsoft 365** (Excel, PowerPoint, Outlook y Word) y automatización web con **Claude in Chrome**, guiado por **Manuel Oliva** con acceso al campus virtual con las clases grabadas y el material durante el curso. Si tu equipo trabaja principalmente con OpenAI, también puedes revisar el [curso de ChatGPT en vivo](/cursos/chatgpt).
+Si quieres llevar Claude del uso casual a procesos confiables en oficina, el [curso de Claude en vivo](/cursos/claude) de ProgramBI dura **20 horas en 1 solo nivel completo (11 módulos)**. Cubre Claude Chat y Desktop, Prompt Engineering, Artefactos y «Claude en Claude», Proyectos y memoria persistente, Claude Cowork (`CLAUDE.md`, tareas programadas y Computer Use), conectores MCP, Skills, Plugins, Research Mode, Claude Design, integración con **Microsoft 365** (Excel, PowerPoint, Outlook y Word) y automatización web con **Claude in Chrome**, guiado por **Manuel Oliva** con acceso al campus virtual con las clases grabadas y el material durante el curso.
 
 <!-- CTA-END -->
 

@@ -10,9 +10,7 @@ import { powerAutomateSyllabus } from "./power-automate";
 import { iaProductividadSyllabus } from "./ia-productividad";
 import { accessSyllabus } from "./access";
 import { mercadoFinancieroSyllabus } from "./mercado-financiero";
-import { chatgptSyllabus } from "./chatgpt";
 import { claudeSyllabus } from "./claude";
-import { geminiSyllabus } from "./gemini";
 
 const dedicatedSyllabuses: Record<string, CourseSyllabusData> = {
   "power-bi": powerBiSyllabus,
@@ -26,8 +24,6 @@ const dedicatedSyllabuses: Record<string, CourseSyllabusData> = {
   access: accessSyllabus,
   "mercado-financiero": mercadoFinancieroSyllabus,
   claude: claudeSyllabus,
-  chatgpt: chatgptSyllabus,
-  gemini: geminiSyllabus,
 };
 
 /** Build a full syllabus from the coarse course.syllabus fallback. */

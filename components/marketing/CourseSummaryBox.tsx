@@ -35,10 +35,6 @@ const REQUISITOS_POR_CURSO: Record<string, string> = {
     "No necesitas saber programar: es automatización sin código (no-code) con flujos de Microsoft 365, RPA de escritorio y Copilot.",
   claude:
     "No necesitas saber programar; cubre Claude Chat y Desktop, Artefactos, Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 y Chrome.",
-  chatgpt:
-    "No necesitas saber programar; está enfocado en uso práctico de ChatGPT para trabajo administrativo, análisis en Excel/Google Sheets, informes y automatización ligera.",
-  gemini:
-    "No necesitas saber programar; está enfocado en uso práctico de Gemini en Google Workspace (Gmail, Docs, Sheets, Meet), documentos PDF y Gemini Notebook.",
   "ia-productividad":
     "No necesitas conocimientos previos ni saber programar; se trabaja con flujos sin código y plantillas de prompts reutilizables.",
   copilot:

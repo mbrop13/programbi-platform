@@ -15,7 +15,7 @@ export const guia: GuiaPasoAPaso = {
     "prompt Gemini datos",
     "Gemini con Google Sheets",
   ],
-  curso: "gemini",
+  curso: "ia-productividad",
   cursoSecundario: "analisis-de-datos",
   herramienta: "IA",
   nivel: "Básico",

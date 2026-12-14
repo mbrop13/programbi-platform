@@ -17,7 +17,7 @@ export const guia: GuiaPasoAPaso = {
     "mejores prompts para Excel",
   ],
   curso: "excel",
-  cursoSecundario: "chatgpt",
+  cursoSecundario: "ia-productividad",
   herramienta: "IA",
   nivel: "Básico",
   updated: "2026-11-21",

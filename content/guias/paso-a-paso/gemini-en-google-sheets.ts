@@ -14,7 +14,7 @@ export const guia: GuiaPasoAPaso = {
     "usar Gemini en Sheets",
     "Gemini en Google Sheets gratis",
   ],
-  curso: "gemini",
+  curso: "ia-productividad",
   cursoSecundario: "excel",
   herramienta: "Google Sheets",
   nivel: "Básico",

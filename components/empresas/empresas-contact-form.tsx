@@ -21,10 +21,8 @@ export const TOPICS = [
   "Python",
   "Power Automate",
   "IA en Productividad",
-  "ChatGPT",
   "Copilot",
   "Claude",
-  "Gemini",
 ] as const;
 
 const TOPIC_SLUG_MAP: Record<string, string> = {
@@ -34,10 +32,8 @@ const TOPIC_SLUG_MAP: Record<string, string> = {
   Excel: "excel",
   "Power Automate": "power-automate",
   "IA en Productividad": "ia-productividad",
-  ChatGPT: "chatgpt",
   Copilot: "copilot",
   Claude: "claude",
-  Gemini: "gemini",
 };
 
 /**

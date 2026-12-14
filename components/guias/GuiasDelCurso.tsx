@@ -23,24 +23,7 @@ type Props = {
 /** Enlaces visibles en el bloque. */
 const MAXIMO = 6;
 
-const ORDEN_GUIAS_CURSO: Record<string, readonly string[]> = {
-  chatgpt: [
-    "chatgpt-para-analisis-de-datos",
-    "ia-para-excel-chatgpt-claude-gemini",
-    "prompts-para-excel",
-    "chatgpt-vs-gemini-vs-copilot",
-    "claude-vs-chatgpt-analisis-de-datos",
-    "ia-para-hacer-graficos",
-  ],
-  gemini: [
-    "gemini-para-analisis-de-datos",
-    "gemini-en-google-sheets",
-    "ia-para-analizar-pdf",
-    "notebooklm-que-es-y-como-usarlo",
-    "chatgpt-vs-gemini-vs-copilot",
-    "ia-para-excel-chatgpt-claude-gemini",
-  ],
-};
+const ORDEN_GUIAS_CURSO: Record<string, readonly string[]> = {};
 
 type TarjetaGuiaCurso = {
   path: string;

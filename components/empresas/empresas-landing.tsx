@@ -148,7 +148,7 @@ const NECESIDADES: {
     cursos: [
       { slug: "ia-productividad", label: "IA en Productividad" },
       { slug: "copilot", label: "Copilot" },
-      { slug: "chatgpt", label: "ChatGPT" },
+      { slug: "claude", label: "Claude" },
     ],
   },
   {

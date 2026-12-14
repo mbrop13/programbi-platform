@@ -22,8 +22,6 @@ export type CursoGuiaSlug =
   | "analisis-de-datos"
   | "copilot"
   | "claude"
-  | "chatgpt"
-  | "gemini"
   | "machine-learning"
   | "mercado-financiero"
   | "analitica-mineria";
