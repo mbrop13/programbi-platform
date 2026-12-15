@@ -58,6 +58,8 @@ Al completar el formulario de **Temario y precios** en la ficha del curso, recib
 
 <!-- CTA-END -->
 
+Si liquidas nómina y descuentos mensuales en Colombia, revisa también la guía de [retención en la fuente por salarios en Excel](/co/guias/retencion-en-la-fuente-salarios-excel).
+
 ## Preguntas frecuentes
 
 ### ¿Necesito conocimientos avanzados para tomar el curso de Excel?

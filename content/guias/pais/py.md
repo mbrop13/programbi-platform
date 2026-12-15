@@ -1,5 +1,5 @@
 ---
-title: Cómo aprender Power BI en Paraguay: guía 2026 | ProgramBI
+title: Cómo aprender Power BI en Paraguay: guía 2027 | ProgramBI
 description: Ruta de 8 semanas para aprender Power BI en Paraguay, dónde buscar empleo, DAX en guaraníes y clases en vivo en tu horario.
 h1: Cómo aprender Power BI en Paraguay, desde cero hasta tu primer tablero
 country: py

@@ -1,5 +1,5 @@
 ---
-title: Cómo aprender Power BI en Chile: guía 2026 | ProgramBI
+title: Cómo aprender Power BI en Chile: guía 2027 | ProgramBI
 description: Ruta de 8 semanas, sueldos reales de analista BI en Chile, DAX con ejemplos en pesos y dónde buscar pega. Guía práctica de ProgramBI.
 h1: Cómo aprender Power BI en Chile (y llegar a usarlo en tu pega)
 country: cl

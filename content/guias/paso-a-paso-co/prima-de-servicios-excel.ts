@@ -4,11 +4,11 @@ import { PLANTILLAS_COLOMBIA_2026 } from "@/lib/leads-magnet";
 export const guia: GuiaPasoAPaso = {
   slug: "prima-de-servicios-excel",
   pais: "co",
-  title: "Prima de servicios 2026 en Excel (pago hasta el 20 dic)",
-  meta: "Calcula la prima de servicios 2026 en Excel para Colombia: SMMLV $1.750.905, auxilio $249.095, DIAS360, proporcional y pago al 20 de diciembre.",
+  title: "Prima de servicios 2026 en Excel (Colombia, plantilla)",
+  meta: "Calcula la prima de servicios 2026 en Excel para Colombia: SMMLV $1.750.905, auxilio $249.095, DIAS360, proporcional semestral y plantilla gratis.",
   h1: "Cómo calcular la prima de servicios en Excel en Colombia (2026)",
   subtitle:
-    "Arma una plantilla en Excel con hoja Parametros, tope de 2 SMMLV ($3.501.810) para el auxilio de transporte, cálculo de días con DIAS360 y MIN, y liquidación exacta del semestre completo (180 días) o proporcional antes del 20 de diciembre.",
+    "Arma una plantilla en Excel con hoja Parametros, tope de 2 SMMLV ($3.501.810) para el auxilio de transporte, cálculo de días con DIAS360 y MIN, y liquidación exacta del semestre completo (180 días) o proporcional en junio y diciembre.",
   keywordPrincipal: "como calcular la prima de servicios en excel",
   keywords: [
     "como calcular la prima de servicios en excel",
@@ -20,7 +20,7 @@ export const guia: GuiaPasoAPaso = {
   cursoSecundario: "power-bi",
   herramienta: "Excel",
   nivel: "Básico",
-  updated: "2026-12-03",
+  updated: "2026-12-15",
   published: "2026-11-25",
   totalTimeIso: "PT20M",
   en30Segundos: {
@@ -124,7 +124,7 @@ export const guia: GuiaPasoAPaso = {
         "Guarda el SMMLV, el auxilio de transporte, el tope de 2 SMMLV y la base comercial de 360 días en una hoja separada.",
       parrafos: [
         "Nunca escribas cifras fijas dentro de las fórmulas. Crea una hoja llamada Parametros y ubica los valores de 2026 en las celdas B2:B6 para poder actualizarlos cada año sin rehacer la planilla.",
-        "Puedes consultar las cifras oficiales actualizadas en nuestra página de [salario mínimo en Colombia 2026](/co/datos/salario-minimo) y en el [portal de datos de Colombia](/co/datos).",
+        "Puedes consultar las cifras oficiales actualizadas en nuestra página de [salario mínimo en Colombia 2026](/co/datos/salario-minimo) y en el [portal de datos de Colombia](/co/datos). Para las prestaciones anuales de enero y febrero, revisa también las guías de [cesantías 2026 en Excel](/co/guias/cesantias-2026) e [intereses de cesantías en Excel](/co/guias/intereses-de-cesantias-excel).",
       ],
       tabla: {
         caption: "Estructura recomendada de la hoja Parametros",

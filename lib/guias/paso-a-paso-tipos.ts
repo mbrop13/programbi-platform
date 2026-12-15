@@ -143,7 +143,7 @@ export interface PasoRutaVisual {
   icono: IconoPaso;
 }
 
-export type PaisGuiaPasoAPaso = "cl" | "pe" | "co" | "mx" | "ar";
+export type PaisGuiaPasoAPaso = "cl" | "pe" | "co" | "mx" | "ar" | "uy";
 
 export interface GuiaPasoAPaso {
   slug: string;
@@ -173,6 +173,8 @@ export interface GuiaPasoAPaso {
   esGuiaIA?: boolean;
   /** Aviso específico de privacidad y anonimización para guías de IA. */
   avisoPrivacidad?: string;
+  /** Aviso visible cuando la guía usa un valor 2026 provisional a la espera del dato 2027 oficial. */
+  avisoProvisional?: string;
   /** `true` en guías conceptuales o comparativas donde no aplica schema `HowTo`. */
   omitirHowTo?: boolean;
   en30Segundos: {

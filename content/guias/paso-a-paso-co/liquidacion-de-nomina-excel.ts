@@ -203,7 +203,7 @@ export const guia: GuiaPasoAPaso = {
           id: "novedades-horas-extras-recargos",
           titulo: "Novedades de horas extras y recargos",
           parrafos: [
-            "Para sumar al IBC y al devengado mensual los turnos adicionales con divisor de 210 horas y recargos de la Ley 2466, revisa nuestra guía dedicada de [horas extras y recargos en Excel (Colombia)](/co/guias/horas-extras-recargos-excel).",
+            "Para sumar al IBC y al devengado mensual los turnos adicionales con divisor de 210 horas y recargos de la Ley 2466, revisa nuestra guía dedicada de [horas extras y recargos en Excel (Colombia)](/co/guias/horas-extras-recargos-excel), o calcula el descuento tributario mensual con [retención en la fuente por salarios en Excel](/co/guias/retencion-en-la-fuente-salarios-excel).",
           ],
         },
       ],

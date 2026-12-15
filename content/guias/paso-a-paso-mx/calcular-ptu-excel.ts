@@ -210,7 +210,7 @@ export const guia: GuiaPasoAPaso = {
           id: "conectar-ptu-nomina-mensual",
           titulo: "Conecta el reparto de utilidades con tu nómina mensual",
           parrafos: [
-            "Si además necesitas proyectar percepciones, ISR art. 96 y cuotas IMSS cada quincena o mes, revisa la guía pilar de [cómo calcular la nómina en Excel en México](/mx/guias/calcular-nomina-excel-mexico).",
+            "Si además necesitas proyectar percepciones, ISR art. 96 y cuotas IMSS cada quincena o mes, revisa la guía pilar de [cómo calcular la nómina en Excel en México](/mx/guias/calcular-nomina-excel-mexico) y la [declaración anual de personas físicas en Excel](/mx/guias/declaracion-anual-personas-fisicas-excel).",
           ],
         },
       ],

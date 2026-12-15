@@ -5,8 +5,8 @@ pais: latam
 hreflang: es
 curso: analisis-de-datos
 url_curso: https://www.programbi.com/cursos/analisis-de-datos
-title: "Sueldo de analista de datos en Latinoamérica 2026 por país"
-meta: "Cuánto gana un analista de datos en Chile, México, Colombia, Perú, Argentina, Guatemala y El Salvador: rangos 2026 por país y cómo subir de sueldo."
+title: "Sueldo de analista de datos en Latinoamérica 2027 por país"
+meta: "Cuánto gana un analista de datos en Chile, México, Colombia, Perú, Argentina, Guatemala y El Salvador: rangos 2027 por país y cómo subir de sueldo."
 h1: "Sueldo de analista de datos en Latinoamérica: cifras por país con fuente"
 updated: 2026-11-04
 sources:

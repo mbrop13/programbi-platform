@@ -271,7 +271,7 @@ export const guia: GuiaPasoAPaso = {
       titulo: "Guías hermanas de aguinaldo y prestaciones en Latinoamérica",
       esPasoHowTo: false,
       parrafos: [
-        "Si liquidás nóminas en otros países de la región o querés comparar los pagos equivalentes de diciembre, consultá nuestras plantillas en Excel para [aguinaldo en México](/mx/guias/plantilla-aguinaldo-excel), [gratificación en Perú](/pe/guias/calcular-gratificacion-excel) y [prima de servicios en Colombia](/co/guias/prima-de-servicios-excel). Y si necesitás armar la liquidación mensual completa de haberes y aportes del 17 %, revisá nuestra guía de [recibo de sueldo en Excel Argentina](/ar/guias/recibo-de-sueldo-excel-argentina).",
+        "Si liquidás nóminas en otros países de la región o querés comparar los pagos equivalentes de diciembre, consultá nuestras plantillas en Excel para [aguinaldo en México](/mx/guias/plantilla-aguinaldo-excel), [gratificación en Perú](/pe/guias/calcular-gratificacion-excel) y [prima de servicios en Colombia](/co/guias/prima-de-servicios-excel). Y si necesitás armar la liquidación mensual completa de haberes y aportes del 17 %, revisá nuestra guía de [recibo de sueldo en Excel Argentina](/ar/guias/recibo-de-sueldo-excel-argentina) o calculá el plus vacacional en [vacaciones en Excel Argentina](/ar/guias/calcular-vacaciones-excel-argentina).",
       ],
     },
   ],

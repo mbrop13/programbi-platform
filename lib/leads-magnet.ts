@@ -34,6 +34,11 @@ export const PLANTILLAS_PERU = {
     archivoUrl: "/pe/plantillas/boleta-de-pago-peru-2026.xlsx",
     nombreArchivo: "boleta-de-pago-peru-2026.xlsx",
   },
+  "utilidades-peru-2026": {
+    recurso: "utilidades-peru-2026",
+    archivoUrl: "/pe/plantillas/utilidades-peru.xlsx",
+    nombreArchivo: "utilidades-peru.xlsx",
+  },
 } as const satisfies Record<string, PlantillaLeadMagnet>;
 
 export const PLANTILLAS_COLOMBIA_2026 = {
@@ -62,6 +67,11 @@ export const PLANTILLAS_COLOMBIA_2026 = {
     archivoUrl: "/co/plantillas/liquidacion-nomina-colombia-2026.xlsx",
     nombreArchivo: "liquidacion-nomina-colombia-2026.xlsx",
   },
+  retencionFuenteSalarios: {
+    recurso: "retencion-fuente-salarios-co-2026",
+    archivoUrl: "/co/plantillas/retencion-fuente-salarios-colombia.xlsx",
+    nombreArchivo: "retencion-fuente-salarios-colombia.xlsx",
+  },
 } as const satisfies Record<string, PlantillaLeadMagnet>;
 
 export const PLANTILLAS_MX = {
@@ -84,6 +94,11 @@ export const PLANTILLAS_MX = {
     recurso: "ptu-mexico-2026",
     archivoUrl: "/mx/plantillas/ptu-mexico-2026.xlsx",
     nombreArchivo: "ptu-mexico-2026.xlsx",
+  },
+  declaracionAnual: {
+    recurso: "declaracion-anual-mx-2026",
+    archivoUrl: "/mx/plantillas/declaracion-anual-personas-fisicas-mexico.xlsx",
+    nombreArchivo: "declaracion-anual-personas-fisicas-mexico.xlsx",
   },
 } as const satisfies Record<string, PlantillaLeadMagnet>;
 
@@ -206,6 +221,26 @@ export const PLANTILLAS_GUIAS = {
     recurso: "finiquito-chile-2026",
     archivoUrl: "/plantillas/guias/finiquito-chile-2026.xlsx",
     nombreArchivo: "finiquito-chile-2026.xlsx",
+  },
+  vacacionesFeriadoLegalCl: {
+    recurso: "vacaciones-feriado-legal-cl",
+    archivoUrl: "/plantillas/guias/vacaciones-feriado-legal-chile.xlsx",
+    nombreArchivo: "vacaciones-feriado-legal-chile.xlsx",
+  },
+  operacionRenta2027Cl: {
+    recurso: "operacion-renta-2027-cl",
+    archivoUrl: "/plantillas/guias/operacion-renta-2027-chile.xlsx",
+    nombreArchivo: "operacion-renta-2027-chile.xlsx",
+  },
+  vacacionesAr: {
+    recurso: "vacaciones-argentina-2026",
+    archivoUrl: "/ar/plantillas/vacaciones-argentina.xlsx",
+    nombreArchivo: "vacaciones-argentina.xlsx",
+  },
+  salarioVacacionalUy: {
+    recurso: "salario-vacacional-uruguay",
+    archivoUrl: "/uy/plantillas/salario-vacacional-uruguay.xlsx",
+    nombreArchivo: "salario-vacacional-uruguay.xlsx",
   },
 } as const satisfies Record<string, PlantillaLeadMagnet>;
 

@@ -1,5 +1,5 @@
 ---
-title: Cómo aprender Power BI en México: guía 2026 | ProgramBI
+title: Cómo aprender Power BI en México: guía 2027 | ProgramBI
 description: Qué pide el mercado mexicano, sueldos de analista BI en CDMX con fuente, ruta de 8 semanas y DAX con ejemplos en pesos de Monterrey, Guadalajara y CDMX.
 h1: Cómo aprender Power BI en México: de reportes en Excel a analista BI
 country: mx

@@ -123,6 +123,8 @@ Datos de la [ficha del curso para Uruguay](https://www.programbi.com/uy/cursos/e
 
 **[CTA-END]** — {precio_local} · 19:30 a 21:30, hora de Uruguay · «Inscribirme» · «Hablar por WhatsApp».
 
+Si trabajás en administración o RR. HH. en Uruguay, revisá nuestra guía práctica para [calcular el salario vacacional y la licencia en Excel](/uy/guias/salario-vacacional-excel-uruguay).
+
 ## Preguntas frecuentes
 
 **¿Cuánto cuesta el curso de Excel en Uruguay?**

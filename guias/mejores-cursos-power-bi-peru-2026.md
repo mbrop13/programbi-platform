@@ -6,9 +6,9 @@ hreflang: es-PE
 curso: power-bi
 url_curso: https://www.programbi.com/pe/cursos/power-bi
 layout: comparativa
-title: "Cómo elegir un curso de Power BI en Perú (2026): criterios objetivos"
-meta: "Guía objetiva para elegir un curso de Power BI en Perú en 2026: clases en vivo vs. grabadas, Power Query, modelo estrella, DAX, proyecto real y horario Lima."
-h1: "Cómo elegir el mejor curso de Power BI en Perú en 2026: 6 criterios técnicos"
+title: "Cómo elegir un curso de Power BI en Perú (2027): criterios objetivos"
+meta: "Guía objetiva para elegir un curso de Power BI en Perú en 2027: clases en vivo vs. grabadas, Power Query, modelo estrella, DAX, proyecto real y horario Lima."
+h1: "Cómo elegir el mejor curso de Power BI en Perú en 2027: 6 criterios técnicos"
 updated: 2026-11-26
 sources:
   - https://www.programbi.com/pe/cursos/power-bi

@@ -13,6 +13,7 @@ import { GUIAS_PASO_A_PASO_PE, guiaPasoAPasoPePorSlug } from "@/lib/guias/paso-a
 import { GUIAS_PASO_A_PASO_CO, guiaPasoAPasoCoPorSlug } from "@/lib/guias/paso-a-paso-co";
 import { GUIAS_PASO_A_PASO_MX, guiaPasoAPasoMxPorSlug } from "@/lib/guias/paso-a-paso-mx";
 import { GUIAS_PASO_A_PASO_AR, guiaPasoAPasoArPorSlug } from "@/lib/guias/paso-a-paso-ar";
+import { GUIAS_PASO_A_PASO_UY, guiaPasoAPasoUyPorSlug } from "@/lib/guias/paso-a-paso-uy";
 import { metadataDeGuiaPasoAPaso } from "@/lib/guias/paso-a-paso-seo";
 import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
@@ -26,6 +27,7 @@ function buscarGuiaPasoAPasoPais(pais: string, slug: string): GuiaPasoAPaso | un
   if (pais === "co") return guiaPasoAPasoCoPorSlug(slug);
   if (pais === "mx") return guiaPasoAPasoMxPorSlug(slug);
   if (pais === "ar") return guiaPasoAPasoArPorSlug(slug);
+  if (pais === "uy") return guiaPasoAPasoUyPorSlug(slug);
   return undefined;
 }
 
@@ -77,12 +79,14 @@ export function generateStaticParams(): Params[] {
   const pasoCoParams = GUIAS_PASO_A_PASO_CO.map((g) => ({ pais: "co", slug: g.slug }));
   const pasoMxParams = GUIAS_PASO_A_PASO_MX.map((g) => ({ pais: "mx", slug: g.slug }));
   const pasoArParams = GUIAS_PASO_A_PASO_AR.map((g) => ({ pais: "ar", slug: g.slug }));
+  const pasoUyParams = GUIAS_PASO_A_PASO_UY.map((g) => ({ pais: "uy", slug: g.slug }));
   return [
     ...mdParams,
     ...pasoPeParams,
     ...pasoCoParams,
     ...pasoMxParams,
     ...pasoArParams,
+    ...pasoUyParams,
   ];
 }
 

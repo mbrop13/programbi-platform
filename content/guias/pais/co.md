@@ -1,5 +1,5 @@
 ---
-title: Cómo aprender Power BI en Colombia: guía 2026 | ProgramBI
+title: Cómo aprender Power BI en Colombia: guía 2027 | ProgramBI
 description: Salarios de analista de datos en Colombia, dónde buscar empleo, ruta de 8 semanas y DAX en COP para Bogotá, Medellín y Cali.
 h1: Cómo aprender Power BI en Colombia y conseguir trabajo como analista
 country: co

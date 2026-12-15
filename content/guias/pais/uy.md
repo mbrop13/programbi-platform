@@ -1,5 +1,5 @@
 ---
-title: Cómo aprender Power BI en Uruguay: guía 2026 | ProgramBI
+title: Cómo aprender Power BI en Uruguay: guía 2027 | ProgramBI
 description: Qué pide el mercado uruguayo, un sueldo público de analista de datos, ruta de 8 semanas y DAX con ejemplos en pesos y UI. Para Montevideo y el interior.
 h1: Cómo aprender Power BI en Uruguay: ruta práctica para analistas
 country: uy
@@ -125,6 +125,8 @@ Si tenés tiempo y disciplina, podés avanzar solo con la documentación de Micr
 - Podés reforzar medidas en el [manual de funciones DAX](/guias/funciones-dax-mas-importantes) o revisar el programa de [Análisis de datos completo](/uy/cursos/analisis-de-datos).
 
 <!-- CTA-END -->
+
+Si también necesitás resolver cálculos laborales en planillas de Uruguay, revisá nuestra guía paso a paso de [salario vacacional en Excel](/uy/guias/salario-vacacional-excel-uruguay).
 
 ##### Preguntas frecuentes
 

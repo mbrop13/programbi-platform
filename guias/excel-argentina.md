@@ -122,6 +122,8 @@ Datos de la [ficha del curso para Argentina](https://www.programbi.com/ar/cursos
 
 **[CTA-END]** — {precio_local} · 19:30 a 21:30, hora de Argentina · «Inscribirme» · «Hablar por WhatsApp».
 
+Si querés aplicar Excel en liquidaciones laborales de Argentina, revisá también nuestra guía para [calcular vacaciones en Excel Argentina](/ar/guias/calcular-vacaciones-excel-argentina).
+
 ## Preguntas frecuentes
 
 **¿Cuánto cuesta el curso de Excel en Argentina?**

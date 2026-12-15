@@ -113,6 +113,8 @@ Datos de la [ficha del curso para Chile](https://www.programbi.com/cursos/excel)
 
 **[CTA-END]** — {precio_local} · 19:30 a 21:30, hora de Chile · «Inscribirme» · «Hablar por WhatsApp».
 
+Si además buscas plantillas prácticas para RR. HH. y tributación en Chile, revisa nuestras guías paso a paso de [vacaciones y feriado legal en Excel](/guias/vacaciones-feriado-legal-excel-chile) y [Operación Renta 2027 en Excel](/guias/operacion-renta-2027-excel).
+
 ## Preguntas frecuentes
 
 **¿Cuánto cuesta el curso de Excel en Chile?**

@@ -6,6 +6,7 @@ import { guia as calcularPtu } from "@/content/guias/paso-a-paso-mx/calcular-ptu
 import { guia as vacacionesPrima } from "@/content/guias/paso-a-paso-mx/vacaciones-prima-vacacional-excel";
 import { guia as nominaMexico } from "@/content/guias/paso-a-paso-mx/calcular-nomina-excel-mexico";
 import { guia as sueldoAnalistaMx } from "@/content/guias/paso-a-paso-mx/cuanto-gana-un-analista-de-datos-mexico";
+import { guia as declaracionAnualMx } from "@/content/guias/paso-a-paso-mx/declaracion-anual-personas-fisicas-excel";
 
 /** Guías paso a paso exclusivas de México (orden editorial: aguinaldo primero). */
 export const GUIAS_PASO_A_PASO_MX: GuiaPasoAPaso[] = [
@@ -16,6 +17,7 @@ export const GUIAS_PASO_A_PASO_MX: GuiaPasoAPaso[] = [
   vacacionesPrima,
   nominaMexico,
   sueldoAnalistaMx,
+  declaracionAnualMx,
 ];
 
 export function guiaPasoAPasoMxPorSlug(slug: string): GuiaPasoAPaso | undefined {

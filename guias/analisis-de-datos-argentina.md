@@ -5,9 +5,9 @@ pais: ar
 hreflang: es-AR
 curso: analisis-de-datos
 url_curso: https://www.programbi.com/ar/cursos/analisis-de-datos
-title: Cómo ser analista de datos en Argentina 2026 | ProgramBI
-meta: "Ruta paso a paso para ser analista de datos en Argentina en 2026: qué herramientas aprender (SQL, Power BI y Python), sueldos locales y formación en vivo."
-h1: "Cómo ser analista de datos en Argentina en 2026: ruta, herramientas y sueldos"
+title: Cómo ser analista de datos en Argentina 2027 | ProgramBI
+meta: "Ruta paso a paso para ser analista de datos en Argentina en 2027: qué herramientas aprender (SQL, Power BI y Python), sueldos locales y formación en vivo."
+h1: "Cómo ser analista de datos en Argentina en 2027: ruta, herramientas y sueldos"
 updated: 2026-11-14
 sources:
   - https://www.programbi.com/ar/cursos/analisis-de-datos

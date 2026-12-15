@@ -5,8 +5,8 @@ pais: cl
 hreflang: es
 curso: power-bi
 url_curso: https://www.programbi.com/cursos/power-bi
-title: "Certificación PL-300 de Power BI 2026: examen y cómo aprobar"
-meta: "Todo sobre la certificación PL-300 de Power BI en 2026: temario oficial en 4 áreas, examen de 100 minutos, puntaje 700 para aprobar y cómo prepararte."
+title: "Certificación PL-300 de Power BI 2027: examen y cómo aprobar"
+meta: "Todo sobre la certificación PL-300 de Power BI en 2027: temario oficial en 4 áreas, examen de 100 minutos, puntaje 700 para aprobar y cómo prepararte."
 h1: "Certificación PL-300 de Power BI: qué evalúa, cómo es el examen y cómo prepararte"
 updated: 2026-11-04
 sources:

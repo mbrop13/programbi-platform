@@ -318,7 +318,7 @@ export const guia: GuiaPasoAPaso = {
       esPasoHowTo: false,
       parrafos: [
         "Una planilla de Excel es una excelente herramienta de análisis, control interno y validación previa al cierre de remuneraciones, pero conviene tener presentes dos aspectos clave antes de usarla en producción. Primero, protege con bloqueo de celdas las columnas que contienen fórmulas para evitar que alguien sobreescriba un cálculo por accidente al ingresar una marca.",
-        "Segundo, recuerda que en Chile las condiciones sobre jornada ordinaria, límites de horas extraordinarias, sistemas de registro de asistencia autorizados y recargos legales están reguladas por el Código del Trabajo y dictámenes administrativos. Antes de definir parámetros de jornada o implementar un registro oficial de asistencia, consulta siempre la normativa vigente y las orientaciones oficiales en el sitio de la Dirección del Trabajo.",
+        "Segundo, recuerda que en Chile las condiciones sobre jornada ordinaria, límites de horas extraordinarias, sistemas de registro de asistencia autorizados y recargos legales están reguladas por el Código del Trabajo y dictámenes administrativos. Antes de definir parámetros de jornada o implementar un registro oficial de asistencia, consulta siempre la normativa vigente y las orientaciones oficiales en el sitio de la Dirección del Trabajo. Para calcular descansos anuales y feriado progresivo, revisa también nuestra guía de [vacaciones y feriado legal en Excel](/guias/vacaciones-feriado-legal-excel-chile).",
       ],
       lista: [
         "Bloquea las columnas calculadas (HorasTrabajadas, HorasExtra, Deficit, Mes) y deja editables solo las columnas de entrada manual.",

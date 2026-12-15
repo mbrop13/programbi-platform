@@ -6,7 +6,7 @@ hreflang: es-PE
 curso: power-bi
 url_curso: https://www.programbi.com/pe/cursos/power-bi
 layout: certificacion
-title: "Certificación PL-300 en Perú (2026): cómo rendir el examen de Power BI"
+title: "Certificación PL-300 en Perú (2027): cómo rendir el examen de Power BI"
 meta: "Guía para rendir la certificación PL-300 de Microsoft Power BI desde Perú: registro en Pearson VUE (OnVUE o centros en Lima), tarifa referencial USD 165, temario y práctica."
 h1: "Certificación PL-300 en Perú: registro en Pearson VUE, costo y preparación"
 updated: 2026-11-26

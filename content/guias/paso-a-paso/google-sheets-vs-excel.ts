@@ -2,7 +2,7 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
 export const guia: GuiaPasoAPaso = {
   slug: "google-sheets-vs-excel",
-  title: "Google Sheets vs Excel: diferencias y cuál usar (2026)",
+  title: "Google Sheets vs Excel: diferencias y cuál usar (2027)",
   meta: "Comparamos Google Sheets y Excel: funciones, colaboración, límites de datos, Power Query, IA (Gemini vs Copilot) y precio. Cuál conviene según tu caso.",
   h1: "Google Sheets vs Excel: cuál conviene y cuándo",
   subtitle:
@@ -17,7 +17,7 @@ export const guia: GuiaPasoAPaso = {
   curso: "excel",
   herramienta: "Google Sheets",
   nivel: "Básico",
-  updated: "2026-11-21",
+  updated: "2026-12-15",
   published: "2026-11-21",
   totalTimeIso: "PT25M",
   omitirHowTo: true,

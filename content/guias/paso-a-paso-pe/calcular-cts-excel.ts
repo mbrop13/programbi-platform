@@ -275,7 +275,7 @@ export const guia: GuiaPasoAPaso = {
           id: "otros-beneficios-vacaciones-truncas",
           titulo: "Otros beneficios al cese: vacaciones truncas",
           parrafos: [
-            "Cuando un trabajador cesa antes de cumplir un nuevo año laboral, además de la CTS proporcional corresponde calcular sus [vacaciones truncas y no gozadas en Excel](/pe/guias/vacaciones-truncas-no-gozadas-excel).",
+            "Cuando un trabajador cesa antes de cumplir un nuevo año laboral, además de la CTS proporcional corresponde calcular sus [vacaciones truncas y no gozadas en Excel](/pe/guias/vacaciones-truncas-no-gozadas-excel). Si además tu empresa reparte ganancias anuales, revisa cómo calcular las [utilidades en Excel (Perú)](/pe/guias/calcular-utilidades-excel).",
           ],
         },
       ],

@@ -233,7 +233,7 @@ export const guia: GuiaPasoAPaso = {
           id: "vacaciones-truncas-planilla-pe",
           titulo: "Vacaciones truncas y récord vacacional en planilla",
           parrafos: [
-            "Si necesitas liquidar descansos pendientes o indemnización vacacional al cese de un colaborador, revisa nuestra guía de [vacaciones truncas y no gozadas en Excel](/pe/guias/vacaciones-truncas-no-gozadas-excel).",
+            "Si necesitas liquidar descansos pendientes o indemnización vacacional al cese de un colaborador, revisa nuestra guía de [vacaciones truncas y no gozadas en Excel](/pe/guias/vacaciones-truncas-no-gozadas-excel) o calcula el [reparto de utilidades en Excel (Perú)](/pe/guias/calcular-utilidades-excel).",
           ],
         },
       ],

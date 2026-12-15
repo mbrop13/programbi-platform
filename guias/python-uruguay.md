@@ -174,6 +174,8 @@ Datos de la [ficha del curso para Uruguay](https://www.programbi.com/uy/cursos/p
 
 **[CTA-END]** — {precio_local} · lunes y miércoles 19:30–21:30 hora de Uruguay · «Inscribirme» · «Hablar por WhatsApp».
 
+Para cálculos laborales frecuentes en Uruguay con planillas listas para usar, también podés revisar nuestra guía de [salario vacacional en Excel Uruguay](/uy/guias/salario-vacacional-excel-uruguay).
+
 ## Preguntas frecuentes
 
 **¿Cuánto cuesta el curso de Python en Uruguay?**

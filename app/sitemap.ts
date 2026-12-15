@@ -25,6 +25,7 @@ import { GUIAS_PASO_A_PASO_PE } from "@/lib/guias/paso-a-paso-pe";
 import { GUIAS_PASO_A_PASO_CO } from "@/lib/guias/paso-a-paso-co";
 import { GUIAS_PASO_A_PASO_MX } from "@/lib/guias/paso-a-paso-mx";
 import { GUIAS_PASO_A_PASO_AR } from "@/lib/guias/paso-a-paso-ar";
+import { GUIAS_PASO_A_PASO_UY } from "@/lib/guias/paso-a-paso-uy";
 import { PLANTILLAS } from "@/lib/data/plantillas";
 import { alternatesDeGuia } from "@/lib/guias";
 import { hreflangDe, rutaLocal } from "@/lib/paises/rutas";
@@ -508,9 +509,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entrada("/ar/datos/desempleo", 0.8, "monthly", desempleoArLastmod),
   ];
 
-  const pasoAPasoPages: EntradaPosible[] = GUIAS_PASO_A_PASO.map((g) =>
-    entrada(`/guias/${g.slug}`, 0.75, "monthly", g.updated)
-  );
+  const pasoAPasoPages: EntradaPosible[] = [
+    ...GUIAS_PASO_A_PASO.map((g) =>
+      entrada(`/guias/${g.slug}`, 0.75, "monthly", g.updated)
+    ),
+    ...GUIAS_PASO_A_PASO_UY.map((g) =>
+      entrada(`/uy/guias/${g.slug}`, 0.7, "monthly", g.updated)
+    ),
+  ];
 
   return uniqueEntries([
     ...staticPages,

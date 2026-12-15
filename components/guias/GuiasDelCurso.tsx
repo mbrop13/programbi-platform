@@ -10,6 +10,7 @@ import { GUIAS_PASO_A_PASO_PE } from "@/lib/guias/paso-a-paso-pe";
 import { GUIAS_PASO_A_PASO_CO } from "@/lib/guias/paso-a-paso-co";
 import { GUIAS_PASO_A_PASO_MX } from "@/lib/guias/paso-a-paso-mx";
 import { GUIAS_PASO_A_PASO_AR } from "@/lib/guias/paso-a-paso-ar";
+import { GUIAS_PASO_A_PASO_UY } from "@/lib/guias/paso-a-paso-uy";
 import { esGuiaPublicada } from "@/lib/guias/relacionadas";
 import type { Guia } from "@/lib/guias/tipos";
 
@@ -166,7 +167,15 @@ export default function GuiasDelCurso({ curso, pais }: Props) {
                   badge: "Argentina",
                   esLocal: true,
                 }))
-              : [];
+              : iso === "uy"
+                ? GUIAS_PASO_A_PASO_UY.filter((g) => g.curso === curso).map((g) => ({
+                    path: `/uy/guias/${g.slug}`,
+                    h1: g.h1,
+                    description: g.subtitle,
+                    badge: "Uruguay",
+                    esLocal: true,
+                  }))
+                : [];
 
     if (delCurso.length === 0 && pasoLocalesPorPais.length === 0) return null;
 

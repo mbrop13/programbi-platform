@@ -273,7 +273,7 @@ in
           id: "reajuste-arriendo-ipc-practica",
           titulo: "Aplicación práctica: reajuste de arriendo por IPC",
           parrafos: [
-            "Si necesitas aplicar la variación acumulada del IPC a un contrato de arriendo o sueldo con plantilla lista, revisa nuestra guía de [reajuste de arriendo por IPC en Excel](/guias/reajuste-arriendo-ipc-excel).",
+            "Si necesitas aplicar la variación acumulada del IPC a un contrato de arriendo o sueldo con plantilla lista, revisa nuestra guía de [reajuste de arriendo por IPC en Excel](/guias/reajuste-arriendo-ipc-excel), o proyecta tu declaración anual con la [Operación Renta 2027 en Excel](/guias/operacion-renta-2027-excel).",
           ],
         },
       ],

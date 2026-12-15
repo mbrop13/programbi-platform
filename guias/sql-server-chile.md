@@ -5,7 +5,7 @@ pais: cl
 hreflang: es-CL
 curso: sql-server
 url_curso: https://www.programbi.com/cursos/sql-server
-title: "Cómo aprender SQL Server en Chile: guía 2026 | ProgramBI"
+title: "Cómo aprender SQL Server en Chile: guía 2027 | ProgramBI"
 meta: "Guía práctica para aprender SQL Server en Chile: consultas SELECT, JOINs, CTEs, funciones de ventana y conexión directa con Power BI."
 h1: Cómo aprender SQL Server para análisis de datos en Chile
 updated: 2026-11-14

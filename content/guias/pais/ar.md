@@ -1,5 +1,5 @@
 ---
-title: Cómo aprender Power BI en Argentina (2026): ruta y curso
+title: Cómo aprender Power BI en Argentina (2027): ruta y curso
 description: "Ruta de 8 semanas, sueldos de analista BI según Sysarmy y DAX con inflación. Guía práctica y curso de Power BI en vivo en horario de Buenos Aires."
 h1: Cómo aprender Power BI en Argentina (y analizar datos con inflación)
 country: ar

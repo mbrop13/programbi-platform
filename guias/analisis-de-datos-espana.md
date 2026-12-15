@@ -5,7 +5,7 @@ pais: es
 hreflang: es-ES
 curso: analisis-de-datos
 url_curso: https://www.programbi.com/es/cursos/analisis-de-datos
-title: "Curso de Análisis de Datos en España 2026 | ProgramBI"
+title: "Curso de Análisis de Datos en España 2027 | ProgramBI"
 meta: "Fórmate como analista de datos en España: por qué SQL, Power BI y Python lideran InfoJobs y Tecnoempleo, temario de 60 horas, horarios CET y precio."
 h1: "Curso de Análisis de Datos en España: SQL Server, Power BI y Python en 60 horas"
 updated: 2026-11-21

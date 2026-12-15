@@ -125,7 +125,7 @@ export const guia: GuiaPasoAPaso = {
       esPasoHowTo: false,
       parrafos: [
         "Todo lo devengado por horas extras y recargos constituye salario: suma directamente al Ingreso Base de Cotización (IBC) para salud, pensión y ARL, y también entra en la base de [prima de servicios](/co/guias/prima-de-servicios-excel), cesantías e intereses (no así para vacaciones disfrutadas, salvo que sea salario variable).",
-        "Puedes conectar el total mensual de novedades directamente en nuestra plantilla de [liquidación de nómina en Excel Colombia](/co/guias/liquidacion-de-nomina-excel), o profundizar en automatización contable con la guía de [curso de Excel para contadores](/co/guias/curso-excel-para-contadores) y nuestro [curso de Excel en vivo en Colombia](/co/cursos/excel) (clase gratis y 3 cuotas sin interés).",
+        "Puedes conectar el total mensual de novedades directamente en nuestra plantilla de [liquidación de nómina en Excel Colombia](/co/guias/liquidacion-de-nomina-excel), revisar el cálculo tributario en [retención en la fuente por salarios en Excel](/co/guias/retencion-en-la-fuente-salarios-excel), o profundizar en automatización contable con la guía de [curso de Excel para contadores](/co/guias/curso-excel-para-contadores) y nuestro [curso de Excel en vivo en Colombia](/co/cursos/excel) (clase gratis y 3 cuotas sin interés).",
       ],
     },
     {

@@ -148,7 +148,7 @@ export const guia: GuiaPasoAPaso = {
         "Consolida el neto final y genera un resumen por trabajador con BUSCARX.",
       parrafos: [
         "El neto a pagar es simplemente `Total Percepciones - ISR Retenido - Cuota Obrera IMSS - Otras Deducciones`. En tu pestaña `Recibo`, coloca una lista desplegable con los IDs de empleados y utiliza `BUSCARX` para imprimir el desglose limpio listo para validar contra tu sistema de timbrado CFDI.",
-        "Cuando necesites proyectar también salidas o prestaciones especiales, enlaza este libro con [finiquito y liquidación en Excel](/mx/guias/finiquito-liquidacion-excel) o revisa cómo dominar funciones avanzadas en nuestro [curso de Excel en vivo en México](/mx/cursos/excel) (con clase gratis y 3 cuotas sin interés).",
+        "Cuando necesites proyectar también salidas o prestaciones especiales, enlaza este libro con [finiquito y liquidación en Excel](/mx/guias/finiquito-liquidacion-excel), prepara tu [declaración anual de personas físicas en Excel](/mx/guias/declaracion-anual-personas-fisicas-excel) o revisa cómo dominar funciones avanzadas en nuestro [curso de Excel en vivo en México](/mx/cursos/excel) (con clase gratis y 3 cuotas sin interés).",
       ],
     },
     {

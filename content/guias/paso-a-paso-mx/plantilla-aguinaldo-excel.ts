@@ -6,9 +6,9 @@ export const guia: GuiaPasoAPaso = {
   pais: "mx",
   title: "Plantilla gratis de aguinaldo 2026 en Excel (México)",
   meta: "Calcula tu aguinaldo 2026 en Excel con plantilla gratis: 15 días de LFT art. 87, proporcional, 30 UMA exentas ($3,519.30) e ISR art. 96 antes del 20 dic.",
-  h1: "Calcula tu aguinaldo 2026 en Excel (plantilla gratis)",
+  h1: "Calcula tu aguinaldo en Excel (plantilla gratis)",
   subtitle:
-    "Arma tu calculadora de aguinaldo en Excel paso a paso conforme al artículo 87 de la Ley Federal del Trabajo (LFT): días proporcionales, parte exenta de 30 UMA ($3,519.30 con UMA 2026 de $117.31), gravado para ISR artículo 96 y fecha límite antes del 20 de diciembre.",
+    "Planilla lista para calcular el aguinaldo del próximo ejercicio conforme al artículo 87 de la LFT: mínimo 15 días de salario, cálculo proporcional, exención de 30 UMA (con UMA 2026 de $117.31 = $3,519.30 hasta que INEGI publique la de 2027) e ISR artículo 96.",
   keywordPrincipal: "plantilla aguinaldo excel mexico",
   keywords: [
     "plantilla aguinaldo excel",
@@ -19,7 +19,7 @@ export const guia: GuiaPasoAPaso = {
   curso: "excel",
   herramienta: "Excel",
   nivel: "Básico",
-  updated: "2026-12-03",
+  updated: "2026-12-15",
   published: "2026-11-25",
   totalTimeIso: "PT20M",
   calculadora: "aguinaldo-mx",
@@ -88,7 +88,7 @@ export const guia: GuiaPasoAPaso = {
         "Revisa el mínimo legal de 15 días de salario, el derecho proporcional y el plazo obligatorio antes del 20 de diciembre.",
       parrafos: [
         "El artículo 87 de la Ley Federal del Trabajo (LFT) establece que las personas trabajadoras tienen derecho a un aguinaldo anual equivalente a por lo menos 15 días de salario, el cual debe pagarse antes del 20 de diciembre de cada año.",
-        "Quienes no hayan cumplido el año completo de servicios, sin importar si siguen laborando o terminaron su relación laboral antes de la fecha de pago, tienen derecho a recibir la parte proporcional conforme al tiempo trabajado en el año.",
+        "Quienes no hayan cumplido el año completo de servicios, sin importar si siguen laborando o terminaron su relación laboral antes de la fecha de pago, tienen derecho a recibir la parte proporcional conforme al tiempo trabajado en el año. Si necesitas calcular otras prestaciones o tu nómina mensual, revisa nuestras guías de [vacaciones y prima vacacional en Excel](/mx/guias/vacaciones-prima-vacacional-excel) y [cómo calcular nómina en Excel México](/mx/guias/calcular-nomina-excel-mexico).",
       ],
       tabla: {
         caption: "Parámetros clave del aguinaldo 2026 en México",

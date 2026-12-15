@@ -198,7 +198,7 @@ export const guia: GuiaPasoAPaso = {
           id: "otras-guias-nomina-mexico",
           titulo: "Otras guías de nómina y prestaciones en México",
           parrafos: [
-            "Para calcular correctamente los días pendientes de descanso y su prima en tu finiquito, revisa nuestra guía de [vacaciones y prima vacacional en Excel](/mx/guias/vacaciones-prima-vacacional-excel) y la plantilla completa para [calcular nómina en Excel en México (ISR e IMSS)](/mx/guias/calcular-nomina-excel-mexico).",
+            "Para calcular correctamente los días pendientes de descanso y su prima en tu finiquito, revisa nuestra guía de [vacaciones y prima vacacional en Excel](/mx/guias/vacaciones-prima-vacacional-excel), la plantilla completa para [calcular nómina en Excel en México (ISR e IMSS)](/mx/guias/calcular-nomina-excel-mexico) o estima tu saldo anual en la [declaración anual de personas físicas en Excel](/mx/guias/declaracion-anual-personas-fisicas-excel).",
           ],
         },
       ],

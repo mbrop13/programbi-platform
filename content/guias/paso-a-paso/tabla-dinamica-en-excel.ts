@@ -2,7 +2,7 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
 export const guia: GuiaPasoAPaso = {
   slug: "tabla-dinamica-en-excel",
-  title: "Tabla dinámica en Excel: cómo se hace paso a paso (2026)",
+  title: "Tabla dinámica en Excel: cómo se hace paso a paso (2027)",
   meta: "Aprende a crear tablas dinámicas en Excel: agrupar, filtrar, contar valores únicos, campos calculados, segmentaciones y gráficos dinámicos. Con ejemplos.",
   h1: "Cómo hacer una tabla dinámica en Excel paso a paso",
   subtitle:
@@ -18,7 +18,7 @@ export const guia: GuiaPasoAPaso = {
   curso: "excel",
   herramienta: "Excel",
   nivel: "Básico",
-  updated: "2026-11-21",
+  updated: "2026-12-15",
   published: "2026-11-21",
   totalTimeIso: "PT25M",
   en30Segundos: {

@@ -91,6 +91,7 @@ const LOCALE_POR_PAIS: Record<PaisGuiaPasoAPaso, { og: string; lang: string; tag
   co: { og: "es_CO", lang: "es-CO", tag: "Colombia" },
   mx: { og: "es_MX", lang: "es-MX", tag: "México" },
   ar: { og: "es_AR", lang: "es-AR", tag: "Argentina" },
+  uy: { og: "es_UY", lang: "es-UY", tag: "Uruguay" },
 };
 
 export function rutaGuiaPasoAPaso(guia: Pick<GuiaPasoAPaso, "slug" | "pais">): string {

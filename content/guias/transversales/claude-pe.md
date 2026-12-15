@@ -1,5 +1,5 @@
 ---
-title: "Claude para análisis de datos en Perú: guía 2026 con prompts"
+title: "Claude para análisis de datos en Perú: guía 2027 con prompts"
 description: "Usa Claude para limpiar planillas, conciliar comprobantes SUNAT y crear fórmulas de Excel sin programar. Prompts listos, ejemplos en soles y privacidad."
 h1: "Cómo usar Claude para análisis de datos en Perú sin saber programar"
 country: pe

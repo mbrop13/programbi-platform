@@ -542,6 +542,11 @@ export default function GuiaPasoAPasoLayout({
                       <p>{guia.avisoPrivacidad || AVISO_PRIVACIDAD_ESTANDAR}</p>
                     </GuiaEditorialNote>
                   ) : null}
+                  {guia.avisoProvisional ? (
+                    <GuiaEditorialNote label="Valor provisional" tone="caution">
+                      <p>{guia.avisoProvisional}</p>
+                    </GuiaEditorialNote>
+                  ) : null}
                   {guia.requisitos.avisoEducativo ? (
                     <p className="mt-4 text-sm leading-relaxed text-[var(--g-subtle)]">
                       {guia.requisitos.avisoEducativo}

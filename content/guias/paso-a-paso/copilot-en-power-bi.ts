@@ -3,7 +3,7 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 export const guia: GuiaPasoAPaso = {
   slug: "copilot-en-power-bi",
   title: "Copilot en Power BI: requisitos, licencia y cómo usarlo",
-  meta: "Qué necesitas para usar Copilot en Power BI (licencia y capacidad), cómo activarlo y cómo crear páginas, resúmenes y medidas DAX con IA. Guía 2026.",
+  meta: "Qué necesitas para usar Copilot en Power BI (licencia y capacidad), cómo activarlo y cómo crear páginas, resúmenes y medidas DAX con IA. Guía 2027.",
   h1: "Cómo usar Copilot en Power BI: requisitos y casos prácticos",
   subtitle:
     "Guía técnica actualizada para habilitar Copilot en Microsoft Fabric y Power BI, preparar tu modelo semántico para lenguaje natural y aprovechar prompts reales en páginas de informe, resúmenes narrativos y vista de consulta DAX.",
@@ -18,7 +18,7 @@ export const guia: GuiaPasoAPaso = {
   cursoSecundario: "copilot",
   herramienta: "Power BI",
   nivel: "Intermedio",
-  updated: "2026-11-21",
+  updated: "2026-12-15",
   published: "2026-11-21",
   totalTimeIso: "PT25M",
   esGuiaIA: true,

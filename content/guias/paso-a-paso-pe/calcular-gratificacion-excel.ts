@@ -277,7 +277,7 @@ export const guia: GuiaPasoAPaso = {
       titulo: "Guía de gratificación trunca y guías hermanas en Latinoamérica",
       esPasoHowTo: false,
       parrafos: [
-        "Si el colaborador cesó antes de diciembre, revisa el paso a paso de [gratificación trunca en Excel](/pe/guias/gratificacion-trunca-excel). Para nóminas regionales o comparar los pagos equivalentes de fin de año en otros países, consulta nuestras guías de [aguinaldo en México](/mx/guias/plantilla-aguinaldo-excel), [prima de servicios en Colombia](/co/guias/prima-de-servicios-excel) y [aguinaldo (SAC) en Argentina](/ar/guias/calcular-aguinaldo-excel).",
+        "Si el colaborador cesó antes de diciembre, revisa el paso a paso de [gratificación trunca en Excel](/pe/guias/gratificacion-trunca-excel) o calcula el [reparto de utilidades en Excel (Perú)](/pe/guias/calcular-utilidades-excel). Para nóminas regionales o comparar los pagos equivalentes de fin de año en otros países, consulta nuestras guías de [aguinaldo en México](/mx/guias/plantilla-aguinaldo-excel), [prima de servicios en Colombia](/co/guias/prima-de-servicios-excel) y [aguinaldo (SAC) en Argentina](/ar/guias/calcular-aguinaldo-excel).",
       ],
     },
   ],

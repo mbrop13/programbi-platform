@@ -2,7 +2,7 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
 export const guia: GuiaPasoAPaso = {
   slug: "automatizar-reportes-con-power-bi",
-  title: "Cómo automatizar reportes con Power BI (guía completa 2026)",
+  title: "Cómo automatizar reportes con Power BI (guía completa 2027)",
   meta: "Deja de armar reportes a mano: conecta tus fuentes, programa la actualización, usa gateway y envía suscripciones automáticas en Power BI. Paso a paso.",
   h1: "Cómo automatizar tus reportes con Power BI de principio a fin",
   subtitle:
@@ -17,7 +17,7 @@ export const guia: GuiaPasoAPaso = {
   curso: "power-bi",
   herramienta: "Power BI",
   nivel: "Intermedio",
-  updated: "2026-11-21",
+  updated: "2026-12-15",
   published: "2026-11-21",
   totalTimeIso: "PT45M",
   esInsignia: true,

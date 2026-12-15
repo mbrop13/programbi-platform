@@ -138,7 +138,7 @@ export const guia: GuiaPasoAPaso = {
       resumenHowTo:
         "Calculá el sueldo de bolsillo final y dejá prevista la cuota mensual devengada de aguinaldo.",
       parrafos: [
-        "El neto a cobrar resulta de sumar Total Remunerativo + Total No Remunerativo y restar Total Deducciones (`=C12+D12-E12`). Paralelamente, para control financiero de la empresa conviene calcular una columna informativa con la provisión mensual de SAC (`8,33 %`, es decir un doceavo del mejor haber remunerativo del semestre) y validar el cálculo semestral completo en nuestra guía de [cómo calcular el aguinaldo (SAC) en Excel](/ar/guias/calcular-aguinaldo-excel).",
+        "El neto a cobrar resulta de sumar Total Remunerativo + Total No Remunerativo y restar Total Deducciones (`=C12+D12-E12`). Paralelamente, para control financiero de la empresa conviene calcular una columna informativa con la provisión mensual de SAC (`8,33 %`, es decir un doceavo del mejor haber remunerativo del semestre) y validar el cálculo semestral completo en nuestra guía de [cómo calcular el aguinaldo (SAC) en Excel](/ar/guias/calcular-aguinaldo-excel), además de liquidar el descanso anual en [vacaciones en Excel Argentina](/ar/guias/calcular-vacaciones-excel-argentina).",
         "Si querés armar plantillas profesionales de RR. HH., tablas dinámicas y reportes automáticos en vivo con profesor, revisá el [curso de Excel en Argentina](/ar/cursos/excel) (clase gratis disponible y 3 cuotas sin interés) o su guía dedicada de [curso de Excel en Argentina](/ar/guias/curso-excel-argentina).",
       ],
     },

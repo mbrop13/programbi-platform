@@ -1,5 +1,5 @@
 ---
-title: "Cómo aprender Power BI en España: guía 2026 | ProgramBI"
+title: "Cómo aprender Power BI en España: guía 2027 | ProgramBI"
 description: "Qué demandan las empresas en España, sueldos orientativos en euros, ruta de 8 semanas con datos del INE, ejemplos DAX y horario para aprender Power BI."
 h1: "Cómo aprender Power BI en España: mercado laboral, sueldos y ruta práctica"
 country: es

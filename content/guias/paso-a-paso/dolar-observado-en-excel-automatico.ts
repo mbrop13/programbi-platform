@@ -2,7 +2,7 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
 export const guia: GuiaPasoAPaso = {
   slug: "dolar-observado-en-excel-automatico",
-  title: "Dólar observado en Excel que se actualiza solo (2026)",
+  title: "Dólar observado en Excel que se actualiza solo (2027)",
   meta: "Trae el dólar observado a Excel automáticamente con Power Query y la API del Banco Central o mindicador. Paso a paso, con el código listo para copiar.",
   h1: "Cómo traer el dólar observado a Excel automáticamente",
   subtitle:
@@ -19,7 +19,7 @@ export const guia: GuiaPasoAPaso = {
   curso: "excel",
   herramienta: "Excel",
   nivel: "Intermedio",
-  updated: "2026-11-21",
+  updated: "2026-12-15",
   published: "2026-11-21",
   totalTimeIso: "PT20M",
   en30Segundos: {

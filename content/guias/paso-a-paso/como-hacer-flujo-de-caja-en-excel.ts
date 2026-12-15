@@ -2,7 +2,7 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
 export const guia: GuiaPasoAPaso = {
   slug: "como-hacer-flujo-de-caja-en-excel",
-  title: "Cómo hacer un flujo de caja en Excel paso a paso (2026)",
+  title: "Cómo hacer un flujo de caja en Excel paso a paso (2027)",
   meta: "Arma un flujo de caja mensual y proyectado a 12 meses en Excel con fórmulas, saldo acumulado y alertas de caja negativa. Ejemplo completo en CLP.",
   h1: "Cómo hacer un flujo de caja en Excel (mensual y proyectado)",
   subtitle:
@@ -17,7 +17,7 @@ export const guia: GuiaPasoAPaso = {
   curso: "excel",
   herramienta: "Excel",
   nivel: "Básico",
-  updated: "2026-11-21",
+  updated: "2026-12-15",
   published: "2026-11-21",
   totalTimeIso: "PT25M",
   en30Segundos: {

@@ -5,7 +5,7 @@ pais: cl
 hreflang: es-CL
 curso: python
 url_curso: https://www.programbi.com/cursos/python
-title: "Cómo aprender Python en Chile: ruta 2026 | ProgramBI"
+title: "Cómo aprender Python en Chile: ruta 2027 | ProgramBI"
 meta: "Guía para aprender Python aplicado a datos en Chile: Pandas, limpieza, visualización y automatización de reportes desde cero."
 h1: Cómo aprender Python para análisis de datos en Chile desde cero
 updated: 2026-11-14

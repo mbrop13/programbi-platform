@@ -4,7 +4,7 @@ import { PLANTILLAS_GUIAS } from "@/lib/leads-magnet";
 export const guia: GuiaPasoAPaso = {
   slug: "liquidacion-de-sueldo-en-excel-chile",
   title: "Liquidación de sueldo en Excel Chile 2026 (plantilla)",
-  meta: "Calcula liquidación de sueldo en Excel Chile con parámetros 2026 y plantilla: imponible, AFP, salud 7 %, cesantía e impuesto único según SII y Previred.",
+  meta: "Calcula liquidación de sueldo en Excel Chile (parámetros 2026) y plantilla: imponible, AFP, salud 7 %, porcentaje de cesantía AFC e impuesto único SII.",
   h1: "Cómo calcular una liquidación de sueldo en Excel (Chile)",
   subtitle:
     "Construye una planilla parametrizada (parámetros 2026) para calcular haberes imponibles y no imponibles, aplicar el tope imponible en UF con MIN, descontar AFP, salud (7 %) y seguro de cesantía, y obtener el Impuesto Único de Segunda Categoría con BUSCARX.",
@@ -371,10 +371,26 @@ export const guia: GuiaPasoAPaso = {
           id: "reajustes-sueldo-ipc",
           titulo: "Reajustes de sueldo o contratos por IPC",
           parrafos: [
-            "Si además necesitas calcular aumentos periódicos según variación oficial del INE, revisa nuestra guía de [reajuste de arriendo y sueldos por IPC en Excel](/guias/reajuste-arriendo-ipc-excel).",
+            "Si además necesitas calcular aumentos periódicos según variación oficial del INE, revisa nuestra guía de [reajuste de arriendo y sueldos por IPC en Excel](/guias/reajuste-arriendo-ipc-excel), el cálculo de [vacaciones y feriado legal en Excel](/guias/vacaciones-feriado-legal-excel-chile) o la estimación anual de [Operación Renta 2027 en Excel](/guias/operacion-renta-2027-excel).",
           ],
         },
       ],
+    },
+    {
+      id: "porcentaje-cesantia-chile",
+      titulo: "¿Cuál es el porcentaje de cesantía en Chile?",
+      parrafos: [
+        "El porcentaje de cotización al Seguro de Cesantía (AFC) en Chile depende del tipo de contrato y se aplica sobre la remuneración imponible hasta el tope AFC vigente (135,2 UF en 2026 según Previred y la Superintendencia de Pensiones):",
+      ],
+      tabla: {
+        caption: "Tasas de cotización al Seguro de Cesantía (AFC) vigentes en Chile (fuente: AFC / Superintendencia de Pensiones)",
+        encabezados: ["Tipo de contrato", "Aporte trabajador", "Aporte empleador", "Total AFC"],
+        filas: [
+          ["Contrato indefinido (hasta 11 años)", "0,6 %", "2,4 %", "3,0 %"],
+          ["Contrato a plazo fijo, obra o faena", "0,0 %", "3,0 %", "3,0 %"],
+          ["Contrato indefinido con 11 años o más", "0,0 %", "0,8 %", "0,8 %"],
+        ],
+      },
     },
   ],
   erroresComunes: [
@@ -464,6 +480,11 @@ export const guia: GuiaPasoAPaso = {
       label: "Dirección del Trabajo — Normativa laboral",
       url: "https://www.dt.gob.cl",
       fuente: "Dirección del Trabajo",
+    },
+    {
+      label: "Administradora de Fondos de Cesantía (AFC) — Tasas vigentes",
+      url: "https://www.afc.cl",
+      fuente: "AFC Chile",
     },
   ],
   enlacesInternosExtra: [

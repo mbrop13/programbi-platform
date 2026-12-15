@@ -173,6 +173,13 @@ export default function InflacionPage() {
               >
                 plantilla para reajustar un arriendo o sueldo por IPC
               </Link>
+              {" "}o estima tu declaración anual en{" "}
+              <Link
+                href="/guias/operacion-renta-2027-excel"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                Operación Renta 2027 en Excel
+              </Link>
               .
             </p>
           </div>

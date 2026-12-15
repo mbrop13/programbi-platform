@@ -324,7 +324,15 @@ export default async function SalarioMinimoColombiaPage({
         <p className="leading-relaxed">
           <strong>Sobre el salario mínimo 2027:</strong> el decreto oficial para 2027 aún no se
           publica. No inventamos ni proyectamos cifras antes de la publicación normativa del
-          Ministerio del Trabajo.
+          Ministerio del Trabajo. Si liquidas salarios superiores a 95 UVT gravables, revisa
+          también nuestra guía de{" "}
+          <Link
+            href="/co/guias/retencion-en-la-fuente-salarios-excel"
+            className="font-semibold text-slate-900 underline underline-offset-4"
+          >
+            retención en la fuente por salarios en Excel
+          </Link>
+          .
         </p>
       </div>
 

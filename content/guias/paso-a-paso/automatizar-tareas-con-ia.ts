@@ -2,7 +2,7 @@ import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
 export const guia: GuiaPasoAPaso = {
   slug: "automatizar-tareas-con-ia",
-  title: "Cómo automatizar tareas con IA en tu trabajo (guía 2026)",
+  title: "Cómo automatizar tareas con IA en tu trabajo (guía 2027)",
   meta: "Automatiza tareas repetitivas con IA: correos, reportes, Excel y documentos con ChatGPT, Copilot y Power Automate. Casos paso a paso y por dónde empezar.",
   h1: "Cómo automatizar tareas de tu trabajo con IA",
   subtitle:
@@ -18,7 +18,7 @@ export const guia: GuiaPasoAPaso = {
   cursoSecundario: "power-automate",
   herramienta: "IA",
   nivel: "Básico",
-  updated: "2026-11-21",
+  updated: "2026-12-15",
   published: "2026-11-21",
   totalTimeIso: "PT30M",
   esGuiaIA: true,

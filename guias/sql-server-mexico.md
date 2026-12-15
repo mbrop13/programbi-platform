@@ -5,7 +5,7 @@ pais: mx
 hreflang: es-MX
 curso: sql-server
 url_curso: https://www.programbi.com/mx/cursos/sql-server
-title: Cómo aprender SQL Server en México 2026 | ProgramBI
+title: Cómo aprender SQL Server en México 2027 | ProgramBI
 meta: "Guía práctica para aprender SQL Server en México: consultas SELECT, JOINs, CTEs, funciones de ventana y conexión directa con Power BI."
 h1: Cómo aprender SQL Server para análisis de datos en México
 updated: 2026-11-14

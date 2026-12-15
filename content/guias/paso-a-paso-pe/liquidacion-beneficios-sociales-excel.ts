@@ -276,7 +276,7 @@ export const guia: GuiaPasoAPaso = {
           id: "vacaciones-truncas-vencidas-pe",
           titulo: "Vacaciones truncas, vencidas e indemnización vacacional",
           parrafos: [
-            "Para revisar el detalle de regímenes (General, MYPE y CAS) y la triple remuneración vacacional, consulta nuestra guía específica de [vacaciones truncas y no gozadas en Excel (Perú)](/pe/guias/vacaciones-truncas-no-gozadas-excel).",
+            "Para revisar el detalle de regímenes (General, MYPE y CAS) y la triple remuneración vacacional, consulta nuestra guía específica de [vacaciones truncas y no gozadas en Excel (Perú)](/pe/guias/vacaciones-truncas-no-gozadas-excel) y verifica si corresponde el [reparto de utilidades en Excel](/pe/guias/calcular-utilidades-excel).",
           ],
         },
       ],

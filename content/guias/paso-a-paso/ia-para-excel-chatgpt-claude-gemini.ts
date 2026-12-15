@@ -3,7 +3,7 @@ import { PLANTILLAS_GUIAS } from "@/lib/leads-magnet";
 
 export const guia: GuiaPasoAPaso = {
   slug: "ia-para-excel-chatgpt-claude-gemini",
-  title: "IA para Excel: cómo usar ChatGPT, Claude y Gemini (2026)",
+  title: "IA para Excel: cómo usar ChatGPT, Claude y Gemini (2027)",
   meta: "Usa ChatGPT, Claude y Gemini con Excel: crear fórmulas, limpiar datos, analizar tablas y escribir macros. Comparativa honesta y prompts listos para copiar.",
   h1: "Cómo usar IA en Excel: ChatGPT, Claude y Gemini paso a paso",
   subtitle:
@@ -21,7 +21,7 @@ export const guia: GuiaPasoAPaso = {
   cursosSecundarios: ["claude", "ia-productividad"],
   herramienta: "IA",
   nivel: "Básico",
-  updated: "2026-11-21",
+  updated: "2026-12-15",
   published: "2026-11-21",
   totalTimeIso: "PT30M",
   esInsignia: true,

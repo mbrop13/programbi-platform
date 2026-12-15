@@ -175,7 +175,7 @@ export const guia: GuiaPasoAPaso = {
       esPasoHowTo: false,
       parrafos: [
         "El cálculo anterior obtiene el ISR causado conforme a la tarifa del artículo 96 de la LISR (Anexo 8 RMF 2026). El subsidio para el empleo depende del decreto vigente publicado en el Diario Oficial de la Federación (porcentaje mensual de la UMA vigente).",
-        "No incluyas un monto fijo de subsidio sin verificar el decreto aplicable al periodo que estás calculando en dof.gob.mx o en el portal del SAT. Si quieres integrar esta tarifa en el recibo completo junto con IMSS, revisa nuestra guía de [nómina en Excel México](/mx/guias/calcular-nomina-excel-mexico) y el cálculo de [vacaciones y prima vacacional en Excel](/mx/guias/vacaciones-prima-vacacional-excel) (exención de 15 UMA).",
+        "No incluyas un monto fijo de subsidio sin verificar el decreto aplicable al periodo que estás calculando en dof.gob.mx o en el portal del SAT. Si quieres integrar esta tarifa en el recibo completo junto con IMSS, revisa nuestra guía de [nómina en Excel México](/mx/guias/calcular-nomina-excel-mexico), el cálculo de [vacaciones y prima vacacional en Excel](/mx/guias/vacaciones-prima-vacacional-excel) (exención de 15 UMA) o la [declaración anual de personas físicas en Excel](/mx/guias/declaracion-anual-personas-fisicas-excel).",
       ],
     },
   ],
