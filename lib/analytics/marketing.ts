@@ -1619,6 +1619,24 @@ export function trackCtaCursoClick(opts: {
   });
 }
 
+const CALCULATOR_RESULT_FIRED = new Set<string>();
+
+export function trackCalculatorResult(opts: {
+  calculator_id: string;
+  page_country: string;
+  course_interest: string;
+}): void {
+  if (!isBrowser()) return;
+  const key = opts.calculator_id.trim();
+  if (!key || CALCULATOR_RESULT_FIRED.has(key)) return;
+  CALCULATOR_RESULT_FIRED.add(key);
+  trackEvent("calculator_result", {
+    calculator_id: key,
+    page_country: opts.page_country.trim(),
+    course_interest: opts.course_interest.trim(),
+  });
+}
+
 export function trackCalculadoraUso(opts: {
   calculadora: string;
   pais?: string;

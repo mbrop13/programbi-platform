@@ -16,7 +16,9 @@ import { FaqDatos } from "@/components/datos/FaqDatos";
 import { KpiCard } from "@/components/datos/KpiCard";
 import { MigasDatos } from "@/components/datos/MigasDatos";
 import { CalculadoraSmmlvCo } from "@/components/datos-co/macro/CalculadoraSmmlvCo";
+import PlantillaDescarga from "@/components/marketing/PlantillaDescarga";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
+import { PLANTILLAS_COLOMBIA_2026 } from "@/lib/leads-magnet";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { pesosCo, tasaCo } from "@/lib/datos-co/formato";
@@ -433,6 +435,37 @@ export default async function SalarioMinimoColombiaPage({
       </Card>
 
       <FaqDatos faqs={FAQS} />
+
+      <Card className="border-line">
+        <CardHeader>
+          <CardTitle className="text-xl font-bold">
+            Descarga la plantilla de nómina de Colombia (.xlsx)
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Calcula devengado, auxilio de transporte según tope de 2 SMMLV, aportes a salud y pensión y provisiones de prestaciones sociales en Excel.
+          </p>
+          <PlantillaDescarga
+            pais="co"
+            country="co"
+            location="datos:salario-minimo-co"
+            page={PATH}
+            label="Descargar plantilla de nómina Colombia (.xlsx)"
+            recurso={PLANTILLAS_COLOMBIA_2026.liquidacionNomina.recurso}
+            archivoUrl={PLANTILLAS_COLOMBIA_2026.liquidacionNomina.archivoUrl}
+            nombreArchivo={PLANTILLAS_COLOMBIA_2026.liquidacionNomina.nombreArchivo}
+            course="Excel"
+            courseSlug="excel"
+            mostrarWhatsappAlternativo
+            whatsappLabel="Pedir plantilla por WhatsApp"
+            className={cn(
+              buttonVariants({ variant: "default", size: "lg" }),
+              "min-h-11 gap-2 rounded-lg px-5 text-sm font-medium"
+            )}
+          />
+        </CardContent>
+      </Card>
 
       <p className="text-sm text-muted-foreground">
         ¿Calculas turnos nocturnos, dominicales o jornada de 42 horas? Revisa nuestra guía de{" "}

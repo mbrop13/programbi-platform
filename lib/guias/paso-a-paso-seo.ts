@@ -85,6 +85,15 @@ export function contarPalabrasGuiaPasoAPaso(guia: GuiaPasoAPaso): number {
 
 import type { PaisGuiaPasoAPaso } from "./paso-a-paso-tipos";
 
+const MONEDA_POR_PAIS: Record<PaisGuiaPasoAPaso, string> = {
+  cl: "CLP",
+  pe: "PEN",
+  co: "COP",
+  mx: "MXN",
+  ar: "ARS",
+  uy: "UYU",
+};
+
 const LOCALE_POR_PAIS: Record<PaisGuiaPasoAPaso, { og: string; lang: string; tag: string }> = {
   cl: { og: "es_CL", lang: "es-CL", tag: "Chile" },
   pe: { og: "es_PE", lang: "es-PE", tag: "Perú" },
@@ -263,6 +272,25 @@ export function jsonLdDeGuiaPasoAPaso(guia: GuiaPasoAPaso) {
   const graph: Record<string, unknown>[] = [techArticle];
   if (!guia.omitirHowTo && howToSteps.length > 0) {
     graph.push(howTo);
+  }
+  if (guia.calculadora) {
+    graph.push({
+      "@type": "WebApplication",
+      "@id": `${canonical}#webapp`,
+      name: guia.h1,
+      url: canonical,
+      description: guia.meta,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      inLanguage: localeInfo.lang,
+      isAccessibleForFree: true,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: MONEDA_POR_PAIS[pais],
+      },
+      provider: org,
+    });
   }
   graph.push(faqPage, breadcrumbList);
 

@@ -24,7 +24,7 @@ nota_hermes: |
 
 **Respuesta corta:** Para usar **Copilot en Excel** necesitas una licencia elegible de Microsoft 365 Copilot, guardar el libro en **OneDrive o SharePoint** con Autoguardado activo, mantener el modo de cálculo en **Automático** y estructurar tus datos como una **Tabla oficial de Excel (`Ctrl + T`)** o rango limpio con encabezados únicos. Además, ten en cuenta que Microsoft retiró la función experimental de celda `=COPILOT()` en septiembre de 2026, por lo que todo el trabajo con IA dentro de Excel se realiza ahora desde el **panel lateral de Copilot**.
 
-Gran parte de la frustración inicial con Copilot en Excel ocurre porque el botón aparece atenuado o el asistente responde que no entiende el libro. Casi siempre se debe a uno de esos cuatro requisitos previos, no a la redacción del prompt.
+Gran parte de la frustración inicial con Copilot en Excel ocurre porque el botón aparece atenuado o el asistente responde que no entiende el libro. Casi siempre se debe a uno de esos cuatro requisitos previos, no a la redacción del prompt. Si prefieres trabajar con Anthropic directamente en tus hojas, revisa nuestra guía de [Claude para Excel](/guias/claude-para-excel-complemento).
 
 <!-- CTA-TOP -->
 

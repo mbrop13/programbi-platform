@@ -106,6 +106,25 @@ export const PARAMETROS_CL = {
     organismo: "SII / Ley 21.133 (año comercial 2026)",
     estado: "oficial",
   },
+  retencionHonorariosPorAnio: {
+    valor: {
+      2025: 0.145,
+      2026: 0.1525,
+      2027: 0.16,
+      2028: 0.17,
+    } as Record<2025 | 2026 | 2027 | 2028, number>,
+    vigenteDesde: "2025-01-01",
+    fuenteUrl: "https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html",
+    organismo: "SII / Ley 21.133 (aumento gradual 2025–2028)",
+    estado: "oficial",
+  },
+  ivaTasa: {
+    valor: 0.19,
+    vigenteDesde: "2003-10-01",
+    fuenteUrl: "https://www.sii.cl",
+    organismo: "SII / D.L. 825 (IVA 19 %)",
+    estado: "oficial",
+  },
   tramosIgcUta: {
     valor: [
       { desdeUta: 0, hastaUta: 13.5, factor: 0, rebajaUta: 0 },

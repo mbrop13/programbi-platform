@@ -22,7 +22,7 @@ Claude, el asistente de IA de Anthropic, puede leer una planilla, explicarte qu�
 
 <!-- CTA-TOP -->
 
-¿Quieres aprender este flujo en vivo con profesor y aplicarlo a tus propios archivos? Revisa el [curso de Claude en vivo en Chile](/cursos/claude) (clase gratis disponible) o consulta [cuánto cuesta Claude y sus planes](/guias/cuanto-cuesta-claude-planes-precios).
+¿Quieres aprender este flujo en vivo con profesor y aplicarlo a tus propios archivos? Revisa el [curso de Claude en vivo en Chile](/cursos/claude) (clase gratis disponible), consulta [cuánto cuesta Claude y sus planes](/guias/cuanto-cuesta-claude-planes-precios) o instala el complemento oficial de [Claude para Excel](/guias/claude-para-excel-complemento).
 
 ##### Qué puede hacer Claude con tus datos
 

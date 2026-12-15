@@ -15,6 +15,8 @@ import {
 } from "@/components/guias/GuiaEditorialPrimitives";
 import GuiaPasoAPasoCodeBlock from "@/components/guias/GuiaPasoAPasoCodeBlock";
 import CalculadoraAguinaldoMx from "@/components/guias/calculadoras/CalculadoraAguinaldoMx";
+import CalculadoraGuia from "@/components/guias/calculadoras/CalculadoraGuia";
+import { tieneHubCalculadoras } from "@/config/recursos";
 import GuiaPasoAPasoFaq from "@/components/guias/GuiaPasoAPasoFaq";
 import GuiaPasoAPasoStickyWa from "@/components/guias/GuiaPasoAPasoStickyWa";
 import { GuiaCursoCierre, GuiaCursoLateral } from "@/components/guias/GuiaCursoCompacto";
@@ -413,12 +415,35 @@ export default function GuiaPasoAPasoLayout({
         <header className="border-b border-[var(--g-border)] bg-[var(--g-surface)]">
           <div className="mx-auto max-w-[1320px] px-4 pt-8 pb-10 sm:px-6 lg:px-8 lg:pt-10 lg:pb-14">
             <GuiaBreadcrumbs
-              items={[
-                { label: "Inicio", href: prefijo || "/" },
-                { label: "Guías", href: `${prefijo}/guias` },
-                { label: curso.nombre, href: `${prefijo}/cursos/${guia.curso}` },
-                { label: guia.h1 },
-              ]}
+              items={
+                guia.calculadora && tieneHubCalculadoras(pais)
+                  ? [
+                      { label: "Inicio", href: prefijo || "/" },
+                      { label: "Calculadoras", href: `${prefijo}/calculadoras` },
+                      {
+                        label:
+                          pais === "cl"
+                            ? "Chile"
+                            : pais === "mx"
+                              ? "México"
+                              : pais === "co"
+                                ? "Colombia"
+                                : pais === "pe"
+                                  ? "Perú"
+                                  : pais === "ar"
+                                    ? "Argentina"
+                                    : "Uruguay",
+                        href: `${prefijo}/calculadoras`,
+                      },
+                      { label: guia.h1 },
+                    ]
+                  : [
+                      { label: "Inicio", href: prefijo || "/" },
+                      { label: "Guías", href: `${prefijo}/guias` },
+                      { label: curso.nombre, href: `${prefijo}/cursos/${guia.curso}` },
+                      { label: guia.h1 },
+                    ]
+              }
             />
 
             <div
@@ -472,7 +497,7 @@ export default function GuiaPasoAPasoLayout({
               </div>
 
               {/* Con calculadora, el resultado va primero: es lo que busca quien llega desde Google. */}
-              {guia.calculadora === "aguinaldo-mx" ? (
+              {guia.calculadora ? (
                 <div id="calculadora" className="scroll-mt-24 space-y-3">
                   {guia.plantillaArchivo ? (
                     <a
@@ -482,7 +507,15 @@ export default function GuiaPasoAPasoLayout({
                       Descargar plantilla Excel (.xlsx) gratis
                     </a>
                   ) : null}
-                  <CalculadoraAguinaldoMx />
+                  {guia.calculadora === "aguinaldo-mx" ? (
+                    <CalculadoraAguinaldoMx />
+                  ) : (
+                    <CalculadoraGuia
+                      calculadoraId={guia.calculadora}
+                      pais={pais}
+                      curso={guia.curso}
+                    />
+                  )}
                 </div>
               ) : (
                 /* Resumen: qué te llevas, para decidir en segundos si es la guía correcta */
@@ -885,6 +918,27 @@ export default function GuiaPasoAPasoLayout({
 
                 {/* Bloque empresas (solo Excel, Copilot y Power BI) */}
                 <GuiaBloqueEmpresas courseSlug={guia.curso} rutaGuia={rutaGuia} pais={pais} />
+
+                {tieneHubCalculadoras(pais) ? (
+                  <p className="mt-8 text-sm leading-relaxed text-[var(--g-muted)]">
+                    ¿Buscas otras herramientas? Revisa{" "}
+                    <Link href={`${prefijo}/calculadoras`} className={CLASE_ENLACE}>
+                      más calculadoras de{" "}
+                      {pais === "cl"
+                        ? "Chile"
+                        : pais === "mx"
+                          ? "México"
+                          : pais === "co"
+                            ? "Colombia"
+                            : pais === "pe"
+                              ? "Perú"
+                              : pais === "ar"
+                                ? "Argentina"
+                                : "Uruguay"}
+                    </Link>{" "}
+                    con plantilla Excel y fuentes oficiales.
+                  </p>
+                ) : null}
 
                 {/* Guías relacionadas */}
                 <nav aria-labelledby="guias-relacionadas-titulo" className="mt-16">

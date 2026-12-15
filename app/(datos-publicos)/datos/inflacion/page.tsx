@@ -7,6 +7,8 @@ import { FaqDatos } from "@/components/datos/FaqDatos";
 import { FuenteLinea } from "@/components/datos/FuenteLinea";
 import { InflacionInteractiva } from "@/components/datos/InflacionInteractiva";
 import { MigasDatos } from "@/components/datos/MigasDatos";
+import PlantillaDescarga from "@/components/marketing/PlantillaDescarga";
+import { PLANTILLAS_GUIAS } from "@/lib/leads-magnet";
 import { cifra, mesLargo, variacionPorcentual } from "@/lib/datos/formato";
 import { getIpcSeries, getUltimoIpc, variacionIpc } from "@/lib/datos/ipc";
 import {
@@ -165,15 +167,8 @@ export default function InflacionPage() {
                 </>
               ) : null}
               Mira cuánto rinde hoy un sueldo, arriendo o ahorro de antes si no se reajustó, y cuánto
-              necesitarías para comprar lo mismo. Si quieres llevar este cálculo a una planilla propia,
-              descarga nuestra{" "}
-              <Link
-                href="/guias/reajuste-arriendo-ipc-excel"
-                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
-              >
-                plantilla para reajustar un arriendo o sueldo por IPC
-              </Link>
-              {" "}o estima tu declaración anual en{" "}
+              necesitarías para comprar lo mismo. Más abajo puedes descargar la plantilla en Excel
+              para reajustar un arriendo por IPC o estimar tu declaración anual en{" "}
               <Link
                 href="/guias/operacion-renta-2027-excel"
                 className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
@@ -200,6 +195,42 @@ export default function InflacionPage() {
       </div>
 
       <InflacionInteractiva serie={serie} />
+
+      <section
+        aria-labelledby="plantilla-reajuste-ipc"
+        className="rounded-[1.75rem] border border-line bg-paper p-6 sm:p-8"
+      >
+        <h2 id="plantilla-reajuste-ipc" className="font-display text-2xl font-bold text-foreground">
+          Descarga la plantilla de reajuste por IPC (.xlsx)
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          Lleva el cálculo a Excel con la guía paso a paso de{" "}
+          <Link
+            href="/guias/reajuste-arriendo-ipc-excel"
+            className="font-semibold text-foreground underline underline-offset-4"
+          >
+            reajuste de arriendo por IPC en Excel
+          </Link>
+          .
+        </p>
+        <div className="mt-4">
+          <PlantillaDescarga
+            pais="cl"
+            country="cl"
+            location="datos:inflacion"
+            page={PATH}
+            label="Descargar plantilla de reajuste por IPC (.xlsx)"
+            recurso={PLANTILLAS_GUIAS.reajusteArriendoIpc.recurso}
+            archivoUrl={PLANTILLAS_GUIAS.reajusteArriendoIpc.archivoUrl}
+            nombreArchivo={PLANTILLAS_GUIAS.reajusteArriendoIpc.nombreArchivo}
+            course="Excel"
+            courseSlug="excel"
+            mostrarWhatsappAlternativo
+            whatsappLabel="Pedir plantilla por WhatsApp"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-ink px-5 text-sm font-semibold text-canvas transition-opacity hover:opacity-90 disabled:opacity-60"
+          />
+        </div>
+      </section>
 
       {/* Puente al observatorio de carreras (sus sueldos vienen en pesos de sep-2025) */}
       <section

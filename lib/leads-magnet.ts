@@ -242,6 +242,16 @@ export const PLANTILLAS_GUIAS = {
     archivoUrl: "/uy/plantillas/salario-vacacional-uruguay.xlsx",
     nombreArchivo: "salario-vacacional-uruguay.xlsx",
   },
+  boletasHonorarios2027Cl: {
+    recurso: "boletas-honorarios-chile-2027",
+    archivoUrl: "/plantillas/guias/boletas-honorarios-chile-2027.xlsx",
+    nombreArchivo: "boletas-honorarios-chile-2027.xlsx",
+  },
+  claudeParaExcelPractica: {
+    recurso: "claude-para-excel-practica",
+    archivoUrl: "/plantillas/guias/claude-para-excel-practica.xlsx",
+    nombreArchivo: "claude-para-excel-practica.xlsx",
+  },
 } as const satisfies Record<string, PlantillaLeadMagnet>;
 
 export const PLANTILLAS_DATOS_CARRERAS = {

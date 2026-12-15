@@ -55,7 +55,7 @@ export const guia: GuiaPasoAPaso = {
       titulo: "Planes de Claude hoy: Free, Pro, Max, Team (copiados de anthropic.com, con fecha)",
       esPasoHowTo: false,
       parrafos: [
-        "Antes de suscribirte conviene revisar las cifras publicadas directamente en la página oficial de precios de Anthropic (`claude.com/pricing`, consultada el 11 de diciembre de 2026). Anthropic estructura sus planes en dos familias: individuales (Free, Pro y Max) y corporativos (Team y Enterprise).",
+        "Antes de suscribirte conviene revisar las cifras publicadas directamente en la página oficial de precios de Anthropic (`claude.com/pricing`, consultada el 11 de diciembre de 2026). Anthropic estructura sus planes en dos familias: individuales (Free, Pro y Max) y corporativos (Team y Enterprise). Si buscas usar el complemento oficial dentro de hojas de cálculo, revisa qué planes lo habilitan en la guía de [Claude para Excel](/guias/claude-para-excel-complemento).",
         "Los montos oficiales expresados en dólares estadounidenses (USD) antes de impuestos locales son los siguientes: Free tiene costo $0; Pro cuesta $20 USD al mes facturado mensualmente, o $17 USD al mes si pagas el año completo ($200 USD al año); Max ofrece dos tramos de alta capacidad a $100 USD al mes (5 veces el uso de Pro) y $200 USD al mes (20 veces el uso de Pro); y Team parte en $25 USD por usuario al mes en su modalidad Standard ($20 USD/mes con facturación anual) o $125 USD al mes en Team Premium ($100 USD/mes anual).",
         "Ten presente que al pagar desde Latinoamérica el cargo en tu tarjeta puede reflejar impuestos digitales locales según el país (por ejemplo IVA de servicios digitales en Chile, Colombia o México) y el tipo de cambio de tu banco.",
       ],

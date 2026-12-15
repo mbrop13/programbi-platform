@@ -62,6 +62,8 @@ import guia55 from "./analitica-financiera-power-bi-python";
 import guia56 from "./power-bi-mineria-dashboard-oee";
 import guia57 from "./vacaciones-feriado-legal-excel-chile";
 import guia58 from "./operacion-renta-2027-excel";
+import guia59 from "./boleta-de-honorarios-2027-calculadora-excel";
+import guia60 from "./claude-para-excel-complemento";
 
 export const GUIAS_PASO_A_PASO: GuiaPasoAPaso[] = [
   guia01,
@@ -122,6 +124,8 @@ export const GUIAS_PASO_A_PASO: GuiaPasoAPaso[] = [
   guia56,
   guia57,
   guia58,
+  guia59,
+  guia60,
 ];
 
 const POR_SLUG = new Map(GUIAS_PASO_A_PASO.map((g) => [g.slug, g]));

@@ -145,6 +145,8 @@ export interface PasoRutaVisual {
 
 export type PaisGuiaPasoAPaso = "cl" | "pe" | "co" | "mx" | "ar" | "uy";
 
+export type CalculadoraId = "aguinaldo-mx" | "boleta-honorarios-cl";
+
 export interface GuiaPasoAPaso {
   slug: string;
   /** País de destino de la guía (`cl` por defecto en la raíz `/guias`). */
@@ -208,7 +210,7 @@ export interface GuiaPasoAPaso {
    * Calculadora interactiva que reemplaza el resumen del encabezado. Debe usar las mismas
    * reglas que la guía y la plantilla.
    */
-  calculadora?: "aguinaldo-mx";
+  calculadora?: CalculadoraId;
   /** Vista previa de la hoja principal de la plantilla, junto al botón de descarga. */
   plantillaVistaPrevia?: {
     hoja: string;

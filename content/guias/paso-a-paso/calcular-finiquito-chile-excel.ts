@@ -105,7 +105,7 @@ export const guia: GuiaPasoAPaso = {
       titulo: "Conceptos según la causal de término en Chile",
       parrafos: [
         "Antes de escribir una sola fórmula en Excel, es indispensable comprender que en Chile el monto de un finiquito depende directamente de la causal legal de término de contrato establecida en el Código del Trabajo (consultable en la Biblioteca del Congreso Nacional, https://www.bcn.cl) y de los criterios de la Dirección del Trabajo (https://www.dt.gob.cl).",
-        "No todas las causales dan derecho a indemnización por años de servicio ni a indemnización sustitutiva del aviso previo. Sin embargo, las vacaciones (feriado) proporcionales devengadas y no utilizadas, así como los días trabajados del último mes que no hayan sido pagados, corresponden en prácticamente todo término de contrato. La siguiente tabla resume los casos más frecuentes para que tu planilla de Excel no pague de más ni omita conceptos obligatorios:",
+        "No todas las causales dan derecho a indemnización por años de servicio ni a indemnización sustitutiva del aviso previo. Sin embargo, las vacaciones (feriado) proporcionales devengadas y no utilizadas, así como los días trabajados del último mes que no hayan sido pagados, corresponden en prácticamente todo término de contrato. Si el prestador de servicios emitía boletas en lugar de contrato dependiente, revisa la [calculadora de boleta de honorarios 2027](/guias/boleta-de-honorarios-2027-calculadora-excel). La siguiente tabla resume los casos más frecuentes para que tu planilla de Excel no pague de más ni omita conceptos obligatorios:",
       ],
       tabla: {
         caption: "Conceptos habituales del finiquito según causal (verificar siempre caso particular en dt.gob.cl y bcn.cl)",
