@@ -385,28 +385,28 @@ export const COURSE_SEO: Record<
   claude: {
     title: "Curso de Claude en Chile: en vivo y con certificado",
     description:
-      "Curso de Claude en Chile, 20 h en vivo: Artefactos, Proyectos, Cowork, MCP, Skills, Design, Microsoft 365 y Chrome. Clase gratis y certificado.",
+      "Curso de Claude en Chile, 20 h en vivo: Chat Multimodal, Cowork, Excel, PowerPoint, Proyectos, Skills, Conectores, MCP, Plugins, Artefactos, Dispatch y Claude Code.",
     h1: "Curso de Claude en vivo en Chile",
     audience:
-      "Para profesionales, analistas y equipos que quieren dominar Claude AI en Chat, Artefactos, Proyectos, Cowork, conectores MCP, Design, Microsoft 365 y Chrome sin programar.",
+      "Para profesionales, analistas y equipos que quieren dominar Claude AI en Chat Multimodal, Cowork, Excel, PowerPoint, Proyectos, Skills, Conectores, MCP, Plugins, Artefactos, Dispatch y Claude Code.",
     intro:
-      `Este es un curso de Claude en Chile, en vivo por Zoom, para profesionales que quieren dominar el ecosistema completo de Claude AI (Anthropic) de forma práctica y sin necesidad de programar.\n\nEn ${courseDurationHours("claude")} horas (horario vespertino, hora de Chile, con grabaciones en el campus) recorres 11 módulos: Claude Chat, Claude Desktop, Prompt Engineering, Artefactos con "Claude en Claude", Proyectos y memoria persistente, Claude Cowork (CLAUDE.md, tareas programadas y Computer Use), conectores MCP, Skills y Plugins.\n\nTambién aplicas Research Mode, diseño gráfico con Claude Design, integración nativa en Microsoft 365 (Excel, PowerPoint, Word y Outlook) y automatización web con Claude in Chrome. Es un programa de nivel único de ${courseDurationHours("claude")} horas, válido para particulares y empresas, con certificado digital de ProgramBI al terminar. Usa «Ver temario y precios» en esta página para descargar al instante el PDF con temario, fechas y arancel vigente.`,
+      `Este es un curso de Claude en Chile, en vivo por Zoom, para profesionales que quieren dominar el ecosistema completo de Claude AI (Anthropic) de forma práctica.\n\nEn ${courseDurationHours("claude")} horas (horario vespertino, hora de Chile, con grabaciones en el campus) recorres 18 módulos: primeros pasos en Claude Desktop, Chat Multimodal, Claude Cowork en tu máquina y navegador (formularios, scraping y Chrome), análisis de datos con visión artificial, complementos en Excel y PowerPoint, Proyectos aplicados, Skills, Conectores (Gmail, Drive, Slack, Supabase, n8n y Airtable) y servidores MCP Online y Local.\n\nTambién creas Plugins en Cowork, publicas Artefactos, automatizas Tareas Programadas, controlas tu PC desde el móvil con Claude Dispatch y construyes aplicaciones completas con Claude Code hasta producción. Es un programa de nivel único de ${courseDurationHours("claude")} horas, válido para particulares y empresas, con certificado digital de ProgramBI al terminar. Usa «Ver temario y precios» en esta página para descargar al instante el PDF con temario, fechas y arancel vigente.`,
     faqs: [
       {
         q: "¿El curso de Claude es en vivo en Chile?",
-        a: `Sí. ProgramBI dicta el curso de Claude en vivo por Zoom, en horario vespertino, hora de Chile, con acceso al campus virtual con las clases grabadas y el material usado. Son ${courseDurationHours("claude")} horas organizadas en 11 módulos prácticos.`,
+        a: `Sí. ProgramBI dicta el curso de Claude en vivo por Zoom, en horario vespertino, hora de Chile, con acceso al campus virtual con las clases grabadas y el material usado. Son ${courseDurationHours("claude")} horas organizadas en 18 módulos prácticos.`,
       },
       {
-        q: "¿Necesito saber programar para usar Claude Cowork, MCP o Artefactos en el curso?",
-        a: "No. El curso parte desde cero y está pensado para profesionales de cualquier área: aprendes a crear aplicaciones con Artefactos, usar Claude Cowork con CLAUDE.md y Computer Use, conectar herramientas con MCP y crear Skills y Plugins sin programar.",
+        q: "¿Necesito saber programar para usar Claude Cowork, MCP o Claude Code en el curso?",
+        a: "No. El curso parte desde los primeros pasos e instalación de Claude Desktop y está pensado para profesionales de cualquier área: aprendes a automatizar con Claude Cowork, conectar herramientas con MCP y Conectores, y crear soluciones en lenguaje natural con Claude Code paso a paso.",
       },
       {
         q: "¿Qué herramientas y módulos de Claude se ven en el temario?",
-        a: "El programa de 11 módulos cubre Claude AI y Claude Desktop, Prompt Engineering, Artefactos y \"Claude en Claude\", Proyectos y Memoria Persistente, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 (Excel, PowerPoint, Outlook, Word) y Claude in Chrome.",
+        a: "El programa de 18 módulos cubre primeros pasos y Claude Desktop, Chat Multimodal, Claude Cowork y navegación web en Chrome, análisis de datos, complementos en Excel y PowerPoint, Proyectos, Skills, Conectores (Gmail, Drive, Slack, Supabase, n8n, Airtable), MCP Online y Local, Plugins, Artefactos, Tareas Programadas, Claude Dispatch, configuración en Desktop y Claude Code.",
       },
       {
         q: "¿Qué recibo al finalizar el curso de Claude?",
-        a: "Acceso al campus virtual con las grabaciones y el material del curso, dominio práctico de proyectos aplicados en Artefactos, Proyectos, Cowork y Claude Design, y certificado digital de ProgramBI al completar.",
+        a: "Acceso al campus virtual con las grabaciones y el material del curso, dominio práctico de proyectos aplicados en Cowork, Excel, PowerPoint, Proyectos, MCP, Artefactos y Claude Code, y certificado digital de ProgramBI al completar.",
       },
       {
         q: "¿Cómo conozco el valor y las cuotas en Chile?",

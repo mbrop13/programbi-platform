@@ -29,8 +29,8 @@ export function parrafosGenericosIA(
 ): string[] {
   void slug;
   return [
-    `En ${nombrePais}, Claude (Anthropic) aplicado al trabajo profesional permite dominar Claude Chat y Desktop, crear aplicaciones con Artefactos y "Claude en Claude", organizar Proyectos con memoria persistente, automatizar tareas con Claude Cowork, conectores MCP, Skills y Plugins, investigar con Research Mode, diseñar en Claude Design y trabajar integrado en Microsoft 365 y Chrome, sin programar.`,
-    `Las 20 horas en vivo por Zoom (11 módulos prácticos) se adaptan al horario local de ${nombrePais}, con acceso a las grabaciones y materiales en el campus virtual y certificado digital al completar. Consulta los medios de pago y el detalle del programa en el PDF de temario y precios de esta ficha.`,
+    `En ${nombrePais}, Claude (Anthropic) aplicado al trabajo profesional permite dominar Claude Desktop y Chat Multimodal, automatizar tu máquina y navegador con Claude Cowork y Chrome, trabajar con complementos en Excel y PowerPoint, crear Proyectos, Skills, Conectores (Gmail, Drive, Slack, Supabase, n8n, Airtable), MCP Online y Local, Plugins, Artefactos, Tareas Programadas, Claude Dispatch y aplicaciones con Claude Code.`,
+    `Las 20 horas en vivo por Zoom (18 módulos prácticos) se adaptan al horario local de ${nombrePais}, con acceso a las grabaciones y materiales en el campus virtual y certificado digital al completar. Consulta los medios de pago y el detalle del programa en el PDF de temario y precios de esta ficha.`,
   ];
 }
 
@@ -49,8 +49,8 @@ export const FICHA_PAIS: Record<string, FichaPais> = {
     ],
     porCurso: {
       claude: [
-        "En Chile el trabajo profesional y de análisis suele repartirse entre documentos, Excel, PowerPoint, Outlook y el navegador. Este curso se dicta en vivo por Zoom desde Santiago y enseña a usar el ecosistema completo de Claude AI en ese día a día: Prompt Engineering y Claude Desktop, aplicaciones con Artefactos y \"Claude en Claude\", Proyectos con memoria persistente, automatización con Claude Cowork, conectores MCP, Skills y Plugins, Research Mode, Claude Design, Microsoft 365 y Claude in Chrome, sin programar. Las clases quedan grabadas en el campus, así que quien trabaja en región o tiene turnos puede repetirlas.",
-        "Los ejercicios usan situaciones reales de empresas chilenas: limpieza y análisis masivo en Excel, presentaciones en PowerPoint, correos en Outlook, redacción en Word, investigación comparativa y automatización de flujos en Chrome. El precio se publica en pesos chilenos y se paga con los medios habilitados en el checkout. Los proyectos para empresas se cotizan aparte, con alcance y moneda en la propuesta.",
+        "En Chile el trabajo profesional y de análisis suele repartirse entre documentos, planillas de Excel, presentaciones en PowerPoint, correo y el navegador. Este curso se dicta en vivo por Zoom desde Santiago y enseña a dominar el ecosistema completo de Claude AI (18 módulos en 20 horas): Claude Desktop y Chat Multimodal, Claude Cowork en tu máquina y Chrome, análisis de datos, complementos en Excel y PowerPoint, Proyectos, Skills, Conectores (Gmail, Drive, Slack, Supabase, n8n, Airtable), MCP Online y Local, Plugins, Artefactos, Tareas Programadas, Claude Dispatch y Claude Code. Las clases quedan grabadas en el campus, así que quien trabaja en región o tiene turnos puede repetirlas.",
+        "Los ejercicios usan situaciones reales de empresas chilenas: fórmulas complejas y detección de inconsistencias en Excel, diseño de slides en PowerPoint, contabilidad de tickets y clasificación documental en Proyectos, automatización con n8n y desarrollo de aplicativos en producción con Claude Code. El precio se publica en pesos chilenos y se paga con los medios habilitados en el checkout. Los proyectos para empresas se cotizan aparte, con alcance y moneda en la propuesta.",
       ],
     },
   },
@@ -73,7 +73,7 @@ export const FICHA_PAIS: Record<string, FichaPais> = {
         "El horario base de 19:30 a 21:30 en Chile corresponde en Argentina a 19:30 a 21:30 durante el verano chileno y a 20:30 a 22:30 en el invierno chileno. Descargá el PDF «Temario y precios» para ver el valor referencial en pesos argentinos (ARS) y abonar con tarjeta internacional vía Mercado Pago (cobro en CLP desde Chile) en 3 cuotas sin interés o transferencia internacional.",
       ],
       claude: [
-        "En Argentina, usar Claude (Anthropic) en el trabajo diario ayuda a ordenar planillas, resumir contratos, revisar comprobantes y armar reportes multimoneda (ARS/USD) sin rehacer cálculos cada semana. En 20 horas en vivo por Zoom (11 módulos), sin programar, dominas Claude Chat y Desktop, Artefactos, Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 y Claude in Chrome.",
+        "En Argentina, usar Claude (Anthropic) en el trabajo diario ayuda a ordenar planillas, resumir contratos, revisar comprobantes y armar reportes multimoneda (ARS/USD) sin rehacer cálculos cada semana. En 20 horas en vivo por Zoom (18 módulos) dominas Claude Desktop y Chat Multimodal, Claude Cowork y Chrome, Excel y PowerPoint, Proyectos, Skills, Conectores, MCP Online y Local, Plugins, Artefactos, Tareas Programadas, Claude Dispatch y Claude Code.",
         "La cohorte se dicta en la franja de 19:30 a 21:30 de Chile, que en hora de Buenos Aires equivale a 19:30 a 21:30 en verano chileno y a 20:30 a 22:30 en invierno chileno, con grabaciones disponibles en el campus virtual. El valor referencial en pesos argentinos (ARS) se consulta en el PDF «Temario y precios» de la ficha y se abona con tarjeta internacional vía Mercado Pago (cobro en CLP desde Chile) en 3 cuotas sin interés o transferencia internacional.",
       ],
     },
@@ -85,7 +85,7 @@ export const FICHA_PAIS: Record<string, FichaPais> = {
     ],
     porCurso: {
       claude: [
-        "En México, Claude (Anthropic) aplicado al trabajo profesional permite revisar listados de CFDI, limpiar planillas de Excel en Microsoft 365, resumir contratos y automatizar flujos diarios en MXN sin programar. En 20 horas en vivo por Zoom (11 módulos) cubres Claude Chat y Desktop, Artefactos, Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 y Claude in Chrome.",
+        "En México, Claude (Anthropic) aplicado al trabajo profesional permite revisar listados de CFDI, trabajar planillas con Claude en Excel, crear presentaciones en PowerPoint y automatizar flujos diarios en MXN. En 20 horas en vivo por Zoom (18 módulos) cubres Claude Desktop y Chat Multimodal, Claude Cowork y Chrome, Proyectos, Skills, Conectores (Gmail, Drive, Slack, Supabase, n8n, Airtable), MCP Online y Local, Plugins, Artefactos, Tareas Programadas, Claude Dispatch y Claude Code.",
         "Las clases se siguen en hora del centro de México (entre 16:30 y 17:30 según la época del año, ya que México no cambia la hora y Chile sí), con grabaciones en el campus virtual y certificado al terminar. El precio en pesos mexicanos (MXN) y las opciones de pago están en el PDF de temario y precios de esta ficha.",
       ],
     },
@@ -101,7 +101,7 @@ export const FICHA_PAIS: Record<string, FichaPais> = {
         "Las clases se siguen en horario de Lima (de 17:30 a 19:30 cuando Chile está en horario de verano y de 18:30 a 20:30 en invierno chileno), con grabaciones y material de práctica en el campus virtual y certificado digital de ProgramBI al completar. Puedes empezar desde cero sin saber programar, y el precio en soles (PEN) con 3 cuotas sin interés se consulta en el PDF de temario y precios de esta ficha.",
       ],
       claude: [
-        "En Perú, Claude (Anthropic) te ayuda a ordenar comprobantes y registros de SUNAT, cruzar planillas de Excel en Microsoft 365, revisar contratos y preparar reportes en soles sin hacer todo a mano. En 20 horas en vivo por Zoom (11 módulos), sin programar, trabajas Claude Chat y Desktop, Artefactos, Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 y Claude in Chrome.",
+        "En Perú, Claude (Anthropic) te ayuda a ordenar comprobantes y registros de SUNAT, cruzar planillas con Claude en Excel, preparar slides en PowerPoint y emitir reportes en soles sin hacer todo a mano. En 20 horas en vivo por Zoom (18 módulos) trabajas Claude Desktop y Chat Multimodal, Claude Cowork y Chrome, Proyectos, Skills, Conectores, MCP Online y Local, Plugins, Artefactos, Tareas Programadas, Claude Dispatch y Claude Code.",
         "Las clases se dictan en horario de Lima (de 17:30 a 19:30 en verano chileno y de 18:30 a 20:30 en invierno chileno), con grabaciones en el campus virtual y certificado digital. El precio en soles (PEN) con 3 cuotas sin interés se consulta en el PDF de temario y precios de esta ficha.",
       ],
     },
@@ -113,7 +113,7 @@ export const FICHA_PAIS: Record<string, FichaPais> = {
     ],
     porCurso: {
       claude: [
-        "En Colombia, Claude (Anthropic) aplicado al trabajo diario permite revisar listados de facturación electrónica DIAN, limpiar planillas de Excel en Microsoft 365, resumir documentos y preparar reportes en COP sin programar. En 20 horas en vivo por Zoom (11 módulos) dominas Claude Chat y Desktop, Artefactos, Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 y Claude in Chrome.",
+        "En Colombia, Claude (Anthropic) aplicado al trabajo diario permite revisar listados de facturación electrónica DIAN, estructurar planillas con Claude en Excel, armar presentaciones en PowerPoint y preparar reportes en COP. En 20 horas en vivo por Zoom (18 módulos) dominas Claude Desktop y Chat Multimodal, Claude Cowork y Chrome, Proyectos, Skills, Conectores, MCP Online y Local, Plugins, Artefactos, Tareas Programadas, Claude Dispatch y Claude Code.",
         "Las sesiones se ven en hora de Bogotá (UTC-5 todo el año; entre 17:30 y 18:30 según el horario de verano en Chile), con grabaciones en el campus virtual y certificado digital. El precio en pesos colombianos (COP) y los medios de pago están en el PDF de temario y precios de esta ficha.",
       ],
     },
@@ -125,7 +125,7 @@ export const FICHA_PAIS: Record<string, FichaPais> = {
     ],
     porCurso: {
       claude: [
-        "En Uruguay, usar Claude (Anthropic) en la gestión diaria ayuda a ordenar planillas de operación, resumir contratos, cruzar reportes de facturación electrónica de DGI y preparar informes claros de margen para gerencia, sin programar. En 20 horas en vivo por Zoom (11 módulos) aprendes Claude Chat y Desktop, Artefactos, Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 y Claude in Chrome.",
+        "En Uruguay, usar Claude (Anthropic) en la gestión diaria ayuda a ordenar planillas de operación, resumir contratos, cruzar reportes de facturación electrónica de DGI y preparar informes claros de margen para gerencia. En 20 horas en vivo por Zoom (18 módulos) aprendes Claude Desktop y Chat Multimodal, Claude Cowork y Chrome, Excel y PowerPoint, Proyectos, Skills, Conectores, MCP Online y Local, Plugins, Artefactos, Tareas Programadas, Claude Dispatch y Claude Code.",
         "Las sesiones se ven en hora de Montevideo (UTC-3 todo el año, ajustando su equivalencia cuando Chile cambia al horario de verano) y quedan grabadas en el campus virtual. El precio local y los medios de pago se consultan en el PDF de temario y precios de esta ficha.",
       ],
     },
@@ -137,7 +137,7 @@ export const FICHA_PAIS: Record<string, FichaPais> = {
     ],
     porCurso: {
       claude: [
-        "En Estados Unidos muchos profesionales hispanohablantes trabajan todo el día con documentos, correos y planillas en inglés, pero prefieren dominar la herramienta en español. Este curso de Claude (Anthropic), de 20 horas en vivo por Zoom (11 módulos) y sin programar, cubre Claude Chat y Desktop, Artefactos, Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 y Claude in Chrome.",
+        "En Estados Unidos muchos profesionales hispanohablantes trabajan todo el día con documentos, correos y planillas en inglés, pero prefieren dominar la herramienta en español. Este curso de Claude (Anthropic), de 20 horas en vivo por Zoom (18 módulos), cubre Claude Desktop y Chat Multimodal, Claude Cowork y Chrome, Excel y PowerPoint, Proyectos, Skills, Conectores (Gmail, Drive, Slack, Supabase, n8n, Airtable), MCP Online y Local, Plugins, Artefactos, Tareas Programadas, Claude Dispatch y Claude Code.",
         "Las clases se siguen en hora del Este (Miami y Nueva York, entre 17:30 y 19:30 según la época del año; una hora menos en Central y tres en Pacífico) y quedan grabadas en el campus virtual. El precio se publica en dólares (USD) en esta misma ficha, sin formularios, y recibes recibo en USD para programas de asistencia educativa.",
       ],
     },
@@ -169,8 +169,8 @@ export const FICHA_PAIS: Record<string, FichaPais> = {
         "Compatible al 100 % con ordenadores Windows y Mac. Si la franja en directo desde Chile (23:30–01:30 CET en invierno / 01:30–03:30 CEST en verano) no te encaja, cursas el programa con las grabaciones en HD del campus virtual y el soporte del profesorado. Precio publicado en USD en un único pago.",
       ],
       claude: [
-        "Aprende a dominar el ecosistema de Claude AI (Anthropic) en España con criterio de privacidad: Claude Chat y Desktop, Artefactos y \"Claude en Claude\", Proyectos, Claude Cowork, conectores MCP, Skills, Plugins, Research Mode, Claude Design, Microsoft 365 (Excel, PowerPoint, Outlook, Word) y Claude in Chrome. Ponemos especial foco en el cumplimiento del RGPD y la LOPDGDD: anonimización previa de DNI/NIE, nóminas y datos personales antes de trabajar con modelos de IA.",
-        "El curso de 20 horas (11 módulos) incluye acceso a las grabaciones en HD en el campus virtual para seguirlo desde España sin depender del horario nocturno del directo. Se contrata en pago único en USD con tarjeta internacional; si buscas formar a todo un departamento bajo políticas corporativas, disponemos de formato in-company en horario CET/CEST.",
+        "Aprende a dominar el ecosistema de Claude AI (Anthropic) en España con criterio de privacidad: Claude Desktop y Chat Multimodal, Claude Cowork y Chrome, análisis de datos, complementos en Excel y PowerPoint, Proyectos, Skills, Conectores (Gmail, Drive, Slack, Supabase, n8n, Airtable), MCP Online y Local, Plugins, Artefactos, Tareas Programadas, Claude Dispatch y Claude Code. Ponemos especial foco en el cumplimiento del RGPD y la LOPDGDD: anonimización previa de DNI/NIE, nóminas y datos personales antes de trabajar con modelos de IA.",
+        "El curso de 20 horas (18 módulos) incluye acceso a las grabaciones en HD en el campus virtual para seguirlo desde España sin depender del horario nocturno del directo. Se contrata en pago único en USD con tarjeta internacional; si buscas formar a todo un departamento bajo políticas corporativas, disponemos de formato in-company en horario CET/CEST.",
       ],
     },
   },
