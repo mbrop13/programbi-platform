@@ -3,7 +3,6 @@ import { ClaseGratisFechaTexto } from "@/components/marketing/ClaseGratisFechaTe
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import { OFERTA_CLASE_GRATIS_WHATSAPP } from "@/config/flags";
 import {
-  AREAS_CALCULADORAS,
   ETIQUETA_AREA_CALCULADORA,
   paisesConHubCalculadoras,
   recursosCalculadorasHubPorPais,

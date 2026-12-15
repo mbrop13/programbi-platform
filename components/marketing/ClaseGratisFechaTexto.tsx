@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import {
   CLASES_GRATIS,
   formatearProximaClaseGratis,
   proximaClaseGratis,
 } from "@/config/clases-gratis";
 import { getCourseBySlug } from "@/lib/data/courses";
+
+const noopSubscribe = () => () => {};
 
 interface Props {
   curso: string;
@@ -28,25 +30,26 @@ export function ClaseGratisFechaTexto({
   className,
   fallback = null,
 }: Props) {
-  const [texto, setTexto] = useState<string | null>(null);
+  const isClient = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  );
 
-  useEffect(() => {
-    if (CLASES_GRATIS.length === 0) {
-      setTexto(null);
-      return;
-    }
-    const clase = proximaClaseGratis({ curso, pais, ahora: new Date() });
-    if (!clase) {
-      setTexto(null);
-      return;
-    }
-    const cursoTitulo =
-      clase.curso === curso && nombreCurso
-        ? nombreCurso
-        : getCourseBySlug(clase.curso)?.title || nombreCurso || clase.curso;
-    setTexto(formatearProximaClaseGratis(clase, pais, cursoTitulo));
-  }, [curso, nombreCurso, pais]);
+  if (!isClient || CLASES_GRATIS.length === 0) {
+    return <>{fallback}</>;
+  }
 
-  if (!texto) return <>{fallback}</>;
+  const clase = proximaClaseGratis({ curso, pais, ahora: new Date() });
+  if (!clase) {
+    return <>{fallback}</>;
+  }
+
+  const cursoTitulo =
+    clase.curso === curso && nombreCurso
+      ? nombreCurso
+      : getCourseBySlug(clase.curso)?.title || nombreCurso || clase.curso;
+  const texto = formatearProximaClaseGratis(clase, pais, cursoTitulo);
+
   return <span className={className}>{texto}</span>;
 }
