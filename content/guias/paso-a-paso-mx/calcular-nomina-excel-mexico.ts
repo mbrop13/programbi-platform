@@ -152,6 +152,15 @@ export const guia: GuiaPasoAPaso = {
       ],
     },
     {
+      id: "trabajadoras-del-hogar-mx",
+      titulo: "Trabajadoras del hogar: cómo cambia la nómina",
+      esPasoHowTo: false,
+      parrafos: [
+        "Conforme al Capítulo XIII Bis de la Ley Federal del Trabajo y al esquema obligatorio del IMSS para Personas Trabajadoras del Hogar, la inscripción al Seguro Social e INFONAVIT es obligatoria desde el primer día de trabajo.",
+        "Tienen derecho a contrato por escrito, aguinaldo mínimo de 15 días, vacaciones y prima vacacional del 25 %, y la cuota IMSS se calcula según el salario diario y los días efectivamente laborados en el mes (la hoja adicional «Hogar» de la plantilla incluye este desglose). Por ejemplo, con salario diario de $350 MXN y 30 días al mes, el sueldo mensual es $10.500 y su aguinaldo mínimo anual es $5.250.",
+      ],
+    },
+    {
       id: "plantilla-descargable-xlsx",
       titulo: "Plantilla descargable (.xlsx)",
       esPasoHowTo: false,

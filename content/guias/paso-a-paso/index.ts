@@ -64,6 +64,8 @@ import guia57 from "./vacaciones-feriado-legal-excel-chile";
 import guia58 from "./operacion-renta-2027-excel";
 import guia59 from "./boleta-de-honorarios-2027-calculadora-excel";
 import guia60 from "./claude-para-excel-complemento";
+import guia61 from "./reajuste-sueldo-ipc-excel";
+import guia62 from "./claude-para-contadores";
 
 export const GUIAS_PASO_A_PASO: GuiaPasoAPaso[] = [
   guia01,
@@ -126,6 +128,8 @@ export const GUIAS_PASO_A_PASO: GuiaPasoAPaso[] = [
   guia58,
   guia59,
   guia60,
+  guia61,
+  guia62,
 ];
 
 const POR_SLUG = new Map(GUIAS_PASO_A_PASO.map((g) => [g.slug, g]));

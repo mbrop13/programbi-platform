@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { trackCalculadoraUso } from "@/lib/analytics/marketing";
+import { trackCalculadoraUso, trackCalculatorResult } from "@/lib/analytics/marketing";
 import {
   ANIO_AGUINALDO,
   DIAS_ANIO,
@@ -30,11 +30,12 @@ const CAMPO =
  */
 export default function CalculadoraAguinaldoMx() {
   const id = useId();
-  const [sueldo, setSueldo] = useState("");
+  const [sueldo, setSueldo] = useState("15000");
   const [anioCompleto, setAnioCompleto] = useState(true);
   const [ingreso, setIngreso] = useState("");
   const [salida, setSalida] = useState("");
   const [diasPactados, setDiasPactados] = useState(String(DIAS_LEY));
+  const [interacted, setInteracted] = useState(false);
 
   const sueldoNum = leerMonto(sueldo);
   const diasPactadosNum = Math.max(DIAS_LEY, Math.round(Number(diasPactados) || DIAS_LEY));
@@ -50,11 +51,24 @@ export default function CalculadoraAguinaldoMx() {
 
   const trackedRef = useRef(false);
   useEffect(() => {
-    if (resultado && !trackedRef.current) {
+    if (interacted && resultado && !trackedRef.current) {
       trackedRef.current = true;
       trackCalculadoraUso({ calculadora: "aguinaldo_mx", pais: "mx" });
+      trackCalculatorResult({
+        calculator_id: "aguinaldo-mx",
+        page_country: "mx",
+        course_interest: "excel",
+      });
     }
-  }, [resultado]);
+  }, [interacted, resultado]);
+
+  const restablecer = () => {
+    setSueldo("15000");
+    setAnioCompleto(true);
+    setIngreso("");
+    setSalida("");
+    setDiasPactados(String(DIAS_LEY));
+  };
 
   const falta =
     sueldoNum == null
@@ -68,12 +82,26 @@ export default function CalculadoraAguinaldoMx() {
       aria-labelledby={`${id}-titulo`}
       className="rounded-3xl border border-[var(--g-border)] bg-[var(--g-bg)] p-5 shadow-[var(--g-card-shadow)] sm:p-6"
     >
-      <h2 id={`${id}-titulo`} className="text-lg font-bold tracking-[-0.015em] text-[var(--g-ink)]">
-        Calcula tu aguinaldo {ANIO_AGUINALDO}
-      </h2>
-      <p className="mt-1 text-sm leading-relaxed text-[var(--g-muted)]">
-        Con las reglas de la LFT y el ISR de {ANIO_AGUINALDO}. Se calcula en tu navegador; no se guarda nada.
-      </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span className="inline-flex items-center rounded-full border border-[var(--g-border)] bg-[var(--g-surface)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--g-muted)]">
+            Ejemplo precargado · sin formulario
+          </span>
+          <h2 id={`${id}-titulo`} className="mt-2 text-lg font-bold tracking-[-0.015em] text-[var(--g-ink)]">
+            Calcula tu aguinaldo {ANIO_AGUINALDO}
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-[var(--g-muted)]">
+            Con las reglas de la LFT y el ISR de {ANIO_AGUINALDO}. Se calcula en tu navegador; no se guarda nada.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={restablecer}
+          className="min-h-[36px] shrink-0 rounded-full border border-[var(--g-border-strong)] bg-[var(--g-surface)] px-3 text-xs font-semibold text-[var(--g-ink)] transition-colors hover:border-[var(--g-ink)]"
+        >
+          Restablecer ejemplo
+        </button>
+      </div>
 
       <div className="mt-5 space-y-4">
         <div>
@@ -93,7 +121,10 @@ export default function CalculadoraAguinaldoMx() {
               autoComplete="off"
               placeholder="15,000"
               value={sueldo}
-              onChange={(e) => setSueldo(e.target.value)}
+              onChange={(e) => {
+                setInteracted(true);
+                setSueldo(e.target.value);
+              }}
               aria-describedby={`${id}-sueldo-ayuda`}
               className={`${CAMPO} pl-7`}
             />
@@ -124,7 +155,10 @@ export default function CalculadoraAguinaldoMx() {
                   name={`${id}-anio`}
                   className="sr-only"
                   checked={anioCompleto === op.valor}
-                  onChange={() => setAnioCompleto(op.valor)}
+                  onChange={() => {
+                    setInteracted(true);
+                    setAnioCompleto(op.valor);
+                  }}
                 />
                 {op.texto}
               </label>
@@ -180,7 +214,10 @@ export default function CalculadoraAguinaldoMx() {
             min={DIAS_LEY}
             max={90}
             value={diasPactados}
-            onChange={(e) => setDiasPactados(e.target.value)}
+            onChange={(e) => {
+              setInteracted(true);
+              setDiasPactados(e.target.value);
+            }}
             aria-describedby={`${id}-dias-ayuda`}
             className={`${CAMPO} mt-1.5 max-w-[8rem]`}
           />

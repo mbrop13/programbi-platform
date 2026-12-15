@@ -280,6 +280,24 @@ export const guia: GuiaPasoAPaso = {
         },
       ],
     },
+    {
+      id: "mype-cts-peru",
+      titulo: "MYPE: cómo cambia el cálculo en micro y pequeña empresa",
+      esPasoHowTo: false,
+      parrafos: [
+        "Según el TUO de la Ley MYPE (D.S. 013-2013-PRODUCE) publicado por PRODUCE y MTPE, la empresa debe estar debidamente inscrita y acreditada en el REMYPE antes de contratar al trabajador para aplicar el régimen especial.",
+        "Ejemplo con el mismo trabajador (remuneración computable S/ 3.000, 6 meses completos): en Régimen General recibe S/ 1.500,00 de CTS semestral; en Pequeña Empresa recibe la mitad (15 remuneraciones diarias por año, tope 90 días), es decir S/ 750,00; y en Microempresa REMYPE no corresponde CTS (S/ 0).",
+      ],
+      tabla: {
+        caption: "Comparativa de CTS y beneficios según régimen laboral (D.S. 013-2013-PRODUCE).",
+        encabezados: ["Régimen laboral", "CTS anual", "Gratificación", "Vacaciones"],
+        filas: [
+          ["Régimen General", "100 % (1 rem. / año)", "2 sueldos al año (jul/dic)", "30 días / año"],
+          ["Pequeña Empresa (REMYPE)", "50 % (15 días / año, tope 90)", "50 % en julio y diciembre", "15 días / año"],
+          ["Microempresa (REMYPE)", "No corresponde (0 %)", "No corresponde (0 %)", "15 días / año"],
+        ],
+      },
+    },
   ],
   erroresComunes: [
     {

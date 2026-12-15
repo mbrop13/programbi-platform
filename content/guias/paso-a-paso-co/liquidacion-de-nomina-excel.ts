@@ -23,6 +23,7 @@ export const guia: GuiaPasoAPaso = {
   updated: "2026-12-03",
   published: "2026-11-25",
   totalTimeIso: "PT35M",
+  calculadora: "nomina-co",
   en30Segundos: {
     queLogras:
       "Un libro de nómina en Excel 2026 con hoja Parametros, tabla de tramos del Fondo de Solidaridad Pensional (FSP) consultada con BUSCARX, deducciones del trabajador, provisiones mensuales del empleador y neto a pagar.",
@@ -206,6 +207,15 @@ export const guia: GuiaPasoAPaso = {
             "Para sumar al IBC y al devengado mensual los turnos adicionales con divisor de 210 horas y recargos de la Ley 2466, revisa nuestra guía dedicada de [horas extras y recargos en Excel (Colombia)](/co/guias/horas-extras-recargos-excel), o calcula el descuento tributario mensual con [retención en la fuente por salarios en Excel](/co/guias/retencion-en-la-fuente-salarios-excel).",
           ],
         },
+      ],
+    },
+    {
+      id: "empleada-domestica-colombia",
+      titulo: "Empleada doméstica: salario, prestaciones y seguridad social",
+      esPasoHowTo: false,
+      parrafos: [
+        "En Colombia, las trabajadoras del servicio doméstico tienen derecho a todas las prestaciones sociales del sector privado (prima de servicios bajo Ley 1788 de 2016, cesantías, intereses del 12 % y vacaciones), liquidándose de forma proporcional si trabajan por días.",
+        "El auxilio de transporte aplica cuando devengan hasta 2 SMMLV y son externas (si residen internamente en el domicilio, no se causa). En seguridad social son obligatorios pensión, ARL y caja de compensación familiar (la hoja «Hogar» de la plantilla muestra el resumen práctico).",
       ],
     },
   ],

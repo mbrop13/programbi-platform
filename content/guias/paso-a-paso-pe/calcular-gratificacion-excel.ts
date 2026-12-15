@@ -23,6 +23,7 @@ export const guia: GuiaPasoAPaso = {
   updated: "2026-12-03",
   published: "2026-11-25",
   totalTimeIso: "PT25M",
+  calculadora: "gratificacion-pe",
   en30Segundos: {
     queLogras:
       "Un libro de Excel con hoja Parametros y hoja Calculo_Gratificacion que determina la remuneración computable (con RMV de S/ 1.230 vigente desde el 1 de octubre de 2026), los meses completos de julio a diciembre 2026, la gratificación ordinaria o trunca y la bonificación extraordinaria de EsSalud o EPS.",
@@ -269,6 +270,24 @@ export const guia: GuiaPasoAPaso = {
             "Inafecta (solo aplica 5ta categoría o judicial)",
             "Inafecta (solo aplica 5ta categoría o judicial)",
           ],
+        ],
+      },
+    },
+    {
+      id: "mype-gratificacion-peru",
+      titulo: "MYPE: cómo cambia el cálculo en micro y pequeña empresa",
+      esPasoHowTo: false,
+      parrafos: [
+        "El TUO de la Ley MYPE (D.S. 013-2013-PRODUCE) exige inscripción vigente en el REMYPE para acceder al régimen especial: sin registro previo ante el MTPE rige automáticamente el Régimen General.",
+        "Ejemplo con un trabajador de S/ 3.000 computable y 6 meses completos (EsSalud): en Régimen General recibe S/ 3.000 + S/ 270 (9 %) = S/ 3.270; en Pequeña Empresa recibe la mitad (S/ 1.500 + S/ 135 = S/ 1.635); en Microempresa REMYPE no corresponde gratificación (S/ 0).",
+      ],
+      tabla: {
+        caption: "Gratificación y beneficios por régimen en Perú (TUO Ley MYPE D.S. 013-2013-PRODUCE).",
+        encabezados: ["Régimen laboral", "Gratificación", "CTS", "Vacaciones"],
+        filas: [
+          ["Régimen General", "100 % (1 sueldo jul/dic)", "100 % (1 rem. / año)", "30 días / año"],
+          ["Pequeña Empresa (REMYPE)", "50 % (media rem. jul/dic)", "50 % (15 días / año)", "15 días / año"],
+          ["Microempresa (REMYPE)", "No corresponde", "No corresponde", "15 días / año"],
         ],
       },
     },

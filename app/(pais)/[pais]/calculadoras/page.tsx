@@ -81,6 +81,52 @@ const CONFIGS: Partial<Record<PaisHubRemoto, HubCalculadorasConfig>> = {
       },
     ],
   },
+  ar: {
+    pais: "ar",
+    path: "/ar/calculadoras",
+    titulo: "Calculadoras laborales e impuestos de Argentina con Excel",
+    meta: "Calculadoras y planillas Excel gratis de aguinaldo (SAC), recibo de sueldo, vacaciones y aumento de alquiler por IPC en Argentina con fuentes oficiales.",
+    h1: "Calculadoras laborales e impuestos de Argentina con Excel",
+    intro:
+      "Valores vigentes con fuentes oficiales de LCT, INDEC y BCRA. Cada guía incluye fórmulas paso a paso y planilla de Excel descargable.",
+    faqs: [
+      {
+        q: "¿Las calculadoras son oficiales?",
+        a: "Son estimaciones informativas basadas en la Ley de Contrato de Trabajo y los índices publicados por INDEC/BCRA; no reemplazan asesoramiento contable.",
+      },
+      {
+        q: "¿Cada cuánto actualizan los valores?",
+        a: "Actualizamos las constantes en el módulo único apenas se publican escalas o topes oficiales vigentes.",
+      },
+      {
+        q: "¿Puedo usar la plantilla para mi empresa?",
+        a: "Sí. Las planillas .xlsx vienen sin macros para usar en liquidación interna o control administrativo.",
+      },
+    ],
+  },
+  uy: {
+    pais: "uy",
+    path: "/uy/calculadoras",
+    titulo: "Calculadoras laborales de Uruguay con plantilla Excel",
+    meta: "Calculadoras gratis de liquidación de sueldo y salario vacacional para Uruguay (BPS, FONASA, IRPF) con plantilla Excel y fuentes oficiales.",
+    h1: "Calculadoras laborales de Uruguay con plantilla Excel",
+    intro:
+      "Valores vigentes 2026 con fuentes oficiales de BPS, DGI, MTSS e IMPO. Cada herramienta incluye fórmulas paso a paso y plantilla descargable.",
+    faqs: [
+      {
+        q: "¿Las calculadoras son oficiales?",
+        a: "Son estimaciones informativas basadas en las tasas publicadas por BPS y DGI (BPC 2026 = $6.864, Decreto 11/026); no sustituyen recibos emitidos por tu empresa.",
+      },
+      {
+        q: "¿Cada cuánto actualizan los valores?",
+        a: "Actualizamos la BPC, tasas FONASA y franjas de IRPF apenas se publican los decretos oficiales de cada año.",
+      },
+      {
+        q: "¿Puedo usar la plantilla para mi empresa?",
+        a: "Sí. Las plantillas .xlsx están parametrizadas para uso administrativo y control de haberes en Uruguay.",
+      },
+    ],
+  },
 };
 
 export function generateStaticParams(): { pais: string }[] {

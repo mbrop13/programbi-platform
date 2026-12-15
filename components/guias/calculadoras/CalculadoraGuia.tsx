@@ -8,6 +8,18 @@ import {
   type AnioBoletaHonorariosCl,
   type ModoBoletaHonorariosCl,
 } from "@/lib/calculadoras/boleta-honorarios-cl";
+import {
+  CalcAlquilerAr,
+  CalcFiniquitoMx,
+  CalcGratificacionPe,
+  CalcLiquidacionPe,
+  CalcNominaCo,
+  CalcPrimaCo,
+  CalcReajusteSueldoCl,
+  CalcRentaQuintaPe,
+  CalcSueldoUy,
+  CalcVacacionesCo,
+} from "./CalculadorasFase2";
 import type { CalculadoraId, CursoGuiaSlug, PaisGuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
 const CLP = new Intl.NumberFormat("es-CL", {
@@ -328,9 +340,30 @@ export default function CalculadoraGuia({
     });
   }, [interacted, calculadoraId, pais, curso]);
 
-  if (calculadoraId === "boleta-honorarios-cl") {
-    return <CalculadoraBoletaHonorariosCl id={id} onInteract={handleInteract} />;
+  switch (calculadoraId) {
+    case "boleta-honorarios-cl":
+      return <CalculadoraBoletaHonorariosCl id={id} onInteract={handleInteract} />;
+    case "nomina-co":
+      return <CalcNominaCo id={id} onInteract={handleInteract} />;
+    case "gratificacion-pe":
+      return <CalcGratificacionPe id={id} onInteract={handleInteract} />;
+    case "finiquito-mx":
+      return <CalcFiniquitoMx id={id} onInteract={handleInteract} />;
+    case "liquidacion-pe":
+      return <CalcLiquidacionPe id={id} onInteract={handleInteract} />;
+    case "renta-quinta-pe":
+      return <CalcRentaQuintaPe id={id} onInteract={handleInteract} />;
+    case "prima-co":
+      return <CalcPrimaCo id={id} onInteract={handleInteract} />;
+    case "vacaciones-co":
+      return <CalcVacacionesCo id={id} onInteract={handleInteract} />;
+    case "sueldo-uy":
+      return <CalcSueldoUy id={id} onInteract={handleInteract} />;
+    case "reajuste-sueldo-ipc-cl":
+      return <CalcReajusteSueldoCl id={id} onInteract={handleInteract} />;
+    case "alquiler-ipc-ar":
+      return <CalcAlquilerAr id={id} onInteract={handleInteract} />;
+    default:
+      return null;
   }
-
-  return null;
 }

@@ -69,6 +69,7 @@ export const guia: GuiaPasoAPaso = {
       parrafos: [
         "Antes de escribir la fórmula en Excel debes identificar el régimen del trabajador, ya que cambia los días de descanso anual (y por tanto el factor de cálculo):",
         "Como referencia vigente al 11 de diciembre de 2026, la Remuneración Mínima Vital (RMV) en Perú es de S/ 1.230 desde el 1 de octubre de 2026 (D.S. 015-2026-TR, con segundo tramo de S/ 1.300 previsto para 2027), por lo que la Asignación Familiar (10 % de la RMV) equivale a S/ 123 cuando aplica.",
+        "Ejemplo numérico con el mismo trabajador (S/ 2.400 computable, 6 meses truncos): en Régimen General o CAS (30 días/año) corresponde (2.400 / 12) × 6 = S/ 1.200,00; en Pequeña o Microempresa debidamente inscrita en REMYPE (15 días/año, TUO Ley MYPE D.S. 013-2013-PRODUCE) corresponde la mitad: S/ 600,00.",
       ],
       tabla: {
         caption: "Comparativa de descanso vacacional y vacaciones truncas por régimen en Perú (D.Leg. 713 / MYPE / CAS)",

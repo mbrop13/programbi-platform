@@ -22,6 +22,7 @@ export const guia: GuiaPasoAPaso = {
   updated: "2026-12-03",
   published: "2026-11-25",
   totalTimeIso: "PT35M",
+  calculadora: "liquidacion-pe",
   en30Segundos: {
     queLogras:
       "Una plantilla integral de liquidación de beneficios sociales en Excel que calcula los cuatro bloques legales al cese (CTS trunca, vacaciones truncas/vencidas, gratificación trunca + bono 9 %/6,75 % e indemnización por despido arbitrario cuando corresponda), aplicando descuentos de AFP/ONP solo sobre vacaciones.",

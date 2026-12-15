@@ -204,12 +204,19 @@ export default function InflacionPage() {
           Descarga la plantilla de reajuste por IPC (.xlsx)
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Lleva el cálculo a Excel con la guía paso a paso de{" "}
+          Lleva el cálculo a Excel con la guía de{" "}
           <Link
             href="/guias/reajuste-arriendo-ipc-excel"
             className="font-semibold text-foreground underline underline-offset-4"
           >
             reajuste de arriendo por IPC en Excel
+          </Link>{" "}
+          o calcula aumentos salariales con{" "}
+          <Link
+            href="/guias/reajuste-sueldo-ipc-excel"
+            className="font-semibold text-foreground underline underline-offset-4"
+          >
+            reajuste de sueldos por IPC para RR. HH.
           </Link>
           .
         </p>

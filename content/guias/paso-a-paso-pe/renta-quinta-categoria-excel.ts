@@ -22,6 +22,7 @@ export const guia: GuiaPasoAPaso = {
   updated: "2026-12-03",
   published: "2026-11-25",
   totalTimeIso: "PT35M",
+  calculadora: "renta-quinta-pe",
   en30Segundos: {
     queLogras:
       "Un libro de Excel con hoja Parametros (UIT 2026 = S/ 5.500, deducción de 7 UIT = S/ 38.500 y tabla de tramos SUNAT) que proyecta la renta bruta anual del trabajador, calcula el impuesto anual por tramos y determina la retención exacta del mes según el divisor reglamentario.",

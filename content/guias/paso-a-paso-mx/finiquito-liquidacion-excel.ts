@@ -22,6 +22,7 @@ export const guia: GuiaPasoAPaso = {
   updated: "2026-12-03",
   published: "2026-11-25",
   totalTimeIso: "PT30M",
+  calculadora: "finiquito-mx",
   en30Segundos: {
     queLogras:
       "Un modelo de Excel con hoja Parametros (SMG y ZLFN 2026) que calcula finiquito por renuncia y liquidación por despido injustificado aplicando topes legales.",

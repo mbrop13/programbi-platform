@@ -72,6 +72,11 @@ export const PLANTILLAS_COLOMBIA_2026 = {
     archivoUrl: "/co/plantillas/retencion-fuente-salarios-colombia.xlsx",
     nombreArchivo: "retencion-fuente-salarios-colombia.xlsx",
   },
+  vacacionesCo: {
+    recurso: "vacaciones-colombia-excel",
+    archivoUrl: "/co/plantillas/vacaciones-colombia.xlsx",
+    nombreArchivo: "vacaciones-colombia.xlsx",
+  },
 } as const satisfies Record<string, PlantillaLeadMagnet>;
 
 export const PLANTILLAS_MX = {
@@ -251,6 +256,26 @@ export const PLANTILLAS_GUIAS = {
     recurso: "claude-para-excel-practica",
     archivoUrl: "/plantillas/guias/claude-para-excel-practica.xlsx",
     nombreArchivo: "claude-para-excel-practica.xlsx",
+  },
+  liquidacionSueldoUy: {
+    recurso: "liquidacion-sueldo-uruguay",
+    archivoUrl: "/uy/plantillas/liquidacion-sueldo-uruguay.xlsx",
+    nombreArchivo: "liquidacion-sueldo-uruguay.xlsx",
+  },
+  reajusteSueldoIpcCl: {
+    recurso: "reajuste-sueldo-ipc-chile",
+    archivoUrl: "/plantillas/guias/reajuste-sueldo-ipc-chile.xlsx",
+    nombreArchivo: "reajuste-sueldo-ipc-chile.xlsx",
+  },
+  aumentoAlquilerIpcAr: {
+    recurso: "aumento-alquiler-ipc-argentina",
+    archivoUrl: "/ar/plantillas/aumento-alquiler-ipc-argentina.xlsx",
+    nombreArchivo: "aumento-alquiler-ipc-argentina.xlsx",
+  },
+  packContableClaude: {
+    recurso: "pack-contable-claude",
+    archivoUrl: "/plantillas/guias/pack-contable-claude.xlsx",
+    nombreArchivo: "pack-contable-claude.xlsx",
   },
 } as const satisfies Record<string, PlantillaLeadMagnet>;
 

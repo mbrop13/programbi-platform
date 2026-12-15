@@ -23,6 +23,7 @@ export const guia: GuiaPasoAPaso = {
   updated: "2026-12-15",
   published: "2026-11-25",
   totalTimeIso: "PT20M",
+  calculadora: "prima-co",
   en30Segundos: {
     queLogras:
       "Una plantilla en Excel con hoja Parametros y hoja LiquidacionPrima que evalúa si el trabajador recibe auxilio de transporte ($249.095), calcula los días trabajados en el semestre con DIAS360 y entrega la prima exacta de junio o diciembre.",

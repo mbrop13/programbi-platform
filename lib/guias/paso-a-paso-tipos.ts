@@ -145,7 +145,19 @@ export interface PasoRutaVisual {
 
 export type PaisGuiaPasoAPaso = "cl" | "pe" | "co" | "mx" | "ar" | "uy";
 
-export type CalculadoraId = "aguinaldo-mx" | "boleta-honorarios-cl";
+export type CalculadoraId =
+  | "aguinaldo-mx"
+  | "boleta-honorarios-cl"
+  | "nomina-co"
+  | "gratificacion-pe"
+  | "finiquito-mx"
+  | "liquidacion-pe"
+  | "renta-quinta-pe"
+  | "prima-co"
+  | "vacaciones-co"
+  | "sueldo-uy"
+  | "reajuste-sueldo-ipc-cl"
+  | "alquiler-ipc-ar";
 
 export interface GuiaPasoAPaso {
   slug: string;
