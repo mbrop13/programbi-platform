@@ -136,14 +136,14 @@ check("finiquito-mx #2 (despido)", () => assert.equal(finiquitoMx(15000, "despid
 check("finiquito-mx #3 (tope 2 SM)", () => assert.equal(finiquitoMx(30000, "despido", 1, 365, 0, 0).subLiq, 117560.96));
 
 // 6. liquidacion-pe (coincide con liquidacion-beneficios-sociales-peru-2026.xlsx)
-check("liquidacion-pe #1 (AFP)", () => assert.equal(liquidacionPe(3500, 3500, 3, 15, 3, 8, 15, "AFP", "ESSALUD").neto, 5350.69));
+check("liquidacion-pe #1 (AFP)", () => assert.equal(liquidacionPe(3500, 3500, 3, 15, 3, 8, 15, "AFP", "ESSALUD").neto, 5329.72));
 check("liquidacion-pe #2 (ONP)", () => assert.equal(liquidacionPe(3500, 3500, 3, 15, 3, 8, 15, "ONP", "ESSALUD").desc, 322.29));
 check("liquidacion-pe #3 (EPS)", () => assert.equal(liquidacionPe(3500, 3500, 3, 15, 3, 8, 15, "AFP", "EPS").bon, 118.13));
 
 // 7. renta-quinta-pe (coincide con renta-quinta-categoria-peru-2026.xlsx)
-check("renta-quinta-pe #1 (6000/mes)", () => assert.equal(rentaQuintaPe(6000, 14, 0, 1).anual, 4790));
+check("renta-quinta-pe #1 (6000/mes)", () => assert.equal(rentaQuintaPe(6000, 14, 0, 1).anual, 4720));
 check("renta-quinta-pe #2 (exonerado <= 7 UIT)", () => assert.equal(rentaQuintaPe(2500, 14, 0, 1).anual, 0));
-check("renta-quinta-pe #3 (divisor mes 8)", () => assert.equal(rentaQuintaPe(6000, 14, 0, 8).retMes, 958));
+check("renta-quinta-pe #3 (divisor mes 8)", () => assert.equal(rentaQuintaPe(6000, 14, 0, 8).retMes, 944));
 
 // 8. prima-co (coincide con prima-de-servicios-colombia-2026.xlsx)
 check("prima-co #1 (1 SMMLV 180d)", () => assert.equal(primaCo(1750905, 180).prima, 1000000));

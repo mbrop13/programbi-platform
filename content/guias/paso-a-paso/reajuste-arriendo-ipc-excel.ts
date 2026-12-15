@@ -99,7 +99,7 @@ export const guia: GuiaPasoAPaso = {
         "Usa BUSCARX para extraer los índices desde una tabla histórica del INE y evitar errores manuales.",
       parrafos: [
         "Si administras varios departamentos, contratos de proveedores o nóminas en una empresa, copiar el porcentaje a mano cada mes genera errores. Lo recomendable es mantener una hoja `Serie_IPC` con dos columnas (`Mes` en formato `YYYY-MM` e `Indice_IPC`) y usar `BUSCARX` para cruzar las fechas automáticamente.",
-        "Incluso puedes automatizar la obtención de indicadores chilenos en Excel siguiendo nuestra guía de [UF, UTM e IPC en Excel automático](/guias/uf-utm-ipc-en-excel-automatico). A continuación tienes las fórmulas exactas listas para copiar tanto en Excel en español (`;`) como en inglés (`,`).",
+        "Incluso puedes automatizar la obtención de indicadores chilenos en Excel siguiendo nuestra guía de [UF, UTM e IPC en Excel automático](/guias/uf-utm-ipc-en-excel-automatico) o calcular aumentos salariales en [reajuste de sueldos por IPC para RR. HH.](/guias/reajuste-sueldo-ipc-excel). A continuación tienes las fórmulas exactas listas para copiar tanto en Excel en español (`;`) como en inglés (`,`).",
       ],
       codigos: [
         {

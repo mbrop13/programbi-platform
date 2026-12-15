@@ -94,7 +94,7 @@ export const guia: GuiaPasoAPaso = {
         "Sumá por separado los conceptos que llevan aportes de los acuerdos o viáticos exentos.",
       parrafos: [
         "Una distinción esencial en Argentina es separar qué conceptos son remunerativos (sueldo básico, antigüedad, presentismo, horas extras, comisiones, vacaciones) de los conceptos no remunerativos pactados por paritarias o beneficios sociales del art. 103 bis LCT.",
-        "Los haberes remunerativos constituyen la base para calcular el 17 % de aportes de ley, las vacaciones y el Sueldo Anual Complementario (SAC). Los conceptos no remunerativos no sufren descuentos de Jubilación ni PAMI (aunque algunos acuerdos paritarios prevén aportes específicos a Obra Social o sindicato sobre sumas no remunerativas, según indique la resolución homologada).",
+        "Los haberes remunerativos constituyen la base para calcular el 17 % de aportes de ley, las vacaciones y el Sueldo Anual Complementario (SAC). Si además necesitás proyectar gastos del contrato de vivienda, podés usar nuestra [calculadora de aumento de alquiler por IPC en Excel](/ar/guias/aumento-alquiler-ipc-excel). Los conceptos no remunerativos no sufren descuentos de Jubilación ni PAMI (aunque algunos acuerdos paritarios prevén aportes específicos a Obra Social o sindicato sobre sumas no remunerativas, según indique la resolución homologada).",
       ],
       codigos: [
         {

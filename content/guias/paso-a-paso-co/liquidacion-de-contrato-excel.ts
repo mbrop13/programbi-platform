@@ -101,7 +101,7 @@ export const guia: GuiaPasoAPaso = {
         "Separa los conceptos que incluyen auxilio de transporte (prima y cesantías) de las vacaciones (solo salario base sobre 720).",
       parrafos: [
         "Al terminar un contrato laboral en Colombia, el empleador debe liquidar los salarios pendientes del último período, la prima de servicios proporcional del semestre, las cesantías no consignadas, los intereses de cesantías al 12 % proporcional y las vacaciones compensadas en dinero por los días causados y no disfrutados.",
-        "Puedes profundizar en cada prestación individual en nuestras guías de [prima de servicios en Excel](/co/guias/prima-de-servicios-excel), [cesantías 2026 en Excel](/co/guias/cesantias-2026) e [intereses de cesantías en Excel](/co/guias/intereses-de-cesantias-excel).",
+        "Puedes profundizar en cada prestación individual en nuestras guías de [prima de servicios en Excel](/co/guias/prima-de-servicios-excel), [cesantías 2026 en Excel](/co/guias/cesantias-2026), [intereses de cesantías en Excel](/co/guias/intereses-de-cesantias-excel) y [vacaciones en Colombia en Excel](/co/guias/vacaciones-colombia-excel).",
       ],
       tabla: {
         caption: "Resumen de bases y divisores legales en Colombia",

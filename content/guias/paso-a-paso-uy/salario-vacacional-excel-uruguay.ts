@@ -84,7 +84,7 @@ export const guia: GuiaPasoAPaso = {
       esPasoHowTo: true,
       resumenHowTo: "Aplica la Ley 16.101: 100 % del jornal líquido de vacaciones abonado antes de iniciar la licencia.",
       parrafos: [
-        "La Ley 16.101 establece que el salario vacacional equivale al 100 % del jornal líquido de vacaciones por cada día de licencia, y debe abonarse antes del inicio efectivo del descanso. Esta partida está exenta de aportes a la seguridad social (BPS, FONASA y FRL), aunque sí se computa para el IRPF.",
+        "La Ley 16.101 establece que el salario vacacional equivale al 100 % del jornal líquido de vacaciones por cada día de licencia, y debe abonarse antes del inicio efectivo del descanso. Esta partida está exenta de aportes a la seguridad social (BPS, FONASA y FRL), aunque sí se computa para el IRPF. Para calcular los descuentos mensuales previos revisa la [liquidación de sueldo en Uruguay en Excel](/uy/guias/liquidacion-de-sueldo-excel-uruguay).",
       ],
     },
     {
