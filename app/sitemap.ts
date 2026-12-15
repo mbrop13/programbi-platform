@@ -27,6 +27,7 @@ import { GUIAS_PASO_A_PASO_MX } from "@/lib/guias/paso-a-paso-mx";
 import { GUIAS_PASO_A_PASO_AR } from "@/lib/guias/paso-a-paso-ar";
 import { GUIAS_PASO_A_PASO_UY } from "@/lib/guias/paso-a-paso-uy";
 import { PLANTILLAS } from "@/lib/data/plantillas";
+import { paisesConHubCalculadoras } from "@/config/recursos";
 import { alternatesDeGuia } from "@/lib/guias";
 import { hreflangDe, rutaLocal } from "@/lib/paises/rutas";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -247,6 +248,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entrada("/precios", 0.85, "monthly"),
     entrada("/plantillas", 0.85, "weekly"),
     ...PLANTILLAS.map((p) => entrada(`/plantillas/${p.slug}`, 0.8, "monthly")),
+    ...paisesConHubCalculadoras().map((iso) => ({
+      url: `${SITE_URL}${iso === "cl" ? "/calculadoras" : `/${iso}/calculadoras`}`,
+      lastModified: "2026-12-15",
+      changeFrequency: "weekly" as const,
+      priority: iso === "cl" ? 0.85 : 0.8,
+    })),
     entrada("/simulador-pl-300", 0.85, "monthly"),
     entrada("/herramientas", 0.8, "monthly"),
     entrada("/herramientas/excel-a-dax", 0.8, "monthly"),

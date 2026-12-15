@@ -243,6 +243,11 @@ export default function GuiasIndexPage() {
               </Link>
             </li>
             <li>
+              <Link href="/calculadoras" className="inline-flex min-h-[44px] items-center font-medium text-[var(--g-ink)] underline underline-offset-4 hover:text-[var(--g-accent)] sm:min-h-0">
+                Calculadoras laborales y tributarias
+              </Link>
+            </li>
+            <li>
               <Link href="/versus" className="inline-flex min-h-[44px] items-center font-medium text-[var(--g-ink)] underline underline-offset-4 hover:text-[var(--g-accent)] sm:min-h-0">
                 Comparativas
               </Link>

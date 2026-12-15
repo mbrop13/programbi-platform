@@ -28,6 +28,7 @@ import { tiempoLecturaPasoAPaso } from "@/lib/guias/paso-a-paso-seo";
 import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 import { fechaActualizado, metaDescripcionGuia } from "@/lib/guias/precio";
 import { tarjetasDeGuias, tarjetasDePasoAPaso } from "@/lib/guias/tarjetas";
+import { paisesConHubCalculadoras } from "@/config/recursos";
 import { robotsLocal } from "@/lib/paises/metadata";
 import { hreflangDe, localeOg } from "@/lib/paises/rutas";
 import { absoluteUrl, jsonLdString, pageOg } from "@/lib/seo";
@@ -571,6 +572,14 @@ export default async function GuiasPaisPage({ params }: { params: Promise<Params
                 Datos de carreras e inflación en Argentina
               </Link>
             </>
+          ) : null}
+          {(paisesConHubCalculadoras() as readonly string[]).includes(pais) ? (
+            <Link
+              href={`/${pais}/calculadoras`}
+              className="inline-flex min-h-[44px] items-center font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)] sm:min-h-0"
+            >
+              Calculadoras laborales de {nombre}
+            </Link>
           ) : null}
           <Link
             href={indiceGuias("cl")}

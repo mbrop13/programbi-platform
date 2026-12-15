@@ -10,6 +10,7 @@ import { usePaisRuta } from "@/lib/paises/cliente";
 import { esRutaLocalizable, rutaLocal } from "@/lib/paises/rutas";
 import { COMUNIDAD_PUBLICA } from "@/lib/comunidad/visibilidad";
 import { esRutaIndexablePais, LISTADO_PROFESORES_INDEXABLE } from "@/lib/seo/indexabilidad";
+import { paisesConHubCalculadoras } from "@/config/recursos";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 const socialLinks = [
   { name: "Instagram", href: "https://www.instagram.com/programbi_capacitaciones/" },
@@ -170,6 +171,14 @@ export default function Footer({ compact: _compact = false }: { compact?: boolea
               className="no-underline transition-colors hover:text-text-secondary"
             >
               Guías prácticas
+            </Link>
+          ) : null}
+          {(paisesConHubCalculadoras() as readonly string[]).includes(pais) ? (
+            <Link
+              href={pais === ISO_CHILE ? "/calculadoras" : `/${pais}/calculadoras`}
+              className="no-underline transition-colors hover:text-text-secondary"
+            >
+              Calculadoras
             </Link>
           ) : null}
         </nav>

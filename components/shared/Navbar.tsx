@@ -25,6 +25,7 @@ import { etiquetaBoton } from "@/config/textos";
 import { esRutaLocalizable, paisDesdeRuta, rutaLocal } from "@/lib/paises/rutas";
 import { esRutaIndexablePais } from "@/lib/seo/indexabilidad";
 import { COMUNIDAD_PUBLICA } from "@/lib/comunidad/visibilidad";
+import { paisesConHubCalculadoras } from "@/config/recursos";
 const AuthModal = dynamic(() => import("./AuthModal"), { ssr: false });
 const SupportModal = dynamic(() => import("./SupportModal"), { ssr: false });
 const ProfileSettingsModal = dynamic(() => import("./ProfileSettingsModal"), { ssr: false });
@@ -162,6 +163,17 @@ export default function Navbar() {
     }
     return [];
   });
+  const recursosLinksConCalculadoras = (paisesConHubCalculadoras() as readonly string[]).includes(paisNav)
+    ? [
+        ...recursosLinks.slice(0, 2),
+        {
+          href: paisNav === ISO_CHILE ? "/calculadoras" : `/${paisNav}/calculadoras`,
+          label: "Calculadoras",
+          desc: "Calculadoras laborales y de impuestos con plantilla Excel",
+        },
+        ...recursosLinks.slice(2),
+      ]
+    : recursosLinks;
   const hrefLocal = (href: string) => rutaLocal(paisNav, href);
   const hrefNav = (href: string) => {
     if (paisNav === ISO_CHILE) return href;
@@ -505,7 +517,7 @@ export default function Navbar() {
                       onMouseLeave={handleRecursosLeave}
                     >
                       <ul className="space-y-0.5">
-                        {recursosLinks.map((item) => (
+                        {recursosLinksConCalculadoras.map((item) => (
                           <li key={item.href}>
                             <Link
                               href={hrefNav(item.href)}
@@ -765,7 +777,7 @@ export default function Navbar() {
                     {isMobileRecursosOpen ? (
                       <div className="pb-3">
                         <ul className="space-y-1">
-                          {recursosLinks.map((item) => (
+                          {recursosLinksConCalculadoras.map((item) => (
                             <li key={item.href}>
                               <Link
                                 href={hrefNav(item.href)}
