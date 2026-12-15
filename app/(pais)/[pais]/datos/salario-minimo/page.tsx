@@ -78,7 +78,7 @@ export async function generateMetadata({
   const { pais } = await params;
   if (pais !== "co") return {};
   return metadataDatosCo({
-    title: "Salario mínimo 2026 Colombia: cuánto es 1, 2, 3 y 4 SMMLV",
+    title: "SMMLV 2026 Colombia: $1.750.905 y auxilio $249.095",
     description:
       "SMMLV 2026: $1.750.905 + auxilio de transporte $249.095. Tabla de 1 a 10 salarios mínimos en pesos, aportes, cesantías y prima.",
     path: PATH,

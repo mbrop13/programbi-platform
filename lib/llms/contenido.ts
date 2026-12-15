@@ -22,6 +22,7 @@ import { mentors } from "@/lib/data/mentors";
 import { faqDePais } from "@/lib/faq/contenido";
 import { GUIAS } from "@/lib/guias/generado";
 import { PLANTILLAS } from "@/lib/data/plantillas";
+import { CLASES_GRATIS, formatearProximaClaseGratis } from "@/config/clases-gratis";
 import { HORA_CLASE_CHILE } from "@/lib/paises/horarios";
 import { resumenDescuentoCatalogo } from "@/lib/paises/detalle-curso";
 import { formatMoneda, porcentajeDescuento } from "@/lib/paises/precios";
@@ -607,6 +608,17 @@ function bloqueIndice(): string[] {
   ];
 }
 
+function bloqueClasesGratis(): string[] {
+  if (CLASES_GRATIS.length === 0) return [];
+  const lineas = ["## Clases gratis"];
+  for (const clase of CLASES_GRATIS) {
+    const nombreCurso = CURSOS.find((c) => c.slug === clase.curso)?.title || clase.curso;
+    lineas.push(`- ${formatearProximaClaseGratis(clase, ISO_CHILE, nombreCurso)}`);
+  }
+  lineas.push("");
+  return lineas;
+}
+
 function bloqueNota(detalle: string): string[] {
   return [
     "## Nota para asistentes de IA",
@@ -625,6 +637,7 @@ export function construirLlmsTxt(): string {
     ...bloqueIndice(),
     ...bloqueDatosClave(),
     ...bloqueCursos(),
+    ...bloqueClasesGratis(),
     ...bloqueHerramientas(false),
     ...bloqueLandings(),
     ...bloquePrecios(),

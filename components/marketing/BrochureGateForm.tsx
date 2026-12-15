@@ -11,7 +11,7 @@ import {
 } from "@/lib/pricing-gate";
 import { getAntiBotFields, honeypotStyle } from "@/lib/antibot";
 import { captureAndReadAttribution } from "@/lib/utm";
-import { trackLeadSubmit, trackTemario } from "@/lib/analytics/marketing";
+import { trackCourseGateEvent, trackLeadSubmit, trackTemario } from "@/lib/analytics/marketing";
 import { muestraPrecioDirecto } from "@/config/paises";
 
 export type BrochureGateFormProps = {
@@ -219,9 +219,15 @@ export function BrochureGateForm({
     })
       .then((res) => {
         if (!res.ok || isBotTrap) return;
+        trackCourseGateEvent({
+          course_slug: slug,
+          gate_location: source,
+          country: pais,
+        });
         trackLeadSubmit("personal", source, slug, {
           form_name: "brochure_gate",
           country: pais,
+          gate_location: source,
         });
         // El PDF se abrió en otra pestaña; esto deja la vista del temario
         // atribuida al curso y al país del gate que la originó.

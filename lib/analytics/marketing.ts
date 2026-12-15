@@ -259,6 +259,9 @@ export const GA_LEAD_EVENTS = {
   VIEW_EMPRESAS: "view_empresas",
   CLICK_CTA_PRIMARY: "click_cta_primary",
   CLICK_CTA_DATOS: "click_cta_datos",
+  CLICK_COURSE_CARD: "click_course_card",
+  CLICK_B2B_CTA: "click_b2b_cta",
+  FORM_START: "form_start",
   CLICK_REGISTRO: "click_registro",
   SUBMIT_REGISTRO: "submit_registro",
   SIGN_UP: "sign_up",
@@ -556,6 +559,34 @@ export function debugSignUpResult(
   });
 }
 
+/** Normaliza `lead_type` para GA4 según la taxonomía canónica (sin PII). */
+export function normalizeLeadType(rawLeadType?: string, formName?: string): string {
+  const raw = (rawLeadType || "").trim().toLowerCase();
+  if (raw === "template" || raw === "plantilla") return "template";
+  if (raw === "datos_lead") return "datos_lead";
+  if (raw === "b2b" || raw === "asesoria_b2b" || raw === "enterprise") return "b2b";
+  if (raw === "free_class" || raw === "clase_gratis" || raw === "clase-gratis" || raw === "webinar") {
+    return "free_class";
+  }
+  if (raw === "whatsapp") return "whatsapp";
+  if (
+    raw === "course_info" ||
+    raw === "personal" ||
+    raw === "contact" ||
+    raw === "asesoria_b2c" ||
+    raw === "avisame_proxima_fecha" ||
+    raw === "test_nivel" ||
+    raw === "bolsa_waitlist"
+  ) {
+    return "course_info";
+  }
+  const fn = (formName || "").trim().toLowerCase();
+  if (fn.includes("plantilla")) return "template";
+  if (fn.includes("empresa")) return "b2b";
+  if (fn.includes("clase")) return "free_class";
+  return raw || "course_info";
+}
+
 /**
  * Marcar generate_lead como evento clave en GA4 Admin.
  * Only call after real success (signUp OK, lead insert OK, OAuth new-user redirect).
@@ -575,6 +606,9 @@ export function trackGenerateLead(opts: {
   country?: string;
   /** Primera ruta de la pestaña (sessionStorage `pb_landing_path`). */
   landing_page?: string;
+  resource?: string;
+  class_id?: string;
+  gate_location?: string;
 }): void {
   if (!isBrowser()) return;
   if (!isProductionAnalyticsHost()) {
@@ -597,6 +631,7 @@ export function trackGenerateLead(opts: {
   const landing_page = opts.landing_page || readLandingPath();
   const form_name = opts.form_name || opts.lead_source || opts.lead_type || undefined;
   const form_id = form_name || "lead_form";
+  const normalizedLeadType = normalizeLeadType(opts.lead_type, form_name);
   const dedupeKey = `pb_generate_lead:${form_name || "default"}:${course_slug || "general"}`;
   if (commercialLeadFiredRecently(dedupeKey)) {
     gaDebug("generate_lead skipped", {
@@ -618,10 +653,15 @@ export function trackGenerateLead(opts: {
       form_name,
       course,
       course_slug,
+      course_interest: course_slug || undefined,
       page_path,
-      lead_type: opts.lead_type,
+      lead_type: normalizedLeadType,
       lead_source: opts.lead_source,
       country,
+      page_country: country,
+      resource: opts.resource || undefined,
+      class_id: opts.class_id || undefined,
+      gate_location: opts.gate_location || undefined,
       landing_page,
       transport_type: "beacon",
       ...(debug ? { _dbg: 1 } : {}),
@@ -634,8 +674,12 @@ export function trackGenerateLead(opts: {
     form_name: form_name || null,
     course: course || null,
     course_slug: course_slug || null,
-    lead_type: opts.lead_type || null,
+    course_interest: course_slug || null,
+    lead_type: normalizedLeadType,
     lead_source: opts.lead_source || null,
+    page_country: country,
+    resource: opts.resource || null,
+    class_id: opts.class_id || null,
     landing_page: landing_page || null,
     pb_dbg: debug ? "1" : "0",
   });
@@ -1154,9 +1198,16 @@ export function trackTemario(opts: {
 }
 
 export function trackCourseCardClick(courseSlug: string, location: string): void {
+  const page_country = analyticsContext().country;
   trackEvent("course_card_click", {
     course_slug: courseSlug,
     location,
+  });
+  trackEvent(GA_LEAD_EVENTS.CLICK_COURSE_CARD, {
+    course_slug: courseSlug,
+    course_interest: courseSlug,
+    card_location: location,
+    page_country,
   });
   // GA4 select_item (simplified params for reports)
   trackEvent("select_item", {
@@ -1164,6 +1215,56 @@ export function trackCourseCardClick(courseSlug: string, location: string): void
     item_list_name: location,
     item_id: courseSlug,
     course_slug: courseSlug,
+  });
+}
+
+export function trackCourseGateEvent(opts: {
+  course_slug: string;
+  gate_location: string;
+  country?: string;
+}): void {
+  const page_country = opts.country || analyticsContext().country;
+  trackEvent(GA_LEAD_EVENTS.CLICK_COURSE_CARD, {
+    course_slug: opts.course_slug,
+    course_interest: opts.course_slug,
+    gate_location: opts.gate_location,
+    page_country,
+  });
+}
+
+export function trackFormStart(opts: {
+  form_name: string;
+  lead_type?: string;
+  course_interest?: string | null;
+  page_country?: string;
+  resource?: string;
+  class_id?: string;
+  gate_location?: string;
+}): void {
+  const page_country = opts.page_country || analyticsContext().country;
+  const courseInterest = opts.course_interest?.trim() || undefined;
+  const dedupeKey = `form_start:${opts.form_name}:${opts.resource || courseInterest || "general"}`;
+  trackEventOnce(dedupeKey, GA_LEAD_EVENTS.FORM_START, {
+    form_name: opts.form_name,
+    lead_type: normalizeLeadType(opts.lead_type, opts.form_name),
+    course_interest: courseInterest,
+    page_country,
+    resource: opts.resource || undefined,
+    class_id: opts.class_id || undefined,
+    gate_location: opts.gate_location || undefined,
+  });
+}
+
+export function trackB2bCtaClick(opts: {
+  source_page: string;
+  course_interest: string;
+  page_country?: string;
+}): void {
+  const page_country = opts.page_country || analyticsContext().country;
+  trackEvent(GA_LEAD_EVENTS.CLICK_B2B_CTA, {
+    source_page: opts.source_page,
+    course_interest: opts.course_interest,
+    page_country,
   });
 }
 
@@ -1417,7 +1518,9 @@ export function trackWhatsAppClick(opts?: {
   trackEvent(GA_LEAD_EVENTS.CLICK_WHATSAPP, {
     course: courseSlug,
     course_slug: courseSlug,
+    course_interest: courseSlug === "general" ? undefined : courseSlug,
     country,
+    page_country: country,
     cta_position: pos,
     cta_location: pos,
     carrera_slug: opts?.carrera_slug || undefined,
@@ -1596,6 +1699,8 @@ export function trackWebinarSignup(opts?: {
   source?: string;
   course?: string | null;
   form_name?: string;
+  class_id?: string;
+  lead_type?: string;
 }): void {
   const country = opts?.pais || analyticsContext().country;
   const leadSource = opts?.source || "webinar";
@@ -1609,10 +1714,11 @@ export function trackWebinarSignup(opts?: {
   trackGenerateLead({
     method: "form",
     form_name: opts?.form_name || leadSource,
-    lead_type: leadSource,
+    lead_type: opts?.lead_type || leadSource,
     lead_source: leadSource,
     course_slug: courseSlug,
     country,
+    class_id: opts?.class_id,
   });
 }
 
@@ -1720,14 +1826,21 @@ export function trackLeadSubmit(
   leadType: string,
   source?: string,
   courseSlug?: string,
-  opts?: { form_name?: string; country?: string },
+  opts?: {
+    form_name?: string;
+    country?: string;
+    resource?: string;
+    class_id?: string;
+    gate_location?: string;
+  },
 ): void {
   const country = opts?.country || analyticsContext().country;
   const formName = opts?.form_name || source || leadType;
+  const normalizedLeadType = normalizeLeadType(leadType, formName);
   // `lead_source`, no `source`: GA4 lee `source` como fuente de campaña manual
   // y la sesión quedaba atribuida a "empresas_contact" (95 sesiones).
   trackEvent("lead_submit", {
-    lead_type: leadType,
+    lead_type: normalizedLeadType,
     lead_source: source,
     form_name: formName,
     course_slug: courseSlug,
@@ -1739,8 +1852,11 @@ export function trackLeadSubmit(
     method: "form",
     form_name: formName,
     course_slug: courseSlug,
-    lead_type: leadType,
+    lead_type: normalizedLeadType,
     lead_source: source,
     country,
+    resource: opts?.resource,
+    class_id: opts?.class_id,
+    gate_location: opts?.gate_location,
   });
 }

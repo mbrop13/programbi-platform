@@ -3,6 +3,7 @@ import Link from "@/components/datos/EnlaceNavegacionDatos";
 import { ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { CollageCampus } from "@/components/datos/CollageCampus";
+import { ComparadorCarrerasLeadBox } from "@/components/datos/ComparadorCarrerasLeadBox";
 import { getFotoInstitucion } from "@/lib/datos/instituciones-fotos";
 import { cn } from "@/lib/utils";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -571,6 +572,12 @@ export default function CarrerasHubPage() {
       />
 
       <FaqDatos faqs={faqs} />
+
+      <ComparadorCarrerasLeadBox
+        pais="cl"
+        pageKey="/datos/carreras"
+        pagina="/datos/carreras"
+      />
 
       <CtaDatos pagina="/datos/carreras" />
 

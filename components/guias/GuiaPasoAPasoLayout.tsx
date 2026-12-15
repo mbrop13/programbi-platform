@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import PlantillaDescarga from "@/components/marketing/PlantillaDescarga";
+import { ClaseGratisFechaTexto } from "@/components/marketing/ClaseGratisFechaTexto";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
+import GuiaBloqueEmpresas from "@/components/guias/GuiaBloqueEmpresas";
 import { OFERTA_CLASE_GRATIS_WHATSAPP } from "@/config/flags";
 import {
   GuiaBreadcrumbs,
@@ -331,6 +333,59 @@ export default function GuiaPasoAPasoLayout({
   const jsonLd = jsonLdDeGuiaPasoAPaso(guia);
   const conPlantilla = Boolean(guia.plantillaArchivo);
   const pasos = guia.secciones;
+  const tieneCtaEnTabla = pasos.some((s) => s.ctaClaseGratisDespuesDeTabla);
+
+  const bloqueClaseGratisMitad = (
+    <aside
+      aria-label={`Aplica ${curso.nombre} en vivo`}
+      className="mt-8 rounded-2xl border border-[var(--g-border-strong)] bg-[var(--g-surface)] p-5 sm:p-6"
+    >
+      <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--g-subtle)]">
+        Siguiente paso práctico
+      </p>
+      <p className="mt-1 text-lg font-bold tracking-[-0.015em] text-[var(--g-ink)]">
+        Practica {curso.nombre} en vivo con casos reales
+      </p>
+      <p className="mt-1.5 text-sm leading-relaxed text-[var(--g-muted)]">
+        {curso.horas} horas en vivo por Zoom
+        {curso.textoCuotas ? ` · ${curso.textoCuotas}` : ""}. Revisa el programa completo o coordina tu clase gratis por WhatsApp.
+      </p>
+      <ClaseGratisFechaTexto
+        curso={guia.curso}
+        nombreCurso={curso.nombre}
+        pais={pais}
+        className="mt-1.5 block text-xs font-semibold text-[var(--g-accent)]"
+      />
+      <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+        <GuiaCursoLink
+          href={`${prefijo}/cursos/${guia.curso}`}
+          guiaSlug={guia.slug}
+          courseSlug={guia.curso}
+          ctaLocation="guia_mid"
+          pais={pais}
+          className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--g-ink)] px-5 text-sm font-semibold text-[var(--g-surface)] no-underline transition-opacity hover:opacity-90"
+        >
+          Ver temario y precios
+        </GuiaCursoLink>
+        <WhatsAppCta
+          page={rutaGuia}
+          intent="curso"
+          course={curso.nombre}
+          courseSlug={guia.curso}
+          country={pais}
+          ctaPosition="guia_mid"
+          customText={
+            OFERTA_CLASE_GRATIS_WHATSAPP
+              ? `Hola, vengo de la guía ${guia.h1} y quiero la clase gratis del curso de ${curso.nombre} [${guia.slug}]`
+              : `Hola, vengo de la guía ${guia.h1} y quiero información del curso de ${curso.nombre} [${guia.slug}]`
+          }
+          className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--g-border-strong)] bg-[var(--g-bg)] px-5 text-sm font-semibold text-[var(--g-ink)] no-underline transition-colors hover:border-[var(--g-ink)]"
+        >
+          {OFERTA_CLASE_GRATIS_WHATSAPP ? "Pedir clase gratis" : "Consultar por WhatsApp"}
+        </WhatsAppCta>
+      </div>
+    </aside>
+  );
 
   const indice: ItemIndice[] = [
     { id: "antes-de-empezar", texto: "Antes de empezar" },
@@ -570,6 +625,7 @@ export default function GuiaPasoAPasoLayout({
                           ) : null}
 
                           {sec.tabla ? <TablaRender tabla={sec.tabla} /> : null}
+                          {sec.ctaClaseGratisDespuesDeTabla ? bloqueClaseGratisMitad : null}
 
                           {sec.codigos?.map((bloque, bIdx) => (
                             <GuiaPasoAPasoCodeBlock key={`${sec.id}-code-${bIdx}`} bloque={bloque} />
@@ -617,51 +673,9 @@ export default function GuiaPasoAPasoLayout({
                             siguienteId={pasos[idx + 1]?.id}
                           />
 
-                          {pasos.length >= 2 && idx === Math.floor(pasos.length / 2) - 1 ? (
-                            <aside
-                              aria-label={`Aplica ${curso.nombre} en vivo`}
-                              className="mt-8 rounded-2xl border border-[var(--g-border-strong)] bg-[var(--g-surface)] p-5 sm:p-6"
-                            >
-                              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--g-subtle)]">
-                                Siguiente paso práctico
-                              </p>
-                              <p className="mt-1 text-lg font-bold tracking-[-0.015em] text-[var(--g-ink)]">
-                                Practica {curso.nombre} en vivo con casos reales
-                              </p>
-                              <p className="mt-1.5 text-sm leading-relaxed text-[var(--g-muted)]">
-                                {curso.horas} horas en vivo por Zoom
-                                {curso.textoCuotas ? ` · ${curso.textoCuotas}` : ""}. Revisa el programa completo o coordina tu clase gratis por WhatsApp.
-                              </p>
-                              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-                                <GuiaCursoLink
-                                  href={`${prefijo}/cursos/${guia.curso}`}
-                                  guiaSlug={guia.slug}
-                                  courseSlug={guia.curso}
-                                  ctaLocation="guia_mid"
-                                  pais={pais}
-                                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--g-ink)] px-5 text-sm font-semibold text-[var(--g-surface)] no-underline transition-opacity hover:opacity-90"
-                                >
-                                  Ver temario y precios
-                                </GuiaCursoLink>
-                                <WhatsAppCta
-                                  page={rutaGuia}
-                                  intent="curso"
-                                  course={curso.nombre}
-                                  courseSlug={guia.curso}
-                                  country={pais}
-                                  ctaPosition="guia_mid"
-                                  customText={
-                                    OFERTA_CLASE_GRATIS_WHATSAPP
-                                      ? `Hola, vengo de la guía ${guia.h1} y quiero la clase gratis del curso de ${curso.nombre} [${guia.slug}]`
-                                      : `Hola, vengo de la guía ${guia.h1} y quiero información del curso de ${curso.nombre} [${guia.slug}]`
-                                  }
-                                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--g-border-strong)] bg-[var(--g-bg)] px-5 text-sm font-semibold text-[var(--g-ink)] no-underline transition-colors hover:border-[var(--g-ink)]"
-                                >
-                                  {OFERTA_CLASE_GRATIS_WHATSAPP ? "Pedir clase gratis" : "Consultar por WhatsApp"}
-                                </WhatsAppCta>
-                              </div>
-                            </aside>
-                          ) : null}
+                          {!tieneCtaEnTabla && pasos.length >= 2 && idx === Math.floor(pasos.length / 2) - 1
+                            ? bloqueClaseGratisMitad
+                            : null}
                         </div>
                       </li>
                     );
@@ -748,11 +762,13 @@ export default function GuiaPasoAPasoLayout({
                         course={curso.nombre}
                         courseSlug={guia.curso}
                         mostrarWhatsappAlternativo
+                        whatsappLabel="Pedir plantilla por WhatsApp"
                         className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[var(--g-ink)] px-6 text-sm font-semibold text-[var(--g-surface)] transition-opacity hover:opacity-90 disabled:opacity-60"
                       />
                     </div>
                   </section>
-                ) : (
+                ) : null}
+                {!guia.plantillaArchivo || guia.mantenerBloqueTemario ? (
                   <section
                     id="descarga-temario"
                     aria-labelledby="descarga-temario-titulo"
@@ -793,7 +809,7 @@ export default function GuiaPasoAPasoLayout({
                       </WhatsAppCta>
                     </div>
                   </section>
-                )}
+                ) : null}
 
                 <GuiaPasoAPasoFaq faqs={guia.faqs} />
 
@@ -861,6 +877,9 @@ export default function GuiaPasoAPasoLayout({
                     ctaPosition="guia_end"
                   />
                 </div>
+
+                {/* Bloque empresas (solo Excel, Copilot y Power BI) */}
+                <GuiaBloqueEmpresas courseSlug={guia.curso} rutaGuia={rutaGuia} pais={pais} />
 
                 {/* Guías relacionadas */}
                 <nav aria-labelledby="guias-relacionadas-titulo" className="mt-16">

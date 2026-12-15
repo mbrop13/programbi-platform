@@ -1,6 +1,8 @@
 import { GuiaCursoLink } from "@/components/guias/GuiaCursoLink";
+import { ClaseGratisFechaTexto } from "@/components/marketing/ClaseGratisFechaTexto";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import { OFERTA_CLASE_GRATIS_WHATSAPP } from "@/config/flags";
+import { PRUEBA_SOCIAL } from "@/config/prueba-social";
 import type { DatosCursoGuia } from "@/lib/guias/paso-a-paso-curso";
 import type { PaisGuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
@@ -58,6 +60,13 @@ export function GuiaCursoLateral(props: Props) {
         >
           {OFERTA_CLASE_GRATIS_WHATSAPP ? "Pedir clase gratis" : "Consultar por WhatsApp"}
         </WhatsAppCta>
+        <p className="text-center text-xs text-[var(--g-muted)]">{PRUEBA_SOCIAL.leyendaCorta}</p>
+        <ClaseGratisFechaTexto
+          curso={cursoSlug}
+          nombreCurso={curso.nombre}
+          pais={pais}
+          className="text-center text-xs font-medium text-[var(--g-accent)]"
+        />
         <GuiaCursoLink
           href={`${prefijo}/cursos/${cursoSlug}`}
           guiaSlug={props.slugGuia}
@@ -98,6 +107,12 @@ export function GuiaCursoCierre({
         {curso.textoCuotas ? ` · ${curso.textoCuotas}` : ""}
         {" · Temario y precios en la ficha"}
       </p>
+      <ClaseGratisFechaTexto
+        curso={cursoSlug}
+        nombreCurso={curso.nombre}
+        pais={pais}
+        className="mt-1.5 block text-xs font-medium opacity-90"
+      />
       <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
         <WhatsAppCta
           page={ruta}

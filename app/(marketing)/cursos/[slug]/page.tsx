@@ -23,6 +23,7 @@ import PeruPowerBiSection from "@/components/paises/PeruPowerBiSection";
 import { ogImageUrl } from "@/lib/og/url";
 import { absoluteUrl, jsonLdString, tituloLocal } from "@/lib/seo";
 import { getCourseJsonLd } from "@/lib/seo/course-jsonld";
+import { CLASES_GRATIS, jsonLdEventoClaseGratis, proximaClaseGratis } from "@/config/clases-gratis";
 import { COURSE_SEO } from "@/lib/seo/money";
 import { esRutaIndexablePais } from "@/lib/seo/indexabilidad";
 import { ROBOTS_INDEX_FOLLOW } from "@/lib/seo/metadata-base";
@@ -317,10 +318,20 @@ export default async function CourseDetailPage({ params }: { params: Params }) {
       name: faq.q,
       acceptedAnswer: { "@type": "Answer", text: faq.a },
     }));
+  const claseGratisFutura =
+    CLASES_GRATIS.length > 0 ? proximaClaseGratis({ curso: course.slug, pais }) : null;
+  const eventoClaseGratisJsonLd = claseGratisFutura
+    ? jsonLdEventoClaseGratis(
+        claseGratisFutura,
+        course.title,
+        absoluteUrl(rutaLocal(pais, `/cursos/${slug}`)),
+      )
+    : null;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       courseJsonLd,
+      eventoClaseGratisJsonLd,
       {
         "@type": "BreadcrumbList",
         itemListElement: [

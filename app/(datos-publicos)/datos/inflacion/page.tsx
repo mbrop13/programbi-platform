@@ -65,7 +65,7 @@ export function generateMetadata(): Metadata {
   const mesCorto = mesLargo(ultimo.m).replace(" de ", " ").replace(/^([a-z]{3})[a-z]+\s+/i, "$1 ");
   const tasa12m = var12Meses !== null ? `${cifra(var12Meses * 100)} %` : null;
 
-  const title = "Calculadora IPC Chile 2026: ajusta tu plata con el INE";
+  const title = "Calculadora IPC Chile: ajusta sueldo y arriendo (nov 2026)";
   const description = tasa12m
     ? `Calculadora de IPC para ajustar sueldos, arriendos y contratos a pesos de hoy. IPC a 12 meses ${tasa12m} (${mesCorto}) e índice oficial del INE.`
     : "Calculadora de IPC para ajustar sueldos, arriendos y contratos a pesos de hoy. Serie mensual e índice oficial del INE Chile (base 2023=100).";
@@ -166,12 +166,12 @@ export default function InflacionPage() {
               ) : null}
               Mira cuánto rinde hoy un sueldo, arriendo o ahorro de antes si no se reajustó, y cuánto
               necesitarías para comprar lo mismo. Si quieres llevar este cálculo a una planilla propia,
-              revisa nuestra guía paso a paso de{" "}
+              descarga nuestra{" "}
               <Link
                 href="/guias/reajuste-arriendo-ipc-excel"
                 className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
               >
-                reajuste de arriendo por IPC en Excel
+                plantilla para reajustar un arriendo o sueldo por IPC
               </Link>
               .
             </p>

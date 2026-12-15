@@ -21,6 +21,7 @@ import {
 import { comparativaEdicionCarreras } from "@/lib/datos/textos-carreras";
 import { cn } from "@/lib/utils";
 import { CarrerasAltaAfinidad } from "./CarrerasAltaAfinidad";
+import { ComparadorCarrerasLeadBox } from "./ComparadorCarrerasLeadBox";
 import { CtaContextualRanking } from "./CtaContextualRanking";
 import { CtaDatos } from "./CtaDatos";
 import { EnResumen } from "./EnResumen";
@@ -435,6 +436,14 @@ export function VistaPreset({ slug }: { slug: PresetSlug }) {
       <CarrerasAltaAfinidad />
 
       <FaqDatos faqs={def.faqs} />
+
+      {slug === "mejor-pagadas" || slug === "mas-empleabilidad" ? (
+        <ComparadorCarrerasLeadBox
+          pais="cl"
+          pageKey={`/datos/carreras/${slug}`}
+          pagina={`/datos/carreras/${slug}`}
+        />
+      ) : null}
 
       <CtaDatos pagina={`/datos/carreras/${slug}`} />
 

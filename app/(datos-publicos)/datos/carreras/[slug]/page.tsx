@@ -6,7 +6,9 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CarrerasParecidas } from "@/components/datos/CarrerasParecidas";
 import { CtaCarreraSueldo } from "@/components/datos/CtaCarreraSueldo";
+import { ComparadorCarrerasLeadBox } from "@/components/datos/ComparadorCarrerasLeadBox";
 import { CtaDatos } from "@/components/datos/CtaDatos";
+import { CARRERAS_CL_CON_LEAD } from "@/config/carreras-lead";
 import { EnResumen } from "@/components/datos/EnResumen";
 import { FaqDatos } from "@/components/datos/FaqDatos";
 import {
@@ -342,6 +344,15 @@ export default async function FichaCarreraPage({
             (incluye medidas DAX y plantilla descargable).
           </CardContent>
         </Card>
+      ) : null}
+
+      {CARRERAS_CL_CON_LEAD.has(carrera.slug) ? (
+        <ComparadorCarrerasLeadBox
+          pais="cl"
+          pageKey={carrera.slug}
+          pagina={`/datos/carreras/${carrera.slug}`}
+          area={carrera.area}
+        />
       ) : null}
 
       <CtaDatos

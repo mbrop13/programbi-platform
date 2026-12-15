@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getAntiBotFields, honeypotStyle } from "@/lib/antibot";
 import { captureAndReadAttribution } from "@/lib/utm";
-import { trackLeadSubmit, trackPlantillaDownload } from "@/lib/analytics/marketing";
+import { trackFormStart, trackLeadSubmit, trackPlantillaDownload } from "@/lib/analytics/marketing";
 import type { PlantillaFile } from "@/lib/data/plantillas";
 
 const UNLOCK_STORAGE_KEY = "pb_plantillas_unlocked_v1";
@@ -53,6 +53,19 @@ export default function PlantillaDetailClient({
   const [formLoadedAt] = useState(() => Date.now());
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const startedRef = useRef(false);
+
+  const notifyFormStart = () => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    trackFormStart({
+      form_name: "plantillas_detail",
+      lead_type: "template",
+      course_interest: relatedCourseSlug,
+      page_country: "cl",
+      resource: slug,
+    });
+  };
 
   useEffect(() => {
     try {
@@ -120,8 +133,9 @@ export default function PlantillaDetailClient({
       }
 
       if (res?.ok) {
-        trackLeadSubmit("plantilla", "plantillas_detail", relatedCourseSlug, {
+        trackLeadSubmit("template", "plantillas_detail", relatedCourseSlug, {
           form_name: "plantillas_detail",
+          resource: slug,
         });
       }
       setUnlocked(true);
@@ -174,7 +188,11 @@ export default function PlantillaDetailClient({
                 type="text"
                 required
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onFocus={notifyFormStart}
+                onChange={(e) => {
+                  notifyFormStart();
+                  setName(e.target.value);
+                }}
                 placeholder="Ej. Camila Soto"
                 className="mt-1 w-full rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-ink placeholder:text-faint focus:border-ink focus:outline-none"
               />
@@ -189,7 +207,11 @@ export default function PlantillaDetailClient({
                 type="email"
                 required
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onFocus={notifyFormStart}
+                onChange={(e) => {
+                  notifyFormStart();
+                  setEmail(e.target.value);
+                }}
                 placeholder="camila@empresa.cl"
                 className="mt-1 w-full rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-ink placeholder:text-faint focus:border-ink focus:outline-none"
               />

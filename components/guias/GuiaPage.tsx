@@ -5,6 +5,7 @@ import Bloque30Segundos from "@/components/guias/Bloque30Segundos";
 import CursoShowcaseGuia from "@/components/guias/CursoShowcaseGuia";
 import ElementoVisual, { elegirVariante } from "@/components/guias/ElementoVisual";
 import FuentesGuia from "@/components/guias/FuentesGuia";
+import GuiaBloqueEmpresas from "@/components/guias/GuiaBloqueEmpresas";
 import GuiaCTA from "@/components/guias/GuiaCTA";
 import GuiaCursoLateral from "@/components/guias/GuiaCursoLateral";
 import {
@@ -260,6 +261,12 @@ export default async function GuiaPage({ guia, rutaIndice, nombreMercado, relaci
               ) : null}
 
               <FuentesGuia sources={guia.sources} updated={guia.updated} />
+
+              <GuiaBloqueEmpresas
+                courseSlug={guia.course}
+                rutaGuia={guia.path}
+                pais={iso}
+              />
 
               {relacionadas.length > 0 ? (
                 <nav aria-labelledby="otras-guias" className="mt-12 border-t border-[var(--g-border)] pt-8">

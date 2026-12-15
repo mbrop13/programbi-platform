@@ -8,6 +8,8 @@ import { trackWebinarSignup } from "@/lib/analytics/marketing";
 type Props = {
   pais: string;
   fechaTexto: string;
+  curso?: string;
+  classId?: string;
 };
 
 /**
@@ -16,7 +18,7 @@ type Props = {
  * Solo se monta cuando hay fecha real (flag encendido + CLASE_GRATIS.fecha).
  * Reutiliza el endpoint de leads que ya usa el webinar: no inventa backend.
  */
-export default function FormularioClase({ pais, fechaTexto }: Props) {
+export default function FormularioClase({ pais, fechaTexto, curso, classId }: Props) {
   const [form, setForm] = useState({ nombre: "", email: "" });
   const [estado, setEstado] = useState<"idle" | "enviando" | "ok" | "error">("idle");
   const [honeypot, setHoneypot] = useState("");
@@ -43,7 +45,14 @@ export default function FormularioClase({ pais, fechaTexto }: Props) {
         }),
       });
       if (!respuesta.ok) throw new Error("sin respuesta");
-      trackWebinarSignup({ pais, source: "clase_gratis", form_name: "clase_gratis" });
+      trackWebinarSignup({
+        pais,
+        source: "clase_gratis",
+        form_name: "clase_gratis",
+        lead_type: "free_class",
+        course: curso,
+        class_id: classId,
+      });
       setEstado("ok");
     } catch {
       setEstado("error");

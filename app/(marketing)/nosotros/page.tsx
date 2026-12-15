@@ -24,6 +24,7 @@ import {
 import { lastmodDe } from "@/lib/seo/lastmod";
 import { getPais, normalizarPais } from "@/config/paises";
 import { getContenidoPais } from "@/lib/data/contenido-paises";
+import { PRUEBA_SOCIAL } from "@/config/prueba-social";
 import { hreflangDe, rutaLocal } from "@/lib/paises/rutas";
 import { localizarMercado } from "@/lib/paises/precios";
 
@@ -70,8 +71,8 @@ export const metadata: Metadata = {
 };
 
 const STATS = [
-  { value: "+5,000", label: "Estudiantes formados", icon: Users },
-  { value: "4.9 / 5", label: "Satisfacción promedio", icon: Award },
+  { value: PRUEBA_SOCIAL.alumnosFormados, label: "Estudiantes formados", icon: Users },
+  { value: PRUEBA_SOCIAL.calificacionEscala, label: "Satisfacción promedio", icon: Award },
   { value: "100%", label: "Clases en vivo e interactivas", icon: BookOpen },
   { value: "30+", label: "Clientes corporativos", icon: Building },
 ];

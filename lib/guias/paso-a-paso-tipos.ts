@@ -125,6 +125,8 @@ export interface SeccionGuia {
   };
   /** Caja «Verifica el resultado» al final de pasos que usan IA. */
   verificaResultado?: string;
+  /** Inserta el bloque CTA de clase gratis justo después de la tabla de esta sección. */
+  ctaClaseGratisDespuesDeTabla?: boolean;
 }
 
 export interface ErrorComunGuia {
@@ -223,6 +225,8 @@ export interface GuiaPasoAPaso {
     /** Texto del botón de descarga (por defecto "Descargar plantilla Excel (.xlsx)"). */
     etiquetaBoton?: string;
   };
+  /** Mantiene visible también el bloque «Descarga el PDF «Temario y precios»» junto a la plantilla. */
+  mantenerBloqueTemario?: boolean;
   /** 4 a 6 preguntas reales; mismas en acordeón UI y `FAQPage`. */
   faqs: { q: string; a: string }[];
   /** Exactamente 3 slugs válidos de guías relacionadas. */

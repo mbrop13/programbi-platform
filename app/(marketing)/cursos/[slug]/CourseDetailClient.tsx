@@ -20,6 +20,8 @@ import {
   MessageCircle,
 } from "lucide-react";
 import type { Course } from "@/lib/data/courses";
+import { PRUEBA_SOCIAL } from "@/config/prueba-social";
+import { ClaseGratisFechaTexto } from "@/components/marketing/ClaseGratisFechaTexto";
 import type { CourseSyllabusData } from "@/lib/data/syllabuses/types";
 import {
   advancedHeading,
@@ -889,9 +891,17 @@ export default function CourseDetailClient({
                           </span>
                         ) : null}
                         {!precioDirecto ? (
-                          <span className="w-full text-[11px] text-mute">
-                            Clase gratis · coordínala por WhatsApp
-                          </span>
+                          <ClaseGratisFechaTexto
+                            curso={course.slug}
+                            nombreCurso={course.title}
+                            pais={pais}
+                            className="w-full text-[11px] font-medium text-ink"
+                            fallback={
+                              <span className="w-full text-[11px] text-mute">
+                                Clase gratis · coordínala por WhatsApp
+                              </span>
+                            }
+                          />
                         ) : null}
                         <Link
                           href={facturaHref}
@@ -932,7 +942,8 @@ export default function CourseDetailClient({
                           onUnlocked={() => unlock()}
                         />
                         <div className="mt-4 text-center">
-                          <p className="text-xs font-medium text-mute">
+                          <p className="text-xs text-mute">{PRUEBA_SOCIAL.leyendaCorta}</p>
+                          <p className="mt-2 text-xs font-medium text-mute">
                             {precioDirecto ? "¿Listo para empezar?" : "¿Ya viste el temario y los precios?"}
                           </p>
                           <button

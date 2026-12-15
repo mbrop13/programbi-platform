@@ -1,4 +1,5 @@
 import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
+import { PLANTILLAS_GUIAS } from "@/lib/leads-magnet";
 
 export const guia: GuiaPasoAPaso = {
   slug: "calcular-finiquito-chile-excel",
@@ -17,8 +18,9 @@ export const guia: GuiaPasoAPaso = {
   curso: "excel",
   herramienta: "Excel",
   nivel: "Intermedio",
-  updated: "2026-12-03",
+  updated: "2026-12-15",
   published: "2026-11-21",
+  fuentesConsultadas: "2026-12-15",
   totalTimeIso: "PT35M",
   en30Segundos: {
     queLogras:
@@ -368,10 +370,27 @@ export const guia: GuiaPasoAPaso = {
     },
   ],
   plantilla: {
-    titulo: "Próximamente: plantilla de finiquito parametrizada en Excel",
+    titulo: "Plantilla de finiquito parametrizada en Excel (Chile 2026)",
     descripcion:
-      "Incluirá las hojas Parametros y Finiquito listas para completar con validación de causales, control de topes en UF y formato imprimible.",
+      "Libro con hojas Finiquito y Parametros listas para completar: validación de causales, años de servicio con tope de 11 años y 90 UF, feriado proporcional y aviso previo.",
   },
+  plantillaVistaPrevia: {
+    hoja: "Finiquito",
+    otrasHojas: ["Parametros"],
+    filas: [
+      ["B5", "Causal de término", "Necesidades empresa", "dato"],
+      ["B7", "Última remuneración (CLP)", "$1.500.000", "dato"],
+      ["B18", "Años indemnizables (tope 11)", "4", "calculo"],
+      ["B23", "Indemnización años de servicio", "$6.000.000", "calculo"],
+      ["B25", "Feriado proporcional", "$1.137.500", "calculo"],
+      ["B28", "Total líquido estimado", "$9.387.500", "resultado"],
+    ],
+  },
+  plantillaArchivo: {
+    ...PLANTILLAS_GUIAS.finiquitoCl,
+    etiquetaBoton: "Descargar plantilla (.xlsx)",
+  },
+  mantenerBloqueTemario: true,
   faqs: [
     {
       q: "¿Siempre se pagan las vacaciones proporcionales en un finiquito en Chile?",

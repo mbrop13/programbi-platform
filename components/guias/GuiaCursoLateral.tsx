@@ -3,9 +3,11 @@ import Link from "next/link";
 import { CalendarDays, Clock, FileText, MessageCircle } from "lucide-react";
 import { GuiaVisualBadge } from "@/components/guias/GuiaEditorialPrimitives";
 import InicioVigente from "@/components/guias/InicioVigente";
+import { ClaseGratisFechaTexto } from "@/components/marketing/ClaseGratisFechaTexto";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import { textoCuotas } from "@/config/cuotas";
 import { OFERTA_CLASE_GRATIS_WHATSAPP } from "@/config/flags";
+import { PRUEBA_SOCIAL } from "@/config/prueba-social";
 import { getPais, ISO_CHILE } from "@/config/paises";
 import { OPEN_COHORT_LABEL } from "@/lib/data/course-schedules";
 import { fichaCurso, rutaFichaCurso } from "@/lib/guias/curso";
@@ -121,6 +123,13 @@ export default function GuiaCursoLateral({
         >
           <FileText size={14} aria-hidden /> Ver temario y precios
         </Link>
+        <p className="text-center text-xs text-[var(--g-muted)]">{PRUEBA_SOCIAL.leyendaCorta}</p>
+        <ClaseGratisFechaTexto
+          curso={course}
+          nombreCurso={ficha.nombre}
+          pais={iso}
+          className="text-center text-xs font-medium text-[var(--g-accent)]"
+        />
         <div className="grid grid-cols-2 gap-2">
           <Link
             href={rutaCurso}

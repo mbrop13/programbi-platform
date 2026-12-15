@@ -5,6 +5,7 @@ import { ArrowRight, Download } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CtaDatosPe } from "@/components/datos-pe/CtaDatosPe";
+import { ComparadorCarrerasLeadBox } from "@/components/datos/ComparadorCarrerasLeadBox";
 import { FaqDatosPe, type FaqItemPe } from "@/components/datos-pe/FaqDatosPe";
 import { FormalVsRealPe } from "@/components/datos-pe/FormalVsRealPe";
 import { RankingTopPais, type GrupoTopPais } from "@/components/datos/RankingTopPais";
@@ -260,6 +261,13 @@ export async function PagePeCarreras({
 
       {/* Bloque 6: Metodología */}
       <MetodologiaPe meta={meta} />
+
+      {/* Bloque 6b: Comparador descargable */}
+      <ComparadorCarrerasLeadBox
+        pais="pe"
+        pageKey="/pe/datos/carreras"
+        pagina="/pe/datos/carreras"
+      />
 
       {/* Bloque 7: CTA */}
       <CtaDatosPe pagina="/pe/datos/carreras" />

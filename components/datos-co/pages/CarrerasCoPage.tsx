@@ -17,6 +17,7 @@ import { FaqDatos } from "@/components/datos/FaqDatos";
 import { KpiCard } from "@/components/datos/KpiCard";
 import { MigasDatos } from "@/components/datos/MigasDatos";
 import { CtaDatosCo } from "@/components/datos-co/CtaDatosCo";
+import { ComparadorCarrerasLeadBox } from "@/components/datos/ComparadorCarrerasLeadBox";
 import { TablaCarrerasCo } from "@/components/datos-co/carreras/TablaCarrerasCo";
 import { RankingTopPais, type GrupoTopPais } from "@/components/datos/RankingTopPais";
 import {
@@ -403,6 +404,12 @@ export async function PageCoCarreras({
             </span>
           </CardContent>
         </Card>
+
+        <ComparadorCarrerasLeadBox
+          pais="co"
+          pageKey="/co/datos/carreras"
+          pagina="/co/datos/carreras"
+        />
 
         <CtaDatosCo pagina="/co/datos/carreras" ctaPosition="carreras_co_hub" />
 

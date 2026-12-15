@@ -1,4 +1,5 @@
 import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
+import { PLANTILLAS_GUIAS } from "@/lib/leads-magnet";
 
 export const guia: GuiaPasoAPaso = {
   slug: "liquidacion-de-sueldo-en-excel-chile",
@@ -17,8 +18,9 @@ export const guia: GuiaPasoAPaso = {
   curso: "excel",
   herramienta: "Excel",
   nivel: "Intermedio",
-  updated: "2026-12-03",
+  updated: "2026-12-15",
   published: "2026-11-21",
+  fuentesConsultadas: "2026-12-15",
   totalTimeIso: "PT35M",
   en30Segundos: {
     queLogras:
@@ -400,8 +402,25 @@ export const guia: GuiaPasoAPaso = {
   plantilla: {
     titulo: "Plantilla Parametrizada de Liquidación de Sueldo en Excel (Chile)",
     descripcion:
-      "Estructura educativa de dos hojas (Parametros y Liquidacion) con fórmulas MIN, BUSCARX (-1), separación de haberes y celdas listas para cargar los valores vigentes de Previred y SII.",
+      "Estructura educativa de dos hojas (Parametros y Liquidacion) con fórmulas MIN, BUSCARV/BUSCARX, separación de haberes y celdas listas para cargar los valores vigentes de Previred y SII.",
   },
+  plantillaVistaPrevia: {
+    hoja: "Liquidacion",
+    otrasHojas: ["Parametros"],
+    filas: [
+      ["B9", "Sueldo base (CLP)", "$1.200.000", "dato"],
+      ["B10", "Gratificación legal (CLP)", "$200.000", "dato"],
+      ["B14", "Colación no imponible (CLP)", "$50.000", "dato"],
+      ["B20", "Base imponible AFP/Salud", "$1.400.000", "calculo"],
+      ["B28", "Impuesto Único (tramos UTM)", "$13.526", "calculo"],
+      ["B32", "Sueldo líquido a pagar", "$1.229.954", "resultado"],
+    ],
+  },
+  plantillaArchivo: {
+    ...PLANTILLAS_GUIAS.liquidacionSueldoCl,
+    etiquetaBoton: "Descargar plantilla (.xlsx)",
+  },
+  mantenerBloqueTemario: true,
   faqs: [
     {
       q: "¿Dónde consulto los valores vigentes de UF, UTM, topes imponibles y tasas de AFP?",

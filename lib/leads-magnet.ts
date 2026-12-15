@@ -197,6 +197,34 @@ export const PLANTILLAS_GUIAS = {
     archivoUrl: "/ar/plantillas/ruta-salarial-analista-datos-argentina.xlsx",
     nombreArchivo: "ruta-salarial-analista-datos-argentina.xlsx",
   },
+  liquidacionSueldoCl: {
+    recurso: "liquidacion-sueldo-chile-2026",
+    archivoUrl: "/plantillas/guias/liquidacion-de-sueldo-chile-2026.xlsx",
+    nombreArchivo: "liquidacion-de-sueldo-chile-2026.xlsx",
+  },
+  finiquitoCl: {
+    recurso: "finiquito-chile-2026",
+    archivoUrl: "/plantillas/guias/finiquito-chile-2026.xlsx",
+    nombreArchivo: "finiquito-chile-2026.xlsx",
+  },
+} as const satisfies Record<string, PlantillaLeadMagnet>;
+
+export const PLANTILLAS_DATOS_CARRERAS = {
+  comparadorChile: {
+    recurso: "comparador-carreras-chile",
+    archivoUrl: "/plantillas/datos/comparador-carreras-chile.xlsx",
+    nombreArchivo: "comparador-carreras-chile.xlsx",
+  },
+  comparadorPeru: {
+    recurso: "comparador-carreras-peru",
+    archivoUrl: "/plantillas/datos/comparador-carreras-peru.xlsx",
+    nombreArchivo: "comparador-carreras-peru.xlsx",
+  },
+  comparadorColombia: {
+    recurso: "comparador-carreras-colombia",
+    archivoUrl: "/plantillas/datos/comparador-carreras-colombia.xlsx",
+    nombreArchivo: "comparador-carreras-colombia.xlsx",
+  },
 } as const satisfies Record<string, PlantillaLeadMagnet>;
 
 const RECURSOS_PERMITIDOS = new Set<string>([
@@ -207,6 +235,7 @@ const RECURSOS_PERMITIDOS = new Set<string>([
   ...Object.values(PLANTILLAS_COLOMBIA_2026).map((item) => item.recurso),
   ...Object.values(PLANTILLAS_MX).map((item) => item.recurso),
   ...Object.values(PLANTILLAS_GUIAS).map((item) => item.recurso),
+  ...Object.values(PLANTILLAS_DATOS_CARRERAS).map((item) => item.recurso),
   RECURSO_PLANTILLA_AGUINALDO_AR,
 ]);
 

@@ -3,7 +3,7 @@
 import { useId, useRef, useState } from "react";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import { getAntiBotFields, honeypotStyle } from "@/lib/antibot";
-import { trackLeadSubmit, trackPlantillaDownload } from "@/lib/analytics/marketing";
+import { trackFormStart, trackLeadSubmit, trackPlantillaDownload } from "@/lib/analytics/marketing";
 import {
   ARCHIVO_PLANTILLA_VENTAS,
   NOMBRE_PLANTILLA_VENTAS,
@@ -26,6 +26,7 @@ export interface PlantillaDescargaProps {
   courseSlug?: string;
   country?: string;
   page?: string;
+  leadType?: "template" | "datos_lead";
   mostrarWhatsappAlternativo?: boolean;
   mostrarWhatsAppAlternativo?: boolean;
   whatsappLabel?: string;
@@ -47,6 +48,7 @@ export default function PlantillaDescarga({
   courseSlug = "power-bi",
   country,
   page,
+  leadType = "template",
   mostrarWhatsappAlternativo = false,
   mostrarWhatsAppAlternativo = false,
   whatsappLabel,
@@ -59,9 +61,26 @@ export default function PlantillaDescarga({
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const formLoadedAt = useRef(Date.now());
+  const startedRef = useRef(false);
   const inputId = useId();
   const honeypotId = useId();
   const resolvedCountry = country?.trim() || pais;
+
+  const notifyFormStart = () => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    try {
+      trackFormStart({
+        form_name: "plantilla_descarga",
+        lead_type: leadType,
+        course_interest: courseSlug,
+        page_country: resolvedCountry,
+        resource: recurso,
+      });
+    } catch {
+      // no-op
+    }
+  };
   const mostrarWa =
     mostrarWhatsappAlternativo ||
     mostrarWhatsAppAlternativo ||
@@ -141,9 +160,10 @@ export default function PlantillaDescarga({
           pais: resolvedCountry,
           location,
         });
-        trackLeadSubmit("plantilla", location, courseSlug, {
+        trackLeadSubmit(leadType, location, courseSlug, {
           form_name: "plantilla_descarga",
           country: resolvedCountry,
+          resource: recurso,
         });
       } catch {
         // no-op
@@ -188,7 +208,11 @@ export default function PlantillaDescarga({
             inputMode="email"
             placeholder="tu@email.com"
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            onFocus={notifyFormStart}
+            onChange={(event) => {
+              notifyFormStart();
+              setEmail(event.target.value);
+            }}
             className="h-12 min-w-0 rounded-full border border-line-strong bg-paper px-4 text-sm text-ink placeholder:text-faint sm:min-w-[15rem]"
           />
           <button type="submit" disabled={sending} className={buttonClassName}>
