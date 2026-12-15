@@ -77,7 +77,7 @@ Imagina una cadena con sucursales en Santiago, Concepción y Antofagasta, que ve
 - **Comparación con el año anterior**: `Ventas AA = CALCULATE([Ventas], SAMEPERIODLASTYEAR(Calendario[Fecha]))`
 - **Ranking de sucursales**: `Ranking = RANKX(ALL(Sucursal[Ciudad]), [Ventas])`
 
-Un consejo de control de gestión: si tu empresa cierra el año fiscal en diciembre, todo bien; si reportas por otro período, `TOTALYTD` acepta una fecha de cierre como tercer argumento.
+Un consejo de control de gestión: si tu empresa cierra el año fiscal en diciembre, todo bien; si reportas por otro período, `TOTALYTD` acepta una fecha de cierre como tercer argumento. Y si estás partiendo sin presupuesto, revisa primero nuestra comparativa de [cursos de Power BI gratis con certificado](/guias/cursos-power-bi-gratis-con-certificado).
 
 ##### Errores comunes al aprender
 

@@ -532,6 +532,13 @@ export default function ListiclePowerBiChile() {
               >
                 diplomado de Power BI vs curso en vivo en Chile
               </Link>
+              , o si buscas opciones sin costo inicial revisa{" "}
+              <Link
+                href="/guias/cursos-power-bi-gratis-con-certificado"
+                className="font-semibold text-[var(--g-ink)] underline underline-offset-4 hover:text-[var(--g-accent)]"
+              >
+                cursos de Power BI gratis con certificado
+              </Link>
               .
             </p>
 

@@ -419,22 +419,8 @@ export default function GuiaPasoAPasoLayout({
                 guia.calculadora && tieneHubCalculadoras(pais)
                   ? [
                       { label: "Inicio", href: prefijo || "/" },
+                      { label: "Guías", href: `${prefijo}/guias` },
                       { label: "Calculadoras", href: `${prefijo}/calculadoras` },
-                      {
-                        label:
-                          pais === "cl"
-                            ? "Chile"
-                            : pais === "mx"
-                              ? "México"
-                              : pais === "co"
-                                ? "Colombia"
-                                : pais === "pe"
-                                  ? "Perú"
-                                  : pais === "ar"
-                                    ? "Argentina"
-                                    : "Uruguay",
-                        href: `${prefijo}/calculadoras`,
-                      },
                       { label: guia.h1 },
                     ]
                   : [

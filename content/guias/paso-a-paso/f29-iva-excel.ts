@@ -128,7 +128,21 @@ const guia: GuiaPasoAPaso = {
     "boleta-de-honorarios-2027-calculadora-excel",
   ],
   enlacesExternos: [
-    { label: "Formulario 29 (IVA y PPM) en el SII", url: "https://www.sii.cl", fuente: "SII Chile" },
+    {
+      label: "Tasa general del IVA (19 %) — Preguntas frecuentes SII",
+      url: "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_0572.htm",
+      fuente: "SII Chile (15-12-2026)",
+    },
+    {
+      label: "Declaración mensual y pago simultáneo F29 (IVA y PPM)",
+      url: "https://www.sii.cl/servicios_online/1047-declaraciones_impuestos_mensuales-1048.html",
+      fuente: "SII Chile (15-12-2026)",
+    },
+    {
+      label: "D.L. 825 — Ley sobre Impuesto a las Ventas y Servicios",
+      url: "https://www.bcn.cl/leychile/navegar?idNorma=6369",
+      fuente: "BCN (15-12-2026)",
+    },
   ],
   enlacesInternosExtra: [
     { label: "Boleta de honorarios 2027", href: "/guias/boleta-de-honorarios-2027-calculadora-excel", descripcion: "Calcula retenciones del 16 % declaradas en el F29." },

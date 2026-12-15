@@ -78,7 +78,7 @@ Una cadena con locales en CABA, Córdoba, Rosario y Mendoza, que vende en ARS:
 - Lo mismo con `[Ventas reales]` te da la **variación real**: es la que importa para decidir.
 - `Ranking locales = RANKX(ALL(Local[Ciudad]), [Ventas reales])`
 
-Cargá el IPC desde la serie oficial del INDEC (indec.gob.ar) en Power Query, para que se actualice solo cada mes.
+Cargá el IPC desde la serie oficial del INDEC (indec.gob.ar) en Power Query, para que se actualice solo cada mes. Si querés comparar formatos antes de elegir programa, mirá nuestra guía de [mejores cursos de Power BI en Argentina (2027)](/ar/guias/mejores-cursos-power-bi-argentina-2027).
 
 ##### Errores comunes
 

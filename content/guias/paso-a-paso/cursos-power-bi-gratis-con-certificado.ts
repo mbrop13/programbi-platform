@@ -89,7 +89,7 @@ const guia: GuiaPasoAPaso = {
       id: "cuando-conviene-en-vivo",
       titulo: "Cuándo conviene un curso en vivo con profesor",
       parrafos: [
-        "Cuando necesitas modelar datos reales de tu empresa (modelo estrella con varias tablas), escribir medidas DAX con CALCULATE o Time Intelligence sin atascos y resolver dudas en tiempo real con un profesor. En ProgramBI contamos con clases en vivo, certificado y 3 cuotas sin interés; puedes comparar opciones en [mejores cursos de Power BI en Chile](/guias/mejores-cursos-power-bi-chile-2026).",
+        "Cuando necesitas modelar datos reales de tu empresa (modelo estrella con varias tablas), escribir medidas DAX con CALCULATE o Time Intelligence sin atascos y resolver dudas en tiempo real con un profesor. En ProgramBI contamos con clases en vivo, certificado y 3 cuotas sin interés; puedes comparar opciones en [mejores cursos de Power BI en Chile](/guias/mejores-cursos-power-bi-chile-2026), o revisar las comparativas locales de [mejores cursos de Power BI en México](/mx/guias/mejores-cursos-power-bi-mexico-2027), [mejores cursos de Power BI en Colombia](/co/guias/mejores-cursos-power-bi-colombia-2027) y [mejores cursos de Power BI en Argentina](/ar/guias/mejores-cursos-power-bi-argentina-2027).",
       ],
     },
   ],

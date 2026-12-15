@@ -121,8 +121,8 @@ export const PARAMETROS_CL = {
   ivaTasa: {
     valor: 0.19,
     vigenteDesde: "2003-10-01",
-    fuenteUrl: "https://www.sii.cl",
-    organismo: "SII / D.L. 825 (IVA 19 %)",
+    fuenteUrl: "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_0572.htm",
+    organismo: "SII / D.L. 825 (tasa general IVA 19 %)",
     estado: "oficial",
   },
   tramosIgcUta: {

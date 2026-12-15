@@ -72,7 +72,7 @@ Una comercializadora con sedes en Bogotá, Medellín, Cali y Barranquilla, que v
 - `Crecimiento % = DIVIDE([Ventas] - [Ventas año anterior], [Ventas año anterior])`
 - Para un BPO: `% SLA cumplido = DIVIDE(CALCULATE(COUNTROWS(Llamadas), Llamadas[Segundos_espera] <= 20), COUNTROWS(Llamadas))`
 
-Un detalle muy colombiano: las cifras en COP son grandes. Usa formato «$#,0» o muestra en millones («2,3 M») en las tarjetas para que el tablero se lea de un vistazo.
+Un detalle muy colombiano: las cifras en COP son grandes. Usa formato «$#,0» o muestra en millones («2,3 M») en las tarjetas para que el tablero se lea de un vistazo. Si estás evaluando alternativas de formación, revisa la comparativa de [mejores cursos de Power BI en Colombia (2027)](/co/guias/mejores-cursos-power-bi-colombia-2027).
 
 ##### Errores comunes
 

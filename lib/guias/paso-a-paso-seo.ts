@@ -244,6 +244,7 @@ export function jsonLdDeGuiaPasoAPaso(guia: GuiaPasoAPaso) {
 
   const homePath = pais === "cl" ? SITE_URL : absoluteUrl(`/${pais}`);
   const guiasPath = absoluteUrl(pais === "cl" ? "/guias" : `/${pais}/guias`);
+  const calcPath = absoluteUrl(pais === "cl" ? "/calculadoras" : `/${pais}/calculadoras`);
 
   const breadcrumbList = {
     "@type": "BreadcrumbList",
@@ -260,12 +261,29 @@ export function jsonLdDeGuiaPasoAPaso(guia: GuiaPasoAPaso) {
         name: "Guías",
         item: guiasPath,
       },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: guia.h1,
-        item: canonical,
-      },
+      ...(guia.calculadora
+        ? [
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: "Calculadoras",
+              item: calcPath,
+            },
+            {
+              "@type": "ListItem",
+              position: 4,
+              name: guia.h1,
+              item: canonical,
+            },
+          ]
+        : [
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: guia.h1,
+              item: canonical,
+            },
+          ]),
     ],
   };
 

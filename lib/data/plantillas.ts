@@ -70,7 +70,7 @@ export const PLANTILLAS: PlantillaItem[] = [
     title: "Dashboard de Ventas Comerciales en Power BI",
     seoTitle: "Plantilla Power BI de ventas gratis (CSV + DAX)",
     seoDescription:
-      "Dataset comercial LATAM multi-país y 16 medidas DAX (Ventas, Margen %, YoY, YTD, Ticket Promedio y Ranking) para Power BI. Descarga gratis (CSV + DAX).",
+      "Dataset comercial LATAM (18 filas) y 21 medidas DAX (Ventas, Margen %, YoY, YTD, Ticket Promedio y Ranking) para Power BI. Descarga gratis (CSV + DAX).",
     h1: "Plantilla de Dashboard de Ventas en Power BI (Dataset + Medidas DAX)",
     summary:
       "Base comercial multi-país (Chile, Argentina, México, Perú, Colombia y Uruguay) junto a un pack completo de medidas DAX listas para conectar y armar tu tablero ejecutivo en minutos.",
@@ -78,7 +78,7 @@ export const PLANTILLAS: PlantillaItem[] = [
     tool: "Power BI + DAX",
     level: "Básico",
     estimatedTime: "20 min",
-    rowCountLabel: "Dataset multi-país + 16 medidas DAX",
+    rowCountLabel: "18 transacciones multi-país + 21 medidas DAX",
     files: [
       {
         path: "/plantillas/plantilla-ventas-powerbi.csv",
@@ -92,7 +92,7 @@ export const PLANTILLAS: PlantillaItem[] = [
         label: "Pack de Medidas DAX Comerciales (.dax)",
         format: "DAX",
         description:
-          "16 medidas listas para copiar: Ventas Totales, Margen %, Ticket Promedio, YTD, YoY %, MoM % y Ranking de vendedores.",
+          "21 medidas listas para copiar: Ventas Totales, Margen %, Ticket Promedio, YTD, YoY %, MoM % y Ranking de vendedores.",
       },
     ],
     kpisIncluded: [
@@ -175,7 +175,7 @@ export const PLANTILLAS: PlantillaItem[] = [
     title: "Control de Gestión y Flujo de Caja en Power BI",
     seoTitle: "Plantilla Power BI de flujo de caja gratis (CSV + DAX)",
     seoDescription:
-      "72 movimientos financieros Real vs Presupuesto en CLP y 14 medidas DAX (EBITDA, flujo neto acumulado y morosidad CxC). Descarga gratis (CSV + DAX).",
+      "72 movimientos financieros Real vs Presupuesto en CLP y 18 medidas DAX (EBITDA, flujo neto acumulado y morosidad CxC). Descarga gratis (CSV + DAX).",
     h1: "Plantilla de Flujo de Caja y Presupuesto vs Real en Power BI",
     summary:
       "Modelo financiero listo para áreas de Control de Gestión y Finanzas: compara presupuesto versus ejecución real en pesos chilenos (CLP), calcula EBITDA, flujo neto acumulado y morosidad de cuentas por cobrar.",
@@ -183,7 +183,7 @@ export const PLANTILLAS: PlantillaItem[] = [
     tool: "Power BI + DAX",
     level: "Básico – Intermedio",
     estimatedTime: "25 min",
-    rowCountLabel: "72 registros financieros + 14 medidas DAX",
+    rowCountLabel: "72 registros financieros + 18 medidas DAX",
     files: [
       {
         path: "/plantillas/dataset-finanzas-flujo-caja.csv",
@@ -278,7 +278,7 @@ export const PLANTILLAS: PlantillaItem[] = [
     title: "OEE y Mantenimiento de Flota Minera en Power BI",
     seoTitle: "Plantilla Power BI de OEE minería gratis (CSV + DAX)",
     seoDescription:
-      "72 turnos de flota minera (CAEX, palas y cargadores) y 14 medidas DAX de Disponibilidad, Utilización, OEE, MTBF y MTTR. Descarga gratis (CSV + DAX).",
+      "72 turnos de flota minera (CAEX, palas y cargadores) y 18 medidas DAX de Disponibilidad, Utilización, OEE, MTBF y MTTR. Descarga gratis (CSV + DAX).",
     h1: "Plantilla de OEE y Confiabilidad de Flota Minera en Power BI",
     summary:
       "Diseñada para ingenieros de confiabilidad, mantenimiento y operaciones mineras. Incluye registros por turno (Día/Noche) de camiones de extracción (CAEX), palas y cargadores con las fórmulas estándar de la industria.",
@@ -286,7 +286,7 @@ export const PLANTILLAS: PlantillaItem[] = [
     tool: "Power BI + DAX",
     level: "Intermedio",
     estimatedTime: "30 min",
-    rowCountLabel: "72 turnos de flota + 14 medidas DAX",
+    rowCountLabel: "72 turnos de flota + 18 medidas DAX",
     files: [
       {
         path: "/plantillas/dataset-mineria-oee-flota.csv",
@@ -381,7 +381,7 @@ export const PLANTILLAS: PlantillaItem[] = [
     title: "Control de Inventario, Quiebres y Clasificación ABC en Power BI",
     seoTitle: "Plantilla Power BI de inventario gratis (CSV + DAX)",
     seoDescription:
-      "60 registros SKU multi-bodega y 12 medidas DAX de Días de Inventario, Quiebre de Stock %, Rotación y Clasificación ABC. Descarga gratis (CSV + DAX).",
+      "60 registros SKU multi-bodega y 16 medidas DAX de Días de Inventario, Quiebre de Stock %, Rotación y Clasificación ABC. Descarga gratis (CSV + DAX).",
     h1: "Plantilla de Control de Inventario y Clasificación ABC en Power BI",
     summary:
       "Optimiza capital de trabajo y evita quiebres de stock. Incluye un dataset de 60 registros multi-bodega y fórmulas DAX avanzadas para calcular cobertura en días, rotación y Pareto ABC dinámico.",
@@ -389,7 +389,7 @@ export const PLANTILLAS: PlantillaItem[] = [
     tool: "Power BI + DAX",
     level: "Intermedio",
     estimatedTime: "25 min",
-    rowCountLabel: "60 registros SKU-Bodega + 12 medidas DAX",
+    rowCountLabel: "60 registros SKU-Bodega + 16 medidas DAX",
     files: [
       {
         path: "/plantillas/dataset-inventario-retail.csv",
@@ -484,7 +484,7 @@ export const PLANTILLAS: PlantillaItem[] = [
     title: "People Analytics: Dotación, Rotación y Ausentismo en Power BI",
     seoTitle: "Plantilla Power BI de RR. HH. gratis (CSV + DAX)",
     seoDescription:
-      "Nómina sintética de 65 colaboradores y 11 medidas DAX de Headcount, Rotación %, Ausentismo %, Antigüedad y Masa Salarial. Descarga gratis (CSV + DAX).",
+      "Nómina sintética de 65 colaboradores y 13 medidas DAX de Headcount, Rotación %, Ausentismo %, Antigüedad y Masa Salarial. Descarga gratis (CSV + DAX).",
     h1: "Plantilla de RRHH: Dotación, Rotación y Ausentismo en Power BI",
     summary:
       "Tablero listo para áreas de Personas / People Analytics. Analiza dotación activa por gerencia y sede, separa rotación voluntaria de involuntaria, mide ausentismo laboral y controla la masa salarial en CLP.",
@@ -492,7 +492,7 @@ export const PLANTILLAS: PlantillaItem[] = [
     tool: "Power BI + DAX",
     level: "Básico – Intermedio",
     estimatedTime: "20 min",
-    rowCountLabel: "65 colaboradores + 11 medidas DAX",
+    rowCountLabel: "65 colaboradores + 13 medidas DAX",
     files: [
       {
         path: "/plantillas/dataset-rrhh-dotacion.csv",

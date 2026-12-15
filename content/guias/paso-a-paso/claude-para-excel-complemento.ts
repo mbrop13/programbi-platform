@@ -199,13 +199,18 @@ const guia: GuiaPasoAPaso = {
   enlacesExternos: [
     {
       label: "Documentación oficial de Claude en Excel",
-      url: "https://claude.com/docs",
-      fuente: "Anthropic",
+      url: "https://claude.com/docs/office-agents/excel",
+      fuente: "Anthropic (15-12-2026)",
+    },
+    {
+      label: "Ficha de Claude by Anthropic for Excel en Microsoft Marketplace",
+      url: "https://appsource.microsoft.com/marketplace/app/claude-by-anthropic-for-office/92415720-ae28-c513-7d61-4b76-9b1c-691128edd2b8",
+      fuente: "Microsoft AppSource (15-12-2026)",
     },
     {
       label: "Términos comerciales y privacidad de Claude",
       url: "https://www.anthropic.com/legal",
-      fuente: "Anthropic",
+      fuente: "Anthropic (15-12-2026)",
     },
   ],
   enlacesInternosExtra: [

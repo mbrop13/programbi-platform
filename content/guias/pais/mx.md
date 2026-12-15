@@ -69,7 +69,7 @@ Una distribuidora con CEDIS en Monterrey, Guadalajara y CDMX, que factura en MXN
 - `Top clientes = RANKX(ALL(Cliente[Razón social]), [Ventas])`
 - Para manufactura: `Scrap % = DIVIDE(SUM(Produccion[Piezas_scrap]), SUM(Produccion[Piezas_totales]))`
 
-Si reportas a una matriz en Estados Unidos y necesitas ver montos en dólares, crea una tabla de tipo de cambio diario y una medida `Ventas USD = SUMX(Ventas, Ventas[Importe_MXN] / RELATED(TipoCambio[MXN_por_USD]))`. Así no conviertes a mano cada mes.
+Si reportas a una matriz en Estados Unidos y necesitas ver montos en dólares, crea una tabla de tipo de cambio diario y una medida `Ventas USD = SUMX(Ventas, Ventas[Importe_MXN] / RELATED(TipoCambio[MXN_por_USD]))`. Así no conviertes a mano cada mes. Para comparar opciones de formación antes de inscribirte, revisa nuestra guía de [mejores cursos de Power BI en México (2027)](/mx/guias/mejores-cursos-power-bi-mexico-2027).
 
 ##### Errores comunes
 
