@@ -104,7 +104,7 @@ export const guia: GuiaPasoAPaso = {
       parrafos: [
         "El error más frecuente al armar un control de ventas en Excel es diseñar la hoja de ingreso como si fuera un reporte final: vendedores en las filas y los doce meses del año repartidos en columnas hacia la derecha (Enero, Febrero, Marzo...). Ese formato «bonito» a la vista se vuelve un callejón sin salida apenas quieres filtrar por producto, analizar un canal de venta o conectar el archivo a Power BI.",
         "Para que tus datos trabajen a tu favor, debes usar una tabla larga normalizada: cada fila representa una operación o línea de venta individual, y cada atributo ocupa una columna fija. Si vendiste tres productos distintos en una misma boleta o factura, registras tres filas compartiendo el mismo número de documento.",
-        "Esta estructura permite que el archivo crezca durante años sin tener que reescribir fórmulas ni insertar columnas nuevas cada mes. Además, es exactamente el formato que esperan las tablas dinámicas de Excel, Power Query y Power BI.",
+        "Esta estructura permite que el archivo crezca durante años sin tener que reescribir fórmulas ni insertar columnas nuevas cada mes. Además, es exactamente el formato que esperan las tablas dinámicas de Excel, Power Query y Power BI, y facilita llevar tus totales netos directo a la plantilla de [F29 e IVA en Excel](/guias/f29-iva-excel).",
       ],
       tabla: {
         caption: "Comparación entre tabla larga normalizada y tabla matriz con meses en columnas",

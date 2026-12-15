@@ -25,6 +25,8 @@ import { calcularVacacionesCo } from "@/lib/calculadoras/vacaciones-co";
 import { calcularSueldoUy, type SituacionFonasaUy } from "@/lib/calculadoras/sueldo-uy";
 import { calcularReajusteSueldoIpcCl } from "@/lib/calculadoras/reajuste-sueldo-ipc-cl";
 import { calcularAlquilerIpcAr } from "@/lib/calculadoras/alquiler-ipc-ar";
+import { calcularF29IvaCl } from "@/lib/calculadoras/f29-iva-cl";
+import { PARAMETROS_CL } from "@/config/parametros-temporada/cl";
 
 const CAMPO =
   "h-12 w-full rounded-xl border border-[var(--g-border-strong)] bg-[var(--g-surface)] px-3.5 text-base text-[var(--g-ink)] tabular-nums outline-none transition-colors focus:border-[var(--g-accent)] focus:ring-2 focus:ring-[var(--g-accent)]/20";
@@ -926,6 +928,86 @@ export function CalcAlquilerAr({ id, onInteract }: { id: string; onInteract: () 
         <div className="sm:col-span-2">
           <label htmlFor={`${id}-vars`} className="text-sm font-semibold text-[var(--g-ink)]">Variaciones mensuales del índice (%, separadas por coma)</label>
           <input id={`${id}-vars`} value={variaciones} onChange={(e) => { onInteract(); setVariaciones(e.target.value); }} className={`${CAMPO} mt-1.5`} />
+        </div>
+      </div>
+    </MarcoCalculadora>
+  );
+}
+
+export function CalcF29IvaCl({ id, onInteract }: { id: string; onInteract: () => void }) {
+  const [ventas, setVentas] = useState("10000000");
+  const [compras, setCompras] = useState("6000000");
+  const [remanente, setRemanente] = useState("0");
+  const [ppm, setPpm] = useState("1.5");
+
+  const res = useMemo(() => {
+    const v = num(ventas) ?? 0;
+    const c = num(compras) ?? 0;
+    return v > 0 || c > 0
+      ? calcularF29IvaCl({
+          ventasNetas: v,
+          comprasNetas: c,
+          remanenteAnterior: num(remanente) ?? 0,
+          tasaPpmPct: num(ppm) ?? 0,
+        })
+      : null;
+  }, [ventas, compras, remanente, ppm]);
+
+  return (
+    <MarcoCalculadora
+      id={id}
+      titulo="Calculadora de IVA del F29"
+      subtitulo="Estima IVA débito, IVA crédito, remanente y PPM antes de declarar. No reemplaza la declaración oficial del SII."
+      onReset={() => {
+        setVentas("10000000");
+        setCompras("6000000");
+        setRemanente("0");
+        setPpm("1.5");
+      }}
+      valoresUsados={[
+        {
+          etiqueta: "Tasa IVA Chile (D.L. 825)",
+          valor: "19 %",
+          vigenteDesde: PARAMETROS_CL.ivaTasa.vigenteDesde,
+          fuenteUrl: PARAMETROS_CL.ivaTasa.fuenteUrl,
+          fuenteNombre: "SII",
+        },
+      ]}
+      resultado={
+        res ? (
+          <>
+            <p className="text-sm font-medium text-[var(--g-muted)]">Total estimado a pagar (IVA + PPM)</p>
+            <p className="mt-0.5 text-[2rem] leading-tight font-bold tracking-[-0.03em] text-[var(--g-ink)] tabular-nums">
+              {CLP.format(res.totalEstimarPagar)}
+            </p>
+            <dl className="mt-4 divide-y divide-[var(--g-border)] border-t border-[var(--g-border)] text-sm">
+              <Fila label="IVA débito (19 % ventas)" value={CLP.format(res.ivaDebito)} href="#paso-3-debito-credito" />
+              <Fila label="IVA crédito + remanente ant." value={CLP.format(res.ivaCredito)} href="#paso-3-debito-credito" />
+              <Fila label={res.ivaAPagar > 0 ? "IVA determinado a pagar" : "Remanente para mes siguiente"} value={CLP.format(res.ivaAPagar > 0 ? res.ivaAPagar : res.remanenteSiguiente)} href="#paso-4-remanente" />
+              <Fila label="PPM estimado" value={CLP.format(res.ppm)} href="#paso-5-ppm" />
+            </dl>
+          </>
+        ) : (
+          <p className="text-sm text-[var(--g-muted)]">Ingresa ventas o compras netas del mes.</p>
+        )
+      }
+    >
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div>
+          <label htmlFor={`${id}-v`} className="text-sm font-semibold text-[var(--g-ink)]">Ventas netas del mes (Ejemplo)</label>
+          <input id={`${id}-v`} inputMode="numeric" value={ventas} onChange={(e) => { onInteract(); setVentas(e.target.value); }} className={`${CAMPO} mt-1.5`} />
+        </div>
+        <div>
+          <label htmlFor={`${id}-c`} className="text-sm font-semibold text-[var(--g-ink)]">Compras netas con crédito</label>
+          <input id={`${id}-c`} inputMode="numeric" value={compras} onChange={(e) => { onInteract(); setCompras(e.target.value); }} className={`${CAMPO} mt-1.5`} />
+        </div>
+        <div>
+          <label htmlFor={`${id}-rem`} className="text-sm font-semibold text-[var(--g-ink)]">Remanente mes anterior</label>
+          <input id={`${id}-rem`} inputMode="numeric" value={remanente} onChange={(e) => { onInteract(); setRemanente(e.target.value); }} className={`${CAMPO} mt-1.5`} />
+        </div>
+        <div>
+          <label htmlFor={`${id}-ppm`} className="text-sm font-semibold text-[var(--g-ink)]">Tasa PPM empresa (%)</label>
+          <input id={`${id}-ppm`} inputMode="decimal" value={ppm} onChange={(e) => { onInteract(); setPpm(e.target.value); }} className={`${CAMPO} mt-1.5`} />
         </div>
       </div>
     </MarcoCalculadora>

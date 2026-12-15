@@ -167,7 +167,22 @@ check("reajuste-sueldo-ipc-cl #3 (sin cambio)", () => assert.equal(Math.round(12
 
 // 12. alquiler-ipc-ar (coincide con aumento-alquiler-ipc-argentina.xlsx)
 check("alquiler-ipc-ar #1 (trimestre)", () => assert.equal(alquilerAr(450000, [2.4, 2.7, 2.5]).varPct, 7.79));
-check("alquiler-ipc-ar #2 (nuevo)", () => assert.equal(alquilerAr(450000, [2.4, 2.7, 2.5]).nuevo, 485057));
+check("alquiler-ipc-ar #2 (nuevo)", () => assert.equal(alquilerAr(450000, [2.4, 2.7, 2.5]).nuevo, 485073));
 check("alquiler-ipc-ar #3 (mensual)", () => assert.equal(alquilerAr(450000, [3]).nuevo, 463500));
 
-console.log(`\nTotal Fase 2 calculator assertions passed: ${passed}`);
+function f29IvaCl(ventas, compras, remAnt = 0, ppmPct = 0) {
+  const deb = Math.round(ventas * 0.19);
+  const cred = Math.round(compras * 0.19) + remAnt;
+  const neto = deb - cred;
+  const pagar = neto > 0 ? neto : 0;
+  const remSig = neto < 0 ? Math.abs(neto) : 0;
+  const ppm = Math.round(ventas * (ppmPct / 100));
+  return { deb, cred, pagar, remSig, ppm, total: pagar + ppm };
+}
+
+// 13. f29-iva-cl (coincide con f29-iva-ppm-chile.xlsx)
+check("f29-iva-cl #1 (IVA a pagar + PPM)", () => assert.equal(f29IvaCl(10000000, 6000000, 0, 1.5).total, 910000));
+check("f29-iva-cl #2 (con remanente anterior)", () => assert.equal(f29IvaCl(10000000, 6000000, 300000, 1).pagar, 460000));
+check("f29-iva-cl #3 (remanente a favor)", () => assert.equal(f29IvaCl(4000000, 7000000, 0, 1).remSig, 570000));
+
+console.log(`\nTotal calculator assertions passed: ${passed}`);

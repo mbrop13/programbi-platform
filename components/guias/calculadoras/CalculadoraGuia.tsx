@@ -10,6 +10,7 @@ import {
 } from "@/lib/calculadoras/boleta-honorarios-cl";
 import {
   CalcAlquilerAr,
+  CalcF29IvaCl,
   CalcFiniquitoMx,
   CalcGratificacionPe,
   CalcLiquidacionPe,
@@ -363,6 +364,8 @@ export default function CalculadoraGuia({
       return <CalcReajusteSueldoCl id={id} onInteract={handleInteract} />;
     case "alquiler-ipc-ar":
       return <CalcAlquilerAr id={id} onInteract={handleInteract} />;
+    case "f29-iva-cl":
+      return <CalcF29IvaCl id={id} onInteract={handleInteract} />;
     default:
       return null;
   }

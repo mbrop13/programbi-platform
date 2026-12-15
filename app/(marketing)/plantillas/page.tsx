@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PLANTILLAS } from "@/lib/data/plantillas";
+import { RECURSOS, type RecursoCatalogo } from "@/config/recursos";
 import {
   SITE_URL,
   absoluteUrl,
@@ -13,9 +14,9 @@ import PlantillasHubClient from "./PlantillasHubClient";
 export const revalidate = 86400;
 
 const PATH = "/plantillas";
-const TITULO = "Plantillas Power BI, DAX, SQL y Python Gratis | ProgramBI";
+const TITULO = "Plantillas gratis de Excel y Power BI por área | ProgramBI";
 const DESCRIPCION =
-  "Descarga gratis datasets reales de Chile y LATAM, packs de medidas DAX, 40 ejercicios resueltos de SQL Server y notebooks Python Pandas.";
+  "Descarga plantillas gratis de Excel y Power BI para ventas, RR. HH., inventario, contabilidad y finanzas, con ejemplos y guías paso a paso.";
 
 const compartir = pageOg({
   title: TITULO,
@@ -43,10 +44,45 @@ export const metadata: Metadata = {
 };
 
 export default function PlantillasPage() {
+  const publicados = RECURSOS.filter((r) => r.estado === "publicado");
+  const gruposArea: { titulo: string; items: RecursoCatalogo[] }[] = [
+    {
+      titulo: "Ventas",
+      items: publicados.filter((r) => r.area === "ventas"),
+    },
+    {
+      titulo: "RR. HH. y nómina",
+      items: publicados.filter((r) => r.area === "rrhh" || (r.area === "nomina" && r.pais === "cl")),
+    },
+    {
+      titulo: "Inventario y logística",
+      items: publicados.filter((r) => r.area === "inventario" && r.id !== "pbix-mineria-oee"),
+    },
+    {
+      titulo: "Contabilidad y finanzas",
+      items: publicados.filter(
+        (r) =>
+          r.area === "finanzas" ||
+          (r.area === "impuestos" && r.pais === "cl") ||
+          r.id === "claude-para-contadores"
+      ),
+    },
+    {
+      titulo: "Minería e industria",
+      items: publicados.filter((r) => r.id === "pbix-mineria-oee"),
+    },
+    {
+      titulo: "Datos (SQL, DAX y Python)",
+      items: publicados.filter((r) =>
+        ["pack-sql-entrevistas", "pack-35-dax", "pack-python-pandas"].includes(r.id)
+      ),
+    },
+  ].filter((g) => g.items.length > 0);
+
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Biblioteca de Plantillas y Datasets de Datos | ProgramBI",
+    name: "Plantillas gratis de Excel y Power BI | ProgramBI",
     description: DESCRIPCION,
     url: absoluteUrl(PATH),
     isPartOf: { "@id": `${SITE_URL}/#website` },
@@ -103,7 +139,7 @@ export default function PlantillasPage() {
                 Recursos descargables gratuitos · {PLANTILLAS.length} packs listos para usar
               </p>
               <h1 className="mt-4 text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl">
-                Plantillas de Power BI, DAX, SQL Server y Python con datos reales
+                Plantillas gratis de Excel y Power BI
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-mute sm:text-lg">
                 Datasets de Chile y Latinoamérica (ventas, finanzas, minería, inventario y RRHH),
@@ -116,6 +152,37 @@ export default function PlantillasPage() {
 
         <section className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <PlantillasHubClient plantillas={PLANTILLAS} />
+
+          <div className="mt-16 space-y-10 border-t border-line pt-12">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-faint">
+                Biblioteca completa por área
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                Plantillas de Excel y Power BI organizadas por área
+              </h2>
+            </div>
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {gruposArea.map((grupo) => (
+                <div key={grupo.titulo} className="rounded-2xl border border-line bg-paper p-5">
+                  <h3 className="text-lg font-bold text-ink">{grupo.titulo}</h3>
+                  <ul className="mt-4 space-y-3 text-sm">
+                    {grupo.items.map((item) => (
+                      <li key={item.id} className="border-t border-line/60 pt-3 first:border-t-0 first:pt-0">
+                        <Link
+                          href={item.url}
+                          className="font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+                        >
+                          {item.titulo}
+                        </Link>
+                        <p className="mt-1 text-xs leading-relaxed text-mute">{item.descripcionCorta}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="border-t border-line bg-wash">

@@ -277,6 +277,41 @@ export const PLANTILLAS_GUIAS = {
     archivoUrl: "/plantillas/guias/pack-contable-claude.xlsx",
     nombreArchivo: "pack-contable-claude.xlsx",
   },
+  libroRemuneracionesCl: {
+    recurso: "libro-remuneraciones-chile",
+    archivoUrl: "/plantillas/guias/libro-de-remuneraciones-chile.xlsx",
+    nombreArchivo: "libro-de-remuneraciones-chile.xlsx",
+  },
+  conciliacionBancariaExcel: {
+    recurso: "conciliacion-bancaria-excel",
+    archivoUrl: "/plantillas/guias/conciliacion-bancaria-excel.xlsx",
+    nombreArchivo: "conciliacion-bancaria-excel.xlsx",
+  },
+  f29IvaPpmCl: {
+    recurso: "f29-iva-ppm-chile",
+    archivoUrl: "/plantillas/guias/f29-iva-ppm-chile.xlsx",
+    nombreArchivo: "f29-iva-ppm-chile.xlsx",
+  },
+  rutaPowerBi8Semanas: {
+    recurso: "ruta-aprendizaje-power-bi-8-semanas",
+    archivoUrl: "/plantillas/guias/ruta-aprendizaje-power-bi-8-semanas.xlsx",
+    nombreArchivo: "ruta-aprendizaje-power-bi-8-semanas.xlsx",
+  },
+  checklistPowerBiMx: {
+    recurso: "checklist-elegir-curso-power-bi-mx",
+    archivoUrl: "/mx/plantillas/checklist-elegir-curso-power-bi.xlsx",
+    nombreArchivo: "checklist-elegir-curso-power-bi.xlsx",
+  },
+  checklistPowerBiCo: {
+    recurso: "checklist-elegir-curso-power-bi-co",
+    archivoUrl: "/co/plantillas/checklist-elegir-curso-power-bi.xlsx",
+    nombreArchivo: "checklist-elegir-curso-power-bi.xlsx",
+  },
+  checklistPowerBiAr: {
+    recurso: "checklist-elegir-curso-power-bi-ar",
+    archivoUrl: "/ar/plantillas/checklist-elegir-curso-power-bi.xlsx",
+    nombreArchivo: "checklist-elegir-curso-power-bi.xlsx",
+  },
 } as const satisfies Record<string, PlantillaLeadMagnet>;
 
 export const PLANTILLAS_DATOS_CARRERAS = {

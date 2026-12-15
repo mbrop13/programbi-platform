@@ -7,6 +7,7 @@ import { guia as primaDeServiciosExcel } from "@/content/guias/paso-a-paso-co/pr
 import { guia as horasExtrasRecargosExcel } from "@/content/guias/paso-a-paso-co/horas-extras-recargos-excel";
 import { guia as retencionFuenteSalarios } from "@/content/guias/paso-a-paso-co/retencion-en-la-fuente-salarios-excel";
 import { guia as vacacionesCo } from "@/content/guias/paso-a-paso-co/vacaciones-colombia-excel";
+import { guia as mejoresCursosPowerBiCo } from "@/content/guias/paso-a-paso-co/mejores-cursos-power-bi-colombia-2027";
 
 export const GUIAS_PASO_A_PASO_CO: GuiaPasoAPaso[] = [
   primaDeServiciosExcel,
@@ -17,6 +18,7 @@ export const GUIAS_PASO_A_PASO_CO: GuiaPasoAPaso[] = [
   horasExtrasRecargosExcel,
   retencionFuenteSalarios,
   vacacionesCo,
+  mejoresCursosPowerBiCo,
 ];
 
 const POR_SLUG_CO = new Map(GUIAS_PASO_A_PASO_CO.map((guia) => [guia.slug, guia]));

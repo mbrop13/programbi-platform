@@ -157,7 +157,8 @@ export type CalculadoraId =
   | "vacaciones-co"
   | "sueldo-uy"
   | "reajuste-sueldo-ipc-cl"
-  | "alquiler-ipc-ar";
+  | "alquiler-ipc-ar"
+  | "f29-iva-cl";
 
 export interface GuiaPasoAPaso {
   slug: string;

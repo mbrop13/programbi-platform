@@ -99,7 +99,7 @@ export const guia: GuiaPasoAPaso = {
         "Prepara dos tablas pequeñas en tu libro de práctica: Catalogo en A1:D6 y Pedidos en F1:H6, para probar cada fórmula con resultados verificables.",
       parrafos: [
         "La mejor forma de no confundir argumentos es practicar sobre un ejemplo concreto con pocas filas. En una hoja llamada Practica, crea la tabla de catálogo en las columnas A a D (filas 1 a 6) y una tabla de pedidos en las columnas F a H.",
-        "Observa que en el catálogo pusimos el SKU en la columna B y la Categoría en la columna A a propósito: así comprobarás rápidamente por qué BUSCARV no puede devolver la Categoría a la izquierda del SKU sin reordenar columnas, mientras BUSCARX e INDICE/COINCIDIR lo resuelven sin mover nada.",
+        "Observa que en el catálogo pusimos el SKU en la columna B y la Categoría en la columna A a propósito: así comprobarás rápidamente por qué BUSCARV no puede devolver la Categoría a la izquierda del SKU sin reordenar columnas, mientras BUSCARX e INDICE/COINCIDIR lo resuelven sin mover nada. Si quieres ver cómo aplicar BUSCARX en contabilidad, revisa nuestra guía de [conciliación bancaria en Excel](/guias/conciliacion-bancaria-excel).",
       ],
       tabla: {
         caption: "Tabla Catalogo (rango A1:D6) para los ejercicios",

@@ -66,6 +66,11 @@ import guia59 from "./boleta-de-honorarios-2027-calculadora-excel";
 import guia60 from "./claude-para-excel-complemento";
 import guia61 from "./reajuste-sueldo-ipc-excel";
 import guia62 from "./claude-para-contadores";
+import guia63 from "./libro-de-remuneraciones-excel";
+import guia64 from "./conciliacion-bancaria-excel";
+import guia65 from "./f29-iva-excel";
+import guia66 from "./curso-excel-para-recursos-humanos";
+import guia67 from "./cursos-power-bi-gratis-con-certificado";
 
 export const GUIAS_PASO_A_PASO: GuiaPasoAPaso[] = [
   guia01,
@@ -130,6 +135,11 @@ export const GUIAS_PASO_A_PASO: GuiaPasoAPaso[] = [
   guia60,
   guia61,
   guia62,
+  guia63,
+  guia64,
+  guia65,
+  guia66,
+  guia67,
 ];
 
 const POR_SLUG = new Map(GUIAS_PASO_A_PASO.map((g) => [g.slug, g]));

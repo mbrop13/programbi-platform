@@ -139,7 +139,7 @@ const guia: GuiaPasoAPaso = {
       resumenHowTo: "Identifica si corresponde retención del receptor (empresa) o pago provisional del emisor.",
       parrafos: [
         "Según las reglas del SII, cuando emites una boleta de honorarios a una empresa o contribuyente de Primera Categoría que lleva contabilidad, el receptor actúa como agente retenedor: te descuenta el 16 % y lo declara en su Formulario 29.",
-        "En cambio, si emites la boleta a una persona natural no obligada a retener (o eliges la opción de pago por el emisor), recibes el monto íntegro y eres tú quien debe declarar y pagar ese 16 % mensual como Pago Provisional Mensual (PPM) en el portal del SII.",
+        "En cambio, si emites la boleta a una persona natural no obligada a retener (o eliges la opción de pago por el emisor), recibes el monto íntegro y eres tú quien debe declarar y pagar ese 16 % mensual como Pago Provisional Mensual (PPM) en el portal del SII, cálculo que puedes simular en [F29 en Excel](/guias/f29-iva-excel).",
       ],
     },
     {

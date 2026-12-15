@@ -68,9 +68,9 @@ export const PLANTILLAS: PlantillaItem[] = [
   {
     slug: "dashboard-ventas-power-bi",
     title: "Dashboard de Ventas Comerciales en Power BI",
-    seoTitle: "Plantilla Dashboard Ventas Power BI Gratis | ProgramBI",
+    seoTitle: "Plantilla Power BI de ventas gratis (CSV + DAX)",
     seoDescription:
-      "Descarga el dataset comercial LATAM y el pack de medidas DAX (Ventas, Margen %, YoY, YTD, Ticket Promedio y Ranking) listo para Power BI.",
+      "Dataset comercial LATAM multi-país y 16 medidas DAX (Ventas, Margen %, YoY, YTD, Ticket Promedio y Ranking) para Power BI. Descarga gratis (CSV + DAX).",
     h1: "Plantilla de Dashboard de Ventas en Power BI (Dataset + Medidas DAX)",
     summary:
       "Base comercial multi-país (Chile, Argentina, México, Perú, Colombia y Uruguay) junto a un pack completo de medidas DAX listas para conectar y armar tu tablero ejecutivo en minutos.",
@@ -173,9 +173,9 @@ export const PLANTILLAS: PlantillaItem[] = [
   {
     slug: "flujo-caja-finanzas-power-bi",
     title: "Control de Gestión y Flujo de Caja en Power BI",
-    seoTitle: "Plantilla Flujo de Caja y Presupuesto Power BI | ProgramBI",
+    seoTitle: "Plantilla Power BI de flujo de caja gratis (CSV + DAX)",
     seoDescription:
-      "Dataset financiero en CLP (Real vs Presupuesto, EBITDA, Flujo de Caja y Cuentas por Cobrar) más medidas DAX para control de gestión.",
+      "72 movimientos financieros Real vs Presupuesto en CLP y 14 medidas DAX (EBITDA, flujo neto acumulado y morosidad CxC). Descarga gratis (CSV + DAX).",
     h1: "Plantilla de Flujo de Caja y Presupuesto vs Real en Power BI",
     summary:
       "Modelo financiero listo para áreas de Control de Gestión y Finanzas: compara presupuesto versus ejecución real en pesos chilenos (CLP), calcula EBITDA, flujo neto acumulado y morosidad de cuentas por cobrar.",
@@ -276,9 +276,9 @@ export const PLANTILLAS: PlantillaItem[] = [
   {
     slug: "oee-mantenimiento-mineria-power-bi",
     title: "OEE y Mantenimiento de Flota Minera en Power BI",
-    seoTitle: "Plantilla OEE Minería y Mantenimiento Power BI | ProgramBI",
+    seoTitle: "Plantilla Power BI de OEE minería gratis (CSV + DAX)",
     seoDescription:
-      "Dataset operacional de camiones CAEX y palas en faenas mineras + medidas DAX de OEE, Disponibilidad Mecánica, Utilización, MTBF y MTTR.",
+      "72 turnos de flota minera (CAEX, palas y cargadores) y 14 medidas DAX de Disponibilidad, Utilización, OEE, MTBF y MTTR. Descarga gratis (CSV + DAX).",
     h1: "Plantilla de OEE y Confiabilidad de Flota Minera en Power BI",
     summary:
       "Diseñada para ingenieros de confiabilidad, mantenimiento y operaciones mineras. Incluye registros por turno (Día/Noche) de camiones de extracción (CAEX), palas y cargadores con las fórmulas estándar de la industria.",
@@ -379,9 +379,9 @@ export const PLANTILLAS: PlantillaItem[] = [
   {
     slug: "control-inventario-stock-power-bi",
     title: "Control de Inventario, Quiebres y Clasificación ABC en Power BI",
-    seoTitle: "Plantilla Control de Inventario y ABC Power BI | ProgramBI",
+    seoTitle: "Plantilla Power BI de inventario gratis (CSV + DAX)",
     seoDescription:
-      "Dataset de 30 SKUs en 2 bodegas + medidas DAX para Días de Inventario, Quiebre de Stock %, Rotación anual y Clasificación ABC dinámica.",
+      "60 registros SKU multi-bodega y 12 medidas DAX de Días de Inventario, Quiebre de Stock %, Rotación y Clasificación ABC. Descarga gratis (CSV + DAX).",
     h1: "Plantilla de Control de Inventario y Clasificación ABC en Power BI",
     summary:
       "Optimiza capital de trabajo y evita quiebres de stock. Incluye un dataset de 60 registros multi-bodega y fórmulas DAX avanzadas para calcular cobertura en días, rotación y Pareto ABC dinámico.",
@@ -482,9 +482,9 @@ export const PLANTILLAS: PlantillaItem[] = [
   {
     slug: "rrhh-dotacion-rotacion-power-bi",
     title: "People Analytics: Dotación, Rotación y Ausentismo en Power BI",
-    seoTitle: "Plantilla RRHH Dotación y Rotación Power BI | ProgramBI",
+    seoTitle: "Plantilla Power BI de RR. HH. gratis (CSV + DAX)",
     seoDescription:
-      "Dataset de recursos humanos con 65 colaboradores + medidas DAX de Headcount, Tasa de Rotación %, Ausentismo %, Antigüedad y Masa Salarial.",
+      "Nómina sintética de 65 colaboradores y 11 medidas DAX de Headcount, Rotación %, Ausentismo %, Antigüedad y Masa Salarial. Descarga gratis (CSV + DAX).",
     h1: "Plantilla de RRHH: Dotación, Rotación y Ausentismo en Power BI",
     summary:
       "Tablero listo para áreas de Personas / People Analytics. Analiza dotación activa por gerencia y sede, separa rotación voluntaria de involuntaria, mide ausentismo laboral y controla la masa salarial en CLP.",
