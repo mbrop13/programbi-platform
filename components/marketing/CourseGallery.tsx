@@ -5,9 +5,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import CourseImage from "@/components/shared/CourseImage";
-import CourseHeroVideo from "@/components/marketing/CourseHeroVideo";
 import { getCourseGallery } from "@/lib/data/course-gallery";
-import { getCourseHeroVideo } from "@/lib/data/course-videos";
 import { cn } from "@/lib/utils";
 
 const CourseGalleryLightbox = dynamic(() => import("./CourseGalleryLightbox"), { ssr: false });
@@ -38,7 +36,6 @@ export default function CourseGallery({
   coverAlt: string;
 }) {
   const shots = getCourseGallery(slug);
-  const heroVideo = getCourseHeroVideo(slug);
 
   const trackRef = useRef<HTMLDivElement | null>(null);
   const slideRefs = useRef<(HTMLElement | null)[]>([]);
@@ -158,10 +155,7 @@ export default function CourseGallery({
     "relative aspect-[16/9] w-[calc(100%-6.5rem)] shrink-0 snap-start overflow-hidden rounded-[22px] border border-line bg-wash";
 
   return (
-    <section
-      className="mt-8"
-      aria-label={heroVideo ? `Video e imágenes de ${title}` : `Imágenes de ${title}`}
-    >
+    <section className="mt-8" aria-label={`Imágenes de ${title}`}>
       <div
         ref={trackRef}
         className="flex snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -178,27 +172,16 @@ export default function CourseGallery({
           }}
           className={slideClass}
         >
-          {heroVideo ? (
-            <CourseHeroVideo
-              slug={slug}
-              title={title}
-              video={heroVideo}
-              isActive={active === 0}
-              canActivate={() => !dragRef.current.moved}
-              sizes="(max-width: 640px) 72vw, (max-width: 1024px) 80vw, 52vw"
-            />
-          ) : (
-            <CourseImage
-              src={coverSrc}
-              alt={coverAlt}
-              fill
-              preload
-              fetchPriority="high"
-              decoding="sync"
-              sizes="(max-width: 640px) 72vw, (max-width: 1024px) 80vw, 52vw"
-              className="object-cover object-center"
-            />
-          )}
+          <CourseImage
+            src={coverSrc}
+            alt={coverAlt}
+            fill
+            preload
+            fetchPriority="high"
+            decoding="sync"
+            sizes="(max-width: 640px) 72vw, (max-width: 1024px) 80vw, 52vw"
+            className="object-cover object-center"
+          />
         </div>
         {shots.map((item, index) => (
           <button

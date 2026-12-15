@@ -26,6 +26,11 @@ const COURSES = [
     poster: "Analisis-de-Datos-portada.png",
   },
   {
+    slug: "claude",
+    video: "Claude-ProgramBI.mp4",
+    poster: "Claude-ProgramBI-portada.png",
+  },
+  {
     slug: "excel",
     video: "Excel-ProgramBI.mp4",
     poster: "Excel-ProgramBI-portada.png",
@@ -34,6 +39,11 @@ const COURSES = [
     slug: "power-bi",
     video: "Power-BI-ProgramBI.mp4",
     poster: "Power-BI-ProgramBI-portada.png",
+  },
+  {
+    slug: "power-automate",
+    video: "PowerAutomate-ProgramBI.mp4",
+    poster: "PowerAutomate-ProgramBI-portada.png",
   },
   {
     slug: "python",
@@ -47,10 +57,13 @@ const COURSES = [
   },
 ];
 
+const filter = new Set(process.argv.slice(2));
+const selected = filter.size > 0 ? COURSES.filter((c) => filter.has(c.slug)) : COURSES;
+
 await mkdir(outVideosDir, { recursive: true });
 await mkdir(outPostersDir, { recursive: true });
 
-for (const item of COURSES) {
+for (const item of selected) {
   const srcVideo = path.join(sourceDir, item.video);
   const srcPoster = path.join(sourceDir, item.poster);
   const destVideo = path.join(outVideosDir, `${item.slug}.mp4`);

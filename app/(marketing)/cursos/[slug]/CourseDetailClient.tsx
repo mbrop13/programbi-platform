@@ -668,14 +668,7 @@ export default function CourseDetailClient({
                 </div>
               ) : null}
 
-              {hasGallery ? (
-                <CourseGallery
-                  slug={course.slug}
-                  title={course.title}
-                  coverSrc={course.imageUrl}
-                  coverAlt={course.title}
-                />
-              ) : heroVideo ? (
+              {heroVideo ? (
                 <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[26px] border border-line bg-wash">
                   <CourseHeroVideo
                     slug={course.slug}
@@ -684,6 +677,13 @@ export default function CourseDetailClient({
                     sizes="(max-width: 1024px) 100vw, 58vw"
                   />
                 </div>
+              ) : hasGallery ? (
+                <CourseGallery
+                  slug={course.slug}
+                  title={course.title}
+                  coverSrc={course.imageUrl}
+                  coverAlt={course.title}
+                />
               ) : (
                 <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[26px] border border-line bg-wash">
                   <CourseImage
