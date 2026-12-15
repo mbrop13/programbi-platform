@@ -9,6 +9,7 @@ import {
 import { absoluteUrl } from "@/lib/seo";
 import { esRutaNoindexPais } from "@/lib/paises/indexabilidad";
 import { esRutaIndexablePais, esRutaNoindexGlobal } from "@/lib/seo/indexabilidad";
+import { paisesConHubCalculadoras } from "@/config/recursos";
 
 /** Rutas con versión por país. El resto (blog, empleos, comunidad, pago) no lleva carpeta. */
 const RAICES = [
@@ -126,6 +127,23 @@ export function hreflangDe(path: string): Record<string, string> {
   };
   for (const pais of paises) {
     languages[pais.idioma] = absoluteUrl(rutaLocal(pais.iso, ruta));
+  }
+  return languages;
+}
+
+/** Hreflang recíproco únicamente entre los hubs `/calculadoras` publicados. */
+export function hreflangCalculadoras(): Record<string, string> {
+  const publicados = paisesConHubCalculadoras();
+  if (publicados.length === 0) return {};
+  const chile = absoluteUrl("/calculadoras");
+  const languages: Record<string, string> = {};
+  if (publicados.includes("cl")) {
+    languages["x-default"] = chile;
+    languages[getPais(ISO_CHILE).idioma] = chile;
+  }
+  for (const iso of publicados) {
+    if (iso === "cl") continue;
+    languages[getPais(iso).idioma] = absoluteUrl(`/${iso}/calculadoras`);
   }
   return languages;
 }

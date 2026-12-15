@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import HubCalculadoras, { type HubCalculadorasConfig } from "@/components/calculadoras/HubCalculadoras";
 import { paisesConHubCalculadoras } from "@/config/recursos";
-import { localeOg } from "@/lib/paises/rutas";
+import { hreflangCalculadoras, localeOg } from "@/lib/paises/rutas";
 import type { PaisGuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 import { absoluteUrl, pageOg } from "@/lib/seo";
 
@@ -155,7 +155,10 @@ export async function generateMetadata({
   return {
     title: { absolute: config.titulo },
     description: config.meta,
-    alternates: { canonical: absoluteUrl(config.path) },
+    alternates: {
+      canonical: absoluteUrl(config.path),
+      languages: hreflangCalculadoras(),
+    },
     openGraph: {
       title: config.titulo,
       description: config.meta,

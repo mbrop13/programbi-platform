@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HubCalculadoras, { type HubCalculadorasConfig } from "@/components/calculadoras/HubCalculadoras";
+import { hreflangCalculadoras } from "@/lib/paises/rutas";
 import { absoluteUrl, pageOg } from "@/lib/seo";
 
 export const revalidate = false;
@@ -49,7 +50,10 @@ const share = pageOg({
 export const metadata: Metadata = {
   title: { absolute: TITULO },
   description: META,
-  alternates: { canonical: absoluteUrl(PATH) },
+  alternates: {
+    canonical: absoluteUrl(PATH),
+    languages: hreflangCalculadoras(),
+  },
   openGraph: {
     title: TITULO,
     description: META,
