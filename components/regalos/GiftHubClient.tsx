@@ -226,12 +226,6 @@ export function GiftHubClient({
                 Elegir curso para regalar
                 <ArrowRight size={15} aria-hidden />
               </Link>
-              <Link
-                href="/regalo/bases"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full px-4 text-sm font-semibold text-ink underline underline-offset-4 hover:text-[#134E3A]"
-              >
-                Ver bases legales
-              </Link>
             </div>
           </div>
         </section>
@@ -505,15 +499,6 @@ export function GiftHubClient({
               );
             })}
           </div>
-          {campaignActive ? (
-            <p className="mt-6 text-center text-xs text-mute">
-              Promoción sujeta a{" "}
-              <Link href="/regalo/bases" className="font-semibold text-ink underline underline-offset-2">
-                bases legales de Regalos de Navidad 2026
-              </Link>
-              .
-            </p>
-          ) : null}
         </div>
       </section>
     </div>

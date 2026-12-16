@@ -695,10 +695,7 @@ export function GiftCheckoutClient({
                       {priceSummary.usedGiftDiscount
                         ? `${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% de descuento de regalo aplicado.`
                         : "el curso conserva su promoción vigente (mayor descuento)."}
-                      {" "}Además recibirás un cupón del {CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para ti.{" "}
-                      <Link href="/regalo/bases" className="font-semibold underline">
-                        Bases
-                      </Link>
+                      {" "}Además recibirás un cupón del {CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para ti.
                     </p>
                   ) : null}
                 </div>

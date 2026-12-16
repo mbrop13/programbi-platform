@@ -73,21 +73,6 @@ export const TEXTOS_TEMPORADA: Record<TemporadaRegalos, TextosTemporada> = {
   },
 };
 
-/**
- * Marcadores legales que Manu completará por separado en las bases (`/regalo/bases`).
- * No inventar razón social, RUT ni domicilio.
- */
-export const DATOS_LEGALES_REGALOS = {
-  razonSocial: "[RAZÓN SOCIAL]",
-  rut: "[RUT]",
-  domicilio: "[DOMICILIO]",
-  correoContacto: "[CORREO DE CONTACTO]",
-  confirmarPaises: "[CONFIRMAR PAÍSES PARTICIPANTES]",
-  confirmarMayoriaEdad: "[CONFIRMAR]",
-  confirmarReembolso: "[CONFIRMAR POLÍTICA DE REEMBOLSO APLICABLE A REGALOS]",
-  detalleAcumulacionCupon: "[INDICAR SI SE ACUMULA O NO CON OTRAS PROMOCIONES]",
-} as const;
-
 function getSantiagoParts(utcMs: number) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: CAMPANA_REGALOS_CONFIG.zona,

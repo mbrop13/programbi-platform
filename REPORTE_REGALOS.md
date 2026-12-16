@@ -44,7 +44,7 @@ Implementado sobre worktree aislado `C:\dev\programbi-regalos` en la rama `feat/
   - Cupones personales almacenados en `gift_buyer_coupons` (solo `service_role`, sin exposición pública), integrados en `validateCouponAction` y `adminIncrementCouponUsedCount` (`lib/supabase/comunidad-ai.ts`) y `PagoClient.tsx`.
 
 ### G) Bases legales
-- `app/(marketing)/regalo/bases/page.tsx` (`noindex, nofollow`) con el texto completo de `programbi-bases-promo-navidad-16dic.md` conectado a `CAMPANA_REGALOS_CONFIG` y `DATOS_LEGALES_REGALOS`, enlazando `/privacidad` y `/terminos`.
+- Retirada temporalmente a pedido de Manu (`app/(marketing)/regalo/bases/page.tsx` y marcadores `DATOS_LEGALES_REGALOS`); se integrará cuando Manu lo indique.
 
 ### H) Medición GA4 e I) Administración
 - `lib/analytics/marketing.ts`, `components/shared/MarketingAnalytics.tsx` y `ANALYTICS.md`: eventos `gift_start`, `gift_lead`, `purchase` (con `item_category: "regalo"`), `gift_shared`, `gift_opened`, `gift_activated` y `coupon_redeemed` sin PII ni tokens.
@@ -59,7 +59,7 @@ Implementado sobre worktree aislado `C:\dev\programbi-regalos` en la rama `feat/
   - `app/api/cron/regalos/route.ts`
   - `app/api/admin/regalos/route.ts` y `app/api/admin/regalos/[id]/{reenviar,correo,anular}/route.ts`
   - `components/regalos/{regalos.module.css,GiftBoxIllustration.tsx,GiftHubClient.tsx,GiftCheckoutClient.tsx,GiftConfirmationClient.tsx,GiftOpenClient.tsx,GiftCorrectEmailClient.tsx}`
-  - `app/(marketing)/regalo/{page.tsx,comprar/page.tsx,confirmacion/page.tsx,corregir/page.tsx,bases/page.tsx,[token]/page.tsx}`
+  - `app/(marketing)/regalo/{page.tsx,comprar/page.tsx,confirmacion/page.tsx,corregir/page.tsx,[token]/page.tsx}`
   - `components/admin/AdminRegalosClient.tsx` y `app/(admin)/admin/regalos/page.tsx`
   - `tests/regalos/{run-tests.mjs,tokens.test.ts,validation.test.ts,pricing.test.ts,qr-pdf.test.ts,cron-idempotency.test.ts}`
 - **Modificados:**
@@ -102,7 +102,7 @@ Manu debe aplicar manualmente en Supabase:
 - `npm run lint` (todo el repositorio): falló por 777 errores preexistentes en archivos ajenos a Regalos (`lib/supabase/tracking.ts`, `scripts/check-isr-policy.cjs`, etc.).
 - `npx eslint` sobre todos los archivos nuevos de Regalos (`lib/campanas/regalos-navidad.ts`, `lib/regalos/*`, `components/regalos/*`, `components/admin/AdminRegalosClient.tsx`, `app/(marketing)/regalo/*`, `app/(admin)/admin/regalos/*`, `app/api/regalos/*`, `app/api/cron/regalos/*`, `app/api/admin/regalos/*`, `tests/regalos/*`): **OK (0 errores, 0 warnings)**.
 - `node tests/regalos/run-tests.mjs`: **OK** — pasaron los 5 archivos (`tokens.test.ts`, `validation.test.ts`, `pricing.test.ts`, `qr-pdf.test.ts`, `cron-idempotency.test.ts`).
-- `npm run build` (`next build --webpack`): **OK (exit code 0)**, generando `/regalo`, `/regalo/bases`, `/regalo/comprar`, `/regalo/confirmacion`, `/regalo/corregir`, `/regalo/[token]` y `/admin/regalos`. *(Nota: requirió `.env.local` en el worktree para la recolección de rutas con Supabase durante el build).*
+- `npm run build` (`next build --webpack`): **OK (exit code 0)**, generando `/regalo`, `/regalo/comprar`, `/regalo/confirmacion`, `/regalo/corregir`, `/regalo/[token]` y `/admin/regalos`. *(Nota: requirió `.env.local` en el worktree para la recolección de rutas con Supabase durante el build).*
 
 ---
 
@@ -112,17 +112,17 @@ Manu debe aplicar manualmente en Supabase:
 - **`/regalo/comprar`:** Dos columnas en escritorio (formulario a la izquierda y resumen fijo a la derecha; apilado en móvil) con gate de precio integrado.
 - **`/regalo/confirmacion`:** Tarjeta tipo carta con enlace único copiable, botón WhatsApp, descarga PDF, aviso de verificación y tarjeta del cupón personal de comprador.
 - **`/regalo/[token]`:** Caja cerrada con verificación por correo; tras validar, animación de apertura de tapa y lazo (`framer-motion` con fallback en `prefers-reduced-motion`), dedicatoria, curso fijo y selector de cohorte.
-- **`/regalo/bases`:** Documento limpio y legible con todas las cláusulas legales y enlaces a `/privacidad` y `/terminos`.
 - **`/admin/regalos`:** Tabla filtrable y buscable con acciones administrativas y exportación CSV.
 
 ---
 
 ## 8. Dejado fuera
+- **Bases legales (`/regalo/bases` y marcadores):** retiradas a pedido de Manu para integrarlas cuando lo indique.
 - **Flow (`app/api/flow/create/route.ts`):** no se integró modo regalo en Flow porque ningún componente del frontend lo invoca hoy; todo el checkout del sitio usa Mercado Pago (`/api/mp/create`).
 - **Capturas visuales en navegador real:** no se levantó servidor de desarrollo ni Playwright para capturas, por lo que la validación visual se basó en compilación, tipado y diseño responsivo en CSS/JSX.
-- **Aplicación de migración SQL en Supabase:** dejada pendiente para revisión y ejecución manual por Manu según lo indicado.
+- **Aplicación de migración SQL en Supabase:** dejada pendiente para ejecución manual por Manu.
 
 ---
 
 ## 9. Nota sobre marcadores legales
-Los marcadores **`[RAZÓN SOCIAL]`**, **`[RUT]`**, **`[DOMICILIO]`** y **`[CORREO DE CONTACTO]`** (junto con los marcadores de confirmación de países, mayoría de edad y política de reembolso) quedaron centralizados en **`DATOS_LEGALES_REGALOS`** dentro de `lib/campanas/regalos-navidad.ts` y se renderizan en `app/(marketing)/regalo/bases/page.tsx`.
+Los marcadores y la página `/regalo/bases` fueron retirados en esta entrega a pedido de Manu y se agregarán cuando dé el visto bueno.
