@@ -24,6 +24,8 @@ function leerMetaPago(raw: unknown): {
   mpAccount: string;
   currency: string;
   courseSlugs: string[];
+  gift: boolean;
+  couponType: string | null;
 } {
   try {
     const data = typeof raw === "string" ? JSON.parse(raw) : raw;
@@ -32,6 +34,8 @@ function leerMetaPago(raw: unknown): {
         pais?: unknown;
         mpAccount?: unknown;
         currency?: unknown;
+        gift?: unknown;
+        couponType?: unknown;
         items?: Array<{ slug?: unknown }>;
       };
       const courseSlugs = Array.isArray(meta.items)
@@ -44,22 +48,24 @@ function leerMetaPago(raw: unknown): {
         mpAccount: typeof meta.mpAccount === "string" ? meta.mpAccount : "cl",
         currency: typeof meta.currency === "string" ? meta.currency : "CLP",
         courseSlugs,
+        gift: meta.gift === true,
+        couponType: typeof meta.couponType === "string" ? meta.couponType : null,
       };
     }
   } catch {
     /* el registro viejo no trae país */
   }
-  return { pais: "cl", mpAccount: "cl", currency: "CLP", courseSlugs: [] };
+  return { pais: "cl", mpAccount: "cl", currency: "CLP", courseSlugs: [], gift: false, couponType: null };
 }
 
 function redirectConPais(
   req: NextRequest,
   estado: string,
-  meta: { pais: string; currency: string; courseSlugs: string[] },
+  meta: { pais: string; currency: string; courseSlugs: string[]; gift: boolean; couponType: string | null },
   amount: number | null,
   extras?: { orderId?: string | null; paymentId?: string | null }
 ) {
-  const url = new URL("/pago/confirmacion", req.url);
+  const url = new URL(meta.gift ? "/regalo/confirmacion" : "/pago/confirmacion", req.url);
   url.searchParams.set("payment", estado);
   if (extras?.orderId) {
     url.searchParams.set("order", extras.orderId);
@@ -71,6 +77,11 @@ function redirectConPais(
   if (amount != null) url.searchParams.set("valor", String(amount));
   if (meta.courseSlugs.length > 0) {
     url.searchParams.set("cursos", meta.courseSlugs.join(","));
+  }
+  if (meta.gift) {
+    url.searchParams.set("gift", "1");
+  } else if (meta.couponType === "regalo_comprador") {
+    url.searchParams.set("gift_coupon", "1");
   }
   return NextResponse.redirect(url);
 }
@@ -147,16 +158,36 @@ export async function GET(req: NextRequest) {
       return destino(label);
     }
 
-    // Mark as paid (idempotent — webhook may have already done this)
-    await supabase.from("payments").update({
-      status: "paid",
-      flow_status: 2, // Reuse column: 2 = paid
-      payment_method: mergePaymentMethodMetadata(
-        payment.payment_method,
-        mpPayment?.payment_method_id || "mercadopago"
-      ),
-      paid_at: new Date().toISOString(),
-    }).eq("id", payment.id);
+    // Mark as paid conditionally (idempotent — webhook may have already done this)
+    const { data: claimedPayment } = await supabase
+      .from("payments")
+      .update({
+        status: "paid",
+        flow_status: 2, // Reuse column: 2 = paid
+        payment_method: mergePaymentMethodMetadata(
+          payment.payment_method,
+          mpPayment?.payment_method_id || "mercadopago"
+        ),
+        paid_at: new Date().toISOString(),
+      })
+      .eq("id", payment.id)
+      .neq("status", "paid")
+      .select("id")
+      .maybeSingle();
+
+    if (!claimedPayment) {
+      return destino("success");
+    }
+
+    if (metaPago.gift) {
+      const { finalizeGiftPayment } = await import("@/lib/regalos/service");
+      await finalizeGiftPayment({
+        commerceOrder: externalReference,
+        paymentId: payment.id,
+        paymentMethodLabel: mpPayment?.payment_method_id || "MercadoPago",
+      });
+      return destino("success");
+    }
 
     // Parse cart items from the stored metadata
     let cartItems: any[] = [];
@@ -178,7 +209,7 @@ export async function GET(req: NextRequest) {
     if (couponCodeToIncrement) {
       try {
         const { adminIncrementCouponUsedCount } = await import("@/lib/supabase/comunidad-ai");
-        await adminIncrementCouponUsedCount(couponCodeToIncrement);
+        await adminIncrementCouponUsedCount(couponCodeToIncrement, externalReference);
       } catch (couponErr) {
         console.error("❌ Error incrementing coupon used count:", couponErr);
       }

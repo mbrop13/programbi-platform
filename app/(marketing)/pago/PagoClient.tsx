@@ -230,7 +230,11 @@ export default function PagoClient({
     setValidatingCoupon(true);
     setCouponError(null);
     try {
-      const res = await validateCouponAction(couponCodeInput, Object.values(cart).map((item) => item.slug));
+      const res = await validateCouponAction(
+        couponCodeInput,
+        Object.values(cart).map((item) => item.slug),
+        isAuthenticated ? userEmail : guestEmail || null
+      );
       if (res.valid) {
         const items = Object.values(cart);
         if (!res.allow_stacking && items.length > 0 && items.every(item => item.hasDiscount)) {

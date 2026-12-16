@@ -989,6 +989,10 @@
     {
       "path": "/api/cron/job-alerts",
       "schedule": "30 13 * * *"
+    },
+    {
+      "path": "/api/cron/regalos",
+      "schedule": "*/15 * * * *"
     }
   ]
 }

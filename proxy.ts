@@ -23,11 +23,15 @@ function attachRobotsHeader(pathname: string, response: NextResponse) {
   if (
     pathname === '/pago' ||
     /^\/[a-z]{2}\/pago$/i.test(pathname) ||
+    pathname.startsWith('/regalo/') ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/referidos/app') ||
     pathname.startsWith('/referidos/admin')
   ) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  }
+  if (pathname.startsWith('/regalo/')) {
+    response.headers.set('Referrer-Policy', 'no-referrer')
   }
   return response
 }
@@ -99,6 +103,7 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith('/login') ||
     pathname.startsWith('/registro') ||
     pathname.startsWith('/pago') ||
+    pathname.startsWith('/regalo/') ||
     pathname.startsWith('/auth') ||
     isReferidosApp;
 

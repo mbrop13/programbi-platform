@@ -1967,7 +1967,7 @@ export async function adminDeleteCoupon(couponId: string) {
   if (error) throw new Error(error.message);
 }
 
-export async function validateCouponAction(code: string, itemSlugs?: string[]) {
+export async function validateCouponAction(code: string, itemSlugs?: string[], userEmail?: string | null) {
   const supabase = createAdminClient();
   const cleanCode = code.trim().toUpperCase();
   if (!cleanCode) {
@@ -1986,6 +1986,9 @@ export async function validateCouponAction(code: string, itemSlugs?: string[]) {
   }
 
   if (!coupon) {
+    const { validateBuyerGiftCoupon } = await import("@/lib/regalos/service");
+    const giftCoupon = await validateBuyerGiftCoupon(cleanCode, userEmail);
+    if (giftCoupon) return giftCoupon;
     return { valid: false, message: "Código de cupón no válido" };
   }
 
@@ -2017,11 +2020,12 @@ export async function validateCouponAction(code: string, itemSlugs?: string[]) {
     discount_percentage: coupon.discount_percentage,
     id: coupon.id,
     allow_stacking: coupon.allow_stacking,
-    applicable_courses: coupon.applicable_courses || null
+    applicable_courses: coupon.applicable_courses || null,
+    coupon_type: "standard" as const,
   };
 }
 
-export async function adminIncrementCouponUsedCount(code: string) {
+export async function adminIncrementCouponUsedCount(code: string, commerceOrder?: string | null) {
   const adminDb = createAdminClient();
   const cleanCode = code.trim().toUpperCase();
   
@@ -2029,10 +2033,14 @@ export async function adminIncrementCouponUsedCount(code: string) {
     .from("coupons")
     .select("id, used_count")
     .eq("code", cleanCode)
-    .single();
+    .maybeSingle();
 
   if (selectErr || !coupon) {
-    console.error("Coupon not found for incrementing:", selectErr);
+    const { markBuyerGiftCouponUsed } = await import("@/lib/regalos/service");
+    const marked = await markBuyerGiftCouponUsed(cleanCode, commerceOrder);
+    if (!marked && selectErr) {
+      console.error("Coupon not found for incrementing:", selectErr);
+    }
     return;
   }
 

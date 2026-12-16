@@ -27,6 +27,7 @@ const LASTMOD: Record<string, string> = {
   "/curso-power-bi-vs-pack-adopcion": "2026-12-02",
   "/power-bi-mineria-chile": "2026-11-26",
   "/cursos": "2026-12-11",
+  "/regalo": "2026-12-16",
   "/precios": "2026-11-26",
   "/plantillas": "2026-11-19",
   "/simulador-pl-300": "2026-11-19",

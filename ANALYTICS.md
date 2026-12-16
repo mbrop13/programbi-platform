@@ -187,3 +187,18 @@ No se usa `unsafe-eval` extra ni ambos GTM+gtag.
 - `app/auth/callback/route.ts` — `reg_ok` en OAuth nuevo
 - `next.config.ts` — CSP
 - `app/layout.tsx` — ya montaba `MarketingAnalytics` (sin cambio de UI)
+
+
+## Eventos de Regalos
+
+Ninguno de estos eventos envía correos, nombres ni tokens de regalo (solo slugs e identificadores no personales).
+
+| Evento | Cuándo | Params |
+| --- | --- | --- |
+| `gift_start` | Clic en «Comprar como regalo» o inicio del flujo | `course_slug`, `location` |
+| `gift_lead` | Quien regala deja sus datos y desbloquea el precio (además de `generate_lead`) | `course_slug`, `lead_type: "regalo"` |
+| `purchase` (variante regalo) | Pago de regalo aprobado en `/regalo/confirmacion?payment=success&gift=1` | `item_category: "regalo"`, `transaction_id`, `value`, `currency` |
+| `gift_shared` | Copiar enlace, compartir por WhatsApp o descargar certificado PDF | `method` (`copy` \| `whatsapp` \| `pdf`) |
+| `gift_opened` | Apertura verificada del regalo en `/regalo/[token]` | `course_slug` |
+| `gift_activated` | Activación del curso por el destinatario | `course_slug` |
+| `coupon_redeemed` | Cupón personal del 10 % de quien compró un regalo usado en un pago aprobado | `coupon_type: "regalo_comprador"` |

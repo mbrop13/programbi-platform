@@ -9,6 +9,7 @@ import {
   CalendarDays,
   CreditCard,
   Download,
+  Gift,
   GraduationCap,
   Mail,
   Megaphone,
@@ -64,6 +65,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     label: "Comercial",
     items: [
       { href: "/admin/precios", label: "Precios y promos", icon: DollarSign },
+      { href: "/admin/regalos", label: "Regalos", icon: Gift },
       { href: "/admin/carritos", label: "Carritos", icon: ShoppingCart },
       { href: "/admin/asesorias", label: "Asesorías", icon: Video, badgeKey: "asesorias" },
       { href: "/admin/empleos", label: "Bolsa de trabajo", icon: Briefcase },
@@ -110,6 +112,7 @@ export const ADMIN_TAB_REDIRECTS: Record<string, string> = {
   referidos: "/admin/referidos",
   chatbot: "/comunidad/admin/chatbot",
   prices: "/admin/precios",
+  regalos: "/admin/regalos",
   cart: "/admin/carritos",
   courses: "/admin/cursos",
   asesorias: "/admin/asesorias",

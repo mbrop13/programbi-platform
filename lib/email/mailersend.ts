@@ -119,6 +119,8 @@ async function sendEmail(params: {
   });
 }
 
+export const sendTransactionalEmail = sendEmail;
+
 // ─── Base HTML template — ProgramBI 2.0 Paper & Ink ───────────────────────────
 function wrapHtml(title: string, content: string) {
   return /* html */ `

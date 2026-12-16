@@ -13,6 +13,7 @@ import {
   isProductionAnalyticsHost,
   markGa4Loaded,
   trackAiReferral,
+  trackCouponRedeemed,
   trackEvent,
   trackPageView,
   trackPurchase,
@@ -93,17 +94,22 @@ export default function MarketingAnalytics() {
       const courseSlugs = rawCursos
         ? rawCursos.split(",").map((s) => s.trim()).filter(Boolean)
         : undefined;
+      const txId =
+        params.get("payment_id") ||
+        params.get("collection_id") ||
+        params.get("order") ||
+        undefined;
       trackPurchase({
-        transactionId:
-          params.get("payment_id") ||
-          params.get("collection_id") ||
-          params.get("order") ||
-          undefined,
+        transactionId: txId,
         pais: params.get("pais") || undefined,
         currency: params.get("moneda") || undefined,
         value: params.get("valor") ? Number(params.get("valor")) : undefined,
         courseSlugs: courseSlugs && courseSlugs.length > 0 ? courseSlugs : undefined,
+        isGift: params.get("gift") === "1",
       });
+      if (params.get("gift_coupon") === "1") {
+        trackCouponRedeemed(txId);
+      }
     }
   }, [pathname, shouldLoadAnalytics]);
 

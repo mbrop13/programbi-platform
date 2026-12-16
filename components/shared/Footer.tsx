@@ -21,6 +21,7 @@ const socialLinks = [
 
 const companyLinks = [
   { label: "Ver Cursos", href: "/cursos" },
+  { label: "Regala un curso", href: "/regalo" },
   { label: "Precios", href: "/precios" },
   { label: "Plantillas Power BI y SQL", href: "/plantillas" },
   { label: "Simulador PL-300 gratis", href: "/simulador-pl-300" },

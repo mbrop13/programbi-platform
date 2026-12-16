@@ -245,6 +245,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entrada("/curso-power-bi-vs-pack-adopcion", 0.8, "monthly"),
     entrada("/power-bi-mineria-chile", 0.8, "monthly"),
     entrada("/cursos", 0.85, "weekly"),
+    entrada("/regalo", 0.85, "weekly"),
     entrada("/precios", 0.85, "monthly"),
     entrada("/plantillas", 0.85, "weekly"),
     ...PLANTILLAS.map((p) => entrada(`/plantillas/${p.slug}`, 0.8, "monthly")),

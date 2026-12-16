@@ -1,0 +1,74 @@
+.giftScope {
+  --gift-pine: #134e3a;
+  --gift-pine-dark: #0d3a2b;
+  --gift-pine-soft: #eef5f2;
+  --gift-gold: #9a7432;
+  --gift-gold-light: #c9a45c;
+  --gift-gold-soft: #fbf8f1;
+  --gift-gold-border: #e5d4b3;
+}
+
+.heroSurface {
+  background: radial-gradient(circle at 85% 15%, rgba(201, 164, 92, 0.14), transparent 48%),
+    linear-gradient(160deg, #ffffff 0%, #f6f5f1 100%);
+}
+
+.festiveBadge {
+  background-color: var(--gift-pine-soft);
+  color: var(--gift-pine);
+  border: 1px solid rgba(19, 78, 58, 0.16);
+}
+
+.primaryGiftBtn {
+  background-color: var(--gift-pine);
+  color: #ffffff;
+  min-height: 44px;
+  transition: background-color 180ms ease, transform 160ms ease;
+}
+
+.primaryGiftBtn:hover:not(:disabled) {
+  background-color: var(--gift-pine-dark);
+}
+
+.primaryGiftBtn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.secondaryGiftBtn {
+  min-height: 44px;
+  border: 1px solid rgba(17, 18, 20, 0.16);
+  background-color: #ffffff;
+  color: #111214;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.secondaryGiftBtn:hover:not(:disabled) {
+  background-color: #f4f4f2;
+  border-color: rgba(17, 18, 20, 0.3);
+}
+
+.letterCard {
+  background: linear-gradient(180deg, #ffffff 0%, #fcfbf8 100%);
+  border: 1px solid var(--gift-gold-border);
+  box-shadow: 0 18px 48px rgba(17, 18, 20, 0.08);
+}
+
+.goldAccentCard {
+  background-color: var(--gift-gold-soft);
+  border: 1px solid var(--gift-gold-border);
+}
+
+.pineBanner {
+  background: linear-gradient(135deg, #134e3a 0%, #0d3a2b 100%);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryGiftBtn,
+  .secondaryGiftBtn {
+    transition: none;
+  }
+  .primaryGiftBtn:active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -6,6 +6,7 @@ export interface GuestContactInput {
   name?: unknown;
   email?: unknown;
   whatsapp?: unknown;
+  whatsappOptional?: boolean;
 }
 
 export type GuestUserResolution =
@@ -78,7 +79,7 @@ export async function resolveOrCreateGuestUser(
   }
 
   const digits = phone.replace(/\D/g, "");
-  if (digits.length < 7 || phone.length > 30) {
+  if ((!input.whatsappOptional || phone.length > 0) && (digits.length < 7 || phone.length > 30)) {
     return {
       ok: false,
       error: "Ingresa un número de WhatsApp válido (mínimo 7 dígitos).",

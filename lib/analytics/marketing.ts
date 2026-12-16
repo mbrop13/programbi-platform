@@ -16,6 +16,7 @@ import { analyticsContext } from "@/lib/analytics/context";
 export type AnalyticsEcommerceItem = {
   item_id: string;
   item_name: string;
+  item_category?: string;
   price?: number;
   quantity: number;
 };
@@ -280,6 +281,13 @@ export const GA_LEAD_EVENTS = {
   CALCULADORA_USE: "calculadora_use",
   /** Entrada desde un asistente IA. No es un lead; vive aquí por ser la lista canónica. */
   AI_REFERRAL: "ai_referral",
+  /** Flujo de regalos. */
+  GIFT_START: "gift_start",
+  GIFT_LEAD: "gift_lead",
+  GIFT_SHARED: "gift_shared",
+  GIFT_OPENED: "gift_opened",
+  GIFT_ACTIVATED: "gift_activated",
+  COUPON_REDEEMED: "coupon_redeemed",
 } as const;
 
 export type GenerateLeadMethod = "form" | "oauth";
@@ -1367,6 +1375,7 @@ export function trackPurchase(opts?: {
   courseSlugs?: string[];
   items?: AnalyticsEcommerceItem[];
   pais?: string;
+  isGift?: boolean;
 }): void {
   if (!isBrowser()) return;
   try {
@@ -1380,7 +1389,7 @@ export function trackPurchase(opts?: {
 
   const country = opts?.pais || "cl";
   const currency = opts?.currency || "CLP";
-  const items: AnalyticsEcommerceItem[] =
+  const baseItems: AnalyticsEcommerceItem[] =
     opts?.items && opts.items.length > 0
       ? opts.items
       : opts?.courseSlugs && opts.courseSlugs.length > 0
@@ -1396,15 +1405,64 @@ export function trackPurchase(opts?: {
             ]
           : [];
 
+  const items: AnalyticsEcommerceItem[] = opts?.isGift
+    ? baseItems.map((it) => ({ ...it, item_category: "regalo" }))
+    : baseItems;
+
   trackEvent("purchase", {
     transaction_id: opts?.transactionId,
     value: opts?.value,
     currency,
     items,
+    ...(opts?.isGift ? { item_category: "regalo" } : {}),
     course_slugs: opts?.courseSlugs?.join(","),
     pais: country,
     country,
   });
+}
+
+export function trackGiftStart(opts: { course_slug: string; location: string }): void {
+  trackEvent(GA_LEAD_EVENTS.GIFT_START, {
+    course_slug: opts.course_slug,
+    location: opts.location,
+  });
+}
+
+export function trackGiftLead(opts: { course_slug: string }): void {
+  trackEvent(GA_LEAD_EVENTS.GIFT_LEAD, {
+    course_slug: opts.course_slug,
+    lead_type: "regalo",
+  });
+}
+
+export function trackGiftShared(opts: { method: "copy" | "whatsapp" | "pdf"; course_slug?: string }): void {
+  trackEvent(GA_LEAD_EVENTS.GIFT_SHARED, {
+    method: opts.method,
+    ...(opts.course_slug ? { course_slug: opts.course_slug } : {}),
+  });
+}
+
+export function trackGiftOpened(opts: { course_slug: string }): void {
+  trackEventOnce(`gift_opened:${opts.course_slug}`, GA_LEAD_EVENTS.GIFT_OPENED, {
+    course_slug: opts.course_slug,
+  });
+}
+
+export function trackGiftActivated(opts: { course_slug: string }): void {
+  trackEventOnce(`gift_activated:${opts.course_slug}`, GA_LEAD_EVENTS.GIFT_ACTIVATED, {
+    course_slug: opts.course_slug,
+  });
+}
+
+export function trackCouponRedeemed(transactionId?: string): void {
+  trackEventOnce(
+    `coupon_redeemed:${transactionId || "default"}`,
+    GA_LEAD_EVENTS.COUPON_REDEEMED,
+    {
+      coupon_type: "regalo_comprador",
+      ...(transactionId ? { transaction_id: transactionId } : {}),
+    }
+  );
 }
 
 export type WhatsAppCtaPosition =

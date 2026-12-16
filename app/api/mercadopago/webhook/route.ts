@@ -123,6 +123,7 @@ export async function POST(req: NextRequest) {
                  let cartItems: any[] = [];
                  let schedulingSlots: any[] = [];
                  let couponCodeToIncrement: string | null = null;
+                 let isGiftOrder = false;
 
                  try {
                    if (paymentRecord.payment_method && paymentRecord.payment_method.startsWith('{')) {
@@ -130,27 +131,51 @@ export async function POST(req: NextRequest) {
                      if (parsed.items) cartItems = parsed.items;
                      if (parsed.slots) schedulingSlots = parsed.slots;
                      if (parsed.couponCode) couponCodeToIncrement = parsed.couponCode;
+                     if (parsed.gift === true) isGiftOrder = true;
                    }
                  } catch (parseErr) {
                    console.error("MP Webhook: Error parsing cart data:", parseErr);
                  }
 
-                 // Update payment status
-                 await adminDb.from("payments").update({
-                   status: "paid",
-                   flow_status: 2,
-                   payment_method: mergePaymentMethodMetadata(
-                     paymentRecord.payment_method,
-                     payment.payment_method_id || "mercadopago"
-                   ),
-                   paid_at: new Date().toISOString(),
-                 }).eq("id", paymentRecord.id);
+                 // Actualización condicional atómica para evitar doble procesamiento con /api/mp/return
+                 const { data: claimedPayment } = await adminDb
+                   .from("payments")
+                   .update({
+                     status: "paid",
+                     flow_status: 2,
+                     payment_method: mergePaymentMethodMetadata(
+                       paymentRecord.payment_method,
+                       payment.payment_method_id || "mercadopago"
+                     ),
+                     paid_at: new Date().toISOString(),
+                   })
+                   .eq("id", paymentRecord.id)
+                   .neq("status", "paid")
+                   .select("id")
+                   .maybeSingle();
+
+                 if (!claimedPayment) {
+                   console.log(`ℹ️ MP Webhook: Order ${commerceOrder} already claimed/processed, skipping.`);
+                   return NextResponse.json({ success: true });
+                 }
+
+                 // ── Compra como Regalo: NO inscribir al comprador; activar regalo ──
+                 if (isGiftOrder) {
+                   const { finalizeGiftPayment } = await import("@/lib/regalos/service");
+                   await finalizeGiftPayment({
+                     commerceOrder,
+                     paymentId: paymentRecord.id,
+                     paymentMethodLabel: payment.payment_method_id || "MercadoPago",
+                   });
+                   console.log(`🎁 MP Webhook: Gift order processed for ${commerceOrder}`);
+                   return NextResponse.json({ success: true });
+                 }
 
                  // Increment coupon used count
                  if (couponCodeToIncrement) {
                    try {
                      const { adminIncrementCouponUsedCount } = await import("@/lib/supabase/comunidad-ai");
-                     await adminIncrementCouponUsedCount(couponCodeToIncrement);
+                     await adminIncrementCouponUsedCount(couponCodeToIncrement, commerceOrder);
                      console.log(`✅ Coupon ${couponCodeToIncrement} used count incremented via webhook.`);
                    } catch (couponErr) {
                      console.error("❌ Error incrementing coupon:", couponErr);
@@ -269,6 +294,18 @@ export async function POST(req: NextRequest) {
                is_on_trial: false,
              }).eq("id", userId);
              console.log(`✅ MP Webhook: Cleared trial status for user ${userId} after recurring payment`);
+           }
+         } else if (
+           (payment.status === "refunded" || payment.status === "charged_back") &&
+           payment.metadata?.gift === "true"
+         ) {
+           const commerceOrder = payment.metadata?.commerce_order || payment.external_reference;
+           if (commerceOrder) {
+             const { handleGiftRefundOrChargeback } = await import("@/lib/regalos/service");
+             await handleGiftRefundOrChargeback({
+               commerceOrder,
+               reason: String(payment.status),
+             });
            }
          }
       }

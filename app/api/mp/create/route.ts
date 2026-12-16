@@ -7,6 +7,15 @@ import { COBRO_CLP_FALLBACK, getPais, normalizarPais, type SlugCurso } from "@/c
 import { resolverCobro as resolverCobroPais } from "@/lib/paises/cobro";
 import { bloqueoPorMercado } from "@/lib/paises/arbitraje";
 import { resolveOrCreateGuestUser } from "@/lib/pago/guest-user";
+import { rateLimit } from "@/lib/rate-limit";
+import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
+import { calcularPrecioRegalo } from "@/lib/regalos/pricing";
+import {
+  createGiftSchema,
+  normalizeGiftEmail,
+  resolveScheduledDeliveryUtc,
+  sanitizeGiftMessage,
+} from "@/lib/regalos/validation";
 
 /**
  * POST /api/mp/create
@@ -18,6 +27,322 @@ export async function POST(req: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser();
 
     const body = await req.json();
+
+    // ── Modo Regalo (compra de 1 curso como regalo) ──
+    if (body?.gift && typeof body.gift === "object") {
+      const ip =
+        req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+        req.headers.get("x-real-ip")?.trim() ||
+        "unknown";
+      const rl = await rateLimit(`gift-create:${ip}`, { maxRequests: 10, windowSeconds: 300 });
+      if (!rl.allowed) {
+        return NextResponse.json(
+          { error: "Demasiados intentos. Espera unos minutos e inténtalo nuevamente." },
+          { status: 429 }
+        );
+      }
+
+      const rawGift = body.gift as Record<string, unknown>;
+      if (rawGift._website) {
+        return NextResponse.json({ error: "Solicitud rechazada." }, { status: 400 });
+      }
+      if (typeof rawGift._t === "number" && Number.isFinite(rawGift._t)) {
+        const elapsed = rawGift._t > 1e11 ? Date.now() - rawGift._t : rawGift._t;
+        if (elapsed >= 0 && elapsed < 1000) {
+          return NextResponse.json({ error: "Por favor completa el formulario con calma." }, { status: 400 });
+        }
+      }
+
+      const parsedGift = createGiftSchema.safeParse(rawGift);
+      if (!parsedGift.success) {
+        const firstMsg = parsedGift.error.issues[0]?.message || "Datos de regalo inválidos.";
+        return NextResponse.json({ error: firstMsg }, { status: 400 });
+      }
+      const giftInput = parsedGift.data;
+
+      if (giftInput.courseSlug === "asesoria") {
+        return NextResponse.json(
+          { error: "Las asesorías 1 a 1 no están disponibles como regalo." },
+          { status: 400 }
+        );
+      }
+
+      const pais = normalizarPais(giftInput.pais || "cl");
+      const bloqueo = bloqueoPorMercado(req.headers, pais);
+      if (bloqueo) {
+        return NextResponse.json(bloqueo, { status: 409 });
+      }
+
+      const delivery = resolveScheduledDeliveryUtc(
+        giftInput.deliveryMode,
+        giftInput.customDeliveryLocal
+      );
+      if (!delivery.ok) {
+        return NextResponse.json({ error: delivery.error }, { status: 400 });
+      }
+
+      const buyerEmailNorm = normalizeGiftEmail(giftInput.buyerEmail);
+      const recipientEmailNorm = normalizeGiftEmail(giftInput.recipientEmail);
+      const isSelfGift = buyerEmailNorm === recipientEmailNorm;
+      const cleanMessage = sanitizeGiftMessage(giftInput.personalMessage);
+
+      let userId: string;
+      let payerEmail: string;
+      if (user) {
+        userId = user.id;
+        payerEmail = user.email || buyerEmailNorm;
+      } else {
+        const guest = await resolveOrCreateGuestUser(req.headers, {
+          name: giftInput.buyerName,
+          email: buyerEmailNorm,
+          whatsapp: giftInput.buyerWhatsapp || "",
+          whatsappOptional: true,
+        });
+        if (!guest.ok) {
+          return NextResponse.json({ error: guest.error }, { status: guest.status });
+        }
+        userId = guest.userId;
+        payerEmail = guest.email;
+      }
+
+      const { courses: masterCourses } = await import("@/lib/data/courses");
+      const masterCourse = masterCourses.find((c) => c.slug === giftInput.courseSlug);
+      if (!masterCourse) {
+        return NextResponse.json({ error: `Curso no encontrado: ${giftInput.courseSlug}` }, { status: 404 });
+      }
+
+      let basePrice = 0;
+      let resolvedLevel = giftInput.levelName || "Básico";
+      if (giftInput.levelName) {
+        const masterLevel = masterCourse.levels?.find(
+          (l) =>
+            l.name.toLowerCase().includes(giftInput.levelName!.toLowerCase()) ||
+            giftInput.levelName!.toLowerCase().includes(l.name.toLowerCase())
+        );
+        if (masterLevel && masterLevel.price) {
+          basePrice = masterLevel.price;
+          resolvedLevel = masterLevel.name;
+        }
+      } else if (masterCourse.levels && masterCourse.levels.length > 0) {
+        basePrice = masterCourse.levels[0].price || 0;
+        resolvedLevel = masterCourse.levels[0].name || "Básico";
+      }
+
+      if (basePrice <= 0) {
+        return NextResponse.json(
+          { error: `El curso ${masterCourse.title} no tiene precio definido` },
+          { status: 400 }
+        );
+      }
+
+      const { getActivePromotions, getPriceOverrides } = await import("@/lib/supabase/comunidad-ai");
+      const {
+        aplicarPorcentajeDescuento,
+        precioCurso,
+        seleccionarPromocionCurso,
+      } = await import("@/lib/paises/precios");
+      const activePromos = await getActivePromotions();
+      const priceOverrides = await getPriceOverrides();
+
+      const override = priceOverrides.find(
+        (o: { item_type?: string; item_id?: string; level_name?: string; price?: unknown }) =>
+          o.item_type === "course" && o.item_id === masterCourse.slug && o.level_name === resolvedLevel
+      );
+      if (override && typeof override.price === "number" && override.price > 0 && override.price < basePrice) {
+        basePrice = override.price;
+      }
+
+      const promo = seleccionarPromocionCurso(activePromos, masterCourse.slug, "cl", basePrice);
+      let promoPriceClp = basePrice;
+      if (promo && promo.promo_price && promo.promo_price > 0) {
+        promoPriceClp = Math.min(basePrice, Math.round(promo.promo_price));
+      } else if (promo?.discount_percentage) {
+        promoPriceClp = aplicarPorcentajeDescuento(basePrice, promo.discount_percentage, 0);
+      }
+
+      const campanaActiva = campanaRegalosActiva();
+      const giftClp = calcularPrecioRegalo({
+        basePrice,
+        promoPrice: promoPriceClp,
+        campanaActiva,
+        descuentoRegaloPct: CAMPANA_REGALOS_CONFIG.descuentoRegaloPct,
+        permitirAcumular: CAMPANA_REGALOS_CONFIG.permitirAcumular,
+        decimales: 0,
+      });
+
+      const cargoFijoClp = COBRO_CLP_FALLBACK[pais]?.[masterCourse.slug as SlugCurso];
+      const { resolverCobro } = await import("@/lib/paises/cobro");
+      const cobro = resolverCobro(pais);
+
+      let chargeAmount = giftClp.finalPrice;
+      let baseAmountForGift = basePrice;
+      let giftDiscountPctApplied = giftClp.appliedGiftDiscountPct;
+      let chargeCurrency = "CLP";
+      let chargeToken: string | undefined;
+      let chargeCuenta = "cl";
+
+      if (cargoFijoClp && cobro.modo === "fallback-cl") {
+        const fallbackGift = calcularPrecioRegalo({
+          basePrice: cargoFijoClp,
+          promoPrice: cargoFijoClp,
+          campanaActiva,
+          descuentoRegaloPct: CAMPANA_REGALOS_CONFIG.descuentoRegaloPct,
+          permitirAcumular: CAMPANA_REGALOS_CONFIG.permitirAcumular,
+          decimales: 0,
+        });
+        chargeAmount = fallbackGift.finalPrice;
+        baseAmountForGift = cargoFijoClp;
+        giftDiscountPctApplied = fallbackGift.appliedGiftDiscountPct;
+      } else {
+        const localBase = precioCurso(pais, masterCourse.slug, []);
+        const localPromo = precioCurso(pais, masterCourse.slug, pais === "cl" ? activePromos : []);
+        if (localBase != null && localPromo != null) {
+          const decimalesPais = getPais(pais).decimales;
+          const localGift = calcularPrecioRegalo({
+            basePrice: localBase,
+            promoPrice: localPromo,
+            campanaActiva,
+            descuentoRegaloPct: CAMPANA_REGALOS_CONFIG.descuentoRegaloPct,
+            permitirAcumular: CAMPANA_REGALOS_CONFIG.permitirAcumular,
+            decimales: decimalesPais,
+          });
+          if (cobro.modo === "local" && cobro.token) {
+            chargeAmount = localGift.finalPrice;
+            baseAmountForGift = localBase;
+            giftDiscountPctApplied = localGift.appliedGiftDiscountPct;
+            chargeCurrency = cobro.moneda;
+            chargeToken = cobro.token;
+            chargeCuenta = cobro.cuenta;
+          } else if (getPais(pais).pago === "usd-chile") {
+            const { TIPO_CAMBIO_USD } = await import("@/config/paises");
+            chargeAmount = Math.round(localGift.finalPrice * TIPO_CAMBIO_USD);
+            baseAmountForGift = Math.round(localBase * TIPO_CAMBIO_USD);
+            giftDiscountPctApplied = localGift.appliedGiftDiscountPct;
+            chargeCurrency = "CLP";
+            chargeToken = cobro.token;
+            chargeCuenta = "cl";
+          }
+        }
+      }
+
+      const commerceOrder = `PBI-${randomUUID()}`;
+      const adminDb = createAdminClient();
+
+      const { data: giftRow, error: giftInsertErr } = await adminDb
+        .from("course_gifts")
+        .insert({
+          commerce_order: commerceOrder,
+          status: "pendiente_pago",
+          course_slug: masterCourse.slug,
+          course_title: masterCourse.title,
+          level_name: resolvedLevel,
+          pais,
+          currency: chargeCurrency,
+          amount: chargeAmount,
+          base_amount: baseAmountForGift,
+          gift_discount_pct: giftDiscountPctApplied,
+          campaign_code: campanaActiva ? CAMPANA_REGALOS_CONFIG.codigo : null,
+          buyer_user_id: userId,
+          buyer_name: giftInput.buyerName.trim(),
+          buyer_email: buyerEmailNorm,
+          buyer_whatsapp: giftInput.buyerWhatsapp?.trim() || null,
+          recipient_name: giftInput.recipientName.trim(),
+          recipient_email: recipientEmailNorm,
+          personal_message: cleanMessage || null,
+          is_self_gift: isSelfGift,
+          delivery_mode: giftInput.deliveryMode,
+          scheduled_delivery_at: delivery.utcIso,
+        })
+        .select("id")
+        .single();
+
+      if (giftInsertErr || !giftRow) {
+        console.error("Error inserting pending gift:", giftInsertErr);
+        return NextResponse.json(
+          { error: "No pudimos registrar tu regalo. Inténtalo nuevamente." },
+          { status: 500 }
+        );
+      }
+
+      const { createMPPreference } = await import("@/lib/mercadopago/client");
+      const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+
+      const preference = await createMPPreference({
+        items: [
+          {
+            title: `ProgramBI Regalo - ${masterCourse.title}`,
+            quantity: 1,
+            unitPrice: chargeAmount,
+            currencyId: chargeCurrency,
+          },
+        ],
+        accessToken: chargeToken,
+        payerEmail,
+        externalReference: commerceOrder,
+        backUrls: {
+          success: `${APP_URL}/api/mp/return`,
+          failure: `${APP_URL}/api/mp/return`,
+          pending: `${APP_URL}/api/mp/return`,
+        },
+        notificationUrl: `${APP_URL}/api/mercadopago/webhook`,
+        metadata: {
+          type: "course_purchase",
+          gift: "true",
+          gift_id: giftRow.id,
+          user_id: userId,
+          commerce_order: commerceOrder,
+          pais,
+          mp_account: chargeCuenta,
+        },
+        autoReturn: "approved",
+      });
+
+      const { data: firstCourseId } = await adminDb
+        .from("courses")
+        .select("id")
+        .eq("slug", masterCourse.slug)
+        .maybeSingle();
+
+      const tempMetadata = JSON.stringify({
+        items: [
+          {
+            slug: masterCourse.slug,
+            levelName: resolvedLevel,
+            quantity: 1,
+            pricePerUnit: chargeAmount,
+            title: masterCourse.title,
+            selectedStartDate: null,
+            hasPromoDiscount: giftDiscountPctApplied > 0,
+          },
+        ],
+        slots: [],
+        couponCode: null,
+        pais,
+        mpAccount: chargeCuenta,
+        currency: chargeCurrency,
+        gift: true,
+        giftId: giftRow.id,
+      });
+
+      await adminDb.from("payments").insert({
+        user_id: userId,
+        course_id: firstCourseId?.id || null,
+        flow_order: commerceOrder,
+        flow_token: preference.id,
+        amount: chargeAmount,
+        currency: chargeCurrency,
+        status: "pending",
+        payment_method: tempMetadata,
+      } as never);
+
+      return NextResponse.json({
+        url: preference.init_point,
+        token: preference.id,
+        commerceOrder,
+        giftId: giftRow.id,
+      });
+    }
+
     const { couponCode } = body;
     let { items } = body;
 
@@ -201,18 +526,22 @@ export async function POST(req: NextRequest) {
     // Datos del cupón que también necesita el cobro en moneda local.
     let cuponPct = 0;
     let cuponStacking = false;
+    let couponType: string | null = null;
 
     // Apply coupon discount if present
     if (couponCode) {
       const { validateCouponAction } = await import("@/lib/supabase/comunidad-ai");
       const itemSlugs = (items || []).map((i: { courseSlug?: string; slug?: string }) => i.courseSlug || i.slug).filter(Boolean);
-      const couponRes = await validateCouponAction(couponCode, itemSlugs);
+      const couponRes = await validateCouponAction(couponCode, itemSlugs, email);
       if (!couponRes.valid) {
         return NextResponse.json({ error: couponRes.message || "Cupón inválido" }, { status: 400 });
       }
 
       cuponPct = Number(couponRes.discount_percentage) || 0;
       cuponStacking = !!couponRes.allow_stacking;
+      couponType = ("coupon_type" in couponRes && typeof couponRes.coupon_type === "string")
+        ? couponRes.coupon_type
+        : null;
 
       // Sin stacking, un cupón sobre un carrito ya promocionado no descuenta
       // nada: el cliente pagaría el precio completo creyendo que lo usó.
@@ -327,6 +656,7 @@ export async function POST(req: NextRequest) {
       items: validatedItems,
       slots: body.scheduling_slots || [],
       couponCode: couponCode || null,
+      couponType,
       pais,
       mpAccount: chargeCuenta,
       currency: chargeCurrency,

@@ -80,6 +80,13 @@ export default function RegistroPage() {
     phone: "",
     password: "",
   });
+
+  useEffect(() => {
+    const prefillEmail = new URLSearchParams(window.location.search).get("email");
+    if (prefillEmail) {
+      setFormData((prev) => (prev.email ? prev : { ...prev, email: prefillEmail }));
+    }
+  }, []);
   // Prefijo del país detectado; la persona puede cambiarlo.
   const { country } = useCountry();
   const [prefijoElegido, setPrefijoElegido] = useState<string | null>(null);

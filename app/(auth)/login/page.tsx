@@ -28,6 +28,10 @@ export default function LoginPage() {
     if (params.get("registered") === "true") {
       setSuccess("Revisa tu correo para confirmar tu cuenta. Después inicia sesión.");
     }
+    const prefillEmail = params.get("email");
+    if (prefillEmail) {
+      setEmail(prefillEmail);
+    }
     const supabase = createClient();
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) {

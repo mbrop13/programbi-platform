@@ -17,6 +17,7 @@ import {
   ChevronDown,
   Clock,
   FileText,
+  Gift,
   MessageCircle,
 } from "lucide-react";
 import type { Course } from "@/lib/data/courses";
@@ -48,6 +49,7 @@ import { conHoraPais, zonaDe } from "@/lib/paises/horarios";
 import {
   trackCourseView,
   trackCtaClick,
+  trackGiftStart,
   trackTemario,
 } from "@/lib/analytics/marketing";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
@@ -954,6 +956,19 @@ export default function CourseDetailClient({
                             Inscribirme ahora
                             <ArrowRight size={16} />
                           </button>
+                          <Link
+                            href={`/regalo/comprar?curso=${encodeURIComponent(course.slug)}&nivel=${encodeURIComponent(checkoutLevelName(course, levels[selectedLevel]?.name) ?? "")}${pais !== ISO_CHILE ? `&pais=${encodeURIComponent(pais)}` : ""}`}
+                            onClick={() =>
+                              trackGiftStart({
+                                course_slug: course.slug,
+                                location: "course_detail_sidebar",
+                              })
+                            }
+                            className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-line bg-paper text-sm font-semibold text-ink no-underline hover:bg-wash"
+                          >
+                            <Gift size={15} aria-hidden />
+                            Comprar como regalo
+                          </Link>
                         </div>
                       </div>
                     )}

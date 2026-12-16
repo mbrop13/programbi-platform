@@ -107,6 +107,10 @@ function coincide(ruta: string, patron: string): boolean {
  */
 export const RUTAS_NOINDEX_GLOBAL: readonly string[] = [
   "/pago",
+  "/regalo/comprar",
+  "/regalo/confirmacion",
+  "/regalo/bases",
+  "/regalo/corregir",
   "/curso-power-bi",
   "/curso-python",
   "/curso-sql-online",
