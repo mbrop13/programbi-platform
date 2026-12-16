@@ -693,9 +693,9 @@ export function GiftCheckoutClient({
                     <p className="mt-3 rounded-xl bg-[#FBF8F1] px-3 py-2 text-xs text-[#9A7432]">
                       Campaña Navidad {CAMPANA_REGALOS_CONFIG.finTextoCorto}:{" "}
                       {priceSummary.usedGiftDiscount
-                        ? `${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% de descuento de regalo aplicado.`
-                        : "el curso conserva su promoción vigente (mayor descuento)."}
-                      {" "}Además recibirás un cupón del {CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para ti.
+                        ? `+${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% de descuento extra aplicado sobre el valor vigente.`
+                        : "descuento navideño aplicado."}
+                      {" "}Además recibirás un cupón del {CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para tus futuras compras.
                     </p>
                   ) : null}
                 </div>

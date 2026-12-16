@@ -82,3 +82,20 @@ export function calcularPrecioRegalo(input: CalculoPrecioRegaloInput): CalculoPr
     savingsVsPromo: 0,
   };
 }
+
+/**
+ * Calcula el porcentaje de descuento total visible cuando se combina un descuento
+ * vigente en el curso con el descuento de campaña de regalo.
+ */
+export function calcularDescuentoTotalRegalo(params: {
+  existingDiscountPct: number;
+  giftDiscountPct: number;
+  permitirAcumular: boolean;
+}): number {
+  const existing = Math.max(0, Math.min(100, params.existingDiscountPct));
+  const gift = Math.max(0, Math.min(100, params.giftDiscountPct));
+  if (gift <= 0) return Math.round(existing);
+  if (!params.permitirAcumular) return Math.round(Math.max(existing, gift));
+  const combined = 1 - (1 - existing / 100) * (1 - gift / 100);
+  return Math.round(combined * 100);
+}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check, Gift } from "lucide-react";
+import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
 import HeroPreview from "@/components/marketing/HeroPreview";
 import { HERO_TABS, type HeroCursos } from "@/components/marketing/hero-demo";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
@@ -189,6 +190,17 @@ export default function HeroSection({
           <p className="mt-3 text-sm text-text-muted">
             Clase gratis · {cuotas ? `${cuotas} · ` : ""}Te respondemos con fechas y valores.
           </p>
+          {campanaRegalosActiva() ? (
+            <Link
+              href="/regalo"
+              className="mt-3.5 inline-flex min-h-[40px] max-w-full items-center gap-2 rounded-xl border border-[#E5D4B3] bg-[#EEF5F2]/80 px-3.5 py-2 text-xs font-semibold text-[#134E3A] no-underline transition-colors hover:bg-[#E2EFE9]"
+            >
+              <Gift size={14} className="shrink-0" aria-hidden />
+              <span>
+                Especial Navidad: +{CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra al regalar un curso + cupón {CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para ti · {CAMPANA_REGALOS_CONFIG.finTextoCorto} →
+              </span>
+            </Link>
+          ) : null}
         </div>
 
         <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">

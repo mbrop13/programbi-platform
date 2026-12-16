@@ -25,8 +25,8 @@ export const CAMPANA_REGALOS_CONFIG = {
   cuponCompradorPct: 10,
   cuponCompradorVigenciaDias: 60,
   vigenciaRegaloMeses: 12,
-  /** Por defecto NO acumula: se aplica el mayor descuento entre la promo vigente y el 10 % de regalo. */
-  permitirAcumular: false,
+  /** Se suma al descuento vigente del curso (+10 % extra al comprar como regalo). */
+  permitirAcumular: true,
   /** Por defecto NO acumula con otras promociones vigentes. */
   cuponCompradorPermiteAcumular: false,
   ultimoMinutoInicioLocal: "2026-12-22T00:00:00",

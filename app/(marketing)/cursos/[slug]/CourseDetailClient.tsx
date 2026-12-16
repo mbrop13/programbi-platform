@@ -77,6 +77,9 @@ import { cuotasSinInteres, textoCuotas } from "@/config/cuotas";
 import { usePriceUnlock } from "@/hooks/usePriceUnlock";
 import { courseBrochureUrl } from "@/lib/pricing-gate";
 import { BrochureGateForm } from "@/components/marketing/BrochureGateForm";
+import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
+import { calcularDescuentoTotalRegalo } from "@/lib/regalos/pricing";
+import { GiftPromoPopover } from "@/components/regalos/GiftPromoPopover";
 
 const AuthModal = dynamic(() => import("@/components/shared/AuthModal"), { ssr: false });
 
@@ -314,6 +317,13 @@ export default function CourseDetailClient({
   const descuentoLocalCliente = descuentoPublico(pais, course.slug, promotions);
   const brochureUrl = courseBrochureUrl(course.slug, pais);
   const numCuotas = cuotasSinInteres(pais);
+  const giftCampaignActive = campanaRegalosActiva();
+  const totalGiftDiscountPct = calcularDescuentoTotalRegalo({
+    existingDiscountPct: descuentoLocalCliente,
+    giftDiscountPct: CAMPANA_REGALOS_CONFIG.descuentoRegaloPct,
+    permitirAcumular: CAMPANA_REGALOS_CONFIG.permitirAcumular,
+  });
+  const giftCourseHref = `/regalo/comprar?curso=${encodeURIComponent(course.slug)}&nivel=${encodeURIComponent(checkoutLevelName(course, levels[selectedLevel]?.name) ?? "")}${pais !== ISO_CHILE ? `&pais=${encodeURIComponent(pais)}` : ""}`;
 
   // Particular: la compra siempre está disponible (haya o no fecha publicada),
   // tanto con sesión iniciada como en modo invitado directamente en /pago.
@@ -634,6 +644,34 @@ export default function CourseDetailClient({
                 {activeLevel ? <li>{activeLevel.name}</li> : null}
               </ul>
 
+              {!isEmpresa && (descuentoLocalCliente > 0 || giftCampaignActive) ? (
+                <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                  {descuentoLocalCliente > 0 ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#15803D]/10 px-3 py-1 text-xs font-semibold text-[#126c34]">
+                      {descuentoLocalCliente}% off
+                      {giftCampaignActive ? ` · vigente ${CAMPANA_REGALOS_CONFIG.finTextoCorto}` : " vigente"}
+                    </span>
+                  ) : null}
+                  {giftCampaignActive ? (
+                    <Link
+                      href={giftCourseHref}
+                      onClick={() =>
+                        trackGiftStart({
+                          course_slug: course.slug,
+                          location: "course_detail_title",
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#E5D4B3] bg-[#EEF5F2] px-3 py-1 text-xs font-semibold text-[#134E3A] no-underline transition-colors hover:bg-[#E2EFE9]"
+                    >
+                      <Gift size={13} aria-hidden />
+                      {descuentoLocalCliente > 0
+                        ? `Regalar: ${totalGiftDiscountPct}% off total (+${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra)`
+                        : `Regalar: ${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% off · ${CAMPANA_REGALOS_CONFIG.finTextoCorto}`}
+                    </Link>
+                  ) : null}
+                </div>
+              ) : null}
+
               {pais === "co" && course.slug === "power-bi" && view === "publico" ? (
                 <p className="mt-3 inline-flex flex-wrap items-center gap-2 rounded-xl border border-line bg-paper px-3.5 py-2 text-xs font-medium text-ink">
                   <span>Valor referencial en COP (en el PDF «Temario y precios»)</span>
@@ -871,45 +909,37 @@ export default function CourseDetailClient({
                         </WhatsAppCta>
                       </div>
                     ) : null}
-                    {!precioDirecto || precioLocalCliente == null ? (
-                      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-xs">
-                        {!precioDirecto && descuentoLocalCliente > 0 ? (
-                          <div className="flex w-full items-center gap-2">
-                            <span className="rounded-full bg-[#15803D]/10 px-2.5 py-0.5 text-xs font-semibold text-[#126c34]">
-                              {descuentoLocalCliente}% off
-                            </span>
-                            <span className="text-xs font-semibold text-ink">
-                              Descuento vigente
-                            </span>
+                    {!isEmpresa && precioLocalCliente != null && giftCampaignActive ? (
+                      <div className="mb-4 rounded-2xl border border-[#E5D4B3] bg-[#EEF5F2]/80 p-3.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="flex items-center gap-1.5 text-xs font-bold text-[#134E3A]">
+                              <Gift size={14} className="shrink-0" aria-hidden />
+                              <span>Comprar como regalo</span>
+                            </p>
+                            <p className="mt-1 text-[11px] leading-snug text-[#2C4A3E]">
+                              {descuentoLocalCliente > 0
+                                ? `+${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra (${totalGiftDiscountPct}% total) + cupón ${CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para ti · ${CAMPANA_REGALOS_CONFIG.finTextoCorto}`
+                                : `${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% off + cupón ${CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para tus compras · ${CAMPANA_REGALOS_CONFIG.finTextoCorto}`}
+                            </p>
                           </div>
-                        ) : !precioDirecto && precioLocalCliente != null ? (
-                          <span className="w-full text-sm font-bold tracking-tight text-ink">
-                            Precio normal en {monedaPublica(pais)} (ver temario PDF)
+                          <span className="shrink-0 rounded-full bg-[#134E3A] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                            -{totalGiftDiscountPct}%
                           </span>
-                        ) : null}
-                        {numCuotas > 0 ? (
-                          <span className="font-semibold text-ink">
-                            Pago en {textoCuotas(pais)}
-                          </span>
-                        ) : null}
-                        {!precioDirecto ? (
-                          <ClaseGratisFechaTexto
-                            curso={course.slug}
-                            nombreCurso={course.title}
-                            pais={pais}
-                            className="w-full text-[11px] font-medium text-ink"
-                            fallback={
-                              <span className="w-full text-[11px] text-mute">
-                                Clase gratis · coordínala por WhatsApp
-                              </span>
-                            }
-                          />
-                        ) : null}
+                        </div>
                         <Link
-                          href={facturaHref}
-                          className="font-semibold text-mute underline decoration-line underline-offset-2 hover:text-ink hover:decoration-ink"
+                          href={giftCourseHref}
+                          onClick={() =>
+                            trackGiftStart({
+                              course_slug: course.slug,
+                              location: "course_detail_sidebar_top",
+                            })
+                          }
+                          className="mt-2.5 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[#134E3A] px-4 text-xs font-semibold text-white no-underline transition-colors hover:bg-[#0D3A2B]"
                         >
-                          Factura disponible para empresas
+                          <Gift size={14} aria-hidden />
+                          Regalar este curso
+                          <ArrowRight size={14} aria-hidden />
                         </Link>
                       </div>
                     ) : null}
@@ -943,7 +973,19 @@ export default function CourseDetailClient({
                           idPrefix="brochure-gate"
                           onUnlocked={() => unlock()}
                         />
-                        <div className="mt-4 text-center">
+                        {!precioDirecto ? (
+                          <p className="mt-3 text-center text-[11px] leading-relaxed text-mute">
+                            {numCuotas > 0 ? `Pago en ${textoCuotas(pais)} · ` : ""}
+                            Clase gratis ·{" "}
+                            <Link
+                              href={facturaHref}
+                              className="font-medium text-ink underline decoration-line underline-offset-2 hover:decoration-ink"
+                            >
+                              Factura empresas
+                            </Link>
+                          </p>
+                        ) : null}
+                        <div className="mt-3.5 text-center">
                           <p className="text-xs text-mute">{PRUEBA_SOCIAL.leyendaCorta}</p>
                           <p className="mt-2 text-xs font-medium text-mute">
                             {precioDirecto ? "¿Listo para empezar?" : "¿Ya viste el temario y los precios?"}
@@ -956,19 +998,21 @@ export default function CourseDetailClient({
                             Inscribirme ahora
                             <ArrowRight size={16} />
                           </button>
-                          <Link
-                            href={`/regalo/comprar?curso=${encodeURIComponent(course.slug)}&nivel=${encodeURIComponent(checkoutLevelName(course, levels[selectedLevel]?.name) ?? "")}${pais !== ISO_CHILE ? `&pais=${encodeURIComponent(pais)}` : ""}`}
-                            onClick={() =>
-                              trackGiftStart({
-                                course_slug: course.slug,
-                                location: "course_detail_sidebar",
-                              })
-                            }
-                            className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-line bg-paper text-sm font-semibold text-ink no-underline hover:bg-wash"
-                          >
-                            <Gift size={15} aria-hidden />
-                            Comprar como regalo
-                          </Link>
+                          {!giftCampaignActive ? (
+                            <Link
+                              href={giftCourseHref}
+                              onClick={() =>
+                                trackGiftStart({
+                                  course_slug: course.slug,
+                                  location: "course_detail_sidebar",
+                                })
+                              }
+                              className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-line bg-paper text-sm font-semibold text-ink no-underline hover:bg-wash"
+                            >
+                              <Gift size={15} aria-hidden />
+                              Comprar como regalo
+                            </Link>
+                          ) : null}
                         </div>
                       </div>
                     )}
@@ -1127,6 +1171,10 @@ export default function CourseDetailClient({
             .filter(Boolean)
             .join(" · ")}
           brochureUrl={canSeePrice ? brochureUrl : null}
+          giftHref={giftCourseHref}
+          existingDiscountPct={descuentoLocalCliente}
+          totalGiftDiscountPct={totalGiftDiscountPct}
+          giftCampaignActive={giftCampaignActive}
         />
       ) : null}
 
@@ -1180,6 +1228,10 @@ function BarraFijaFicha({
   resumen,
   brochureUrl,
   whatsappCustomText,
+  giftHref,
+  existingDiscountPct,
+  totalGiftDiscountPct,
+  giftCampaignActive,
 }: {
   curso: string;
   cursoSlug: string;
@@ -1188,9 +1240,14 @@ function BarraFijaFicha({
   /** URL del brochure si el visitante ya puede ver precios; si no, null. */
   brochureUrl: string | null;
   whatsappCustomText?: string;
+  giftHref: string;
+  existingDiscountPct: number;
+  totalGiftDiscountPct: number;
+  giftCampaignActive: boolean;
 }) {
   const [footerVisible, setFooterVisible] = useState(false);
   const [escribiendo, setEscribiendo] = useState(false);
+  const [giftPopoverOpen, setGiftPopoverOpen] = useState(false);
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
@@ -1226,64 +1283,126 @@ function BarraFijaFicha({
   const visible = entro && !footerVisible && !escribiendo;
 
   const principal =
-    "inline-flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-2xl bg-ink px-4 text-sm font-semibold text-canvas no-underline transition-transform active:scale-[0.98]";
-  const secundario =
-    "inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-2xl px-4 text-sm font-semibold no-underline transition-transform active:scale-[0.98]";
+    "inline-flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-2xl bg-ink px-3 text-[13px] font-semibold text-canvas no-underline transition-transform active:scale-[0.98] sm:px-4 sm:text-sm";
+  const regalarBtn =
+    "inline-flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-2xl bg-[#134E3A] px-3.5 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(19,78,58,0.28)] transition-transform hover:bg-[#0D3A2B] active:scale-[0.98] sm:text-sm";
+  const whatsappIconBtn =
+    "inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#15803D] text-white shadow-[0_6px_16px_rgba(21,128,61,0.28)] no-underline transition-transform hover:bg-[#126c34] active:scale-[0.98]";
 
   return (
     <div
       role="region"
-      aria-label="Temario y precios del curso"
+      aria-label="Temario, regalo y precios del curso"
       data-testid="ficha-barra-fija"
       aria-hidden={!visible}
       inert={!visible}
-      className={`fixed inset-x-0 bottom-0 z-40 rounded-t-[28px] border-t border-line bg-paper px-4 pb-[calc(0.875rem+env(safe-area-inset-bottom))] pt-2 shadow-[0_-14px_40px_rgba(23,23,22,0.14)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-40 rounded-t-[26px] border-t ${
+        giftCampaignActive ? "border-[#E5D4B3]" : "border-line"
+      } bg-paper px-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] pt-2 shadow-[0_-14px_40px_rgba(23,23,22,0.14)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:hidden ${
         visible ? "translate-y-0" : "pointer-events-none translate-y-full"
       }`}
     >
-      <div className="mx-auto max-w-xl">
-      <div aria-hidden className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-line-strong" />
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="min-w-0 truncate text-[15px] font-bold tracking-tight text-ink">{curso}</p>
-        {resumen ? (
-          <p className="inline-flex max-w-[62%] shrink-0 items-center gap-1.5 truncate rounded-full bg-[#15803D]/10 px-2.5 py-1 text-xs font-semibold text-[#126c34]">
-            <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#15803D]" />
-            <span className="truncate">{resumen}</span>
-          </p>
+      <div className="relative mx-auto max-w-xl">
+        {/* Regalo flotante arriba a la derecha de la barra inferior */}
+        {giftCampaignActive ? (
+          <div className="absolute -top-8 right-0 z-10">
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setGiftPopoverOpen((v) => !v)}
+                aria-expanded={giftPopoverOpen}
+                aria-label="Ver beneficio de comprar como regalo"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E5D4B3] bg-[#134E3A] px-3 text-xs font-bold text-white shadow-[0_8px_20px_rgba(19,78,58,0.32)] transition-transform active:scale-95"
+              >
+                <Gift size={14} aria-hidden />
+                <span>-{totalGiftDiscountPct}% regalo</span>
+              </button>
+              <GiftPromoPopover
+                open={giftPopoverOpen}
+                onClose={() => setGiftPopoverOpen(false)}
+                placement="top-right"
+                courseSlug={cursoSlug}
+                courseTitle={curso}
+                existingDiscountPct={existingDiscountPct}
+                giftHref={giftHref}
+                location="ficha_barra_fija_flotante"
+              />
+            </div>
+          </div>
         ) : null}
-      </div>
-      <div className="flex items-stretch gap-2">
-        {brochureUrl ? (
-          <a
-            href={brochureUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() =>
-              trackTemario({ action: "view", course: cursoSlug, country: pais, location: "ficha_barra_fija" })
-            }
-            className={principal}
+
+        <div aria-hidden className="mx-auto mb-2 h-1 w-10 rounded-full bg-line-strong" />
+        <div className="mb-2.5 flex items-center justify-between gap-2.5">
+          <p className="min-w-0 truncate text-[15px] font-bold tracking-tight text-ink">{curso}</p>
+          {resumen ? (
+            <p className="inline-flex max-w-[58%] shrink-0 items-center gap-1.5 truncate rounded-full bg-[#15803D]/10 px-2.5 py-1 text-[11px] font-semibold text-[#126c34]">
+              <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#15803D]" />
+              <span className="truncate">{resumen}</span>
+            </p>
+          ) : null}
+        </div>
+
+        {/* Opción A mejorada: Temario y precios + Regalar + WhatsApp compacto */}
+        <div className="flex items-stretch gap-2">
+          {brochureUrl ? (
+            <a
+              href={brochureUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackTemario({ action: "view", course: cursoSlug, country: pais, location: "ficha_barra_fija" })
+              }
+              className={principal}
+            >
+              <FileText size={16} aria-hidden />
+              <span className="truncate">Temario y precios</span>
+            </a>
+          ) : (
+            <a href="#inscripcion" className={principal}>
+              <FileText size={16} aria-hidden />
+              <span className="truncate">Temario y precios</span>
+            </a>
+          )}
+
+          {giftCampaignActive ? (
+            <button
+              type="button"
+              onClick={() => setGiftPopoverOpen((v) => !v)}
+              className={regalarBtn}
+            >
+              <Gift size={16} aria-hidden />
+              <span>Regalar</span>
+            </button>
+          ) : (
+            <Link
+              href={giftHref}
+              onClick={() =>
+                trackGiftStart({
+                  course_slug: cursoSlug,
+                  location: "ficha_barra_fija",
+                })
+              }
+              className={regalarBtn}
+            >
+              <Gift size={16} aria-hidden />
+              <span>Regalar</span>
+            </Link>
+          )}
+
+          <WhatsAppCta
+            page={`/cursos/${cursoSlug}`}
+            intent="curso"
+            course={curso}
+            courseSlug={cursoSlug}
+            country={pais}
+            ctaPosition="curso_hero"
+            customText={whatsappCustomText}
+            aria-label="Consultar por WhatsApp"
+            className={whatsappIconBtn}
           >
-            <FileText size={16} aria-hidden /> Ver temario y precios
-          </a>
-        ) : (
-          <a href="#inscripcion" className={principal}>
-            <FileText size={16} aria-hidden /> Ver temario y precios
-          </a>
-        )}
-        <WhatsAppCta
-          page={`/cursos/${cursoSlug}`}
-          intent="curso"
-          course={curso}
-          courseSlug={cursoSlug}
-          country={pais}
-          ctaPosition="curso_hero"
-          customText={whatsappCustomText}
-          className={`${secundario} bg-[#15803D] text-white shadow-[0_6px_16px_rgba(21,128,61,0.30)] hover:bg-[#126c34]`}
-        >
-          <MessageCircle size={17} aria-hidden />
-          WhatsApp
-        </WhatsAppCta>
-      </div>
+            <MessageCircle size={20} aria-hidden />
+          </WhatsAppCta>
+        </div>
       </div>
     </div>
   );

@@ -211,10 +211,10 @@ export function GiftHubClient({
                 Promoción vigente {CAMPANA_REGALOS_CONFIG.finTextoCorto}
               </p>
               <h2 className="mt-1.5 text-xl font-bold tracking-tight text-ink sm:text-2xl">
-                {CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% de descuento al comprar como regalo + {CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para tu próximo curso
+                +{CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% de descuento extra al regalar + {CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para tus futuras compras
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-mute">
-                Durante esta campaña obtienes un {CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% en el curso que regalas (no acumulable con otras promociones vigentes; si el curso ya tiene un descuento mayor, conservas el mejor precio) y recibes un cupón personal del {CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% de un solo uso válido por {CAMPANA_REGALOS_CONFIG.cuponCompradorVigenciaDias} días.
+                Durante esta campaña sumas un {CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% de descuento adicional sobre el descuento ya aplicado en el curso y además recibes un cupón personal del {CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% (un solo uso, válido por {CAMPANA_REGALOS_CONFIG.cuponCompradorVigenciaDias} días) para tus próximas compras.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-3">

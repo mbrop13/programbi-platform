@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import {
+  CAMPANA_REGALOS_CONFIG,
   campanaRegalosActiva,
   localSantiagoToUtcMs,
   mensajeUltimoMinutoActivo,
 } from "@/lib/campanas/regalos-navidad";
-import { calcularPrecioRegalo } from "@/lib/regalos/pricing";
+import { calcularDescuentoTotalRegalo, calcularPrecioRegalo } from "@/lib/regalos/pricing";
 
 // 1. Ventana campaña Navidad (16 dic 00:00 a 31 dic 23:59 America/Santiago)
 assert.equal(campanaRegalosActiva(localSantiagoToUtcMs("2026-12-15T23:59:59")), false);
@@ -63,5 +64,32 @@ const inactiva = calcularPrecioRegalo({
   decimales: 0,
 });
 assert.equal(inactiva.finalPrice, 200000);
+
+// 6. Descuento total combinado y config activa acumulable
+assert.equal(CAMPANA_REGALOS_CONFIG.permitirAcumular, true);
+assert.equal(
+  calcularDescuentoTotalRegalo({
+    existingDiscountPct: 0,
+    giftDiscountPct: 10,
+    permitirAcumular: true,
+  }),
+  10
+);
+assert.equal(
+  calcularDescuentoTotalRegalo({
+    existingDiscountPct: 32,
+    giftDiscountPct: 10,
+    permitirAcumular: true,
+  }),
+  39
+);
+assert.equal(
+  calcularDescuentoTotalRegalo({
+    existingDiscountPct: 32,
+    giftDiscountPct: 10,
+    permitirAcumular: false,
+  }),
+  32
+);
 
 console.log("✔ pricing.test.ts");

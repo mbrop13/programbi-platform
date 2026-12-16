@@ -17,7 +17,10 @@ import {
   LifeBuoy,
   ShieldAlert,
   Handshake,
+  Gift,
 } from "lucide-react";
+import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
+import { GiftPromoPopover } from "@/components/regalos/GiftPromoPopover";
 import { NAV_COURSE_GROUPS } from "@/lib/data/course-nav";
 import { trackNavRegistro } from "@/lib/analytics/marketing";
 import { ISO_CHILE } from "@/config/paises";
@@ -87,6 +90,8 @@ export default function Navbar() {
   const [isMegaOpen, setIsMegaOpen] = useState(false);
   const [isRecursosOpen, setIsRecursosOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [isGiftPopoverOpen, setIsGiftPopoverOpen] = useState(false);
+  const giftCampaignActive = campanaRegalosActiva();
   const [authModal, setAuthModal] = useState<{ isOpen: boolean; tab: "login" | "register"; redirectUrl?: string }>({
     isOpen: false,
     tab: "login",
@@ -486,7 +491,7 @@ export default function Navbar() {
                             </div>
                           ))}
                         </div>
-                        <div className="border-t border-line px-5 py-3">
+                        <div className="flex items-center justify-between border-t border-line px-5 py-3">
                           <Link
                             href={hrefLocal("/cursos")}
                             onClick={() => setIsMegaOpen(false)}
@@ -494,6 +499,16 @@ export default function Navbar() {
                           >
                             Ver todos los cursos <ArrowRight size={14} />
                           </Link>
+                          {giftCampaignActive ? (
+                            <Link
+                              href="/regalo"
+                              onClick={() => setIsMegaOpen(false)}
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF5F2] px-3 py-1 text-xs font-semibold text-[#134E3A] no-underline hover:bg-[#E1EFE9]"
+                            >
+                              <Gift size={13} aria-hidden />
+                              Regala un curso (+{CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra)
+                            </Link>
+                          ) : null}
                         </div>
                       </div>
                   ) : null}
@@ -545,7 +560,30 @@ export default function Navbar() {
             )}
           </nav>
 
-          <div className="relative z-10 ml-auto flex items-center justify-end gap-3 lg:min-w-[17.5rem]">
+          <div className="relative z-10 ml-auto flex items-center justify-end gap-2.5 lg:min-w-[17.5rem]">
+            {giftCampaignActive ? (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setIsGiftPopoverOpen((v) => !v)}
+                  aria-expanded={isGiftPopoverOpen}
+                  aria-label="Comprar curso como regalo con descuento extra"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#E5D4B3] bg-[#EEF5F2] px-3 text-xs font-bold text-[#134E3A] transition-colors hover:bg-[#E2EFE9]"
+                >
+                  <Gift size={15} aria-hidden />
+                  <span className="hidden sm:inline">Regalar</span>
+                  <span className="rounded-full bg-[#134E3A] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                    +{CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}%
+                  </span>
+                </button>
+                <GiftPromoPopover
+                  open={isGiftPopoverOpen}
+                  onClose={() => setIsGiftPopoverOpen(false)}
+                  placement="bottom-right"
+                  location="navbar_gift_button"
+                />
+              </div>
+            ) : null}
             {loading ? (
               <div className="hidden h-10 w-28 rounded-full bg-surface sm:block" />
             ) : user ? (
@@ -806,6 +844,21 @@ export default function Navbar() {
               )}
 
               <div className="flex flex-col gap-1 pt-4">
+                {giftCampaignActive ? (
+                  <Link
+                    href="/regalo"
+                    onClick={() => setIsMobileOpen(false)}
+                    className="mb-2 inline-flex min-h-[44px] items-center justify-between rounded-xl border border-[#E5D4B3] bg-[#EEF5F2] px-3.5 py-2.5 text-sm font-semibold text-[#134E3A] no-underline"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Gift size={16} aria-hidden />
+                      Regala un curso en Navidad
+                    </span>
+                    <span className="rounded-full bg-[#134E3A] px-2 py-0.5 text-[11px] font-bold text-white">
+                      +{CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra
+                    </span>
+                  </Link>
+                ) : null}
                 {user ? (
                   <>
                     <Link
