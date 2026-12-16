@@ -610,22 +610,6 @@ export default function CourseDetailClient({
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="contents lg:col-span-7 lg:block lg:min-w-0">
             <div className="min-w-0">
-              <nav
-                aria-label="Ruta de navegación"
-                className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-mute lg:mb-4"
-              >
-                <Link href={rutaLocal(pais, "/")} className="no-underline hover:text-ink">
-                  Inicio
-                </Link>
-                <span aria-hidden>/</span>
-                <Link href={rutaLocal(pais, "/cursos")} className="no-underline hover:text-ink">
-                  Cursos
-                </Link>
-                <span aria-hidden>/</span>
-                <span aria-current="page" className="text-ink">
-                  {heading}
-                </span>
-              </nav>
               {view === "empresas" ? (
                 <p className="mb-3 text-sm font-semibold text-mute">Para empresas</p>
               ) : view === "avanzado" ? (
