@@ -562,19 +562,22 @@ export default function Navbar() {
 
           <div className="relative z-10 ml-auto flex items-center justify-end gap-2.5 lg:min-w-[17.5rem]">
             {giftCampaignActive ? (
-              <div className="relative">
+              <>
                 <button
                   type="button"
                   onClick={() => setIsGiftPopoverOpen((v) => !v)}
                   aria-expanded={isGiftPopoverOpen}
-                  aria-label="Comprar curso como regalo con descuento extra"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#E5D4B3] bg-[#EEF5F2] px-3 text-xs font-bold text-[#134E3A] transition-colors hover:bg-[#E2EFE9]"
+                  aria-label="Regalar un curso en Navidad"
+                  className="relative inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-full bg-[#134E3A]/10 text-[13.5px] font-semibold text-[#134E3A] transition-colors hover:bg-[#134E3A]/15 xl:w-auto xl:px-3.5"
                 >
-                  <Gift size={15} aria-hidden />
-                  <span className="hidden sm:inline">Regalar</span>
-                  <span className="rounded-full bg-[#134E3A] px-1.5 py-0.5 text-[10px] font-bold text-white">
-                    +{CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}%
+                  <span className="relative inline-flex items-center justify-center">
+                    <Gift size={17} aria-hidden />
+                    <span
+                      aria-hidden
+                      className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-[#C9A45C] ring-2 ring-canvas"
+                    />
                   </span>
+                  <span className="hidden xl:inline">Regalar</span>
                 </button>
                 <GiftPromoPopover
                   open={isGiftPopoverOpen}
@@ -582,7 +585,7 @@ export default function Navbar() {
                   placement="bottom-right"
                   location="navbar_gift_button"
                 />
-              </div>
+              </>
             ) : null}
             {loading ? (
               <div className="hidden h-10 w-28 rounded-full bg-surface sm:block" />

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowRight, Gift, Sparkles, Ticket, X } from "lucide-react";
+import { ArrowRight, Gift, X } from "lucide-react";
 import { CAMPANA_REGALOS_CONFIG } from "@/lib/campanas/regalos-navidad";
 import { calcularDescuentoTotalRegalo } from "@/lib/regalos/pricing";
 import { trackGiftStart } from "@/lib/analytics/marketing";
@@ -37,7 +38,7 @@ export function GiftPromoPopover({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
   const extraPct = CAMPANA_REGALOS_CONFIG.descuentoRegaloPct;
   const buyerCouponPct = CAMPANA_REGALOS_CONFIG.cuponCompradorPct;
@@ -47,26 +48,29 @@ export function GiftPromoPopover({
     permitirAcumular: CAMPANA_REGALOS_CONFIG.permitirAcumular,
   });
 
-  const posClass =
+  const desktopPosClass =
     placement === "top-right"
-      ? "bottom-[calc(100%+12px)] right-0"
-      : "top-[calc(100%+10px)] right-0";
+      ? "sm:bottom-24 sm:top-auto sm:right-6"
+      : "sm:top-[80px] sm:bottom-auto sm:right-6";
 
-  return (
+  const content = (
     <>
       <div
-        className="fixed inset-0 z-40"
+        className="fixed inset-0 z-[65] bg-ink/35 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
         role="dialog"
+        aria-modal="true"
         aria-label="Beneficios de comprar como regalo"
-        className={`absolute ${posClass} z-50 w-[min(340px,calc(100vw-1.5rem))] rounded-2xl border border-[#E5D4B3] bg-paper p-4 text-left shadow-[0_22px_54px_rgba(17,18,20,0.18)]`}
+        className={`fixed inset-x-0 bottom-0 z-[70] rounded-t-[26px] border-t border-line bg-paper px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-left shadow-[0_-18px_50px_rgba(17,18,20,0.18)] sm:inset-x-auto ${desktopPosClass} sm:w-[360px] sm:rounded-[22px] sm:border sm:p-5 sm:shadow-[0_24px_64px_rgba(17,18,20,0.14)]`}
       >
-        <div className="flex items-start justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#134E3A]/20 bg-[#EEF5F2] px-2.5 py-1 text-[11px] font-bold text-[#134E3A]">
-            <Sparkles size={12} aria-hidden />
+        <div aria-hidden="true" className="mx-auto mb-3 h-1 w-10 rounded-full bg-line-strong sm:hidden" />
+
+        <div className="flex items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#134E3A]">
+            <Gift size={13} aria-hidden />
             Navidad · {CAMPANA_REGALOS_CONFIG.finTextoCorto}
           </span>
           <button
@@ -79,43 +83,38 @@ export function GiftPromoPopover({
           </button>
         </div>
 
-        <h3 className="mt-2.5 text-[15px] font-bold leading-snug text-ink">
+        <h3 className="mt-2 text-lg font-bold leading-snug tracking-tight text-ink">
           {courseTitle
-            ? `Regala ${courseTitle} con descuento extra`
-            : "Regala un curso en vivo de ProgramBI"}
+            ? `Regala ${courseTitle}`
+            : "Regala un curso en vivo"}
         </h3>
 
-        <div className="mt-3 space-y-2">
-          <div className="rounded-xl border border-[#134E3A]/15 bg-[#EEF5F2]/80 px-3 py-2.5">
-            <p className="flex items-center gap-1.5 text-xs font-bold text-[#134E3A]">
-              <Gift size={14} aria-hidden />
-              {existingDiscountPct > 0
-                ? `${totalPct}% de descuento total al regalar`
-                : `${extraPct}% de descuento al comprar como regalo`}
+        <div className="mt-3.5 grid grid-cols-2 divide-x divide-line border-y border-line py-3.5">
+          <div className="pr-3.5">
+            <p className="text-2xl font-bold tracking-tight text-[#134E3A] tabular-nums">
+              {existingDiscountPct > 0 ? `${totalPct}%` : `+${extraPct}%`}
             </p>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-[#2C4A3E]">
+            <p className="mt-1 text-xs leading-snug text-mute">
               {existingDiscountPct > 0
-                ? `Suma +${extraPct}% extra sobre el ${existingDiscountPct}% ya aplicado en este curso.`
-                : `Aplica +${extraPct}% extra sobre el valor vigente de cualquier curso.`}
+                ? `dcto. total (+${extraPct}% extra sobre el ${existingDiscountPct}% vigente)`
+                : "dcto. extra al comprar como regalo"}
             </p>
           </div>
-
-          <div className="rounded-xl border border-[#E5D4B3] bg-[#FBF8F1] px-3 py-2.5">
-            <p className="flex items-center gap-1.5 text-xs font-bold text-[#9A7432]">
-              <Ticket size={14} aria-hidden />
-              +{buyerCouponPct}% para tus futuras compras
+          <div className="pl-3.5">
+            <p className="text-2xl font-bold tracking-tight text-[#9A7432] tabular-nums">
+              +{buyerCouponPct}%
             </p>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-[#6B5731]">
-              Al comprar el regalo recibes un código personal del {buyerCouponPct}% de descuento para un próximo curso (válido 60 días).
+            <p className="mt-1 text-xs leading-snug text-mute">
+              cupón personal para tus próximas compras · 60 días
             </p>
           </div>
         </div>
 
-        <p className="mt-2.5 text-[11px] text-mute">
-          Incluye certificado PDF imprimible, entrega programada y 12 meses para activar.
+        <p className="mt-3 text-xs leading-relaxed text-mute">
+          Certificado PDF imprimible · Entrega programada · 12 meses para activar.
         </p>
 
-        <div className="mt-3.5 flex flex-col gap-2">
+        <div className="mt-4 flex flex-col gap-2">
           <Link
             href={giftHref}
             onClick={() => {
@@ -125,17 +124,16 @@ export function GiftPromoPopover({
               });
               onClose();
             }}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#134E3A] px-4 text-xs font-semibold text-white no-underline transition-colors hover:bg-[#0D3A2B]"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#134E3A] px-5 text-sm font-semibold text-white no-underline transition-colors hover:bg-[#0D3A2B]"
           >
-            <Gift size={15} aria-hidden />
             Comprar como regalo
-            <ArrowRight size={14} aria-hidden />
+            <ArrowRight size={15} aria-hidden />
           </Link>
           {!courseSlug ? (
             <Link
               href="/regalo"
               onClick={onClose}
-              className="inline-flex min-h-[36px] w-full items-center justify-center text-xs font-semibold text-ink underline underline-offset-2 hover:text-[#134E3A]"
+              className="inline-flex h-9 w-full items-center justify-center text-xs font-semibold text-ink no-underline hover:text-[#134E3A]"
             >
               Ver catálogo y cómo funciona
             </Link>
@@ -144,4 +142,6 @@ export function GiftPromoPopover({
       </div>
     </>
   );
+
+  return createPortal(content, document.body);
 }
