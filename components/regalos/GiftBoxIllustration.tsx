@@ -3,8 +3,8 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
- * Ilustración vectorial ligera de caja de regalo ProgramBI.
- * En `opened = true` desata el lazo, levanta la tapa y muestra un destello sobrio.
+ * Ilustración vectorial ligera de caja de regalo ProgramBI (azul y celeste de marca).
+ * En `opened = true` desata el lazo, levanta la tapa y muestra un destello celeste.
  * Respeta `prefers-reduced-motion` usando un fundido simple o estado estático.
  */
 export function GiftBoxIllustration({
@@ -45,7 +45,7 @@ export function GiftBoxIllustration({
         xmlns="http://www.w3.org/2000/svg"
       >
         {/* Sombra base */}
-        <ellipse cx="130" cy="196" rx="84" ry="12" fill="#111214" fillOpacity="0.08" />
+        <ellipse cx="130" cy="196" rx="84" ry="12" fill="#0B63C5" fillOpacity="0.10" />
 
         {/* Resplandor interior al abrir */}
         <motion.ellipse
@@ -53,21 +53,21 @@ export function GiftBoxIllustration({
           cy="104"
           rx="66"
           ry="24"
-          fill="#C9A45C"
+          fill="#38BDF8"
           initial={false}
-          animate={{ opacity: opened ? 0.32 : 0, scale: opened ? 1.05 : 0.85 }}
+          animate={{ opacity: opened ? 0.35 : 0, scale: opened ? 1.05 : 0.85 }}
           transition={{ duration: reduced ? 0.15 : 0.55 }}
         />
 
         {/* Cuerpo de la caja */}
-        <rect x="46" y="96" width="168" height="94" rx="12" fill="#134E3A" />
-        <rect x="46" y="96" width="168" height="16" fill="#0D3A2B" fillOpacity="0.55" />
+        <rect x="46" y="96" width="168" height="94" rx="14" fill="#0B63C5" />
+        <rect x="46" y="96" width="168" height="16" fill="#084B96" fillOpacity="0.55" />
 
-        {/* Cinta vertical */}
-        <rect x="116" y="96" width="28" height="94" fill="#C9A45C" />
-        <rect x="128" y="96" width="4" height="94" fill="#E6C98B" fillOpacity="0.65" />
+        {/* Cinta vertical celeste */}
+        <rect x="116" y="96" width="28" height="94" fill="#38BDF8" />
+        <rect x="128" y="96" width="4" height="94" fill="#BAE6FD" fillOpacity="0.8" />
 
-        {/* Tapa + lazo superior */}
+        {/* Tapa */}
         <motion.g
           initial={false}
           animate={opened ? "open" : "closed"}
@@ -75,9 +75,9 @@ export function GiftBoxIllustration({
           transition={{ duration: reduced ? 0.2 : 0.6, ease: [0.22, 1, 0.36, 1] }}
           style={{ transformOrigin: "48px 94px" }}
         >
-          <rect x="36" y="70" width="188" height="30" rx="10" fill="#186047" />
-          <rect x="36" y="92" width="188" height="8" rx="3" fill="#0D3A2B" fillOpacity="0.45" />
-          <rect x="116" y="70" width="28" height="30" fill="#C9A45C" />
+          <rect x="36" y="70" width="188" height="30" rx="11" fill="#1D76DB" />
+          <rect x="36" y="92" width="188" height="8" rx="3" fill="#084B96" fillOpacity="0.45" />
+          <rect x="116" y="70" width="28" height="30" fill="#38BDF8" />
         </motion.g>
 
         {/* Moño superior que se desata */}
@@ -90,18 +90,18 @@ export function GiftBoxIllustration({
         >
           <path
             d="M128 70C106 70 86 58 88 42C90 29 108 30 128 62Z"
-            fill="#C9A45C"
-            stroke="#9A7432"
+            fill="#38BDF8"
+            stroke="#0284C7"
             strokeWidth="2"
           />
           <path
             d="M132 70C154 70 174 58 172 42C170 29 152 30 132 62Z"
-            fill="#D8B672"
-            stroke="#9A7432"
+            fill="#7DD3FC"
+            stroke="#0284C7"
             strokeWidth="2"
           />
-          <circle cx="130" cy="67" r="9" fill="#9A7432" />
-          <circle cx="130" cy="67" r="4.5" fill="#F6E7C8" />
+          <circle cx="130" cy="67" r="9" fill="#0284C7" />
+          <circle cx="130" cy="67" r="4.5" fill="#E0F2FE" />
         </motion.g>
       </svg>
     </div>

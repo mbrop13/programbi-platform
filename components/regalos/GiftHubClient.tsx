@@ -122,7 +122,7 @@ export function GiftHubClient({
             <Link
               href="/regalo/comprar"
               onClick={() => trackGiftStart({ course_slug: "general", location: "last_minute_banner" })}
-              className="font-bold text-[#F6E7C8] underline underline-offset-2 hover:text-white"
+              className="font-bold text-[#E0F2FE] underline underline-offset-2 hover:text-white"
             >
               Regalar ahora
             </Link>
@@ -167,20 +167,20 @@ export function GiftHubClient({
 
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-mute">
               <span className="inline-flex items-center gap-1.5">
-                <Check size={14} className="text-[#134E3A]" aria-hidden />
+                <Check size={14} className="text-[#0B63C5]" aria-hidden />
                 Clases en vivo por Zoom
               </span>
               {cuotasText ? (
                 <span className="inline-flex items-center gap-1.5">
-                  <Check size={14} className="text-[#134E3A]" aria-hidden />
+                  <Check size={14} className="text-[#0B63C5]" aria-hidden />
                   {cuotasText}
                 </span>
               ) : null}
               <span className="inline-flex items-center gap-1.5">
-                <Check size={14} className="text-[#134E3A]" aria-hidden />
+                <Check size={14} className="text-[#0B63C5]" aria-hidden />
                 Certificado PDF imprimible
               </span>
-              <Link href="/clase-gratis" className="text-ink underline underline-offset-2 hover:text-[#134E3A]">
+              <Link href="/clase-gratis" className="text-ink underline underline-offset-2 hover:text-[#0B63C5]">
                 Conoce la clase gratis
               </Link>
             </div>
@@ -189,8 +189,8 @@ export function GiftHubClient({
           <div className="lg:col-span-5">
             <div className={`${styles.letterCard} rounded-[28px] p-6 sm:p-8`}>
               <GiftBoxIllustration />
-              <div className="mt-4 border-t border-[#E5D4B3]/70 pt-4 text-center">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#9A7432]">
+              <div className="mt-4 border-t border-[#BAE6FD]/80 pt-4 text-center">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0284C7]">
                   Entrega inmediata o programada
                 </p>
                 <p className="mt-1 text-sm text-mute">
@@ -207,7 +207,7 @@ export function GiftHubClient({
         <section className="border-b border-line bg-paper px-4 py-10 sm:px-6 lg:px-8">
           <div className={`${styles.goldAccentCard} mx-auto flex max-w-[1280px] flex-col gap-5 rounded-3xl p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between`}>
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#9A7432]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0284C7]">
                 Promoción vigente {CAMPANA_REGALOS_CONFIG.finTextoCorto}
               </p>
               <h2 className="mt-1.5 text-xl font-bold tracking-tight text-ink sm:text-2xl">
@@ -245,7 +245,7 @@ export function GiftHubClient({
 
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
             <div className="rounded-2xl border border-line bg-paper p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF5F2] text-sm font-bold text-[#134E3A]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE] text-sm font-bold text-[#0B63C5]">
                 1
               </div>
               <h3 className="mt-4 text-lg font-bold text-ink">Eliges el curso y a quién</h3>
@@ -255,7 +255,7 @@ export function GiftHubClient({
             </div>
 
             <div className="rounded-2xl border border-line bg-paper p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF5F2] text-sm font-bold text-[#134E3A]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE] text-sm font-bold text-[#0B63C5]">
                 2
               </div>
               <h3 className="mt-4 text-lg font-bold text-ink">Pagas y recibes el certificado</h3>
@@ -265,7 +265,7 @@ export function GiftHubClient({
             </div>
 
             <div className="rounded-2xl border border-line bg-paper p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF5F2] text-sm font-bold text-[#134E3A]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE] text-sm font-bold text-[#0B63C5]">
                 3
               </div>
               <h3 className="mt-4 text-lg font-bold text-ink">Abre su regalo y activa</h3>
@@ -333,7 +333,7 @@ export function GiftHubClient({
                                 {course.durationHours} horas en vivo
                               </span>
                               {campaignActive && giftPrice.usedGiftDiscount ? (
-                                <span className="rounded-full bg-[#EEF5F2] px-2.5 py-0.5 font-semibold text-[#134E3A]">
+                                <span className="rounded-full bg-[#E0F2FE] px-2.5 py-0.5 font-semibold text-[#0B63C5]">
                                   {CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% dto. regalo
                                 </span>
                               ) : null}
@@ -420,7 +420,7 @@ export function GiftHubClient({
               const Icon = item.icon;
               return (
                 <div key={item.title} className="rounded-2xl border border-line bg-paper p-6">
-                  <Icon size={20} className="text-[#134E3A]" aria-hidden />
+                  <Icon size={20} className="text-[#0B63C5]" aria-hidden />
                   <h3 className="mt-3 text-base font-bold text-ink">{item.title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-mute">{item.desc}</p>
                 </div>
@@ -434,7 +434,7 @@ export function GiftHubClient({
       <section className="border-b border-line bg-paper px-4 py-14 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-8 rounded-3xl border border-line bg-canvas p-6 sm:p-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#134E3A]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B63C5]">
               <Building2 size={15} aria-hidden />
               Para equipos y empresas
             </span>

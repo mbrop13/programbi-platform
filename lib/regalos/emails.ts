@@ -31,10 +31,10 @@ function wrapGiftEmailHtml(title: string, badge: string, content: string): strin
     <tr><td align="center" style="padding:32px 16px 48px;" class="outer">
       <table width="600" cellpadding="0" cellspacing="0" border="0" class="card" style="background-color:#FFFFFF;border:1px solid #E4E1D9;border-radius:20px;overflow:hidden;max-width:600px;width:100%;">
         <tr>
-          <td style="background-color:#134E3A;padding:26px 36px;text-align:center;" class="mp">
+          <td style="background-color:#0B63C5;padding:26px 36px;text-align:center;" class="mp">
             <a href="https://www.programbi.com/regalo" target="_blank" style="text-decoration:none;color:#FFFFFF;font-size:20px;font-weight:700;letter-spacing:-0.02em;">ProgramBI</a>
             <div style="margin-top:8px;">
-              <span style="display:inline-block;background-color:rgba(255,255,255,0.14);color:#F6E7C8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:4px 12px;border-radius:9999px;">
+              <span style="display:inline-block;background-color:rgba(255,255,255,0.16);color:#E0F2FE;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:4px 12px;border-radius:9999px;">
                 ${esc(badge)}
               </span>
             </div>
@@ -48,8 +48,8 @@ function wrapGiftEmailHtml(title: string, badge: string, content: string): strin
         <tr>
           <td style="padding:20px 36px;border-top:1px solid #EAE7DF;background-color:#FAF9F6;text-align:center;font-size:12px;color:#666A72;line-height:1.6;" class="mp">
             ProgramBI · Cursos en vivo de datos e inteligencia artificial<br/>
-            <a href="https://www.programbi.com" style="color:#134E3A;text-decoration:none;font-weight:600;">programbi.com</a> ·
-            <a href="https://www.programbi.com/regalo" style="color:#134E3A;text-decoration:none;font-weight:600;">Regala un curso</a>
+            <a href="https://www.programbi.com" style="color:#0B63C5;text-decoration:none;font-weight:600;">programbi.com</a> ·
+            <a href="https://www.programbi.com/regalo" style="color:#0B63C5;text-decoration:none;font-weight:600;">Regala un curso</a>
           </td>
         </tr>
       </table>
@@ -59,7 +59,7 @@ function wrapGiftEmailHtml(title: string, badge: string, content: string): strin
 </html>`;
 }
 
-function ctaButton(href: string, label: string, bg: string = "#134E3A"): string {
+function ctaButton(href: string, label: string, bg: string = "#0B63C5"): string {
   return `<table cellpadding="0" cellspacing="0" border="0" style="margin:22px 0;">
     <tr>
       <td align="center" style="border-radius:10px;background-color:${bg};">
@@ -100,12 +100,12 @@ export async function sendGiftBuyerConfirmationEmail(params: {
       : params.courseTitle;
 
   const couponBlockHtml = params.buyerCouponCode
-    ? `<div style="margin-top:24px;padding:18px 20px;border-radius:12px;border:1px solid #E5D4B3;background-color:#FBF8F1;">
-        <p style="margin:0 0 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#9A7432;">Beneficio para ti</p>
+    ? `<div style="margin-top:24px;padding:18px 20px;border-radius:12px;border:1px solid #BAE6FD;background-color:#F0F9FF;">
+        <p style="margin:0 0 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#0284C7;">Beneficio para ti</p>
         <p style="margin:0 0 10px;font-size:14px;line-height:1.55;color:#111214;">
           Tienes un cupón personal del <strong>${params.buyerCouponDiscountPct ?? 10}% de descuento</strong> para comprar un curso para ti (un solo uso, válido hasta el ${esc(formatFechaCortaChile(params.buyerCouponExpiresAtIso || params.expiresAtIso))}):
         </p>
-        <p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;font-weight:700;letter-spacing:0.08em;color:#134E3A;">
+        <p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;font-weight:700;letter-spacing:0.08em;color:#0B63C5;">
           ${esc(params.buyerCouponCode)}
         </p>
       </div>`
@@ -129,14 +129,14 @@ export async function sendGiftBuyerConfirmationEmail(params: {
      ${ctaButton(params.certificateUrl, "Descargar certificado (PDF)")}
      <p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#4B5058;">
        <strong>Enlace único del regalo:</strong><br/>
-       <a href="${params.giftUrl}" style="color:#134E3A;word-break:break-all;">${esc(params.giftUrl)}</a>
+       <a href="${params.giftUrl}" style="color:#0B63C5;word-break:break-all;">${esc(params.giftUrl)}</a>
      </p>
      <p style="margin:0 0 14px;font-size:13px;line-height:1.55;color:#666A72;">
        Importante: quien tenga el enlace igual necesitará ingresar el correo <strong>${esc(params.recipientEmail)}</strong> para abrirlo.
      </p>
      <p style="margin:0;font-size:13px;line-height:1.55;color:#666A72;">
        ¿Ingresaste mal el correo del destinatario? Mientras no haya abierto el regalo, puedes corregirlo aquí:
-       <a href="${params.correctEmailUrl}" style="color:#134E3A;font-weight:600;">Corregir correo</a>.
+       <a href="${params.correctEmailUrl}" style="color:#0B63C5;font-weight:600;">Corregir correo</a>.
      </p>
      ${couponBlockHtml}`
   );

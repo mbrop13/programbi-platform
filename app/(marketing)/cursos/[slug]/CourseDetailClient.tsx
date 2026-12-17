@@ -22,7 +22,6 @@ import {
 } from "lucide-react";
 import type { Course } from "@/lib/data/courses";
 import { PRUEBA_SOCIAL } from "@/config/prueba-social";
-import { ClaseGratisFechaTexto } from "@/components/marketing/ClaseGratisFechaTexto";
 import type { CourseSyllabusData } from "@/lib/data/syllabuses/types";
 import {
   advancedHeading,
@@ -645,7 +644,7 @@ export default function CourseDetailClient({
                           location: "course_detail_title",
                         })
                       }
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#E5D4B3] bg-[#EEF5F2] px-3 py-1 text-xs font-semibold text-[#134E3A] no-underline transition-colors hover:bg-[#E2EFE9]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#F0F9FF] px-3 py-1 text-xs font-semibold text-[#0B63C5] no-underline transition-colors hover:bg-[#E0F2FE]"
                     >
                       <Gift size={13} aria-hidden />
                       {descuentoLocalCliente > 0
@@ -894,20 +893,20 @@ export default function CourseDetailClient({
                       </div>
                     ) : null}
                     {!isEmpresa && precioLocalCliente != null && giftCampaignActive ? (
-                      <div className="mb-4 rounded-2xl border border-[#E5D4B3] bg-[#EEF5F2]/80 p-3.5">
+                      <div className="mb-4 rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-3.5">
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <p className="flex items-center gap-1.5 text-xs font-bold text-[#134E3A]">
+                            <p className="flex items-center gap-1.5 text-xs font-bold text-[#0B63C5]">
                               <Gift size={14} className="shrink-0" aria-hidden />
                               <span>Comprar como regalo</span>
                             </p>
-                            <p className="mt-1 text-[11px] leading-snug text-[#2C4A3E]">
+                            <p className="mt-1 text-[11px] leading-snug text-[#1E3A5F]">
                               {descuentoLocalCliente > 0
                                 ? `+${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra (${totalGiftDiscountPct}% total) + cupón ${CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para ti · ${CAMPANA_REGALOS_CONFIG.finTextoCorto}`
                                 : `${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% off + cupón ${CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para tus compras · ${CAMPANA_REGALOS_CONFIG.finTextoCorto}`}
                             </p>
                           </div>
-                          <span className="shrink-0 rounded-full bg-[#134E3A] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                          <span className="shrink-0 rounded-full bg-[#0B63C5] px-2.5 py-0.5 text-[11px] font-bold text-white">
                             -{totalGiftDiscountPct}%
                           </span>
                         </div>
@@ -919,7 +918,7 @@ export default function CourseDetailClient({
                               location: "course_detail_sidebar_top",
                             })
                           }
-                          className="mt-2.5 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[#134E3A] px-4 text-xs font-semibold text-white no-underline transition-colors hover:bg-[#0D3A2B]"
+                          className="mt-2.5 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[#0B63C5] px-4 text-xs font-semibold text-white no-underline transition-colors hover:bg-[#084B96]"
                         >
                           <Gift size={14} aria-hidden />
                           Regalar este curso
@@ -1269,7 +1268,7 @@ function BarraFijaFicha({
   const principal =
     "inline-flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-2xl bg-ink px-3 text-[13px] font-semibold text-canvas no-underline transition-transform active:scale-[0.98] sm:px-4 sm:text-sm";
   const regalarBtn =
-    "inline-flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-2xl bg-[#134E3A] px-3.5 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(19,78,58,0.28)] transition-transform hover:bg-[#0D3A2B] active:scale-[0.98] sm:text-sm";
+    "inline-flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-2xl bg-[#0B63C5] px-3.5 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(11,99,197,0.28)] transition-transform hover:bg-[#084B96] active:scale-[0.98] sm:text-sm";
   const whatsappIconBtn =
     "inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#15803D] text-white shadow-[0_6px_16px_rgba(21,128,61,0.28)] no-underline transition-transform hover:bg-[#126c34] active:scale-[0.98]";
 
@@ -1281,7 +1280,7 @@ function BarraFijaFicha({
       aria-hidden={!visible}
       inert={!visible}
       className={`fixed inset-x-0 bottom-0 z-40 rounded-t-[26px] border-t ${
-        giftCampaignActive ? "border-[#E5D4B3]" : "border-line"
+        giftCampaignActive ? "border-[#BAE6FD]" : "border-line"
       } bg-paper px-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] pt-2 shadow-[0_-14px_40px_rgba(23,23,22,0.14)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:hidden ${
         visible ? "translate-y-0" : "pointer-events-none translate-y-full"
       }`}
@@ -1296,7 +1295,7 @@ function BarraFijaFicha({
                 onClick={() => setGiftPopoverOpen((v) => !v)}
                 aria-expanded={giftPopoverOpen}
                 aria-label="Ver beneficio de comprar como regalo"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E5D4B3] bg-[#134E3A] px-3 text-xs font-bold text-white shadow-[0_8px_20px_rgba(19,78,58,0.32)] transition-transform active:scale-95"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#0B63C5] px-3 text-xs font-bold text-white shadow-[0_8px_20px_rgba(11,99,197,0.32)] transition-transform active:scale-95"
               >
                 <Gift size={14} aria-hidden />
                 <span>-{totalGiftDiscountPct}% regalo</span>

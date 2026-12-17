@@ -51,22 +51,22 @@ export function generateGiftCertificatePdf(input: GiftCertificatePdfInput): Uint
   const W = 297;
   const H = 210;
 
-  // Fondo papel marfil muy sutil
-  doc.setFillColor(252, 251, 248);
+  // Fondo blanco azulado muy sutil
+  doc.setFillColor(248, 251, 255);
   doc.rect(0, 0, W, H, "F");
 
-  // Marco exterior verde pino (#134E3A)
-  doc.setDrawColor(19, 78, 58);
+  // Marco exterior azul marca (#0B63C5)
+  doc.setDrawColor(11, 99, 197);
   doc.setLineWidth(1.2);
   doc.rect(10, 10, W - 20, H - 20, "S");
 
-  // Marco interior dorado tenue (#B08D57)
-  doc.setDrawColor(176, 141, 87);
+  // Marco interior celeste (#38BDF8)
+  doc.setDrawColor(56, 189, 248);
   doc.setLineWidth(0.4);
   doc.rect(13.5, 13.5, W - 27, H - 27, "S");
 
   // Banda superior izquierda de marca
-  doc.setFillColor(19, 78, 58);
+  doc.setFillColor(11, 99, 197);
   doc.rect(22, 22, 6, 6, "F");
 
   doc.setFont("helvetica", "bold");
@@ -82,11 +82,11 @@ export function generateGiftCertificatePdf(input: GiftCertificatePdfInput): Uint
   // Etiqueta derecha
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9);
-  doc.setTextColor(154, 116, 50);
+  doc.setTextColor(2, 132, 199);
   doc.text("CERTIFICADO DE REGALO", W - 22, 27, { align: "right" });
 
   // Línea divisoria
-  doc.setDrawColor(224, 220, 212);
+  doc.setDrawColor(186, 230, 253);
   doc.setLineWidth(0.3);
   doc.line(22, 38, W - 22, 38);
 
@@ -118,14 +118,14 @@ export function generateGiftCertificatePdf(input: GiftCertificatePdfInput): Uint
 
   // Tarjeta del curso regalado
   const courseCardY = afterNameY + 8;
-  doc.setFillColor(244, 246, 244);
-  doc.setDrawColor(214, 222, 218);
+  doc.setFillColor(240, 249, 255);
+  doc.setDrawColor(186, 230, 253);
   doc.setLineWidth(0.35);
   doc.roundedRect(leftX, courseCardY, mainWidth, 28, 3, 3, "FD");
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8.5);
-  doc.setTextColor(19, 78, 58);
+  doc.setTextColor(11, 99, 197);
   doc.text("CURSO EN VIVO INCLUIDO", leftX + 6, courseCardY + 7);
 
   const courseDisplay =
@@ -144,12 +144,12 @@ export function generateGiftCertificatePdf(input: GiftCertificatePdfInput): Uint
   const msg = cleanPdfText((input.personalMessage || "").trim());
   if (msg) {
     doc.setFillColor(255, 255, 255);
-    doc.setDrawColor(229, 226, 218);
+    doc.setDrawColor(186, 230, 253);
     doc.roundedRect(leftX, msgY, mainWidth, 32, 3, 3, "FD");
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8.5);
-    doc.setTextColor(154, 116, 50);
+    doc.setTextColor(2, 132, 199);
     doc.text("DEDICATORIA", leftX + 6, msgY + 7);
 
     doc.setFont("helvetica", "italic");
@@ -165,7 +165,7 @@ export function generateGiftCertificatePdf(input: GiftCertificatePdfInput): Uint
   const qrBoxY = 48;
 
   doc.setFillColor(255, 255, 255);
-  doc.setDrawColor(214, 222, 218);
+  doc.setDrawColor(186, 230, 253);
   doc.setLineWidth(0.35);
   doc.roundedRect(rightX, qrBoxY, qrBoxW, 92, 3, 3, "FD");
 
@@ -187,7 +187,7 @@ export function generateGiftCertificatePdf(input: GiftCertificatePdfInput): Uint
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9);
-  doc.setTextColor(19, 78, 58);
+  doc.setTextColor(11, 99, 197);
   doc.text("Escanea para abrir tu regalo", rightX + qrBoxW / 2, qrY + qrSizeMm + 8, {
     align: "center",
   });

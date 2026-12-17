@@ -503,7 +503,7 @@ export default function Navbar() {
                             <Link
                               href="/regalo"
                               onClick={() => setIsMegaOpen(false)}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF5F2] px-3 py-1 text-xs font-semibold text-[#134E3A] no-underline hover:bg-[#E1EFE9]"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[#F0F9FF] px-3 py-1 text-xs font-semibold text-[#0B63C5] no-underline hover:bg-[#E0F2FE]"
                             >
                               <Gift size={13} aria-hidden />
                               Regala un curso (+{CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra)
@@ -568,13 +568,13 @@ export default function Navbar() {
                   onClick={() => setIsGiftPopoverOpen((v) => !v)}
                   aria-expanded={isGiftPopoverOpen}
                   aria-label="Regalar un curso en Navidad"
-                  className="relative inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-full bg-[#134E3A]/10 text-[13.5px] font-semibold text-[#134E3A] transition-colors hover:bg-[#134E3A]/15 xl:w-auto xl:px-3.5"
+                  className="relative inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-full bg-[#0B63C5]/10 text-[13.5px] font-semibold text-[#0B63C5] transition-colors hover:bg-[#0B63C5]/15 xl:w-auto xl:px-3.5"
                 >
                   <span className="relative inline-flex items-center justify-center">
                     <Gift size={17} aria-hidden />
                     <span
                       aria-hidden
-                      className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-[#C9A45C] ring-2 ring-canvas"
+                      className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-[#38BDF8] ring-2 ring-canvas"
                     />
                   </span>
                   <span className="hidden xl:inline">Regalar</span>
@@ -851,13 +851,13 @@ export default function Navbar() {
                   <Link
                     href="/regalo"
                     onClick={() => setIsMobileOpen(false)}
-                    className="mb-2 inline-flex min-h-[44px] items-center justify-between rounded-xl border border-[#E5D4B3] bg-[#EEF5F2] px-3.5 py-2.5 text-sm font-semibold text-[#134E3A] no-underline"
+                    className="mb-2 inline-flex min-h-[44px] items-center justify-between rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-2.5 text-sm font-semibold text-[#0B63C5] no-underline"
                   >
                     <span className="inline-flex items-center gap-2">
                       <Gift size={16} aria-hidden />
                       Regala un curso en Navidad
                     </span>
-                    <span className="rounded-full bg-[#134E3A] px-2 py-0.5 text-[11px] font-bold text-white">
+                    <span className="rounded-full bg-[#0B63C5] px-2 py-0.5 text-[11px] font-bold text-white">
                       +{CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra
                     </span>
                   </Link>

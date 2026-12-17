@@ -65,48 +65,49 @@ export function GiftPromoPopover({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduced ? 0.08 : 0.18 }}
-            className="fixed inset-0 z-[100000] bg-black/50 backdrop-blur-sm"
+            className="fixed inset-0 z-[100000] bg-slate-950/50 backdrop-blur-sm"
             onClick={onClose}
             aria-hidden="true"
           />
 
-          <motion.div
-            key="gift-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Beneficios de comprar como regalo"
-            initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 14 }}
-            animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
-            transition={
-              reduced
-                ? { duration: 0.1 }
-                : { type: "spring", stiffness: 360, damping: 30 }
-            }
-            className="fixed left-1/2 top-1/2 z-[100001] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[460px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto"
-          >
-            <div className="overflow-hidden rounded-[28px] border border-[#E6E2D8] bg-white text-left shadow-[0_30px_90px_rgba(17,18,20,0.32)]">
-              {/* Cabecera editorial verde pino */}
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#134E3A] to-[#0B3325] px-6 pb-6 pt-6 text-white sm:px-7">
+          <div className="pointer-events-none fixed inset-0 z-[100001] flex items-center justify-center p-4">
+            <motion.div
+              key="gift-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Beneficios de comprar como regalo"
+              initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 14 }}
+              animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
+              transition={
+                reduced
+                  ? { duration: 0.1 }
+                  : { type: "spring", stiffness: 360, damping: 30 }
+              }
+              className="pointer-events-auto relative max-h-[calc(100dvh-2rem)] w-full max-w-[460px] overflow-hidden rounded-[28px] border border-[#BAE6FD] bg-white shadow-[0_30px_90px_rgba(11,99,197,0.28)]"
+            >
+              <div className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[28px] bg-white text-left">
+                {/* Cabecera azul y celeste de marca */}
+                <div className="relative overflow-hidden rounded-t-[27px] bg-gradient-to-br from-[#0B63C5] via-[#0955AC] to-[#0284C7] px-6 pb-6 pt-6 text-white sm:px-7">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-12 -top-12 size-44 rounded-full border border-[#F6E7C8]/20"
+                  className="pointer-events-none absolute -right-12 -top-12 size-44 rounded-full border border-[#BAE6FD]/25"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-6 -top-6 size-28 rounded-full border border-[#F6E7C8]/15"
+                  className="pointer-events-none absolute -right-6 -top-6 size-28 rounded-full border border-[#BAE6FD]/20"
                 />
 
                 <button
                   type="button"
                   onClick={onClose}
                   aria-label="Cerrar ventana de regalo"
-                  className="absolute right-4 top-4 inline-flex size-9 items-center justify-center rounded-full bg-white/12 text-white transition-colors hover:bg-white/22"
+                  className="absolute right-4 top-4 inline-flex size-9 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
                 >
                   <X size={18} aria-hidden />
                 </button>
 
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6E7C8]/30 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F6E7C8]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD]/40 bg-white/12 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E0F2FE]">
                   <Gift size={12} aria-hidden />
                   Especial Navidad · {CAMPANA_REGALOS_CONFIG.finTextoCorto}
                 </span>
@@ -116,16 +117,16 @@ export function GiftPromoPopover({
                     ? `Regala ${courseTitle}`
                     : "Regala un curso en vivo"}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/80">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#E0F2FE]">
                   Entrega inmediata o programada, con certificado listo para imprimir.
                 </p>
               </div>
 
               {/* Cuerpo blanco */}
               <div className="px-6 py-6 sm:px-7">
-                <div className="grid grid-cols-2 gap-4 border-b border-[#ECEAE4] pb-5">
+                <div className="grid grid-cols-2 gap-4 border-b border-[#E5EEF7] pb-5">
                   <div>
-                    <p className="text-3xl font-bold tracking-tight text-[#134E3A] tabular-nums">
+                    <p className="text-3xl font-bold tracking-tight text-[#0B63C5] tabular-nums">
                       {existingDiscountPct > 0 ? `${totalPct}%` : `+${extraPct}%`}
                     </p>
                     <p className="mt-1 text-xs leading-snug text-[#4B5058]">
@@ -134,8 +135,8 @@ export function GiftPromoPopover({
                         : "de descuento extra al comprar como regalo"}
                     </p>
                   </div>
-                  <div className="border-l border-[#ECEAE4] pl-4">
-                    <p className="text-3xl font-bold tracking-tight text-[#9A7432] tabular-nums">
+                  <div className="border-l border-[#E5EEF7] pl-4">
+                    <p className="text-3xl font-bold tracking-tight text-[#0284C7] tabular-nums">
                       +{buyerCouponPct}%
                     </p>
                     <p className="mt-1 text-xs leading-snug text-[#4B5058]">
@@ -146,19 +147,19 @@ export function GiftPromoPopover({
 
                 <ul className="mt-5 space-y-2.5 text-[13px] leading-snug text-[#111214]">
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EEF5F2] text-[#134E3A]">
+                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#E0F2FE] text-[#0B63C5]">
                       <Check size={12} strokeWidth={2.6} aria-hidden />
                     </span>
                     <span>Certificado PDF imprimible con código QR (sin precio impreso).</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EEF5F2] text-[#134E3A]">
+                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#E0F2FE] text-[#0B63C5]">
                       <Check size={12} strokeWidth={2.6} aria-hidden />
                     </span>
                     <span>Envío al instante o programado para Nochebuena, Navidad o tu fecha.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EEF5F2] text-[#134E3A]">
+                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#E0F2FE] text-[#0B63C5]">
                       <Check size={12} strokeWidth={2.6} aria-hidden />
                     </span>
                     <span>12 meses de vigencia para que quien lo reciba elija cuándo empezar.</span>
@@ -175,7 +176,7 @@ export function GiftPromoPopover({
                       });
                       onClose();
                     }}
-                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#134E3A] px-6 text-sm font-semibold text-white no-underline shadow-[0_10px_24px_rgba(19,78,58,0.28)] transition-colors hover:bg-[#0D3A2B]"
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0B63C5] px-6 text-sm font-semibold text-white no-underline shadow-[0_10px_24px_rgba(11,99,197,0.28)] transition-colors hover:bg-[#084B96]"
                   >
                     <Gift size={16} aria-hidden />
                     Comprar como regalo
@@ -185,15 +186,16 @@ export function GiftPromoPopover({
                     <Link
                       href="/regalo"
                       onClick={onClose}
-                      className="inline-flex h-10 w-full items-center justify-center rounded-full text-xs font-semibold text-[#111214] no-underline transition-colors hover:bg-[#F3F4F6] hover:text-[#134E3A]"
+                      className="inline-flex h-10 w-full items-center justify-center rounded-full text-xs font-semibold text-[#111214] no-underline transition-colors hover:bg-[#F0F9FF] hover:text-[#0B63C5]"
                     >
                       Ver catálogo de regalos y cómo funciona
                     </Link>
                   ) : null}
                 </div>
+                </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </>
       ) : null}
     </AnimatePresence>

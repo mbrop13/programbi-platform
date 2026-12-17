@@ -170,7 +170,7 @@ export function GiftConfirmationClient({
     <div className={`${styles.giftScope} bg-canvas px-4 py-12 sm:px-6 lg:px-8`}>
       <div className="mx-auto max-w-3xl space-y-6">
         <div className={`${styles.letterCard} rounded-3xl p-6 sm:p-10`}>
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#EEF5F2] px-3.5 py-1 text-xs font-bold text-[#134E3A]">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#E0F2FE] px-3.5 py-1 text-xs font-bold text-[#0B63C5]">
             <Gift size={14} aria-hidden />
             Regalo confirmado
           </div>
@@ -222,7 +222,7 @@ export function GiftConfirmationClient({
                   onClick={handleCopyUrl}
                   className={`${styles.secondaryGiftBtn} inline-flex items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold`}
                 >
-                  {copied ? <Check size={16} className="text-[#134E3A]" aria-hidden /> : <Copy size={16} aria-hidden />}
+                  {copied ? <Check size={16} className="text-[#0B63C5]" aria-hidden /> : <Copy size={16} aria-hidden />}
                   {copied ? "Copiado" : "Copiar enlace"}
                 </button>
               </div>
@@ -257,7 +257,7 @@ export function GiftConfirmationClient({
           )}
 
           <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-line bg-canvas p-4 text-xs leading-relaxed text-mute">
-            <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#9A7432]" aria-hidden />
+            <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#0284C7]" aria-hidden />
             <span>
               Aviso importante: quien tenga el enlace igual necesitará ingresar el correo{" "}
               <strong className="text-ink">{recipientEmail}</strong> para abrir el regalo.
@@ -317,7 +317,7 @@ export function GiftConfirmationClient({
                 </form>
               )}
               {correctMsg ? (
-                <p className="mt-2 text-xs font-semibold text-[#134E3A]">{correctMsg}</p>
+                <p className="mt-2 text-xs font-semibold text-[#0B63C5]">{correctMsg}</p>
               ) : null}
             </div>
           ) : null}
@@ -325,7 +325,7 @@ export function GiftConfirmationClient({
 
         {buyerCoupon ? (
           <div className={`${styles.goldAccentCard} rounded-3xl p-6 sm:p-8`}>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#9A7432]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#0284C7]">
               Cupón para tu próximo curso
             </p>
             <h2 className="mt-1 text-lg font-bold text-ink">
@@ -336,7 +336,7 @@ export function GiftConfirmationClient({
               {formatFechaCortaChile(buyerCoupon.expiresAtIso)}.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <span className="rounded-xl border border-[#E5D4B3] bg-paper px-4 py-2.5 font-mono text-base font-bold tracking-wider text-[#134E3A]">
+              <span className="rounded-xl border border-[#BAE6FD] bg-paper px-4 py-2.5 font-mono text-base font-bold tracking-wider text-[#0B63C5]">
                 {buyerCoupon.code}
               </span>
               <button

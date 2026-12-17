@@ -306,7 +306,7 @@ export function GiftCheckoutClient({
           {/* Columna izquierda: formulario */}
           <div className="lg:col-span-7">
             <div className="rounded-3xl border border-line bg-paper p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#134E3A]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B63C5]">
                 <Gift size={15} aria-hidden />
                 Comprar curso como regalo
               </div>
@@ -327,7 +327,7 @@ export function GiftCheckoutClient({
                     id="gift-course"
                     value={courseSlug}
                     onChange={(e) => handleCourseChange(e.target.value)}
-                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                   >
                     {courses.map((c) => (
                       <option key={c.slug} value={c.slug}>
@@ -346,7 +346,7 @@ export function GiftCheckoutClient({
                       id="gift-level"
                       value={levelName}
                       onChange={(e) => setLevelName(e.target.value)}
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                     >
                       {selectedCourse.levels.map((lvl) => (
                         <option key={lvl.name} value={lvl.name}>
@@ -373,9 +373,9 @@ export function GiftCheckoutClient({
                     />
                   </div>
 
-                  <div className="rounded-2xl border border-[#E5D4B3] bg-[#FBF8F1] p-4">
+                  <div className="rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-4">
                     <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                      <Lock size={15} className="text-[#9A7432]" aria-hidden />
+                      <Lock size={15} className="text-[#0284C7]" aria-hidden />
                       Ingresa tus datos para ver el valor del regalo y continuar
                     </p>
                     <p className="mt-1 text-xs text-mute">
@@ -394,7 +394,7 @@ export function GiftCheckoutClient({
                       value={buyerName}
                       onChange={(e) => setBuyerName(e.target.value)}
                       placeholder="Ej. Camila Rojas"
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                     />
                   </div>
 
@@ -409,7 +409,7 @@ export function GiftCheckoutClient({
                       value={buyerEmail}
                       onChange={(e) => setBuyerEmail(e.target.value)}
                       placeholder="tu@correo.com"
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                     />
                   </div>
 
@@ -423,7 +423,7 @@ export function GiftCheckoutClient({
                       value={buyerWhatsapp}
                       onChange={(e) => setBuyerWhatsapp(e.target.value)}
                       placeholder="+56 9 1234 5678"
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                     />
                   </div>
 
@@ -472,7 +472,7 @@ export function GiftCheckoutClient({
                         value={recipientName}
                         onChange={(e) => setRecipientName(e.target.value)}
                         placeholder="Ej. Matías Soto"
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                       />
                     </div>
 
@@ -488,7 +488,7 @@ export function GiftCheckoutClient({
                           value={recipientEmail}
                           onChange={(e) => setRecipientEmail(e.target.value)}
                           placeholder="destinatario@correo.com"
-                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                         />
                       </div>
                       <div>
@@ -502,13 +502,13 @@ export function GiftCheckoutClient({
                           value={recipientEmailConfirm}
                           onChange={(e) => setRecipientEmailConfirm(e.target.value)}
                           placeholder="destinatario@correo.com"
-                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                         />
                       </div>
                     </div>
 
                     {isSelfGift ? (
-                      <p className="rounded-xl border border-[#E5D4B3] bg-[#FBF8F1] px-3.5 py-2.5 text-xs font-medium text-ink">
+                      <p className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-2.5 text-xs font-medium text-ink">
                         Te lo estás regalando a ti. Podrás abrirlo y activarlo con este mismo correo.
                       </p>
                     ) : null}
@@ -529,7 +529,7 @@ export function GiftCheckoutClient({
                         value={personalMessage}
                         onChange={(e) => setPersonalMessage(e.target.value)}
                         placeholder="Escribe una dedicatoria para que aparezca al abrir el regalo y en el certificado PDF."
-                        className="mt-1.5 w-full rounded-xl border border-line bg-canvas p-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-line bg-canvas p-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -543,7 +543,7 @@ export function GiftCheckoutClient({
                           key={opt.mode}
                           className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors ${
                             deliveryMode === opt.mode
-                              ? "border-[#134E3A] bg-[#EEF5F2]/60"
+                              ? "border-[#0B63C5] bg-[#F0F9FF]"
                               : "border-line bg-canvas hover:border-ink/25"
                           }`}
                         >
@@ -553,7 +553,7 @@ export function GiftCheckoutClient({
                             value={opt.mode}
                             checked={deliveryMode === opt.mode}
                             onChange={() => setDeliveryMode(opt.mode)}
-                            className="mt-1 h-4 w-4 accent-[#134E3A]"
+                            className="mt-1 h-4 w-4 accent-[#0B63C5]"
                           />
                           <span>
                             <span className="block text-sm font-semibold text-ink">{opt.label}</span>
@@ -574,7 +574,7 @@ export function GiftCheckoutClient({
                           required
                           value={customDeliveryLocal}
                           onChange={(e) => setCustomDeliveryLocal(e.target.value)}
-                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                         />
                       </div>
                     ) : null}
@@ -594,7 +594,7 @@ export function GiftCheckoutClient({
                           required
                           value={buyerName}
                           onChange={(e) => setBuyerName(e.target.value)}
-                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                         />
                       </div>
                       <div>
@@ -607,7 +607,7 @@ export function GiftCheckoutClient({
                           required
                           value={buyerEmail}
                           onChange={(e) => setBuyerEmail(e.target.value)}
-                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -621,7 +621,7 @@ export function GiftCheckoutClient({
                         value={buyerWhatsapp}
                         onChange={(e) => setBuyerWhatsapp(e.target.value)}
                         placeholder="+56 9 1234 5678"
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -651,7 +651,7 @@ export function GiftCheckoutClient({
                   </button>
 
                   <p className="flex items-center justify-center gap-1.5 text-center text-xs text-mute">
-                    <ShieldCheck size={14} className="text-[#134E3A]" aria-hidden />
+                    <ShieldCheck size={14} className="text-[#0B63C5]" aria-hidden />
                     Pago procesado por Mercado Pago. No se te inscribirá a ti en el curso.
                   </p>
                 </form>
@@ -690,7 +690,7 @@ export function GiftCheckoutClient({
                     </p>
                   ) : null}
                   {campaignActive ? (
-                    <p className="mt-3 rounded-xl bg-[#FBF8F1] px-3 py-2 text-xs text-[#9A7432]">
+                    <p className="mt-3 rounded-xl bg-[#F0F9FF] px-3 py-2 text-xs text-[#0284C7]">
                       Campaña Navidad {CAMPANA_REGALOS_CONFIG.finTextoCorto}:{" "}
                       {priceSummary.usedGiftDiscount
                         ? `+${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% de descuento extra aplicado sobre el valor vigente.`
@@ -708,16 +708,16 @@ export function GiftCheckoutClient({
               <ul className="mt-5 space-y-2.5 border-t border-line pt-5 text-xs text-mute">
                 {cuotasText ? (
                   <li className="flex items-start gap-2">
-                    <Check size={14} className="mt-0.5 shrink-0 text-[#134E3A]" aria-hidden />
+                    <Check size={14} className="mt-0.5 shrink-0 text-[#0B63C5]" aria-hidden />
                     <span>Puedes pagar en {cuotasText}.</span>
                   </li>
                 ) : null}
                 <li className="flex items-start gap-2">
-                  <Check size={14} className="mt-0.5 shrink-0 text-[#134E3A]" aria-hidden />
+                  <Check size={14} className="mt-0.5 shrink-0 text-[#0B63C5]" aria-hidden />
                   <span>Incluye certificado PDF descargable con código QR y sin precio impreso.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check size={14} className="mt-0.5 shrink-0 text-[#134E3A]" aria-hidden />
+                  <Check size={14} className="mt-0.5 shrink-0 text-[#0B63C5]" aria-hidden />
                   <span>
                     <Link href="/clase-gratis" className="font-semibold text-ink underline underline-offset-2">
                       Clase gratis
@@ -726,7 +726,7 @@ export function GiftCheckoutClient({
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check size={14} className="mt-0.5 shrink-0 text-[#134E3A]" aria-hidden />
+                  <Check size={14} className="mt-0.5 shrink-0 text-[#0B63C5]" aria-hidden />
                   <span>Vigencia de 12 meses para que quien lo reciba elija su cohorte.</span>
                 </li>
               </ul>

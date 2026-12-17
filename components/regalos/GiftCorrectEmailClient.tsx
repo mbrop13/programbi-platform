@@ -74,7 +74,7 @@ export function GiftCorrectEmailClient({
       <div className="mx-auto max-w-lg rounded-3xl border border-line bg-paper p-7 sm:p-9">
         {doneEmail ? (
           <div className="text-center">
-            <CheckCircle2 size={32} className="mx-auto text-[#134E3A]" aria-hidden />
+            <CheckCircle2 size={32} className="mx-auto text-[#0B63C5]" aria-hidden />
             <h1 className="mt-3 text-2xl font-bold text-ink">Correo actualizado</h1>
             <p className="mt-2 text-sm text-mute">
               Ahora el regalo podrá abrirse con <strong className="text-ink">{doneEmail}</strong>.

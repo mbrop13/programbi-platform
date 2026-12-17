@@ -248,7 +248,7 @@ export function GiftOpenClient({
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="tu@correo.com"
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#134E3A] focus:outline-none"
+                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
                 />
               </div>
 
@@ -309,14 +309,14 @@ export function GiftOpenClient({
               {gift.courseTitle}
             </h1>
             {gift.levelName && gift.levelName !== "Básico" ? (
-              <p className="mt-1 text-sm font-semibold text-[#134E3A]">Nivel {gift.levelName}</p>
+              <p className="mt-1 text-sm font-semibold text-[#0B63C5]">Nivel {gift.levelName}</p>
             ) : null}
           </div>
 
           {gift.personalMessage ? (
-            <blockquote className="mt-6 rounded-2xl border border-[#E5D4B3] bg-[#FBF8F1] p-5 text-center text-sm italic leading-relaxed text-ink">
+            <blockquote className="mt-6 rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-5 text-center text-sm italic leading-relaxed text-ink">
               &ldquo;{gift.personalMessage}&rdquo;
-              <footer className="mt-2 text-xs font-semibold not-italic text-[#9A7432]">
+              <footer className="mt-2 text-xs font-semibold not-italic text-[#0284C7]">
                 Con cariño, {gift.buyerName}
               </footer>
             </blockquote>
@@ -330,8 +330,8 @@ export function GiftOpenClient({
           {/* Activación */}
           <div className="mt-7 border-t border-line pt-7">
             {isActivated ? (
-              <div className="rounded-2xl border border-[#BBD8C9] bg-[#EEF5F2] p-6 text-center">
-                <CheckCircle2 size={32} className="mx-auto text-[#134E3A]" aria-hidden />
+              <div className="rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-6 text-center">
+                <CheckCircle2 size={32} className="mx-auto text-[#0B63C5]" aria-hidden />
                 <h2 className="mt-3 text-xl font-bold text-ink">¡Tu curso ya está activado!</h2>
                 <p className="mt-2 text-sm text-mute">
                   {gift.selectedStartDate
@@ -347,7 +347,7 @@ export function GiftOpenClient({
                 </Link>
               </div>
             ) : alreadyEnrolled ? (
-              <div className="rounded-2xl border border-[#E5D4B3] bg-[#FBF8F1] p-6 text-center">
+              <div className="rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-6 text-center">
                 <h2 className="text-lg font-bold text-ink">Ya tienes este curso</h2>
                 <p className="mt-2 text-sm text-mute">
                   Tu cuenta ya tiene acceso activo a <strong>{gift.courseTitle}</strong>. Como el regalo corresponde exclusivamente al curso comprado, escríbenos por WhatsApp para que nuestro equipo revise tu caso.
@@ -370,7 +370,7 @@ export function GiftOpenClient({
             ) : !authenticatedEmail ? (
               <div className="space-y-4 text-center">
                 <div className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
-                  <Lock size={16} className="text-[#134E3A]" aria-hidden />
+                  <Lock size={16} className="text-[#0B63C5]" aria-hidden />
                   Activa tu curso con tu cuenta
                 </div>
                 <p className="text-sm text-mute">
@@ -411,7 +411,7 @@ export function GiftOpenClient({
               <div className="space-y-5">
                 <div>
                   <h2 className="flex items-center gap-2 text-base font-bold text-ink">
-                    <Calendar size={18} className="text-[#134E3A]" aria-hidden />
+                    <Calendar size={18} className="text-[#0B63C5]" aria-hidden />
                     Elige tu fecha de inicio
                   </h2>
                   {schedules.length > 0 ? (
@@ -428,7 +428,7 @@ export function GiftOpenClient({
                             key={sch.id || sch.start_date}
                             className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 ${
                               selectedStartDate === sch.start_date
-                                ? "border-[#134E3A] bg-[#EEF5F2]/60"
+                                ? "border-[#0B63C5] bg-[#F0F9FF]"
                                 : "border-line bg-canvas"
                             }`}
                           >
@@ -438,7 +438,7 @@ export function GiftOpenClient({
                               value={sch.start_date}
                               checked={selectedStartDate === sch.start_date}
                               onChange={() => setSelectedStartDate(sch.start_date)}
-                              className="mt-1 h-4 w-4 accent-[#134E3A]"
+                              className="mt-1 h-4 w-4 accent-[#0B63C5]"
                             />
                             <span className="text-sm">
                               <span className="block font-semibold text-ink">{conv.dateFormatted}</span>

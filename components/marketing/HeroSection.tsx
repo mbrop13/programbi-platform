@@ -193,7 +193,7 @@ export default function HeroSection({
           {campanaRegalosActiva() ? (
             <Link
               href="/regalo"
-              className="mt-3.5 inline-flex min-h-[40px] max-w-full items-center gap-2 rounded-xl border border-[#E5D4B3] bg-[#EEF5F2]/80 px-3.5 py-2 text-xs font-semibold text-[#134E3A] no-underline transition-colors hover:bg-[#E2EFE9]"
+              className="mt-3.5 inline-flex min-h-[40px] max-w-full items-center gap-2 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-2 text-xs font-semibold text-[#0B63C5] no-underline transition-colors hover:bg-[#E0F2FE]"
             >
               <Gift size={14} className="shrink-0" aria-hidden />
               <span>
