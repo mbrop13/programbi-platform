@@ -1,3 +1,4 @@
+import { insertAttributed } from "@/lib/ab/attribution";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -324,7 +325,7 @@ export async function POST(req: NextRequest) {
         giftId: giftRow.id,
       });
 
-      await adminDb.from("payments").insert({
+      await insertAttributed(req, {
         user_id: userId,
         course_id: firstCourseId?.id || null,
         flow_order: commerceOrder,
@@ -333,7 +334,7 @@ export async function POST(req: NextRequest) {
         currency: chargeCurrency,
         status: "pending",
         payment_method: tempMetadata,
-      } as never);
+      }, row => adminDb.from("payments").insert(row as never));
 
       return NextResponse.json({
         url: preference.init_point,
@@ -674,10 +675,12 @@ export async function POST(req: NextRequest) {
       payment_method: tempMetadata,
     };
     if (pricingVariant) paymentRow.pricing_variant = pricingVariant;
-    const paymentInsert = await adminDb.from("payments").insert(paymentRow as never);
+    const savePayment = () =>
+      insertAttributed(req, paymentRow, row => adminDb.from("payments").insert(row as never));
+    const paymentInsert = await savePayment();
     if (paymentInsert.error && paymentRow.pricing_variant) {
       delete paymentRow.pricing_variant;
-      await adminDb.from("payments").insert(paymentRow as never);
+      await savePayment();
     }
 
     // Save scheduling_slots as pending_payment

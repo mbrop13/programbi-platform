@@ -1,3 +1,4 @@
+import { insertAttributed } from "@/lib/ab/attribution";
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import {
@@ -174,14 +175,14 @@ export async function POST(req: NextRequest) {
     // Si no había cohorte seleccionada, registrar en course_leads para aviso de próxima fecha
     if (awaitingNextCohort) {
       try {
-        await adminDb.from("course_leads").insert({
+        await insertAttributed(req, {
           name: gift.recipient_name,
           email: gift.recipient_email,
           source_course: gift.course_slug,
           selected_courses: [gift.course_slug],
           lead_type: "avisame_proxima_fecha",
           message: `Regalo activado (${gift.commerce_order}) sin fecha próxima publicada`,
-        });
+        }, row => adminDb.from("course_leads").insert(row));
       } catch (leadErr) {
         console.error("Gift next-date lead insert error:", leadErr);
       }

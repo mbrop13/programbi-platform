@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/app/pbi-render/
 /out/
 
 # production
