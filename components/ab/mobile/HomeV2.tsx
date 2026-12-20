@@ -16,7 +16,8 @@ function Reel({ start }: { start: number }) {
     <span aria-hidden className={s.reel}>
       {tools.map((_, i) => (
         <span key={i}>
-          <SymbolMark slug={tools[(start + i) % tools.length]} id={`tool-${start}-${i}`} />
+          {/* Al rotar hacia atrás, entra el único símbolo que no está en otra línea. */}
+          <SymbolMark slug={tools[(start - i + tools.length) % tools.length]} id={`tool-${start}-${i}`} />
         </span>
       ))}
     </span>

@@ -13,10 +13,10 @@ import styles from "./Dock.module.css";
 type Course = { slug: string; title: string };
 const sections = [
   { path: "/", label: "Inicio", Icon: House },
-  { path: "", label: "Buscar", Icon: Search },
   { path: "/cursos", label: "Cursos", Icon: GraduationCap },
   { path: "/guias", label: "Guías", Icon: BookOpen },
   { path: "/datos", label: "Datos", Icon: ChartNoAxesColumn },
+  { path: "", label: "Buscar", Icon: Search },
 ];
 
 function normalize(text: string) {
@@ -122,7 +122,8 @@ function useLens() {
 
 export function Dock({ courses, pais, kind = "home" }: { courses: Course[]; pais: string; kind?: PublicPage | "home" }) {
   const pathname = usePathname();
-  const active = { home: 0, course: 2, catalog: 2, guide: 3, data: 4, business: -1, resources: -1 }[kind];
+  const activePath = { home: "/", course: "/cursos", catalog: "/cursos", guide: "/guias", data: "/datos", business: null, resources: null }[kind];
+  const active = sections.findIndex(section => section.path === activePath);
   const Current = sections[active]?.Icon ?? House;
   const local = (href: string) => href === "/datos" && ["ar", "co", "pe", "mx"].includes(pais)
     ? "/" + pais + href : rutaLocal(pais, href);

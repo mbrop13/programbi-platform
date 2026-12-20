@@ -28,7 +28,7 @@
     width: calc(100% - 32px);
     max-width: 530px;
     order: -3;
-    margin: clamp(36px, calc(37svh - 154px), 200px) 0 0;
+    margin: clamp(28px, calc(30svh - 144px), 148px) 0 0;
     color: #151515;
     font-size: clamp(1.85rem, 9.75vw, 3.2rem);
     letter-spacing: -.046em;
@@ -204,13 +204,18 @@
   .line:nth-child(4) { animation-delay: 135ms; }
   .intro p { animation-delay: 170ms; }
   .intro > div { animation-delay: 230ms; }
-  .reel > span { animation: swap 11s infinite both; }
-  .line:nth-child(2) .reel { --lag: .16s; }
-  .line:nth-child(3) .reel { --lag: .32s; }
-  .reel > span:first-child { animation-delay: calc(-1s + var(--lag, 0s)); }
-  .reel > span:nth-child(2) { animation-delay: calc(-9.25s + var(--lag, 0s)); }
-  .reel > span:nth-child(3) { animation-delay: calc(-6.5s + var(--lag, 0s)); }
-  .reel > span:nth-child(4) { animation-delay: calc(-3.75s + var(--lag, 0s)); }
+  /* Cuatro iconos por línea. Cada línea toma uno de los tres turnos. */
+  .reel { --turn: .8s; --row: 0; }
+  .line:nth-child(2) .reel { --row: 1; }
+  .line:nth-child(3) .reel { --row: 2; }
+  .reel > span {
+    animation: swap calc(12 * var(--turn)) infinite both;
+    animation-delay: calc(.1s + (var(--row) - 2 + var(--phase)) * var(--turn));
+  }
+  .reel > span:first-child { --phase: 0; }
+  .reel > span:nth-child(2) { --phase: -9; }
+  .reel > span:nth-child(3) { --phase: -6; }
+  .reel > span:nth-child(4) { --phase: -3; }
   .projects > p span { animation: type .56s steps(16) both, blink .75s step-end 3 forwards; }
   .rail > a > div { transition: transform .3s var(--ease); }
   .rail > a:active > div { transform: scale(.966); }
