@@ -48,6 +48,7 @@ import { getRegionesCarreras } from "@/lib/datos/regiones-paginas";
 import { PRESET_SLUGS } from "@/lib/datos/presets";
 import { ogUrlDe } from "@/lib/datos/seo-carreras";
 import { alternatesSitemapDatosDe } from "@/lib/seo/datos-hreflang";
+import { hayRepositoriosPublicados } from "@/lib/datos/repositorios-github";
 
 /**
  * Sitemap único del sitio.
@@ -232,6 +233,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
     }] : []),
     entrada("/datos/capacitacion", 0.7, "yearly", `${senceData.year}-12-31`),
+    ...(hayRepositoriosPublicados()
+      ? [entrada("/datos/codigo", 0.75, "monthly", "2026-12-20")]
+      : []),
     entrada("/empresas", 0.95, "weekly"),
     // Herramientas B2B de autoservicio (diagnóstico de madurez y calculadora de
     // ahorro): páginas propias e indexables, solo en Chile (sin carpeta de país).

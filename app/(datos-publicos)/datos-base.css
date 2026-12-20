@@ -4,6 +4,9 @@
 
 @source "./datos/page.tsx";
 @source "./datos/capacitacion";
+@source "./datos/codigo";
+@source "../../components/datos/CatalogoCodigoAbierto.tsx";
+@source "../../components/ui/input.tsx";
 @source "../../components/datos/SeguroCesantia.tsx";
 @source "../../components/datos/SenceObservatorio.tsx";
 @source "../../components/datos/DatosRootShell.tsx";

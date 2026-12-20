@@ -338,6 +338,15 @@ export default function DatosPage() {
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
               Calculadoras, comparadores y mapas. Todas funcionan en el navegador, sin crear cuenta.
             </p>
+            <p className="mt-4 text-sm">
+              <Link
+                href="/datos/codigo"
+                className="inline-flex items-center gap-1.5 font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                Código abierto: replica los datos del INE con Python
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </p>
           </div>
 
           <ol className="grid border-t border-line-strong sm:grid-cols-2 sm:gap-x-8">
