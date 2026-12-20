@@ -9,7 +9,7 @@ import CourseGallery from "@/components/marketing/CourseGallery";
 import CourseHeroVideo from "@/components/marketing/CourseHeroVideo";
 import { useExperimentVariant } from "@/components/ab/AbProvider";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { CourseMark, CourseSections } from "@/components/ab/mobile/CourseTools";
+import { BackToCourses, CourseSections } from "@/components/ab/mobile/CourseTools";
 import WhatsAppGlyph from "@/components/marketing/WhatsAppGlyph";
 import { hasCourseGallery } from "@/lib/data/course-gallery";
 import { getCourseHeroVideo } from "@/lib/data/course-videos";
@@ -617,7 +617,7 @@ export default function CourseDetailClient({
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="contents lg:col-span-7 lg:block lg:min-w-0">
             <div className="min-w-0" data-course-intro="">
-              {redesign && <CourseMark slug={course.slug} href={rutaLocal(pais, "/cursos")} />}
+              {redesign && <BackToCourses href={rutaLocal(pais, "/cursos")} />}
               {view === "empresas" ? (
                 <p className="mb-3 text-sm font-semibold text-mute">Para empresas</p>
               ) : view === "avanzado" ? (
