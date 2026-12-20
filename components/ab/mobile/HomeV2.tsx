@@ -4,6 +4,7 @@ import HomeContent from "@/components/marketing/HomeContent";
 import { courses } from "@/lib/data/courses";
 import { rutaLocal } from "@/lib/paises/rutas";
 import { Dock } from "./Dock";
+import { DesktopPreview } from "./DesktopPreview";
 import { SymbolMark } from "./SymbolMark";
 import { Projects } from "./Projects";
 import s from "./Home.module.css";
@@ -39,13 +40,14 @@ function title(h1: string, nombre: string) {
 function mobile(pais: string) {
   return {
     title,
-    demoClass: s.demo,
+    previewClass: s.desktopPreview,
+    Preview: DesktopPreview,
     intro: (
       <div className={s.intro}>
         <p>Aprende Power BI, SQL y Python por Zoom con profesionales de banca, retail y minería.</p>
         <div>
           <Link href={rutaLocal(pais, "/cursos")}>Ver cursos</Link>
-          <a href="#demo">Probar demo <ArrowRight size={18} strokeWidth={2.3} aria-hidden /></a>
+          <a href="#ejemplos">Ver ejemplos <ArrowRight size={18} strokeWidth={2.3} aria-hidden /></a>
         </div>
       </div>
     ),

@@ -96,7 +96,8 @@ function cursosDelPanel(
 export type MobileHero = {
   title: (h1: string, nombre: string) => React.ReactNode;
   intro: React.ReactNode;
-  demoClass: string;
+  previewClass: string;
+  Preview: React.ComponentType<React.ComponentProps<typeof HeroPreview>>;
 };
 
 export default function HeroSection({
@@ -115,6 +116,7 @@ export default function HeroSection({
   promotions?: readonly PromocionAplicable[];
 }) {
   const nombre = getPais(pais).nombre;
+  const Preview = mobile?.Preview ?? HeroPreview;
   const h1 = contenido?.hero.h1 ?? localizarMercado(PAGE_SEO.home.h1, pais);
   const profesor = mentors.find((m) => m.isFounder && m.imageUrl) ?? null;
   const cuotas = textoCuotas(pais);
@@ -205,8 +207,8 @@ export default function HeroSection({
           ) : null}
         </div>
 
-        <div id={mobile ? "demo" : undefined} className={`min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center${mobile ? " " + mobile.demoClass : ""}`}>
-          <HeroPreview cursos={cursosDelPanel(pais, schedules, promotions)}>
+        <div className={`min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center${mobile ? " " + mobile.previewClass : ""}`}>
+          <Preview cursos={cursosDelPanel(pais, schedules, promotions)}>
             {profesor?.imageUrl ? (
               <div className="flex shrink-0 items-center gap-2.5">
                 <div className="relative size-10 shrink-0 overflow-hidden rounded-full border border-white/20 bg-white/10">
@@ -227,7 +229,7 @@ export default function HeroSection({
                 </div>
               </div>
             ) : null}
-          </HeroPreview>
+          </Preview>
         </div>
 
         <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start">

@@ -11,19 +11,33 @@
   .dock {
     --spring: cubic-bezier(.2,.88,.22,1.09);
     --rail: 62px;
+    --channel: 10px;
+    --compact-size: 56px;
     position: fixed;
     display: block;
     z-index: 38;
-    inset-inline: clamp(14px, 5vw, 28px);
+    inset-inline: clamp(12px, 5vw, 28px);
     margin-inline: auto;
     max-width: 468px;
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     height: var(--rail);
     pointer-events: none;
     transition: opacity .16s, translate .28s ease;
-    color: #10192a;
+    color: #545454;
     -webkit-tap-highlight-color: transparent;
   }
+  /* Suaviza el contenido que pasa por la separación entre ambos controles. */
+  .dock::before {
+    content: "";
+    position: absolute;
+    inset: -28px calc(50% - 50vw) calc(-14px - env(safe-area-inset-bottom, 0px));
+    background: #ffffff52;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    mask-image: linear-gradient(transparent, #000 58%);
+    transition: opacity .3s ease;
+  }
+  .dock[data-compact]::before { opacity: 0; }
   .glass, .whatsapp {
     position: absolute;
     bottom: 0;
@@ -33,10 +47,6 @@
     -webkit-backdrop-filter: blur(24px) saturate(185%);
     backdrop-filter: blur(24px) saturate(185%);
     touch-action: manipulation;
-  }
-  .glass {
-    left: 0;
-    width: 100%;
     height: 100%;
     overflow: hidden;
     isolation: isolate;
@@ -45,6 +55,10 @@
     box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 2px #fff9, inset 0 -4px 10px #7c96bd14,
       0 0 0 .6px #34486621, 0 9px 32px #101d3824, 0 2px 6px #1425500b;
     transition: width .49s var(--spring), height .49s var(--spring);
+  }
+  .glass {
+    left: 0;
+    width: calc(100% - var(--rail) - var(--channel));
   }
   .tabs {
     display: grid;
@@ -64,7 +78,7 @@
     border-radius: 100px;
     background: transparent;
     padding: 0;
-    color: #545454;
+    color: inherit;
     cursor: pointer;
     position: relative;
     transition: color .2s, scale .22s var(--spring);
@@ -77,7 +91,7 @@
     background: linear-gradient(145deg,#ffffff85,#508aff44);
     box-shadow: inset 0 1px 2px white, inset 0 -2px 6px #5183ce50, 0 2px 8px #326db630;
   }
-  .tabs :is(a, button):active, .expand:active, .whatsapp:active { scale: .87; }
+  .tabs :is(a, button):active, .expand:active { scale: .87; }
   .tabs :focus-visible, .expand:focus-visible { outline: 2px solid #0667eb; outline-offset: -3px; }
   .lens {
     position: absolute;
@@ -100,21 +114,17 @@
   }
   .whatsapp {
     right: 0;
-    width: 56px;
-    height: 56px;
+    width: var(--rail);
     display: grid;
     place-items: center;
-    translate: 0 calc(-1 * var(--rail) - 10px);
-    background: linear-gradient(145deg,#34e988 0%,#0bbd61 56%,#03974b 100%);
-    box-shadow: inset 0 2px 2px #ffffff7a, inset 0 -2px 3px #00622d38,
-      0 5px 16px #008a4340,0 1px 3px #13392938;
-    border: 1px solid #ffffff70;
-    transition: translate .46s var(--spring), scale .22s var(--spring);
+    color: inherit;
   }
+  .whatsapp:focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
   .whatsapp span { position: absolute; clip-path: inset(50%); white-space: nowrap; width: 1px; height: 1px; overflow: hidden; }
-  .glyph { width: 29px; height: 29px; fill: #fff; filter: drop-shadow(0 1px 1px #0075424f); }
-  .dock[data-compact] .glass { width: 56px; height: 56px; }
-  .dock[data-compact] .whatsapp { translate: 0 0; }
+  .glyph { width: 25px; height: 25px; fill: currentColor; transition: color .2s, scale .22s var(--spring); }
+  .whatsapp:is(:active, :focus-visible) .glyph { color: #000; transition-duration: 0s, .12s; }
+  .whatsapp:active .glyph { scale: .87; }
+  .dock[data-compact] :is(.glass, .whatsapp) { width: var(--compact-size); height: var(--compact-size); }
   .dock[data-compact] .tabs { opacity: 0; scale: .55; transition-delay: 0s; }
   .dock[data-compact] .expand { opacity: 1; visibility: inherit; transition-delay: .16s; }
 
@@ -180,22 +190,19 @@
   }
   body:has(.quick[data-show], .dock) header:has(a[aria-label="ProgramBI"]) { translate: none !important; }
   body:has(.quick[data-show]) header:has(a[aria-label="ProgramBI"]) { border-bottom: 1px solid #0000000b; }
-  body:has(.quick[data-show]):has([data-ab-preview]) header a[aria-label="ProgramBI"] {
-    clip-path: inset(0 74% 0 0);
-  }
   body:has(.dock) [data-ab-preview="B"] { transition: opacity .18s; }
   @media (width < 370px) {
     body:has(.dock) [data-ab-preview="B"] { width: 84px; font-size: 9px !important; translate: 64% 0; padding-inline: 3px !important; }
     body:has(.dock) .quick { padding-inline: 12px; font-size: 14px; }
     body:has(.quick[data-show]) [data-ab-preview="B"] { translate: none; }
-    body:has(.dock) header a[aria-label="ProgramBI"] { max-width: 29vw; }
+    .dock { --rail: 56px; --channel: 8px; inset-inline: 12px; }
   }
   @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
-    .glass { background: #f8fafe; }
+    .glass, .whatsapp { background: #f8fafe; }
   }
   @media (prefers-reduced-motion: reduce) {
     html:has(.dock) { scroll-behavior: auto !important; }
-    .dock, .dock *, .sheet { animation: none !important; transition: none !important; }
+    .dock, .dock::before, .dock *, .sheet { animation: none !important; transition: none !important; }
   }
 }
 

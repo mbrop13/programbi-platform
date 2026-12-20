@@ -135,12 +135,11 @@ export function Dock({ courses, pais }: { courses: Course[]; pais: string }) {
 
   useEffect(() => {
     const media = matchMedia("(max-width: 767.98px)");
-    const demo = document.getElementById("demo");
     const observer = new IntersectionObserver(([entry]) => {
       setPastIntro(entry.boundingClientRect.bottom < 72);
     }, { rootMargin: "-72px 0px 0px" });
-    const action = document.querySelector('a[href="#demo"]');
-    if (demo && action) observer.observe(action);
+    const action = document.querySelector('#inicio a[href="#ejemplos"]');
+    if (action) observer.observe(action);
     let anchor = Math.max(0, scrollY);
     function onScroll() {
       if (!media.matches || nav.current?.contains(document.activeElement) &&

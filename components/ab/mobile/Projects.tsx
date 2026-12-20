@@ -10,7 +10,7 @@ import { SymbolMark } from "./SymbolMark";
 import s from "./Home.module.css";
 
 const examples = [
-  { tool: "Power BI", slug: "power-bi", file: "06", subject: "Panel de ventas" },
+  { tool: "Power BI", slug: "power-bi", file: "05", subject: "Modelo de datos" },
   { tool: "Python", slug: "python", file: "02", subject: "Mapa de calor" },
   { tool: "SQL Server", slug: "sql-server", file: "03", subject: "Consultas con filtros" },
   { tool: "Python", slug: "python", file: "07", subject: "Mapa de árbol" },
@@ -42,7 +42,7 @@ export function Projects({ pais }: { pais: string }) {
   }
 
   return (
-    <section className={s.projects} aria-label="Ejemplos de los cursos">
+    <section id="ejemplos" className={s.projects} aria-label="Ejemplos de los cursos">
       <h2>De una tabla a una decisión. <span>Así se trabaja en clase.</span></h2>
       <p aria-live="polite" aria-atomic="true">
         <Search aria-hidden size={24} strokeWidth={2.5} />
