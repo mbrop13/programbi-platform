@@ -42,6 +42,10 @@ import type {
 } from "@/lib/guias/paso-a-paso-tipos";
 import { fechaActualizado } from "@/lib/guias/precio";
 import { jsonLdString } from "@/lib/seo";
+import { FileSpreadsheet } from "lucide-react";
+import { extraerPrompt, MuestraPrompts, portadaPara, PortadaGuia } from "./PortadaGuia";
+import { CopiarPrompt } from "./PromptsGuia";
+import s from "./GuiaPractica.module.css";
 
 export interface RelacionadaResumen {
   slug: string;
@@ -322,6 +326,7 @@ export default function GuiaPasoAPasoLayout({
   const pais = guia.pais ?? "cl";
   const prefijo = pais === "cl" ? "" : `/${pais}`;
   const rutaGuia = `${prefijo}/guias/${guia.slug}`;
+  const portada = portadaPara(rutaGuia);
   const curso = datosCursoParaGuia(guia.curso, pais);
   const secundarios = [guia.cursoSecundario, ...(guia.cursosSecundarios ?? [])]
     .filter((s): s is NonNullable<typeof s> => Boolean(s) && s !== guia.curso)
@@ -393,7 +398,7 @@ export default function GuiaPasoAPasoLayout({
     { id: "antes-de-empezar", texto: "Antes de empezar" },
     ...pasos.map((s, i) => ({ id: s.id, texto: sinNumero(s.titulo), numero: i + 1 })),
     ...(guia.erroresComunes.length > 0 ? [{ id: "errores-comunes", texto: "Errores comunes" }] : []),
-    ...(conPlantilla ? [{ id: "descarga-plantilla", texto: "Plantilla descargable" }] : []),
+    ...(conPlantilla ? [{ id: "descarga-plantilla", texto: portada ? "Descargar plantilla" : "Plantilla descargable" }] : []),
     ...(guia.faqs.length > 0 ? [{ id: "preguntas-frecuentes", texto: "Preguntas frecuentes" }] : []),
   ];
 
@@ -405,14 +410,34 @@ export default function GuiaPasoAPasoLayout({
     pais,
   };
 
+  const formulario = guia.plantillaArchivo ? (
+    <div className="mt-5">
+      <PlantillaDescarga
+        pais={pais}
+        country={pais}
+        location={`guia:${guia.slug}`}
+        page={rutaGuia}
+        label={portada ? "Descargar plantilla (.xlsx)" : guia.plantillaArchivo.etiquetaBoton ?? "Descargar plantilla Excel (.xlsx)"}
+        recurso={guia.plantillaArchivo.recurso}
+        archivoUrl={guia.plantillaArchivo.archivoUrl}
+        nombreArchivo={guia.plantillaArchivo.nombreArchivo}
+        course={curso.nombre}
+        courseSlug={guia.curso}
+        mostrarWhatsappAlternativo
+        whatsappLabel="Pedir plantilla por WhatsApp"
+        className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[var(--g-ink)] px-6 text-sm font-semibold text-[var(--g-surface)] transition-opacity hover:opacity-90 disabled:opacity-60"
+      />
+    </div>
+  ) : null;
+
   return (
-    <GuiaScope>
+    <GuiaScope className={portada ? s.guide : undefined}>
       <GuiaReadingProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
 
       <article className="pb-28 lg:pb-20">
         {/* Encabezado */}
-        <header className="border-b border-[var(--g-border)] bg-[var(--g-surface)]">
+        <header className={portada ? s.hero : "border-b border-[var(--g-border)] bg-[var(--g-surface)]"}>
           <div className="mx-auto max-w-[1320px] px-4 pt-8 pb-10 sm:px-6 lg:px-8 lg:pt-10 lg:pb-14">
             <GuiaBreadcrumbs
               items={
@@ -433,59 +458,65 @@ export default function GuiaPasoAPasoLayout({
             />
 
             <div
-              className={`mt-6 grid gap-8 lg:gap-12 ${
+              className={portada ? s.grid : `mt-6 grid gap-8 lg:gap-12 ${
                 guia.calculadora
                   ? "lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start"
                   : "lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end"
               }`}
             >
-              <div className="min-w-0">
-                <div className="flex items-center gap-2.5 text-sm font-medium text-[var(--g-muted)]">
-                  <GuiaToolVisual tool={guia.herramienta} course={guia.curso} size="sm" />
-                  Guía paso a paso · {guia.herramienta}
-                </div>
-                <h1 className="mt-4 max-w-[22ch] text-[clamp(2.1rem,4.4vw,3.4rem)] leading-[1.06] font-bold tracking-[-0.035em] text-balance text-[var(--g-ink)]">
-                  {guia.h1}
-                </h1>
-                <p className="mt-5 max-w-[62ch] text-lg leading-[1.65] text-pretty text-[var(--g-muted)]">
-                  {renderTextoConEnlaces(guia.subtitle)}
-                </p>
-                <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[var(--g-muted)]">
-                  <div className="flex gap-1.5">
-                    <dt>Nivel</dt>
-                    <dd className="font-semibold text-[var(--g-ink)]">{guia.nivel}</dd>
+              {portada ? (
+                <PortadaGuia portada={portada} guia={guia} minutos={lecturaMin} />
+              ) : (
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2.5 text-sm font-medium text-[var(--g-muted)]">
+                    <GuiaToolVisual tool={guia.herramienta} course={guia.curso} size="sm" />
+                    Guía paso a paso · {guia.herramienta}
                   </div>
-                  <div className="flex gap-1.5">
-                    <dt>Lectura</dt>
-                    <dd className="font-semibold text-[var(--g-ink)] tabular-nums">{lecturaMin} min</dd>
-                  </div>
-                  <div className="flex gap-1.5">
-                    <dt>Práctica</dt>
-                    <dd className="font-semibold text-[var(--g-ink)]">{guia.en30Segundos.tiempo}</dd>
-                  </div>
-                  <div className="flex gap-1.5">
-                    <dt>Actualizada</dt>
-                    <dd className="font-semibold text-[var(--g-ink)]">
-                      <time dateTime={guia.updated}>{actualizado}</time>
-                    </dd>
-                  </div>
-                </dl>
-                {/* Con calculadora a la derecha, el resumen baja a esta columna (solo en escritorio,
-                    para que en celular la calculadora quede arriba). */}
-                {guia.calculadora ? (
-                  <div className="mt-10 hidden max-w-[56ch] border-t border-[var(--g-border)] pt-6 lg:block">
-                    <p className="text-sm font-semibold text-[var(--g-ink)]">Qué cubre la guía</p>
-                    <div className="mt-4">
-                      <ListaConCheck items={guia.en30Segundos.bullets} />
+                  <h1 className="mt-4 max-w-[22ch] text-[clamp(2.1rem,4.4vw,3.4rem)] leading-[1.06] font-bold tracking-[-0.035em] text-balance text-[var(--g-ink)]">
+                    {guia.h1}
+                  </h1>
+                  <p className="mt-5 max-w-[62ch] text-lg leading-[1.65] text-pretty text-[var(--g-muted)]">
+                    {renderTextoConEnlaces(guia.subtitle)}
+                  </p>
+                  <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[var(--g-muted)]">
+                    <div className="flex gap-1.5">
+                      <dt>Nivel</dt>
+                      <dd className="font-semibold text-[var(--g-ink)]">{guia.nivel}</dd>
                     </div>
-                  </div>
-                ) : null}
-              </div>
+                    <div className="flex gap-1.5">
+                      <dt>Lectura</dt>
+                      <dd className="font-semibold text-[var(--g-ink)] tabular-nums">{lecturaMin} min</dd>
+                    </div>
+                    <div className="flex gap-1.5">
+                      <dt>Práctica</dt>
+                      <dd className="font-semibold text-[var(--g-ink)]">{guia.en30Segundos.tiempo}</dd>
+                    </div>
+                    <div className="flex gap-1.5">
+                      <dt>Actualizada</dt>
+                      <dd className="font-semibold text-[var(--g-ink)]">
+                        <time dateTime={guia.updated}>{actualizado}</time>
+                      </dd>
+                    </div>
+                  </dl>
+                  {/* Con calculadora a la derecha, el resumen baja a esta columna (solo en escritorio,
+                      para que en celular la calculadora quede arriba). */}
+                  {guia.calculadora ? (
+                    <div className="mt-10 hidden max-w-[56ch] border-t border-[var(--g-border)] pt-6 lg:block">
+                      <p className="text-sm font-semibold text-[var(--g-ink)]">Qué cubre la guía</p>
+                      <div className="mt-4">
+                        <ListaConCheck items={guia.en30Segundos.bullets} />
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              )}
 
               {/* Con calculadora, el resultado va primero: es lo que busca quien llega desde Google. */}
-              {guia.calculadora ? (
-                <div id="calculadora" className="scroll-mt-24 space-y-3">
-                  {guia.plantillaArchivo ? (
+              {portada?.temas ? (
+                <MuestraPrompts guia={guia} temas={portada.temas} />
+              ) : guia.calculadora ? (
+                <div id="calculadora" className={portada ? s.calculator : "scroll-mt-24 space-y-3"}>
+                  {!portada && guia.plantillaArchivo ? (
                     <a
                       href="#descarga-plantilla"
                       className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border border-[var(--g-border-strong)] bg-[var(--g-ink)] px-5 text-sm font-semibold text-[var(--g-surface)] no-underline transition-opacity hover:opacity-90"
@@ -536,6 +567,15 @@ export default function GuiaPasoAPasoLayout({
                 <div className="lg:hidden">
                   <IndiceMovil slug={guia.slug} items={indice} />
                 </div>
+
+                {portada && (
+                  <details className={s.about}>
+                    <summary>Sobre esta guía</summary>
+                    <p>{renderTextoConEnlaces(guia.subtitle)}</p>
+                    {(guia.calculadora || portada.temas) && <ListaConCheck items={guia.en30Segundos.bullets} />}
+                    <p>Práctica de {guia.en30Segundos.tiempo} · Actualizada el <time dateTime={guia.updated}>{actualizado}</time></p>
+                  </details>
+                )}
 
                 {/* Antes de empezar */}
                 <section
@@ -626,10 +666,17 @@ export default function GuiaPasoAPasoLayout({
                           ) : null}
 
                           {sec.listaOrdenada && sec.listaOrdenada.length > 0 ? (
-                            <ol className="mt-5 list-decimal space-y-2 pl-5 text-[17px] leading-[1.7] text-[var(--g-muted)] marker:font-semibold marker:text-[var(--g-ink)]">
-                              {sec.listaOrdenada.map((item, lIdx) => (
-                                <li key={lIdx}>{renderTextoConEnlaces(item)}</li>
-                              ))}
+                            <ol className={portada?.temas && extraerPrompt(sec.listaOrdenada[0]) ? s.prompts : "mt-5 list-decimal space-y-2 pl-5 text-[17px] leading-[1.7] text-[var(--g-muted)] marker:font-semibold marker:text-[var(--g-ink)]"}>
+                              {sec.listaOrdenada.map((item, lIdx) => {
+                                const prompt = portada?.temas && extraerPrompt(item);
+                                return prompt ? (
+                                  <li key={lIdx}>
+                                    <h3><span>{prompt.numero}</span>{prompt.titulo}</h3>
+                                    <p>{prompt.texto}</p>
+                                    <CopiarPrompt texto={prompt.texto} titulo={prompt.titulo} />
+                                  </li>
+                                ) : <li key={lIdx}>{renderTextoConEnlaces(item)}</li>;
+                              })}
                             </ol>
                           ) : null}
 
@@ -751,9 +798,11 @@ export default function GuiaPasoAPasoLayout({
                   <section
                     id="descarga-plantilla"
                     aria-labelledby="descarga-plantilla-titulo"
-                    className="mt-16 scroll-mt-24 rounded-3xl border border-[var(--g-border)] bg-[var(--g-surface)] p-6 sm:p-8"
+                    tabIndex={portada ? -1 : undefined}
+                    className={portada ? s.download : "mt-16 scroll-mt-24 rounded-3xl border border-[var(--g-border)] bg-[var(--g-surface)] p-6 sm:p-8"}
                   >
                     <p className="text-sm font-medium text-[var(--g-muted)]">
+                      {portada && <FileSpreadsheet size={19} aria-hidden />}
                       {guia.plantillaArchivo.etiquetaTipo ?? "Plantilla gratis · Excel (.xlsx)"}
                     </p>
                     <h2
@@ -762,7 +811,13 @@ export default function GuiaPasoAPasoLayout({
                     >
                       {guia.plantilla.titulo}
                     </h2>
-                    <p className="mt-2 text-base leading-relaxed text-[var(--g-muted)]">
+                    {portada && (
+                      <>
+                        <p>Escribe tu correo para descargar el archivo.</p>
+                        {formulario}
+                      </>
+                    )}
+                    <p className={portada ? s.description : "mt-2 text-base leading-relaxed text-[var(--g-muted)]"}>
                       {renderTextoConEnlaces(guia.plantilla.descripcion)}
                     </p>
                     {guia.plantillaVistaPrevia ? (
@@ -773,23 +828,7 @@ export default function GuiaPasoAPasoLayout({
                         </p>
                       </div>
                     ) : null}
-                    <div className="mt-5">
-                      <PlantillaDescarga
-                        pais={pais}
-                        country={pais}
-                        location={`guia:${guia.slug}`}
-                        page={rutaGuia}
-                        label={guia.plantillaArchivo.etiquetaBoton ?? "Descargar plantilla Excel (.xlsx)"}
-                        recurso={guia.plantillaArchivo.recurso}
-                        archivoUrl={guia.plantillaArchivo.archivoUrl}
-                        nombreArchivo={guia.plantillaArchivo.nombreArchivo}
-                        course={curso.nombre}
-                        courseSlug={guia.curso}
-                        mostrarWhatsappAlternativo
-                        whatsappLabel="Pedir plantilla por WhatsApp"
-                        className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[var(--g-ink)] px-6 text-sm font-semibold text-[var(--g-surface)] transition-opacity hover:opacity-90 disabled:opacity-60"
-                      />
-                    </div>
+                    {!portada && formulario}
                   </section>
                 ) : null}
                 {!guia.plantillaArchivo || guia.mantenerBloqueTemario ? (
@@ -970,6 +1009,7 @@ export default function GuiaPasoAPasoLayout({
       </article>
 
       <GuiaPasoAPasoStickyWa
+        modo={portada ? (conPlantilla ? "plantilla" : "lectura") : undefined}
         slug={guia.slug}
         h1={guia.h1}
         cursoSlug={guia.curso}
