@@ -68,6 +68,17 @@ export const HERRAMIENTAS_CATALOGO: readonly ToolItem[] = [
     nueva: true,
   },
   {
+    slug: "prueba-tecnica-datos",
+    category: "Diagnóstico práctico",
+    tags: ["Excel", "SQL", "Power BI", "Datos"],
+    title: "Prueba técnica de Analista de Datos",
+    description:
+      "Resuelve 15 casos prácticos de Excel, SQL y Power BI y obtén tu diagnóstico por área con el curso recomendado para cerrar tu brecha.",
+    href: "/herramientas/prueba-tecnica-datos",
+    cta: "Hacer prueba",
+    nueva: true,
+  },
+  {
     slug: "excel-a-dax",
     category: "Power BI · DAX",
     tags: ["Power BI", "Excel"],

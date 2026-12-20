@@ -334,10 +334,13 @@ export const PLANTILLAS_DATOS_CARRERAS = {
   },
 } as const satisfies Record<string, PlantillaLeadMagnet>;
 
+export const RECURSO_PRUEBA_TECNICA_DATOS = "prueba-tecnica-datos";
+
 const RECURSOS_PERMITIDOS = new Set<string>([
   RECURSO_PLANTILLA_VENTAS,
   RECURSO_GENERADOR_DATASETS,
   RECURSO_TRADUCTOR_EXCEL,
+  RECURSO_PRUEBA_TECNICA_DATOS,
   "test-sql",
   "test-excel",
   ...Object.values(PLANTILLAS_PERU).map((item) => item.recurso),

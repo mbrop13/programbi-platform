@@ -3,6 +3,7 @@ import Link from "next/link";
 import { GuiaScope, GuiaToolVisual } from "@/components/guias/GuiaEditorialPrimitives";
 import GuiasHub from "@/components/guias/GuiasHub";
 import { GUIAS_PASO_A_PASO } from "@/content/guias/paso-a-paso";
+import { TARJETAS_GUIAS_COMPARATIVAS } from "@/lib/guias/comparativas-decision";
 import { GUIAS } from "@/lib/guias/generado";
 import { indiceGuias } from "@/lib/guias";
 import { nombreCurso, opcionesCurso, opcionesPais, paisesConConteo } from "@/lib/guias/opciones";
@@ -52,10 +53,14 @@ export default function GuiasIndexPage() {
   const cursosBase = opcionesCurso(guias);
   const paisesConCarpeta = paisesConConteo(guias).filter((pais) => pais.iso !== "cl");
   const pasoAPasoTarjetas = tarjetasDePasoAPaso(GUIAS_PASO_A_PASO);
-  const pasoAPasoPaths = new Set(pasoAPasoTarjetas.map((t) => t.path));
+  const pathsDestacados = new Set([
+    ...TARJETAS_GUIAS_COMPARATIVAS.map((t) => t.path),
+    ...pasoAPasoTarjetas.map((t) => t.path),
+  ]);
   const tarjetas = [
+    ...TARJETAS_GUIAS_COMPARATIVAS,
     ...pasoAPasoTarjetas,
-    ...tarjetasDeGuias(guias).filter((t) => !pasoAPasoPaths.has(t.path)),
+    ...tarjetasDeGuias(guias).filter((t) => !pathsDestacados.has(t.path)),
   ];
 
   // Asegura que los cursos de guías paso a paso también aparezcan en el filtro de curso.

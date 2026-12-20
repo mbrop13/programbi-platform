@@ -269,6 +269,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entrada("/herramientas/traductor-excel-dax-sql", 0.8, "monthly"),
     entrada("/herramientas/generador-datasets", 0.8, "monthly"),
     entrada("/herramientas/practicar-sql", 0.8, "monthly"),
+    entrada("/herramientas/prueba-tecnica-datos", 0.85, "monthly", "2026-12-20"),
+    entrada("/guias/cursos-datos-en-vivo-vs-grabados", 0.75, "monthly", "2026-12-20"),
+    entrada("/guias/power-bi-vs-excel-vs-sql-por-donde-empezar", 0.75, "monthly", "2026-12-20"),
     entrada("/sueldos-analista-datos-chile", 0.8, "monthly"),
     entrada("/verificar-certificado", 0.5, "monthly"),
     // La raíz del test de nivel SÍ es indexable; las variantes país no (WS6)
