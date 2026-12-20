@@ -1,18 +1,15 @@
 /**
  * Catálogo tipado de repositorios públicos (código abierto) de ProgramBI.
  *
- * Para publicar los repositorios:
- * 1. Reemplaza `GITHUB_ORG_PLACEHOLDER` / `GITHUB_ORG_URL` por la cuenta u
- *    organización real de GitHub de ProgramBI.
- * 2. Cambia `estado` de cada repositorio publicado a `"publicado"`.
- *
- * Mientras `GITHUB_ORG_URL`, `repoUrl` o `colabUrl` contengan el placeholder,
- * la UI oculta los enlaces externos y muestra «Próximamente», la página
- * `/datos/codigo` emite `noindex, follow` y no entra a `app/sitemap.ts`.
+ * Para agregar un repositorio nuevo basta con sumar un objeto a
+ * `REPOSITORIOS_GITHUB`. Mientras una URL contenga un placeholder entre
+ * corchetes o el recurso esté en `"proximamente"`, la UI oculta los enlaces
+ * externos y muestra «Próximamente», `/datos/codigo` emite `noindex, follow`
+ * y no entra a `app/sitemap.ts`.
  */
 
-export const GITHUB_ORG_PLACEHOLDER = "[GITHUB_ORG_MANU]";
-export const GITHUB_ORG_URL = "https://github.com/[GITHUB_ORG_MANU]";
+const PATRON_PLACEHOLDER_GITHUB = /\[[A-Z0-9_]+\]/;
+export const GITHUB_ORG_URL = "https://github.com/programbi";
 
 export const HERRAMIENTAS_CODIGO = [
   "Python",
@@ -76,8 +73,8 @@ export function colabUrlDe(repoName: string, notebookPath: string): string {
 export function contienePlaceholderGithub(url: string | null | undefined): boolean {
   if (!url) return false;
   return (
-    GITHUB_ORG_URL.includes(GITHUB_ORG_PLACEHOLDER) ||
-    url.includes(GITHUB_ORG_PLACEHOLDER)
+    PATRON_PLACEHOLDER_GITHUB.test(GITHUB_ORG_URL) ||
+    PATRON_PLACEHOLDER_GITHUB.test(url)
   );
 }
 
@@ -128,7 +125,7 @@ export const REPOSITORIOS_GITHUB: readonly RepositorioGithub[] = [
       "ine-chile-remuneraciones-python",
       "notebooks/replica_ir_icl_ine.ipynb"
     ),
-    estado: "proximamente",
+    estado: "publicado",
     cursosRelacionados: [
       { href: "/cursos/python", label: "Curso de Python" },
       { href: "/cursos/power-bi", label: "Curso de Power BI" },
