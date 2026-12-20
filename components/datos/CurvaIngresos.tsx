@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { TrendingUp } from "lucide-react";
 import {
   Area,
@@ -24,6 +25,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
+import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import { pesos, pesosEje, variacionPorcentual } from "@/lib/datos/formato";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +33,10 @@ interface CurvaIngresosProps {
   ing: (number | null)[];
   factorIpc?: number;
   etiquetaPesos?: string;
+  carreraSlug?: string;
+  carreraNombre?: string;
+  tipoCorto?: string;
+  edicion?: string;
 }
 
 const ETIQUETAS_ANOS = ["1.er año", "2.º año", "3.er año", "4.º año", "5.º año"] as const;
@@ -46,7 +52,12 @@ export function CurvaIngresos({
   ing,
   factorIpc = 1,
   etiquetaPesos = "pesos de sep-2026",
+  carreraSlug = "carrera",
+  carreraNombre = "Carrera",
+  tipoCorto,
+  edicion = "2026-2027",
 }: CurvaIngresosProps) {
+  const captureRef = useRef<HTMLDivElement>(null);
   const puntos = ETIQUETAS_ANOS.map((ano, idx) => {
     const raw = ing[idx] ?? null;
     const valor = raw !== null ? Math.round(raw * factorIpc) : null;
@@ -99,6 +110,7 @@ export function CurvaIngresos({
 
   return (
     <Card className="gap-4 rounded-xl border border-border bg-card py-6 shadow-xs ring-0">
+      <div ref={captureRef} className="space-y-4">
       <CardHeader className="px-6">
         <CardTitle className="text-base font-semibold text-foreground">
           Sueldo bruto mensual del 1.er al 5.º año
@@ -217,6 +229,27 @@ export function CurvaIngresos({
           progresión salarial, no como aumento garantizado.
         </p>
       </CardContent>
+      </div>
+      <div className="px-6">
+        <ChartExportBar
+          targetRef={captureRef}
+          chartId={`carreras-curva-${carreraSlug}`}
+          title={`Evolución de sueldo 1.º a 5.º año: ${carreraNombre}${tipoCorto ? ` (${tipoCorto})` : ""}`}
+          sourceLabel={`mifuturo.cl (SIES, Mineduc), edición ${edicion}`}
+          dataset="carreras"
+          country="CL"
+          canonicalPath={`/datos/carreras/${carreraSlug}`}
+          period={etiquetaPesos}
+          actions={["png", "csv"]}
+          variant="shadcn"
+          csv={{
+            separator: ";",
+            decimalComma: true,
+            columns: ["Año desde titulación", `Sueldo bruto promedio (${etiquetaPesos})`],
+            rows: puntos.map((p) => [p.ano, p.valor]),
+          }}
+        />
+      </div>
     </Card>
   );
 }

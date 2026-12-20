@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import {
   Card,
   CardContent,
@@ -7,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import type { CarreraTipoData } from "@/lib/datos/carreras";
 import { pesos } from "@/lib/datos/formato";
 
@@ -14,6 +16,10 @@ interface PercentilesProps {
   pct: CarreraTipoData["pct"];
   factorIpc?: number;
   etiquetaPesos?: string;
+  carreraSlug?: string;
+  carreraNombre?: string;
+  tipoCorto?: string;
+  edicion?: string;
 }
 
 interface CortePercentil {
@@ -127,7 +133,12 @@ export function Percentiles({
   pct,
   factorIpc = 1,
   etiquetaPesos = "pesos de sep-2026",
+  carreraSlug = "carrera",
+  carreraNombre = "Carrera",
+  tipoCorto,
+  edicion = "2026-2027",
 }: PercentilesProps) {
+  const captureRef = useRef<HTMLDivElement>(null);
   const cortes: CortePercentil[] = [
     {
       titulo: "Al 1.er año de egresar",
@@ -162,26 +173,62 @@ export function Percentiles({
 
   return (
     <Card className="gap-4 rounded-xl border border-border bg-card py-6 shadow-xs ring-0">
-      <CardHeader className="px-6">
-        <CardTitle className="text-base font-semibold text-foreground">
-          ¿Cuánto varía el sueldo dentro de esta carrera?
-        </CardTitle>
-        <CardDescription className="text-xs">
-          Rango entre el 10 % que menos gana (P10), la mitad central en azul (P25–P75) y el 10 %
-          superior (P90) en {etiquetaPesos}.
-        </CardDescription>
-      </CardHeader>
+      <div ref={captureRef} className="space-y-4">
+        <CardHeader className="px-6">
+          <CardTitle className="text-base font-semibold text-foreground">
+            ¿Cuánto varía el sueldo dentro de esta carrera?
+          </CardTitle>
+          <CardDescription className="text-xs">
+            Rango entre el 10 % que menos gana (P10), la mitad central en azul (P25–P75) y el 10 %
+            superior (P90) en {etiquetaPesos}.
+          </CardDescription>
+        </CardHeader>
 
-      <CardContent className="flex flex-col gap-4 px-6">
-        {cortes.map((corte) => (
-          <BarraPercentil
-            key={corte.titulo}
-            corte={corte}
-            maxGlobal={maxGlobal}
-            factorIpc={factorIpc}
-          />
-        ))}
-      </CardContent>
+        <CardContent className="flex flex-col gap-4 px-6">
+          {cortes.map((corte) => (
+            <BarraPercentil
+              key={corte.titulo}
+              corte={corte}
+              maxGlobal={maxGlobal}
+              factorIpc={factorIpc}
+            />
+          ))}
+        </CardContent>
+      </div>
+      <div className="px-6">
+        <ChartExportBar
+          targetRef={captureRef}
+          chartId={`carreras-percentiles-${carreraSlug}`}
+          title={`Distribución de sueldos: ${carreraNombre}${tipoCorto ? ` (${tipoCorto})` : ""}`}
+          sourceLabel={`mifuturo.cl (SIES, Mineduc), edición ${edicion}`}
+          dataset="carreras"
+          country="CL"
+          canonicalPath={`/datos/carreras/${carreraSlug}`}
+          period={etiquetaPesos}
+          actions={["png", "csv"]}
+          variant="shadcn"
+          csv={{
+            separator: ";",
+            decimalComma: true,
+            columns: [
+              "Año de egreso",
+              `P10 (${etiquetaPesos})`,
+              `P25 (${etiquetaPesos})`,
+              `Mediana P50 (${etiquetaPesos})`,
+              `P75 (${etiquetaPesos})`,
+              `P90 (${etiquetaPesos})`,
+            ],
+            rows: cortes.map((c) => [
+              c.titulo,
+              c.p10 !== null ? Math.round(c.p10 * factorIpc) : null,
+              c.p25 !== null ? Math.round(c.p25 * factorIpc) : null,
+              c.p50 !== null ? Math.round(c.p50 * factorIpc) : null,
+              c.p75 !== null ? Math.round(c.p75 * factorIpc) : null,
+              c.p90 !== null ? Math.round(c.p90 * factorIpc) : null,
+            ]),
+          }}
+        />
+      </div>
     </Card>
   );
 }

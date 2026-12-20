@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Code2, Copy, X } from "lucide-react";
-import { trackDatosEmbedCopy } from "@/lib/analytics/marketing";
+import {
+  trackDatosEmbedCopy,
+  trackDatosEmbedOpen,
+} from "@/lib/analytics/marketing";
 
 export function EmbedRankingDialog({
   rankingSlug,
@@ -17,6 +20,19 @@ export function EmbedRankingDialog({
 }) {
   const [copiado, setCopiado] = useState(false);
 
+  useEffect(() => {
+    if (!abierto) return;
+    trackDatosEmbedOpen({
+      chart_id: `carreras-ranking-${rankingSlug}`,
+      dataset: "carreras",
+      country: "CL",
+      page_path:
+        rankingSlug === "general"
+          ? "/datos/carreras"
+          : `/datos/carreras/${rankingSlug}`,
+    });
+  }, [abierto, rankingSlug]);
+
   if (!abierto) return null;
 
   const embedUrl = `https://www.programbi.com/datos/carreras/embed/${rankingSlug}`;
@@ -26,7 +42,17 @@ export function EmbedRankingDialog({
     try {
       await navigator.clipboard.writeText(iframeCode);
       setCopiado(true);
-      trackDatosEmbedCopy({ seccion: "carreras", recurso: rankingSlug });
+      trackDatosEmbedCopy({
+        seccion: "carreras",
+        recurso: rankingSlug,
+        chart_id: `carreras-ranking-${rankingSlug}`,
+        dataset: "carreras",
+        country: "CL",
+        page_path:
+          rankingSlug === "general"
+            ? "/datos/carreras"
+            : `/datos/carreras/${rankingSlug}`,
+      });
       setTimeout(() => setCopiado(false), 2500);
     } catch {
       // Clipboard fallback no-op

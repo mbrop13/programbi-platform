@@ -37,7 +37,7 @@ import {
 import { TIPO_ETIQUETAS, type RankingItem, type TipoIesKey } from "@/lib/datos/carreras-tipos";
 import { entero, mesCorto, normalizarTexto } from "@/lib/datos/formato";
 import { ajustarPorIpc, type PuntoIpc } from "@/lib/datos/ipc";
-import { trackEvent } from "@/lib/analytics/marketing";
+import { trackDatosChartDownload, trackEvent } from "@/lib/analytics/marketing";
 import { cn } from "@/lib/utils";
 import {
   contarFiltrosActivos,
@@ -319,7 +319,12 @@ export function RankingCarreras({
         r.dur_real ?? "",
       ].join(",")
     );
-    const csv = [header, ...lines].join("\n");
+    const comments = [
+      `# Ranking de carreras en Chile (${TIPO_ETIQUETAS[filtros.tipo].plural})`,
+      `# Fuente: www.mifuturo.cl (SIES, Mineduc) · https://www.programbi.com/datos/carreras`,
+      `# Datos transformados por ProgramBI`,
+    ];
+    const csv = [...comments, header, ...lines].join("\n");
     const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -327,7 +332,14 @@ export function RankingCarreras({
     a.download = `carreras-${filtros.tipo}-programbi.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    trackEvent("datos_download", { formato: "csv", recurso: "ranking-filtrado" });
+    trackDatosChartDownload({
+      formato: "csv",
+      chart_id: "carreras-ranking",
+      recurso: "ranking-filtrado",
+      dataset: "carreras",
+      country: "CL",
+      page_path: "/datos/carreras",
+    });
   }, [filteredRows, filtros.tipo, ipcInfo.factor]);
 
   const toggleCompare = (slug: string) => {
@@ -689,6 +701,8 @@ export function RankingCarreras({
           factorIpc={ipcInfo.factor}
           selectedSlug={selectedScatterSlug}
           onSelectSlug={setSelectedScatterSlug}
+          tipoLabel={TIPO_ETIQUETAS[filtros.tipo].plural}
+          etiquetaPesos={ipcInfo.mesLabel}
         />
       </section>
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 import {
   ChartContainer,
@@ -7,6 +8,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
+import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import { tasaAr } from "@/lib/datos-ar/formato";
 import type { PuntoDesempleoAr } from "@/lib/datos-ar/types";
 
@@ -18,8 +20,10 @@ const CHART_CONFIG: ChartConfig = {
 };
 
 export function GraficoDesempleoAr({ serie }: { serie: readonly PuntoDesempleoAr[] }) {
+  const captureRef = useRef<HTMLDivElement>(null);
   return (
     <div className="rounded-2xl border border-border bg-card p-5 shadow-xs sm:p-6">
+      <div ref={captureRef}>
       <div className="mb-4">
         <h2 className="text-base font-semibold text-foreground sm:text-lg">
           Evolución trimestral de la tasa de desocupación
@@ -65,6 +69,27 @@ export function GraficoDesempleoAr({ serie }: { serie: readonly PuntoDesempleoAr
           />
         </LineChart>
       </ChartContainer>
+      </div>
+      <ChartExportBar
+        targetRef={captureRef}
+        chartId="ar-desempleo-nacional"
+        title="Tasa de desocupación en Argentina (EPH continua)"
+        sourceLabel="INDEC, EPH"
+        dataset="desempleo"
+        country="AR"
+        canonicalPath="/ar/datos/desempleo"
+        embedPath="/ar/datos/desempleo/embed/nacional"
+        embedHeight={400}
+        period={serie.at(-1)?.trimestre}
+        actions={["png", "csv", "embed"]}
+        variant="shadcn"
+        csv={() => ({
+          separator: ";",
+          decimalComma: true,
+          columns: ["Trimestre", "Tasa de desocupación (%)"],
+          rows: serie.map((p) => [p.trimestre, p.tasaPct]),
+        })}
+      />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Bar,
   BarChart,
@@ -16,6 +16,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
+import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import { periodoMesAr, tasaAr } from "@/lib/datos-ar/formato";
 import type { PuntoIpcAr } from "@/lib/datos-ar/types";
 import { cn } from "@/lib/utils";
@@ -33,6 +34,7 @@ const CHART_CONFIG: ChartConfig = {
 
 export function GraficoInflacionAr({ serie }: { serie: readonly PuntoIpcAr[] }) {
   const [vista, setVista] = useState<"mensual" | "interanual">("mensual");
+  const captureRef = useRef<HTMLDivElement>(null);
   const ultimos24 = serie.slice(-24).map((p) => ({
     mes: p.mes,
     mesCorto: periodoMesAr(p.mes, true),
@@ -42,6 +44,7 @@ export function GraficoInflacionAr({ serie }: { serie: readonly PuntoIpcAr[] }) 
 
   return (
     <div className="rounded-2xl border border-border bg-card p-5 shadow-xs sm:p-6">
+      <div ref={captureRef}>
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-base font-semibold text-foreground sm:text-lg">
@@ -150,6 +153,31 @@ export function GraficoInflacionAr({ serie }: { serie: readonly PuntoIpcAr[] }) 
           </LineChart>
         )}
       </ChartContainer>
+      </div>
+      <ChartExportBar
+        targetRef={captureRef}
+        chartId="ar-inflacion-ipc"
+        title={`Evolución del IPC en Argentina (${vista === "mensual" ? "variación mensual" : "variación interanual"})`}
+        sourceLabel="INDEC, IPC"
+        dataset="inflacion"
+        country="AR"
+        canonicalPath="/ar/datos/inflacion"
+        embedPath="/ar/datos/inflacion/embed/ipc"
+        embedHeight={400}
+        period={ultimos24.at(-1)?.mes}
+        actions={["png", "csv", "embed"]}
+        variant="shadcn"
+        csv={() => ({
+          separator: ";",
+          decimalComma: true,
+          columns: ["Mes", "Variación mensual (%)", "Variación interanual (%)"],
+          rows: ultimos24.map((p) => [
+            p.mes,
+            p.variacionMensual,
+            p.variacionInteranual,
+          ]),
+        })}
+      />
     </div>
   );
 }

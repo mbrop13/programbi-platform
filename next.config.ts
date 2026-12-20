@@ -930,7 +930,10 @@ const nextConfig: NextConfig = {
       {
         // Solo las tarjetas embed pueden insertarse en otros sitios.
         source: `/datos/desempleo/embed/:territorio(${embeds})`,
-        headers: [{ key: "Content-Security-Policy", value: `${csp} frame-ancestors *;` }],
+        headers: [
+          { key: "Content-Security-Policy", value: `${csp} frame-ancestors *;` },
+          { key: "X-Robots-Tag", value: "noindex, follow" },
+        ],
       },
       {
         source: "/datos/carreras/embed/:ranking*",
@@ -940,7 +943,21 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: `/:path((?!datos/desempleo/embed/(?:${embeds})(?:/)?$|datos/carreras/embed/).*)`,
+        source: "/datos/inflacion/embed/:chart*",
+        headers: [
+          { key: "Content-Security-Policy", value: `${csp} frame-ancestors *;` },
+          { key: "X-Robots-Tag", value: "noindex, follow" },
+        ],
+      },
+      {
+        source: "/:pais(co|ar|mx|pe)/datos/:seccion(desempleo|inflacion|carreras|salario-minimo)/embed/:chart*",
+        headers: [
+          { key: "Content-Security-Policy", value: `${csp} frame-ancestors *;` },
+          { key: "X-Robots-Tag", value: "noindex, follow" },
+        ],
+      },
+      {
+        source: `/:path((?!datos/desempleo/embed/(?:${embeds})(?:/)?$|datos/(?:carreras|inflacion)/embed/|(?:co|ar|mx|pe)/datos/(?:desempleo|inflacion|carreras|salario-minimo)/embed/).*)`,
         headers: [{ key: "X-Frame-Options", value: "DENY" }],
       },
       {

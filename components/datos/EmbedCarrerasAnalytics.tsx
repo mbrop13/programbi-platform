@@ -1,18 +1,48 @@
 "use client";
 
-import { useEffect } from "react";
-import { trackDatosEmbedView } from "@/lib/analytics/marketing";
+import { useEffect, useSyncExternalStore } from "react";
+import Script from "next/script";
+import {
+  GA_MEASUREMENT_ID,
+  isAnalyticsDisabledPath,
+  isProductionAnalyticsHost,
+  trackDatosEmbedView,
+} from "@/lib/analytics/marketing";
+
+const emptySubscribe = () => () => {};
 
 export function EmbedCarrerasAnalytics({ rankingSlug }: { rankingSlug: string }) {
+  const allowAnalytics = useSyncExternalStore(
+    emptySubscribe,
+    () =>
+      isProductionAnalyticsHost() &&
+      !isAnalyticsDisabledPath(window.location.pathname),
+    () => false
+  );
+
   useEffect(() => {
-    let referrer_host: string | undefined;
+    if (!allowAnalytics) return;
+    let referrer_host = "";
     try {
       if (document.referrer) referrer_host = new URL(document.referrer).hostname;
     } catch {
-      referrer_host = undefined;
+      referrer_host = "";
     }
-    trackDatosEmbedView({ seccion: "carreras", recurso: rankingSlug, referrer_host });
-  }, [rankingSlug]);
+    trackDatosEmbedView({
+      seccion: "carreras",
+      recurso: rankingSlug,
+      chart_id: `carreras-ranking-${rankingSlug}`,
+      dataset: "carreras",
+      country: "CL",
+      referrer_host,
+    });
+  }, [allowAnalytics, rankingSlug]);
 
-  return null;
+  if (!allowAnalytics) return null;
+  return (
+    <Script
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+      strategy="afterInteractive"
+    />
+  );
 }

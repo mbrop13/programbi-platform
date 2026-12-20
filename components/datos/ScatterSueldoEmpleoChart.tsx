@@ -18,6 +18,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import { getAreaVisual } from "@/lib/datos/areas-visual";
 import { TIPO_ETIQUETAS, type RankingItem } from "@/lib/datos/carreras-tipos";
 import { anosDesdeSemestres, pesos, pesosEje, porcentaje } from "@/lib/datos/formato";
@@ -28,6 +29,9 @@ export interface ScatterSueldoEmpleoProps {
   factorIpc?: number;
   selectedSlug?: string | null;
   onSelectSlug?: (slug: string) => void;
+  tipoLabel?: string;
+  etiquetaPesos?: string;
+  edicion?: string;
 }
 
 interface ScatterPoint {
@@ -54,10 +58,14 @@ export default function ScatterSueldoEmpleoChart({
   factorIpc = 1,
   selectedSlug,
   onSelectSlug,
+  tipoLabel,
+  etiquetaPesos = "sep-2026",
+  edicion = "2026-2027",
 }: ScatterSueldoEmpleoProps) {
   const [hovered, setHovered] = React.useState<ScatterPoint | null>(null);
   const [clickedSlug, setClickedSlug] = React.useState<string | null>(null);
   const [activeArea, setActiveArea] = React.useState<string | null>(null);
+  const captureRef = React.useRef<HTMLDivElement>(null);
 
   const points = React.useMemo<ScatterPoint[]>(() => {
     return items
@@ -117,6 +125,7 @@ export default function ScatterSueldoEmpleoChart({
   return (
     <Card className="gap-0 rounded-xl border border-border bg-card py-0 shadow-xs ring-0">
       <CardContent className="p-5 sm:p-6">
+        <div ref={captureRef}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-medium text-foreground tabular-nums">
@@ -297,6 +306,50 @@ export default function ScatterSueldoEmpleoChart({
           <span>Menor sueldo · Menor empleo</span>
           <span>Menor sueldo · Alta empleabilidad</span>
         </div>
+        </div>
+
+        <ChartExportBar
+          targetRef={captureRef}
+          chartId="carreras-mapa-sueldo-empleabilidad"
+          title={`Mapa sueldo vs. empleabilidad${tipoLabel ? ` (${tipoLabel})` : ""}`}
+          sourceLabel={`mifuturo.cl (SIES, Mineduc), edición ${edicion}`}
+          dataset="carreras"
+          country="CL"
+          canonicalPath="/datos/carreras"
+          embedPath="/datos/carreras/embed/mapa-sueldo-empleabilidad"
+          embedHeight={480}
+          period={`${edicion}-${etiquetaPesos}`}
+          actions={["png", "csv", "embed"]}
+          variant="shadcn"
+          onBeforeCapture={() => setHovered(null)}
+          csv={() => {
+            const exportPoints = activeArea
+              ? points.filter((p) => p.area === activeArea)
+              : points;
+            return {
+              separator: ";",
+              decimalComma: true,
+              columns: [
+                "Carrera",
+                "Área",
+                "Tipo",
+                `Sueldo 4.º año (${etiquetaPesos})`,
+                "Empleabilidad 1.er año (%)",
+                "Duración real (semestres)",
+                "Titulados",
+              ],
+              rows: exportPoints.map((p) => [
+                p.nombre,
+                p.area,
+                TIPO_ETIQUETAS[p.tipo].corto,
+                p.ing4,
+                p.empPct,
+                p.durReal,
+                p.titulados,
+              ]),
+            };
+          }}
+        />
 
         {activePoint && activeVisual ? (
           <div className="mt-4 flex flex-col gap-3 rounded-xl border border-border bg-muted/35 p-3.5 sm:flex-row sm:items-center sm:justify-between">

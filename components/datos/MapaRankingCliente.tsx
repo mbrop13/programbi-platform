@@ -3,21 +3,28 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { trackEvent } from "@/lib/analytics/marketing";
+import { ChartExportBar } from "./chart-export/ChartExportBar";
 import { colores, numero, type FilaMapa } from "./mapa-ranking-utils";
 import styles from "./MapaRanking.module.css";
 
-type Props = { filas: readonly FilaMapa[]; tasaChile: number; mapa: ReactNode };
+type Props = {
+  filas: readonly FilaMapa[];
+  tasaChile: number;
+  periodo: string;
+  mapa: ReactNode;
+};
 const variacion = (n: number | null) =>
   n === null ? "—" : `${n > 0 ? "+" : ""}${numero(n)} pp.`;
 
 type Activa = { slug: string; x: number; y: number; ancho: number; fijada: boolean };
 const RUTA = "/datos/desempleo/";
 
-export function MapaRankingCliente({ filas, tasaChile, mapa }: Props) {
+export function MapaRankingCliente({ filas, tasaChile, periodo, mapa }: Props) {
   const [vista, setVista] = useState<"mapa" | "tiles">("mapa");
   const [orden, setOrden] = useState<"mayor" | "menor" | "norte">("mayor");
   const [activa, setActiva] = useState<Activa | null>(null);
   const geoRef = useRef<HTMLDivElement>(null);
+  const captureRef = useRef<HTMLDivElement>(null);
   const ocultar = useRef<number | null>(null);
   // En celular la tarjeta es un panel inferior sobre toda la página (el recuadro del mapa es angosto).
   const [compacto, setCompacto] = useState(false);
@@ -121,7 +128,7 @@ export function MapaRankingCliente({ filas, tasaChile, mapa }: Props) {
       : null;
 
   return (
-    <div className={styles.contenedor}>
+    <div className={styles.contenedor} ref={captureRef}>
       <div className={styles.encabezado}>
         <span className={styles.etiqueta}>VISTA GEOGRÁFICA</span>
         <div
@@ -294,6 +301,38 @@ export function MapaRankingCliente({ filas, tasaChile, mapa }: Props) {
           )}
         </div>
       </div>
+      <ChartExportBar
+        targetRef={captureRef}
+        chartId="desempleo-mapa-ranking-regional"
+        title="Desempleo por región en Chile"
+        sourceLabel="INE, Encuesta Nacional de Empleo"
+        dataset="desempleo"
+        country="CL"
+        canonicalPath="/datos/desempleo"
+        period={periodo}
+        license="CC BY-SA 4.0"
+        actions={["png", "csv"]}
+        variant="observatorio"
+        onBeforeCapture={() => setActiva(null)}
+        csv={() => ({
+          separator: ";",
+          decimalComma: true,
+          columns: [
+            "Posición",
+            "Región",
+            "Tasa de desocupación (%)",
+            "Variación 12 meses (pp.)",
+            "Nota INE",
+          ],
+          rows: ordenadas.map((f, idx) => [
+            idx + 1,
+            f.nombre,
+            f.tasa,
+            f.yoy,
+            f.nota ?? "",
+          ]),
+        })}
+      />
     </div>
   );
 }
@@ -338,6 +377,7 @@ function TarjetaRegion({
       className={panel ? `${styles.tarjeta} ${styles.tarjetaPanel}` : styles.tarjeta}
       style={panel ? undefined : { left: izquierda, top: Math.max(8, y - 40) }}
       role="dialog"
+      data-chart-tooltip="true"
       aria-label={`Desempleo en ${fila.nombre}`}
       onPointerEnter={onEntrar}
       onPointerLeave={onSalir}

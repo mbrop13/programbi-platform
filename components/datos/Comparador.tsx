@@ -39,6 +39,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import { trackEvent, trackEventOnce } from "@/lib/analytics/marketing";
 import {
   TIPO_ETIQUETAS,
@@ -625,6 +626,7 @@ export function Comparador({
 
       {/* Gráfico de trayectoria */}
       <Card className="gap-4 rounded-xl border border-border bg-card py-6 shadow-xs ring-0">
+        <div ref={chartRef} className="space-y-4">
         <CardHeader className="flex flex-col gap-3 px-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="text-base font-semibold text-foreground">
@@ -651,7 +653,7 @@ export function Comparador({
         </CardHeader>
 
         <CardContent className="px-6">
-          <div ref={chartRef}>
+          <div>
             {mostrarGrafico ? (
               <ComparadorChart
                 chartConfig={chartConfig}
@@ -668,6 +670,36 @@ export function Comparador({
             )}
           </div>
         </CardContent>
+        </div>
+        <div className="px-6">
+          <ChartExportBar
+            targetRef={chartRef}
+            chartId={`carreras-comparar-${itemsActivos.map((i) => i.carrera.slug).join("-vs-")}`}
+            title={`Comparación de sueldos: ${itemsActivos.map((i) => i.carrera.nombre).join(" vs. ")}`}
+            sourceLabel={`mifuturo.cl (SIES, Mineduc), edición ${edicion}`}
+            dataset="carreras"
+            country="CL"
+            canonicalPath="/datos/carreras/comparar"
+            period={pesosDe}
+            actions={["png", "csv"]}
+            variant="shadcn"
+            pngDisabled={!mostrarGrafico}
+            csv={() => ({
+              separator: ";",
+              decimalComma: true,
+              columns: [
+                "Año desde titulación",
+                ...itemsActivos.map(
+                  (item) => `${item.carrera.nombre} (${TIPO_ETIQUETAS[item.tipo].corto})`
+                ),
+              ],
+              rows: chartData.map((row) => [
+                row.anio ?? "",
+                ...itemsActivos.map((_, idx) => row[`c${idx}`] ?? null),
+              ]),
+            })}
+          />
+        </div>
       </Card>
 
       {/* Acciones de compartir y descargar tarjeta */}

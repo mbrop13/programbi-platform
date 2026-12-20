@@ -318,12 +318,20 @@ export function FichaCarreraClient({
             ing={data.ing}
             factorIpc={factorIpc}
             etiquetaPesos={etiquetaPesos}
+            carreraSlug={carrera.slug}
+            carreraNombre={carrera.nombre}
+            tipoCorto={TIPO_ETIQUETAS[tipoActivo].corto}
+            edicion={edicion}
           />
         </GraficoEnVista>
         <Percentiles
           pct={data.pct}
           factorIpc={factorIpc}
           etiquetaPesos={etiquetaPesos}
+          carreraSlug={carrera.slug}
+          carreraNombre={carrera.nombre}
+          tipoCorto={TIPO_ETIQUETAS[tipoActivo].corto}
+          edicion={edicion}
         />
       </div>
 
@@ -338,6 +346,10 @@ export function FichaCarreraClient({
           variacion={data.variacion}
           factorIpc={factorIpc}
           etiquetaPesos={etiquetaPesos}
+          carreraSlug={carrera.slug}
+          carreraNombre={carrera.nombre}
+          tipoCorto={TIPO_ETIQUETAS[tipoActivo].corto}
+          edicion={edicion}
         />
       </GraficoEnVista>
 

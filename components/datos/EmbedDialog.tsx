@@ -2,7 +2,10 @@
 
 import { useId, useRef, useState } from "react";
 import { X } from "lucide-react";
-import { trackEvent } from "@/lib/analytics/marketing";
+import {
+  trackDatosEmbedCopy,
+  trackDatosEmbedOpen,
+} from "@/lib/analytics/marketing";
 import { rutaTerritorio } from "@/lib/datos/regiones";
 import estilos from "./Observatorio.module.css";
 import modal from "./EmbedDialog.module.css";
@@ -20,7 +23,19 @@ export function EmbedDialog({ territorio, nombre }: { territorio: string; nombre
 
   return (
     <>
-      <button type="button" className={estilos.botonClaro} onClick={() => ref.current?.showModal()}>
+      <button
+        type="button"
+        className={estilos.botonClaro}
+        onClick={() => {
+          ref.current?.showModal();
+          trackDatosEmbedOpen({
+            chart_id: `desempleo-${territorio}`,
+            dataset: "desempleo",
+            country: "CL",
+            page_path: rutaTerritorio(territorio),
+          });
+        }}
+      >
         Insertar en tu sitio
       </button>
       <dialog
@@ -51,7 +66,13 @@ export function EmbedDialog({ territorio, nombre }: { territorio: string; nombre
             try {
               await navigator.clipboard.writeText(snippet);
               setEstado("copiado");
-              trackEvent("datos_embed_copy", { territorio });
+              trackDatosEmbedCopy({
+                territorio,
+                chart_id: `desempleo-${territorio}`,
+                dataset: "desempleo",
+                country: "CL",
+                page_path: rutaTerritorio(territorio),
+              });
             } catch {
               setEstado("error");
             }

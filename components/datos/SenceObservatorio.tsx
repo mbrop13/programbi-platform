@@ -1,4 +1,5 @@
 import Link from "@/components/datos/EnlaceNavegacionDatos";
+import { ChartExportCard } from "@/components/datos/chart-export/ChartExportCard";
 import { MigasDatos } from "@/components/datos/MigasDatos";
 import data from "@/data/datos-fase3/sence.json";
 
@@ -71,45 +72,68 @@ export function SenceObservatorio() {
             ) : null}
           </div>
 
-          <div className="overflow-x-auto rounded-[1.25rem] border border-line bg-white">
-            <table className="w-full min-w-[560px] text-left text-[15px] tabular-nums">
-              <caption className="sr-only">
-                Participaciones totales y aprobadas en capacitación por franquicia tributaria, {data.year}
-              </caption>
-              <thead className="bg-wash text-sm">
-                <tr>
-                  <th scope="col" className="px-4 py-3 font-semibold">Región</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Participaciones</th>
-                  <th scope="col" className="px-4 py-3 text-right font-semibold">Aprobadas</th>
-                </tr>
-              </thead>
-              <tbody>
-                {regiones.map((row) => (
-                  <tr key={row.region} className="border-t border-line">
-                    <th scope="row" className="px-4 py-3 font-medium">
-                      {tituloRegion(row.region)}
-                    </th>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-3">
-                        <span
-                          aria-hidden="true"
-                          className="h-2.5 rounded-full bg-empleo"
-                          style={{ width: `${Math.max(2, (row.total / max) * 100) * 0.6}%` }}
-                        />
-                        <span>{number.format(row.total)}</span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      {number.format(row.aprobados)}
-                      <span className="ml-1.5 text-sm text-muted-foreground">
-                        {pct.format(row.aprobados / row.total)}
-                      </span>
-                    </td>
+          <ChartExportCard
+            chartId="capacitacion-sence-regiones"
+            title={`Participaciones en capacitación SENCE por región (${data.year})`}
+            sourceLabel={`SENCE, Anuario Estadístico ${data.year}`}
+            dataset="capacitacion"
+            country="CL"
+            canonicalPath="/datos/capacitacion"
+            period={String(data.year)}
+            actions={["png", "csv"]}
+            variant="observatorio"
+            csv={{
+              separator: ";",
+              decimalComma: true,
+              columns: ["Región", "Participaciones totales", "Aprobadas", "Tasa de aprobación (%)"],
+              rows: regiones.map((row) => [
+                tituloRegion(row.region),
+                row.total,
+                row.aprobados,
+                Math.round((row.aprobados / row.total) * 1000) / 10,
+              ]),
+            }}
+          >
+            <div className="overflow-x-auto rounded-[1.25rem] border border-line bg-white">
+              <table className="w-full min-w-[560px] text-left text-[15px] tabular-nums">
+                <caption className="sr-only">
+                  Participaciones totales y aprobadas en capacitación por franquicia tributaria, {data.year}
+                </caption>
+                <thead className="bg-wash text-sm">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-semibold">Región</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">Participaciones</th>
+                    <th scope="col" className="px-4 py-3 text-right font-semibold">Aprobadas</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {regiones.map((row) => (
+                    <tr key={row.region} className="border-t border-line">
+                      <th scope="row" className="px-4 py-3 font-medium">
+                        {tituloRegion(row.region)}
+                      </th>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-3">
+                          <span
+                            aria-hidden="true"
+                            className="h-2.5 rounded-full bg-empleo"
+                            style={{ width: `${Math.max(2, (row.total / max) * 100) * 0.6}%` }}
+                          />
+                          <span>{number.format(row.total)}</span>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        {number.format(row.aprobados)}
+                        <span className="ml-1.5 text-sm text-muted-foreground">
+                          {pct.format(row.aprobados / row.total)}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </ChartExportCard>
         </div>
       </section>
 

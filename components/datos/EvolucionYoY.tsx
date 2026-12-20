@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { LineChart, Table2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/table";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { TradingViewCarreraChart } from "@/components/datos/charts/TradingViewCarreraChart";
+import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import type { CarreraTipoData } from "@/lib/datos/carreras";
 import { pesos, porcentaje, variacionPorcentual } from "@/lib/datos/formato";
 import { cn } from "@/lib/utils";
@@ -31,6 +32,10 @@ interface EvolucionYoYProps {
   variacion: CarreraTipoData["variacion"];
   factorIpc?: number;
   etiquetaPesos?: string;
+  carreraSlug?: string;
+  carreraNombre?: string;
+  tipoCorto?: string;
+  edicion?: string;
 }
 
 const ANOS_SERIE = ["2020", "2021", "2022", "2023", "2024"] as const;
@@ -58,8 +63,13 @@ export function EvolucionYoY({
   variacion,
   factorIpc = 1,
   etiquetaPesos = "pesos de sep-2026",
+  carreraSlug = "carrera",
+  carreraNombre = "Carrera",
+  tipoCorto,
+  edicion = "2026-2027",
 }: EvolucionYoYProps) {
   const [vista, setVista] = useState<"grafico" | "tabla">("grafico");
+  const captureRef = useRef<HTMLDivElement>(null);
 
   const tieneIng = ANOS_SERIE.some((a) => typeof evolIng4[a] === "number");
   const tieneEmp = ANOS_SERIE.some(
@@ -117,12 +127,14 @@ export function EvolucionYoY({
             Sin serie histórica de ingresos o empleabilidad disponible para este tipo de institución.
           </div>
         ) : vista === "grafico" ? (
-          <TradingViewCarreraChart
-            evolIng4={evolIng4}
-            evolEmp1={evolEmp1}
-            factorIpc={factorIpc}
-            etiquetaPesos={etiquetaPesos}
-          />
+          <div ref={captureRef}>
+            <TradingViewCarreraChart
+              evolIng4={evolIng4}
+              evolEmp1={evolEmp1}
+              factorIpc={factorIpc}
+              etiquetaPesos={etiquetaPesos}
+            />
+          </div>
         ) : (
           <div className="overflow-x-auto rounded-lg border border-border">
             <Table className="tabular-nums">
@@ -164,6 +176,42 @@ export function EvolucionYoY({
           Cada año compara cohortes distintas de titulados; los vacíos indican períodos sin el
           mínimo estadístico de casos publicado por el SIES.
         </p>
+        {tieneIng || tieneEmp ? (
+          <ChartExportBar
+            targetRef={captureRef}
+            chartId={`carreras-evolucion-${carreraSlug}`}
+            title={`Evolución histórica 2020–2024: ${carreraNombre}${tipoCorto ? ` (${tipoCorto})` : ""}`}
+            sourceLabel={`mifuturo.cl (SIES, Mineduc), edición ${edicion}`}
+            dataset="carreras"
+            country="CL"
+            canonicalPath={`/datos/carreras/${carreraSlug}`}
+            period="2020-2024"
+            actions={["png", "csv"]}
+            variant="shadcn"
+            pngDisabled={vista === "tabla"}
+            csv={{
+              separator: ";",
+              decimalComma: true,
+              columns: [
+                "Año",
+                `Sueldo real 4.º año (${etiquetaPesos})`,
+                "Empleabilidad 1.er año (%)",
+                "Empleabilidad 2.º año (%)",
+              ],
+              rows: ANOS_SERIE.map((ano) => {
+                const ingRaw = evolIng4[ano] ?? null;
+                const emp1 = evolEmp1[ano] ?? null;
+                const emp2 = evolEmp2[ano] ?? null;
+                return [
+                  ano,
+                  ingRaw !== null ? Math.round(ingRaw * factorIpc) : null,
+                  emp1 !== null ? Math.round(emp1 * 1000) / 10 : null,
+                  emp2 !== null ? Math.round(emp2 * 1000) / 10 : null,
+                ];
+              }),
+            }}
+          />
+        ) : null}
       </CardContent>
     </Card>
   );

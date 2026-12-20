@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import {
   enteroCo,
   nombreProgramaCo,
@@ -314,6 +315,41 @@ export function TablaCarrerasCo({
             </button>
           </div>
         ) : null}
+
+        <ChartExportBar
+          chartId="co-carreras-ranking"
+          title="Carreras y sueldos en Colombia (OLE y SNIES)"
+          sourceLabel="OLE (Mineduc) y SNIES"
+          dataset="carreras"
+          country="CO"
+          canonicalPath="/co/datos/carreras"
+          period="2026"
+          actions={["csv"]}
+          variant="shadcn"
+          csvDisabled={filtrados.length === 0}
+          csv={() => ({
+            separator: ";",
+            decimalComma: true,
+            columns: [
+              "Programa",
+              "Nivel",
+              "Área",
+              "Mediana COP 2026",
+              "Mediana SMMLV",
+              "% con 4 o más SMMLV",
+              "Graduados cotizantes",
+            ],
+            rows: filtrados.map((p) => [
+              nombreProgramaCo(p.programa),
+              p.nivel_formacion,
+              p.area_conocimiento,
+              p.mediana_cop_2026,
+              p.mediana_smmlv,
+              p.pct_4plus_smmlv,
+              p.graduados_cotizantes,
+            ]),
+          })}
+        />
       </CardContent>
     </Card>
   );

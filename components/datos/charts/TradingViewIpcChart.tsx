@@ -39,7 +39,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { trackEvent } from "@/lib/analytics/marketing";
+import { trackDatosChartDownload } from "@/lib/analytics/marketing";
+import {
+  buildCsvContent,
+  buildExportFilename,
+  downloadCsvFile,
+} from "@/lib/datos/chart-export";
+import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import { mesCorto, mesLargo } from "@/lib/datos/formato";
 import type { PuntoIpc } from "@/lib/datos/ipc";
 import { cn } from "@/lib/utils";
@@ -103,6 +109,7 @@ export function TradingViewIpcChart({ serie, className }: TradingViewIpcChartPro
   const [hoveredTime, setHoveredTime] = useState<string | null>(null);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const captureRef = useRef<HTMLDivElement | null>(null);
   const chartRef = useRef<IChartApi | null>(null);
 
   const enriched = useMemo<EnrichedIpcPoint[]>(() => {
@@ -386,23 +393,46 @@ export function TradingViewIpcChart({ serie, className }: TradingViewIpcChartPro
   };
 
   const handleDescargarCsv = () => {
-    const filas = [
-      "mes,periodo,indice_ipc_base_2023_100,variacion_mensual_pct,inflacion_12_meses_pct",
-      ...enriched.map(
-        (p) =>
-          `${p.m},"${p.mesLargoLabel}",${p.v.toFixed(2)},${
-            p.momPct !== null ? p.momPct.toFixed(2) : ""
-          },${p.yoyPct !== null ? p.yoyPct.toFixed(2) : ""}`
-      ),
-    ];
-    const blob = new Blob([filas.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "ipc-chile-ine-serie.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-    trackEvent("datos_download", { formato: "csv", recurso: "ipc-chile" });
+    const tfObj = TIMEFRAMES.find((t) => t.key === timeframe);
+    const filtered =
+      tfObj?.months && enriched.length > tfObj.months
+        ? enriched.slice(-tfObj.months)
+        : enriched;
+    const ultimoCodigo = filtered[filtered.length - 1]?.m ?? "serie";
+    const content = buildCsvContent({
+      title: "Evolución oficial del IPC en Chile (Base 2023 = 100)",
+      sourceLabel: "INE, IPC base 2023",
+      canonicalPath: "/datos/inflacion",
+      period: ultimoCodigo,
+      license: "CC BY-SA 4.0",
+      data: {
+        separator: ",",
+        decimalComma: false,
+        columns: [
+          "mes",
+          "periodo",
+          "indice_ipc_base_2023_100",
+          "variacion_mensual_pct",
+          "inflacion_12_meses_pct",
+        ],
+        rows: filtered.map((p) => [
+          p.m,
+          p.mesLargoLabel,
+          p.v.toFixed(2),
+          p.momPct !== null ? p.momPct.toFixed(2) : "",
+          p.yoyPct !== null ? p.yoyPct.toFixed(2) : "",
+        ]),
+      },
+    });
+    downloadCsvFile(buildExportFilename("ipc-chile", ultimoCodigo, "csv"), content);
+    trackDatosChartDownload({
+      formato: "csv",
+      chart_id: "ipc-chile",
+      recurso: "ipc-chile",
+      dataset: "inflacion",
+      country: "CL",
+      page_path: "/datos/inflacion",
+    });
     toast.success("Archivo CSV descargado");
   };
 
@@ -461,6 +491,24 @@ export function TradingViewIpcChart({ serie, className }: TradingViewIpcChartPro
             <Download className="size-3.5 text-muted-foreground" aria-hidden="true" />
             Exportar CSV
           </Button>
+          <ChartExportBar
+            inline
+            variant="shadcn"
+            targetRef={captureRef}
+            chartId="ipc-chile"
+            title="Evolución oficial del IPC en Chile"
+            sourceLabel="INE, IPC base 2023"
+            dataset="inflacion"
+            country="CL"
+            canonicalPath="/datos/inflacion"
+            embedPath="/datos/inflacion/embed/ipc"
+            embedHeight={420}
+            period={enriched[enriched.length - 1]?.m}
+            license="CC BY-SA 4.0"
+            actions={["png", "embed"]}
+            pngDisabled={showTable}
+            onBeforeCapture={() => setHoveredTime(null)}
+          />
         </CardAction>
       </CardHeader>
 
@@ -543,6 +591,7 @@ export function TradingViewIpcChart({ serie, className }: TradingViewIpcChartPro
           ) : null}
         </div>
 
+        <div ref={captureRef} className="space-y-4">
         {/* Live Financial HUD */}
         {!showTable && hudPoint && hudDisplay ? (
           <div className="flex flex-wrap items-baseline justify-between gap-3 rounded-lg border border-slate-200/80 bg-slate-50/70 px-4 py-3">
@@ -624,6 +673,7 @@ export function TradingViewIpcChart({ serie, className }: TradingViewIpcChartPro
             </Table>
           </div>
         )}
+        </div>
       </CardContent>
 
       <CardFooter className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 bg-slate-50/60 px-5 py-3 text-xs text-muted-foreground sm:px-6">

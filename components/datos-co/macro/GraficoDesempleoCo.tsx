@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   Area,
   AreaChart,
@@ -18,6 +18,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
+import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import { tasaCo } from "@/lib/datos-co/formato";
 import type { DesempleoCiudadCo, DesempleoNacionalPuntoCo } from "@/lib/datos-co/types";
 import { cn } from "@/lib/utils";
@@ -53,6 +54,8 @@ export function GraficoDesempleoCo({
 }: GraficoDesempleoCoProps) {
   const [rango, setRango] = useState<RangoSerie>("10y");
   const [orden, setOrden] = useState<"menor" | "mayor">("menor");
+  const nacionalCaptureRef = useRef<HTMLDivElement>(null);
+  const ciudadesCaptureRef = useRef<HTMLDivElement>(null);
 
   const puntosFiltrados = useMemo(() => {
     if (rango === "all") return serieNacional;
@@ -75,6 +78,7 @@ export function GraficoDesempleoCo({
   return (
     <div className="space-y-6">
       <Card className="rounded-xl border border-border bg-card shadow-xs ring-0">
+        <div ref={nacionalCaptureRef}>
         <CardHeader className="flex flex-col gap-3 border-b border-border/60 pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="text-lg font-semibold text-foreground">
@@ -153,9 +157,33 @@ export function GraficoDesempleoCo({
             </AreaChart>
           </ChartContainer>
         </CardContent>
+        </div>
+        <div className="px-6 pb-5">
+          <ChartExportBar
+            targetRef={nacionalCaptureRef}
+            chartId="co-desempleo-nacional"
+            title="Desempleo nacional mensual en Colombia"
+            sourceLabel="DANE, GEIH"
+            dataset="desempleo"
+            country="CO"
+            canonicalPath="/co/datos/desempleo"
+            embedPath="/co/datos/desempleo/embed/nacional"
+            embedHeight={400}
+            period={ultimo?.periodo}
+            actions={["png", "csv", "embed"]}
+            variant="shadcn"
+            csv={() => ({
+              separator: ";",
+              decimalComma: true,
+              columns: ["Período", "Tasa de desocupación (%)"],
+              rows: puntosFiltrados.map((p) => [p.periodo, p.tasa_desocupacion_pct]),
+            })}
+          />
+        </div>
       </Card>
 
       <Card className="rounded-xl border border-border bg-card shadow-xs ring-0">
+        <div ref={ciudadesCaptureRef}>
         <CardHeader className="flex flex-col gap-3 border-b border-border/60 pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="text-lg font-semibold text-foreground">
@@ -238,6 +266,27 @@ export function GraficoDesempleoCo({
             </BarChart>
           </ChartContainer>
         </CardContent>
+        </div>
+        <div className="px-6 pb-5">
+          <ChartExportBar
+            targetRef={ciudadesCaptureRef}
+            chartId="co-desempleo-ciudades"
+            title={`Desempleo por ciudad en Colombia (${periodoCiudades})`}
+            sourceLabel="DANE, GEIH"
+            dataset="desempleo"
+            country="CO"
+            canonicalPath="/co/datos/desempleo"
+            period={periodoCiudades}
+            actions={["png", "csv"]}
+            variant="shadcn"
+            csv={() => ({
+              separator: ";",
+              decimalComma: true,
+              columns: ["Ciudad", "Tasa de desocupación (%)"],
+              rows: ciudadesOrdenadas.map((c) => [c.ciudad, c.tasa_desocupacion_pct]),
+            })}
+          />
+        </div>
       </Card>
     </div>
   );

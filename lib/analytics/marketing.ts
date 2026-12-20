@@ -1619,25 +1619,75 @@ export function trackDatosCsvDownload(opts: {
   });
 }
 
+export function trackDatosChartDownload(opts: {
+  formato: "png" | "csv";
+  chart_id: string;
+  dataset: string;
+  country: string;
+  page_path?: string;
+  recurso?: string;
+}): void {
+  trackEvent("datos_download", {
+    formato: opts.formato,
+    chart_id: opts.chart_id,
+    recurso: opts.recurso ?? opts.chart_id,
+    dataset: opts.dataset,
+    country: opts.country,
+    page_path: opts.page_path,
+  });
+}
+
+export function trackDatosEmbedOpen(opts: {
+  chart_id: string;
+  dataset: string;
+  country: string;
+  page_path?: string;
+}): void {
+  trackEvent("datos_embed_open", {
+    chart_id: opts.chart_id,
+    dataset: opts.dataset,
+    country: opts.country,
+    page_path: opts.page_path,
+  });
+}
+
 export function trackDatosEmbedCopy(opts: {
-  seccion: "carreras" | "desempleo";
-  recurso: string;
+  seccion?: string;
+  recurso?: string;
+  chart_id?: string;
+  dataset?: string;
+  country?: string;
+  page_path?: string;
+  territorio?: string;
 }): void {
   trackEvent("datos_embed_copy", {
-    seccion: opts.seccion,
-    recurso: opts.recurso,
+    ...(opts.seccion !== undefined ? { seccion: opts.seccion } : {}),
+    ...(opts.recurso !== undefined ? { recurso: opts.recurso } : {}),
+    ...(opts.chart_id !== undefined ? { chart_id: opts.chart_id } : {}),
+    ...(opts.dataset !== undefined ? { dataset: opts.dataset } : {}),
+    ...(opts.country !== undefined ? { country: opts.country } : {}),
+    ...(opts.page_path !== undefined ? { page_path: opts.page_path } : {}),
+    ...(opts.territorio !== undefined ? { territorio: opts.territorio } : {}),
   });
 }
 
 export function trackDatosEmbedView(opts: {
-  seccion: "carreras" | "desempleo";
-  recurso: string;
+  seccion?: string;
+  recurso?: string;
+  chart_id?: string;
+  dataset?: string;
+  country?: string;
+  territorio?: string;
   referrer_host?: string;
 }): void {
   trackEvent("datos_embed_view", {
-    seccion: opts.seccion,
-    recurso: opts.recurso,
-    referrer_host: opts.referrer_host,
+    ...(opts.seccion !== undefined ? { seccion: opts.seccion } : {}),
+    ...(opts.recurso !== undefined ? { recurso: opts.recurso } : {}),
+    ...(opts.chart_id !== undefined ? { chart_id: opts.chart_id } : {}),
+    ...(opts.dataset !== undefined ? { dataset: opts.dataset } : {}),
+    ...(opts.country !== undefined ? { country: opts.country } : {}),
+    ...(opts.territorio !== undefined ? { territorio: opts.territorio } : {}),
+    ...(opts.referrer_host !== undefined ? { referrer_host: opts.referrer_host } : {}),
   });
 }
 

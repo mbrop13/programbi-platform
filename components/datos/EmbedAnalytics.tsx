@@ -22,7 +22,14 @@ export function EmbedAnalytics({ territorio }: { territorio: string }) {
     if (!allowAnalytics) return;
     let referrer_host = "";
     try { referrer_host = document.referrer ? new URL(document.referrer).hostname : ""; } catch { /* no referrer */ }
-    trackEvent("datos_embed_view", { territorio, referrer_host });
+    trackEvent("datos_embed_view", {
+      territorio,
+      recurso: territorio,
+      chart_id: `desempleo-${territorio}`,
+      dataset: "desempleo",
+      country: "CL",
+      referrer_host,
+    });
   }, [allowAnalytics, territorio]);
 
   if (!allowAnalytics) return null;

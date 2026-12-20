@@ -23,5 +23,5 @@ export function MapaRanking({ filas, tasaChile, periodo }: { filas: readonly Fil
   }).join("");
   const contenido = `<defs><pattern id="${patron}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#172e45" stroke-width="2"/></pattern></defs>${regiones}`;
   const mapaSvg = <svg className={styles.mapa} viewBox={mapa.viewBox} role="group" aria-label={`Mapa de desocupación por región, ${periodo}`} dangerouslySetInnerHTML={{ __html: contenido }} />;
-  return <MapaRankingCliente filas={filas} tasaChile={tasaChile} mapa={mapaSvg} />;
+  return <MapaRankingCliente filas={filas} tasaChile={tasaChile} periodo={periodo} mapa={mapaSvg} />;
 }

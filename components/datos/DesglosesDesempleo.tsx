@@ -2,8 +2,10 @@
 import { ArrowUpRight, BriefcaseBusiness, Users } from "lucide-react";
 import { EDAD, INFORMALIDAD, SEXO, seriesSectores, type FuenteDesglose } from "@/lib/datos/desempleo-desgloses";
 import { personas, periodo, tasa } from "@/lib/datos/desempleo-formato";
-import { NACIONAL } from "@/lib/datos/regiones";
+import { NACIONAL, rutaTerritorio } from "@/lib/datos/regiones";
 import type { Nota } from "@/lib/datos/desempleo";
+import { ChartExportBar } from "./chart-export/ChartExportBar";
+import { ChartExportCard } from "./chart-export/ChartExportCard";
 import estilo from "./DesglosesDesempleo.module.css";
 
 type Medida = { nombre: string; valor: number | undefined; nota?: Nota };
@@ -49,7 +51,7 @@ function variacionPersonas(valor: number) {
   return `${valor === 0 ? "" : valor > 0 ? "+" : "−"}${personas(Math.abs(valor))}`;
 }
 
-function Sectores({ territorio }: { territorio: string }) {
+function Sectores({ territorio, nombre }: { territorio: string; nombre: string }) {
   const datos = seriesSectores(territorio);
   if (!datos) return null;
   const orden = [...datos.filas].sort((a, b) => b.variacion - a.variacion);
@@ -58,6 +60,7 @@ function Sectores({ territorio }: { territorio: string }) {
   );
   const alzas = fiables.filter(({ variacion }) => variacion > 0).slice(0, 3);
   const caidas = fiables.filter(({ variacion }) => variacion < 0).slice(-3).reverse();
+  const canonicalPath = rutaTerritorio(territorio);
   return (
     <section className={estilo.tarjeta} aria-labelledby="ramas-titulo">
       <h3 id="ramas-titulo"><BriefcaseBusiness size={19} aria-hidden="true" /> Qué sectores cambiaron en doce meses</h3>
@@ -97,6 +100,39 @@ function Sectores({ territorio }: { territorio: string }) {
         </div>
       </details>
       <FuenteDesgloses fuente={datos.fuente} />
+      <ChartExportBar
+        chartId={`desempleo-sectores-${territorio}`}
+        title={`Ocupación por actividad económica en ${nombre}`}
+        sourceLabel="INE, Encuesta Nacional de Empleo"
+        dataset="desempleo"
+        country="CL"
+        canonicalPath={canonicalPath}
+        period={`${periodo(datos.periodo_anterior)} a ${periodo(datos.periodo)}`}
+        updatedAt={datos.fuente.fecha_actualizacion}
+        license="CC BY-SA 4.0"
+        actions={["csv"]}
+        variant="observatorio"
+        csv={{
+          separator: ";",
+          decimalComma: true,
+          columns: [
+            "Actividad económica",
+            periodo(datos.periodo_anterior),
+            periodo(datos.periodo),
+            "Variación personas",
+            "Nota anterior",
+            "Nota actual",
+          ],
+          rows: orden.map((fila) => [
+            fila.nombre,
+            fila.anterior,
+            fila.actual,
+            fila.variacion,
+            fila.nota_anterior ?? "",
+            fila.nota_actual ?? "",
+          ]),
+        }}
+      />
     </section>
   );
 }
@@ -105,10 +141,11 @@ export function DesglosesDesempleo({ territorio, nombre }: { territorio: string;
   const hombres = SEXO.series[`${territorio}:hombres`]?.at(-1);
   const mujeres = SEXO.series[`${territorio}:mujeres`]?.at(-1);
   const informalidad = INFORMALIDAD.series[territorio]?.at(-1);
-  const edades = tramos.map(([clave, nombre]) => {
+  const edades = tramos.map(([clave, etiqueta]) => {
     const fila = EDAD.series[clave]?.at(-1);
-    return { nombre, valor: fila?.valores.tasa, nota: fila?.notas.tasa ?? fila?.notas.des };
+    return { nombre: etiqueta, valor: fila?.valores.tasa, nota: fila?.notas.tasa ?? fila?.notas.des };
   });
+  const canonicalPath = rutaTerritorio(territorio);
 
   return (
     <section id="desgloses" className={estilo.bloque} aria-labelledby="desgloses-titulo">
@@ -118,39 +155,109 @@ export function DesglosesDesempleo({ territorio, nombre }: { territorio: string;
         : "Desocupación por sexo, informalidad y cambios regionales por actividad económica."}</p>
       <div className={estilo.columnas}>
         {hombres && mujeres && (
-          <section className={estilo.tarjeta} aria-labelledby="sexo-titulo">
-            <h3 id="sexo-titulo"><Users size={19} aria-hidden="true" /> Desocupación por sexo</h3>
-            <Barras escala={Math.max(15, hombres.valores.tasa ?? 0, mujeres.valores.tasa ?? 0)} medidas={[
-              { nombre: "Mujeres", valor: mujeres.valores.tasa, nota: mujeres.notas.tasa ?? mujeres.notas.des },
-              { nombre: "Hombres", valor: hombres.valores.tasa, nota: hombres.notas.tasa ?? hombres.notas.des },
-            ]} />
-            <FuenteDesgloses fuente={SEXO.fuente} periodoCodigo={hombres.p} />
-          </section>
+          <ChartExportCard
+            className={estilo.tarjeta}
+            chartId={`desempleo-sexo-${territorio}`}
+            title={`Desocupación por sexo en ${nombre}`}
+            sourceLabel="INE, Encuesta Nacional de Empleo"
+            dataset="desempleo"
+            country="CL"
+            canonicalPath={canonicalPath}
+            period={periodo(hombres.p)}
+            updatedAt={SEXO.fuente.fecha_actualizacion}
+            license="CC BY-SA 4.0"
+            actions={["png", "csv"]}
+            variant="observatorio"
+            csv={{
+              separator: ";",
+              decimalComma: true,
+              columns: ["Sexo", "Período", "Tasa de desocupación (%)", "Nota INE"],
+              rows: [
+                ["Mujeres", periodo(mujeres.p), mujeres.valores.tasa ?? null, mujeres.notas.tasa ?? mujeres.notas.des ?? ""],
+                ["Hombres", periodo(hombres.p), hombres.valores.tasa ?? null, hombres.notas.tasa ?? hombres.notas.des ?? ""],
+              ],
+            }}
+          >
+            <section aria-labelledby="sexo-titulo">
+              <h3 id="sexo-titulo"><Users size={19} aria-hidden="true" /> Desocupación por sexo</h3>
+              <Barras escala={Math.max(15, hombres.valores.tasa ?? 0, mujeres.valores.tasa ?? 0)} medidas={[
+                { nombre: "Mujeres", valor: mujeres.valores.tasa, nota: mujeres.notas.tasa ?? mujeres.notas.des },
+                { nombre: "Hombres", valor: hombres.valores.tasa, nota: hombres.notas.tasa ?? hombres.notas.des },
+              ]} />
+              <FuenteDesgloses fuente={SEXO.fuente} periodoCodigo={hombres.p} />
+            </section>
+          </ChartExportCard>
         )}
         {informalidad && (
-          <section className={estilo.tarjeta} aria-labelledby="informalidad-titulo">
-            <h3 id="informalidad-titulo"><BriefcaseBusiness size={19} aria-hidden="true" /> Ocupación informal</h3>
-            <Barras medidas={[
-              { nombre: "Total", valor: informalidad.valores.tasa, nota: informalidad.notas.tasa },
-              { nombre: "Mujeres", valor: informalidad.valores.mujeres, nota: informalidad.notas.mujeres },
-              { nombre: "Hombres", valor: informalidad.valores.hombres, nota: informalidad.notas.hombres },
-            ]} />
-            <p>Porcentaje de las personas ocupadas cuyo empleo se clasifica como informal.</p>
-            <FuenteDesgloses fuente={INFORMALIDAD.fuente} periodoCodigo={informalidad.p} />
-          </section>
+          <ChartExportCard
+            className={estilo.tarjeta}
+            chartId={`desempleo-informalidad-${territorio}`}
+            title={`Ocupación informal en ${nombre}`}
+            sourceLabel="INE, Encuesta Nacional de Empleo"
+            dataset="desempleo"
+            country="CL"
+            canonicalPath={canonicalPath}
+            period={periodo(informalidad.p)}
+            updatedAt={INFORMALIDAD.fuente.fecha_actualizacion}
+            license="CC BY-SA 4.0"
+            actions={["png", "csv"]}
+            variant="observatorio"
+            csv={{
+              separator: ";",
+              decimalComma: true,
+              columns: ["Grupo", "Período", "Tasa de informalidad (%)", "Nota INE"],
+              rows: [
+                ["Total", periodo(informalidad.p), informalidad.valores.tasa ?? null, informalidad.notas.tasa ?? ""],
+                ["Mujeres", periodo(informalidad.p), informalidad.valores.mujeres ?? null, informalidad.notas.mujeres ?? ""],
+                ["Hombres", periodo(informalidad.p), informalidad.valores.hombres ?? null, informalidad.notas.hombres ?? ""],
+              ],
+            }}
+          >
+            <section aria-labelledby="informalidad-titulo">
+              <h3 id="informalidad-titulo"><BriefcaseBusiness size={19} aria-hidden="true" /> Ocupación informal</h3>
+              <Barras medidas={[
+                { nombre: "Total", valor: informalidad.valores.tasa, nota: informalidad.notas.tasa },
+                { nombre: "Mujeres", valor: informalidad.valores.mujeres, nota: informalidad.notas.mujeres },
+                { nombre: "Hombres", valor: informalidad.valores.hombres, nota: informalidad.notas.hombres },
+              ]} />
+              <p>Porcentaje de las personas ocupadas cuyo empleo se clasifica como informal.</p>
+              <FuenteDesgloses fuente={INFORMALIDAD.fuente} periodoCodigo={informalidad.p} />
+            </section>
+          </ChartExportCard>
         )}
       </div>
       {territorio === NACIONAL && edades.some((edad) => edad.valor !== undefined) && (
-        <section className={estilo.tarjeta} aria-labelledby="edad-titulo">
-          <h3 id="edad-titulo">Desocupación por tramo de edad</h3>
-          <Barras escala={Math.max(30, ...edades.map((edad) => edad.valor ?? 0))} medidas={edades} />
-          <a className={estilo.enlace} href="/datos/desempleo/jovenes">
-            Ver empleo juvenil en Chile <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-          <FuenteDesgloses fuente={EDAD.fuente} periodoCodigo={EDAD.series["15-24"]?.at(-1)?.p} />
-        </section>
+        <ChartExportCard
+          className={estilo.tarjeta}
+          chartId="desempleo-edad-nacional"
+          title="Desocupación por tramo de edad en Chile"
+          sourceLabel="INE, Encuesta Nacional de Empleo"
+          dataset="desempleo"
+          country="CL"
+          canonicalPath={canonicalPath}
+          period={EDAD.series["15-24"]?.at(-1)?.p ? periodo(EDAD.series["15-24"]!.at(-1)!.p) : undefined}
+          updatedAt={EDAD.fuente.fecha_actualizacion}
+          license="CC BY-SA 4.0"
+          actions={["png", "csv"]}
+          variant="observatorio"
+          csv={{
+            separator: ";",
+            decimalComma: true,
+            columns: ["Tramo de edad", "Tasa de desocupación (%)", "Nota INE"],
+            rows: edades.map((edad) => [edad.nombre, edad.valor ?? null, edad.nota ?? ""]),
+          }}
+        >
+          <section aria-labelledby="edad-titulo">
+            <h3 id="edad-titulo">Desocupación por tramo de edad</h3>
+            <Barras escala={Math.max(30, ...edades.map((edad) => edad.valor ?? 0))} medidas={edades} />
+            <a className={estilo.enlace} href="/datos/desempleo/jovenes">
+              Ver empleo juvenil en Chile <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <FuenteDesgloses fuente={EDAD.fuente} periodoCodigo={EDAD.series["15-24"]?.at(-1)?.p} />
+          </section>
+        </ChartExportCard>
       )}
-      <Sectores territorio={territorio} />
+      <Sectores territorio={territorio} nombre={nombre} />
       <p className={estilo.fuente}>Las notas a y b señalan estimaciones poco fiables o no fiables, respectivamente. Los cambios pequeños pueden no ser estadísticamente significativos.</p>
     </section>
   );

@@ -953,7 +953,19 @@
       ]
     },
     {
+      "source": "/datos/desempleo/embed/:territorio*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
       "source": "/datos/carreras/embed/:ranking*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/datos/inflacion/embed/:chart*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/:pais(co|ar|mx|pe)/datos/:seccion(desempleo|inflacion|carreras|salario-minimo)/embed/:chart*",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {

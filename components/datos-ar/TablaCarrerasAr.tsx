@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, Search } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import {
@@ -9,6 +9,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
+import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import { enteroAr, pesosAr, tasaAr } from "@/lib/datos-ar/formato";
 import type { DisciplinaAraucano } from "@/lib/datos-ar/types";
 import { cn } from "@/lib/utils";
@@ -45,6 +46,7 @@ export function TablaCarrerasAr({
   const [busqueda, setBusqueda] = useState("");
   const [sortKey, setSortKey] = useState<SortKey>("medianaAjustadaOct2026");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
+  const chartCaptureRef = useRef<HTMLDivElement>(null);
 
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -98,6 +100,7 @@ export function TablaCarrerasAr({
     <div className="space-y-6">
       {mostrarGrafico && topChartData.length > 0 ? (
         <div className="rounded-2xl border border-border bg-card p-5 shadow-xs sm:p-6">
+          <div ref={chartCaptureRef}>
           <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <div>
               <h3 className="text-base font-semibold text-foreground">
@@ -150,6 +153,25 @@ export function TablaCarrerasAr({
               />
             </BarChart>
           </ChartContainer>
+          </div>
+          <ChartExportBar
+            targetRef={chartCaptureRef}
+            chartId="ar-carreras-top12"
+            title="Top 12 disciplinas por mediana salarial ajustada (Argentina)"
+            sourceLabel="CEP XXI (Araucano / SIPA) e INDEC"
+            dataset="carreras"
+            country="AR"
+            canonicalPath="/ar/datos/carreras"
+            period={mesAjusteLabel}
+            actions={["png", "csv"]}
+            variant="shadcn"
+            csv={() => ({
+              separator: ";",
+              decimalComma: true,
+              columns: ["Disciplina", `Mediana ajustada ARS (${mesAjusteLabel})`],
+              rows: topChartData.map((d) => [d.etiqueta, d.medianaAjustada]),
+            })}
+          />
         </div>
       ) : null}
 

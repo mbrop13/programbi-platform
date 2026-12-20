@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CartesianGrid,
   LabelList,
@@ -13,6 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import { trackEvent } from "@/lib/analytics/marketing";
+import { ChartExportBar } from "./chart-export/ChartExportBar";
 import styles from "./ExploradorDesempleo.module.css";
 
 type Periodo = { codigo: string; label: string };
@@ -188,6 +189,13 @@ export default function ExploradorGraficos({
   const [b, setB] = useState("");
   const [orden, setOrden] = useState<"nombre" | "diferencia">("diferencia");
   const [ascendente, setAscendente] = useState(false);
+  const historicoCaptureRef = useRef<HTMLDivElement>(null);
+  const compararCaptureRef = useRef<HTMLDivElement>(null);
+  const periodosCaptureRef = useRef<HTMLDivElement>(null);
+  const canonicalPath =
+    territorio === "nacional"
+      ? "/datos/desempleo"
+      : `/datos/desempleo/${territorio}`;
   useEffect(() => {
     const controller = new AbortController();
     fetch(`/datos/desempleo/explorador.json?v=${encodeURIComponent(version)}`, {
@@ -426,17 +434,51 @@ export default function ExploradorGraficos({
                   ? "No se pudo cargar la serie ajustada. Presiona Desestacionalizada para reintentar."
                   : "Cargando la serie desestacionalizada…"}
               </div>
-            ) : <Grafico
-              data={history}
-              series={[
-                { key: nombre, color: "#1890ff" },
-                ...(territorio !== "nacional"
-                  ? [{ key: "Chile", color: "#888" }]
-                  : []),
-              ]}
-              label={`Evolución de la tasa de desocupación ${ajustada ? "desestacionalizada " : ""}de ${nombre}`}
-              pandemia
-            />}
+            ) : (
+              <div ref={historicoCaptureRef}>
+                <Grafico
+                  data={history}
+                  series={[
+                    { key: nombre, color: "#1890ff" },
+                    ...(territorio !== "nacional"
+                      ? [{ key: "Chile", color: "#888" }]
+                      : []),
+                  ]}
+                  label={`Evolución de la tasa de desocupación ${ajustada ? "desestacionalizada " : ""}de ${nombre}`}
+                  pandemia
+                />
+              </div>
+            )}
+            <ChartExportBar
+              targetRef={historicoCaptureRef}
+              chartId={`desempleo-historico-${territorio}${ajustada ? "-ajustada" : ""}`}
+              title={`Histórico de desempleo en ${nombre}${ajustada ? " (desestacionalizada)" : ""}`}
+              sourceLabel="INE, Encuesta Nacional de Empleo"
+              dataset="desempleo"
+              country="CL"
+              canonicalPath={canonicalPath}
+              period={periodos.at(-1)?.codigo}
+              license="CC BY-SA 4.0"
+              actions={["png", "csv"]}
+              variant="observatorio"
+              pngDisabled={ajustada && !archivoAjuste}
+              csv={() => ({
+                separator: ";",
+                decimalComma: true,
+                columns: [
+                  "Trimestre móvil",
+                  "Código",
+                  `${nombre} (%)`,
+                  ...(territorio !== "nacional" ? ["Chile (%)"] : []),
+                ],
+                rows: history.map((row) => [
+                  row.label,
+                  row.codigo,
+                  (row as Record<string, string | number | null>)[nombre] ?? null,
+                  ...(territorio !== "nacional" ? [row.Chile ?? null] : []),
+                ]),
+              })}
+            />
             {ajustada && archivoAjuste && (
               <>
                 <p className={styles.subtle}>
@@ -490,18 +532,42 @@ export default function ExploradorGraficos({
                 </label>
               ))}
             </fieldset>
-            <Grafico
-              data={estacional}
-              series={anos.map((y) => ({
-                key: String(y),
-                color:
-                  y === years.at(-1)
-                    ? "#1890ff"
-                    : y === (years.at(-1) ?? 0) - 1
-                      ? "#e38700"
-                      : "#aaa",
-              }))}
-              label={`Tendencias estacionales de ${nombre} por año`}
+            <div ref={historicoCaptureRef}>
+              <Grafico
+                data={estacional}
+                series={anos.map((y) => ({
+                  key: String(y),
+                  color:
+                    y === years.at(-1)
+                      ? "#1890ff"
+                      : y === (years.at(-1) ?? 0) - 1
+                        ? "#e38700"
+                        : "#aaa",
+                }))}
+                label={`Tendencias estacionales de ${nombre} por año`}
+              />
+            </div>
+            <ChartExportBar
+              targetRef={historicoCaptureRef}
+              chartId={`desempleo-estacional-${territorio}`}
+              title={`Estacionalidad del desempleo en ${nombre}`}
+              sourceLabel="INE, Encuesta Nacional de Empleo"
+              dataset="desempleo"
+              country="CL"
+              canonicalPath={canonicalPath}
+              period={periodos.at(-1)?.codigo}
+              license="CC BY-SA 4.0"
+              actions={["png", "csv"]}
+              variant="observatorio"
+              csv={() => ({
+                separator: ";",
+                decimalComma: true,
+                columns: ["Trimestre móvil", ...anos.map((y) => String(y))],
+                rows: estacional.map((row) => [
+                  row.label,
+                  ...anos.map((y) => row[String(y)] ?? null),
+                ]),
+              })}
             />
             <details className={styles.tableDetails}>
               <summary>Ver tabla de datos estacionales</summary>
@@ -620,16 +686,41 @@ export default function ExploradorGraficos({
             </label>
           ))}
         </fieldset>
-        <Grafico
-          data={compare}
-          series={[
-            { key: "Chile", color: "#1890ff" },
-            ...selected.map((t, i) => ({
-              key: t.nombre,
-              color: ["#e38700", "#686868", "#a3a3a0"][i],
-            })),
-          ]}
-          label="Comparación de tasas regionales con Chile"
+        <div ref={compararCaptureRef}>
+          <Grafico
+            data={compare}
+            series={[
+              { key: "Chile", color: "#1890ff" },
+              ...selected.map((t, i) => ({
+                key: t.nombre,
+                color: ["#e38700", "#686868", "#a3a3a0"][i],
+              })),
+            ]}
+            label="Comparación de tasas regionales con Chile"
+          />
+        </div>
+        <ChartExportBar
+          targetRef={compararCaptureRef}
+          chartId={`desempleo-comparar-regiones-${territorio}`}
+          title="Comparación de tasas regionales de desempleo con Chile"
+          sourceLabel="INE, Encuesta Nacional de Empleo"
+          dataset="desempleo"
+          country="CL"
+          canonicalPath={canonicalPath}
+          period={periodos.at(-1)?.codigo}
+          license="CC BY-SA 4.0"
+          actions={["png", "csv"]}
+          variant="observatorio"
+          csv={() => ({
+            separator: ";",
+            decimalComma: true,
+            columns: ["Período", "Chile (%)", ...selected.map((t) => `${t.nombre} (%)`)],
+            rows: periodos.map((p, i) => [
+              p.label,
+              chile.tasas[i] ?? null,
+              ...selected.map((t) => t.tasas[i] ?? null),
+            ]),
+          })}
         />
         <details className={styles.tableDetails}>
           <summary>Ver tabla de datos de la comparación</summary>
@@ -727,29 +818,60 @@ export default function ExploradorGraficos({
             .
           </p>
         )}
-        <div className={styles.tiles} aria-label="Variación por región">
-          {regionalRows.map(({ t, diff }) => (
-            <div
-              className={styles.tile}
-              key={t.slug}
-              style={{
-                backgroundColor:
-                  (diff ?? 0) === 0
-                    ? "#f3f3f0"
-                    : (diff ?? 0) > 0
-                      ? `rgba(227,135,0,${0.12 + (0.45 * Math.abs(diff ?? 0)) / maxMagnitud})`
-                      : `rgba(24,105,173,${0.12 + (0.35 * Math.abs(diff ?? 0)) / maxMagnitud})`,
-              }}
-            >
-              <strong>{t.nombre}</strong>
-              <br />
-              {pp(diff)}
-            </div>
-          ))}
+        <div ref={periodosCaptureRef}>
+          <div className={styles.tiles} aria-label="Variación por región">
+            {regionalRows.map(({ t, diff }) => (
+              <div
+                className={styles.tile}
+                key={t.slug}
+                style={{
+                  backgroundColor:
+                    (diff ?? 0) === 0
+                      ? "#f3f3f0"
+                      : (diff ?? 0) > 0
+                        ? `rgba(227,135,0,${0.12 + (0.45 * Math.abs(diff ?? 0)) / maxMagnitud})`
+                        : `rgba(24,105,173,${0.12 + (0.35 * Math.abs(diff ?? 0)) / maxMagnitud})`,
+                }}
+              >
+                <strong>{t.nombre}</strong>
+                <br />
+                {pp(diff)}
+              </div>
+            ))}
+          </div>
+          <p className={styles.subtle}>
+            Naranja: aumento · Azul: disminución · Gris: sin cambio
+          </p>
         </div>
-        <p className={styles.subtle}>
-          Naranja: aumento · Azul: disminución · Gris: sin cambio
-        </p>
+        <ChartExportBar
+          targetRef={periodosCaptureRef}
+          chartId={`desempleo-comparar-periodos-${territorio}`}
+          title={`Comparación de desempleo entre ${periodos[ib]?.label ?? b} y ${periodos[ia]?.label ?? a}`}
+          sourceLabel="INE, Encuesta Nacional de Empleo"
+          dataset="desempleo"
+          country="CL"
+          canonicalPath={canonicalPath}
+          period={`${b}-vs-${a}`}
+          license="CC BY-SA 4.0"
+          actions={["png", "csv"]}
+          variant="observatorio"
+          csv={() => ({
+            separator: ";",
+            decimalComma: true,
+            columns: [
+              "Territorio",
+              `${periodos[ia]?.label ?? a} (%)`,
+              `${periodos[ib]?.label ?? b} (%)`,
+              "Diferencia (pp.)",
+            ],
+            rows: rows.map(({ t, va, vb, diff }) => [
+              t.nombre,
+              va ?? null,
+              vb ?? null,
+              diff ?? null,
+            ]),
+          })}
+        />
         <div className={styles.tableWrap}>
           <table className={styles.table}>
             <caption>Comparación de períodos por territorio</caption>

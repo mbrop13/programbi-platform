@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   Area,
   AreaChart,
@@ -15,6 +15,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
+import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import { pesosCo, tasaCo } from "@/lib/datos-co/formato";
 import type { InflacionPuntoCo } from "@/lib/datos-co/types";
 import { cn } from "@/lib/utils";
@@ -52,6 +53,7 @@ export function CalculadoraIpcCo({ serie }: CalculadoraIpcCoProps) {
   const [origen, setOrigen] = useState(periodoDefaultOrigen);
   const [destino, setDestino] = useState(periodoDefaultDestino);
   const [rango, setRango] = useState<RangoIpc>("10y");
+  const chartCaptureRef = useRef<HTMLDivElement>(null);
 
   const mapaPeriodos = useMemo(() => {
     const mapa = new Map<string, InflacionPuntoCo>();
@@ -381,6 +383,7 @@ export function CalculadoraIpcCo({ serie }: CalculadoraIpcCoProps) {
       </Card>
 
       <Card className="rounded-xl border border-border bg-card shadow-xs ring-0">
+        <div ref={chartCaptureRef}>
         <CardHeader className="flex flex-col gap-3 border-b border-border/60 pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="text-lg font-semibold text-foreground">
@@ -458,6 +461,33 @@ export function CalculadoraIpcCo({ serie }: CalculadoraIpcCoProps) {
             </AreaChart>
           </ChartContainer>
         </CardContent>
+        </div>
+        <div className="px-6 pb-5">
+          <ChartExportBar
+            targetRef={chartCaptureRef}
+            chartId="co-inflacion-ipc"
+            title="Inflación anual en Colombia (variación 12 meses del IPC)"
+            sourceLabel="DANE, IPC Colombia"
+            dataset="inflacion"
+            country="CO"
+            canonicalPath="/co/datos/inflacion"
+            embedPath="/co/datos/inflacion/embed/ipc"
+            embedHeight={400}
+            period={ultimo?.periodo}
+            actions={["png", "csv", "embed"]}
+            variant="shadcn"
+            csv={() => ({
+              separator: ";",
+              decimalComma: true,
+              columns: ["Período", "Índice IPC (base dic-2018=100)", "Variación 12 meses (%)"],
+              rows: serieConVar.map((p) => [
+                p.periodo,
+                p.indice_base_dic2018,
+                p.var_12m_pct,
+              ]),
+            })}
+          />
+        </div>
       </Card>
     </div>
   );
