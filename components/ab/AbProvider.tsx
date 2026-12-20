@@ -70,7 +70,7 @@ export function AbProvider({ assignments, children, checkout = false }: {
 
 export function PreviewPill({ variant }: { variant: AbVariant }) {
   return (
-    <aside aria-live="polite" style={{
+    <aside data-ab-preview={variant} aria-live="polite" style={{
       position: "fixed", zIndex: 60, top: "calc(5.5rem + env(safe-area-inset-top))", right: 12,
       font: "500 12px/1.5 system-ui", color: "white", background: "#19243a",
       padding: "6px 12px", borderRadius: 24, boxShadow: "0 2px 8px #0002",

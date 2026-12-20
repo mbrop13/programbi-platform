@@ -5,17 +5,22 @@ import { AbProvider, PreviewPill } from "./AbProvider";
 import { ExperimentSwitch } from "./ExperimentSwitch";
 
 type Slot = "home" | "course" | "guide" | "mobileNav";
-type Props = { name: Slot; a: ReactNode; pageProps?: Record<string, unknown> };
+type DesignProps = { children: ReactNode; pageProps?: { params: Promise<{ pais?: string }> } };
+type Props = { name: Slot; a: ReactNode; pageProps?: DesignProps["pageProps"] };
 
-// Conectar aquí HomeV2, CoursePageV2, GuideLayoutV2 y MobileBottomNavV2.
-// Importar cada V2 dentro de su rama del Server Component. El CTA sticky
-// manda: ocultar/integrar el menú o apilarlo con --pbi-bottom-offset
-// (safe-area incluida), reservado en SSR. Solo móvil, nav accesible y motion-safe.
-const designs: Partial<Record<Slot, ComponentType<Pick<Props, "pageProps">>>> = {};
+// Los imports se ejecutan solo si ExperimentSwitch renderiza B. A mantiene
+// sus componentes originales y en escritorio B conserva el mismo contenido.
+const designs: Partial<Record<Slot, ComponentType<DesignProps>>> = {
+  async home({ pageProps, children }) {
+    if (!pageProps) return children;
+    const { HomeV2 } = await import("./mobile/HomeV2");
+    return <HomeV2 params={pageProps.params} />;
+  },
+};
 
 export function DesignSlot({ name, a, pageProps }: Props) {
   const V2 = designs[name];
-  return <ExperimentSwitch experiment="redesign_2026" a={a} b={V2 ? <V2 pageProps={pageProps} /> : undefined} />;
+  return <ExperimentSwitch experiment="redesign_2026" a={a} b={V2 ? <V2 pageProps={pageProps}>{a}</V2> : undefined} />;
 }
 
 type LayoutProps = { children: ReactNode; params: Promise<Record<string, string>> };

@@ -154,6 +154,7 @@ export default function PromoPopupView({ visiblePopup, isVisible, handleDismiss 
     <AnimatePresence>
       {isVisible && (
         <motion.div
+          data-pbi-promo=""
           className="fixed bottom-5 left-5 z-[9999] w-[calc(100%-2.5rem)] sm:w-[400px] pointer-events-auto"
           initial={{ opacity: 0, x: -30, y: 30, scale: 0.95 }}
           animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
