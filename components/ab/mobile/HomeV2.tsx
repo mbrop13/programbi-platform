@@ -30,8 +30,8 @@ function title(h1: string, nombre: string) {
   if (!h1.startsWith(prefix) || !h1.endsWith(nombre)) return undefined;
   return (
     <>
-      <span className={s.line}>Cursos <Reel start={0} />de</span>{" "}
-      <span className={s.line}>análisis <Reel start={1} />de datos</span>{" "}
+      <span className={s.line}><span className={s.lead}>Cursos</span> <Reel start={0} /><span className={s.tail}>de</span></span>{" "}
+      <span className={s.line}><span className={s.lead}>análisis</span> <Reel start={1} /><span className={s.tail}>de datos</span></span>{" "}
       <span className={s.line}><span className={s.live}>en vivo</span> <Reel start={2} /></span>
       <span className={s.line}>{h1.slice(prefix.length, -nombre.length)}<em className="italic font-semibold">{nombre}</em><span aria-hidden className={s.stop} /></span>
     </>
