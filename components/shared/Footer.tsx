@@ -25,6 +25,7 @@ const companyLinks = [
   { label: "Precios", href: "/precios" },
   { label: "Plantillas Power BI y SQL", href: "/plantillas" },
   { label: "Simulador PL-300 gratis", href: "/simulador-pl-300" },
+  { label: "Herramientas gratis", href: "/herramientas" },
   { label: "Conversor Excel a DAX", href: "/herramientas/excel-a-dax" },
   { label: "Sueldos analista de datos Chile", href: "/sueldos-analista-datos-chile" },
   { label: "Referidos", href: "/referidos" },

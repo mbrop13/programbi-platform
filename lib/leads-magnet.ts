@@ -1,6 +1,8 @@
 export const RECURSO_PLANTILLA_VENTAS = "plantilla-ventas-powerbi";
 export const ARCHIVO_PLANTILLA_VENTAS = "/plantillas/plantilla-ventas-powerbi.csv";
 export const NOMBRE_PLANTILLA_VENTAS = "plantilla-ventas-powerbi.csv";
+export const RECURSO_GENERADOR_DATASETS = "generador-datasets-pack";
+export const RECURSO_TRADUCTOR_EXCEL = "traductor-excel-equivalencias";
 
 export interface PlantillaLeadMagnet {
   recurso: string;
@@ -334,6 +336,8 @@ export const PLANTILLAS_DATOS_CARRERAS = {
 
 const RECURSOS_PERMITIDOS = new Set<string>([
   RECURSO_PLANTILLA_VENTAS,
+  RECURSO_GENERADOR_DATASETS,
+  RECURSO_TRADUCTOR_EXCEL,
   "test-sql",
   "test-excel",
   ...Object.values(PLANTILLAS_PERU).map((item) => item.recurso),

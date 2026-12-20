@@ -203,6 +203,12 @@ export default function ExcelADaxPage() {
 
           <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm">
             <Link
+              href="/herramientas/traductor-excel-dax-sql"
+              className="font-semibold text-ink no-underline underline-offset-4 hover:underline"
+            >
+              Traductor Excel español ↔ inglés y formateador DAX/SQL →
+            </Link>
+            <Link
               href="/cursos/power-bi"
               className="font-semibold text-ink no-underline underline-offset-4 hover:underline"
             >

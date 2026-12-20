@@ -266,6 +266,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entrada("/simulador-pl-300", 0.85, "monthly"),
     entrada("/herramientas", 0.8, "monthly"),
     entrada("/herramientas/excel-a-dax", 0.8, "monthly"),
+    entrada("/herramientas/traductor-excel-dax-sql", 0.8, "monthly"),
+    entrada("/herramientas/generador-datasets", 0.8, "monthly"),
     entrada("/sueldos-analista-datos-chile", 0.8, "monthly"),
     entrada("/verificar-certificado", 0.5, "monthly"),
     // La raíz del test de nivel SÍ es indexable; las variantes país no (WS6)

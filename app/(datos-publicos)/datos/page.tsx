@@ -347,6 +347,15 @@ export default function DatosPage() {
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </p>
+            <p className="mt-2 text-sm">
+              <Link
+                href="/herramientas"
+                className="inline-flex items-center gap-1.5 font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                Herramientas gratis: Excel, DAX, SQL y datasets
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </p>
           </div>
 
           <ol className="grid border-t border-line-strong sm:grid-cols-2 sm:gap-x-8">
