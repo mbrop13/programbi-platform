@@ -1,0 +1,46 @@
+.brand { display: none; }
+
+@media screen and (width < 768px) {
+  body:has(.brand) header:has(a[aria-label^="ProgramBI"]) {
+    background: #ffffffef;
+    backdrop-filter: blur(20px);
+    border-color: transparent;
+    box-shadow: none;
+    height: 72px;
+    translate: none !important;
+  }
+  body:has(.brand) header a[aria-label^="ProgramBI"] {
+    width: 46px;
+    height: 46px;
+    margin-left: -4px;
+    background: url("/images/programbi-symbol.webp") center / contain no-repeat;
+  }
+  body:has(.brand) header a[aria-label^="ProgramBI"] img { display: none; }
+  body:has(.brand) header button[aria-label^="Regalar"] { display: none; }
+  body:has(.brand) :is([aria-controls="mobile-nav"], button[aria-label="Abrir menú de navegación"]) { color: #171717; width: 44px; height: 44px; }
+  body:has(.brand) :is([aria-controls="mobile-nav"], button[aria-label="Abrir menú de navegación"])[aria-expanded=false] svg path:nth-child(2) { display: none; }
+  body:has(.brand) :is([aria-controls="mobile-nav"], button[aria-label="Abrir menú de navegación"])[aria-expanded=false] svg { transform: scale(1.2,.8); }
+  body:has(.brand) :global(#mobile-nav) { background: #fff; border-radius: 0 0 24px 24px; box-shadow: 0 20px 36px #0001; }
+  body:has(.brand) header:has(a[aria-label="ProgramBI, inicio"]) > div { min-height: 72px; }
+  body:has(.brand) header a[aria-label="ProgramBI, inicio"] { display: block; }
+  body:has(.brand) header a[aria-label="ProgramBI, inicio"] + a,
+  body:has(.brand) header button[aria-label="Abrir menú de navegación"] span { display: none; }
+  body:has(.brand) header button[aria-label="Abrir menú de navegación"] { border: 0; padding: 0; background: none; box-shadow: none; }
+  body:has(.brand) header button[aria-label="Abrir menú de navegación"] svg { width: 22px; height: 22px; }
+  body:has(.brand) [data-ab-preview="B"] {
+    top: calc(19px + env(safe-area-inset-top, 0px)) !important;
+    right: 50% !important;
+    translate: 50% 0;
+    font-size: 10px !important;
+    line-height: 1.28 !important;
+    padding: 4px 8px !important;
+    width: 102px;
+    text-align: center;
+    background: #f3f3f3 !important;
+    color: #515151 !important;
+    box-shadow: none !important;
+    pointer-events: none;
+  }
+  body:has(.brand) [data-ab-preview] a { pointer-events: auto; padding: 4px; }
+
+}

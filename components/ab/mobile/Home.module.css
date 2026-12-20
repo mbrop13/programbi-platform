@@ -11,27 +11,6 @@
     background: white;
   }
   body:has(.intro) main { background: white; }
-  body:has(.intro) header:has(> div > [aria-label="ProgramBI"]) {
-    background: #ffffffef;
-    backdrop-filter: blur(20px);
-    border-color: transparent;
-    box-shadow: none;
-    height: 72px;
-    translate: 0;
-  }
-  body:has(.intro) header a[aria-label="ProgramBI"] {
-    width: 46px;
-    height: 46px;
-    margin-left: -4px;
-    background: url("/images/programbi-symbol.webp") center / contain no-repeat;
-  }
-  body:has(.intro) header a[aria-label="ProgramBI"] img { display: none; }
-  body:has(.intro) header button[aria-label^="Regalar"] { display: none; }
-  body:has(.intro) [aria-controls="mobile-nav"] { color: #171717; width: 44px; height: 44px; }
-  body:has(.intro) [aria-controls="mobile-nav"][aria-expanded=false] svg path:nth-child(2) { display: none; }
-  body:has(.intro) [aria-controls="mobile-nav"][aria-expanded=false] svg { transform: scale(1.2,.8); }
-  body:has(.intro) :global(#mobile-nav) { background: #fff; border-radius: 0 0 24px 24px; box-shadow: 0 20px 36px #0001; }
-
   :global(#inicio):has(.intro) { background: white; color: #151515; }
   :global(#inicio):has(.intro) > div {
     display: grid;

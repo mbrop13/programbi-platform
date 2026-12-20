@@ -7,6 +7,10 @@ import { usePathname, useRouter } from "next/navigation";
 import CourseImage from "@/components/shared/CourseImage";
 import CourseGallery from "@/components/marketing/CourseGallery";
 import CourseHeroVideo from "@/components/marketing/CourseHeroVideo";
+import { useExperimentVariant } from "@/components/ab/AbProvider";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { CourseMark, CourseSections } from "@/components/ab/mobile/CourseTools";
+import WhatsAppGlyph from "@/components/marketing/WhatsAppGlyph";
 import { hasCourseGallery } from "@/lib/data/course-gallery";
 import { getCourseHeroVideo } from "@/lib/data/course-videos";
 import {
@@ -147,6 +151,7 @@ function LevelOvals({
           <button
             key={`${level.name}-${idx}`}
             type="button"
+            aria-pressed={selectedLevel === idx}
             onClick={() => onLevel(idx)}
             className={`flex-1 rounded-full px-2 py-2 text-xs font-semibold sm:text-sm ${
               selectedLevel === idx ? "bg-ink text-canvas" : "text-mute hover:text-ink"
@@ -299,6 +304,9 @@ export default function CourseDetailClient({
   const [selectedScheduleIndex, setSelectedScheduleIndex] = useState(0);
   const [isScheduleDropdownOpen, setIsScheduleDropdownOpen] = useState(false);
   const pais = usePaisRuta();
+  const redesign = useExperimentVariant("redesign_2026").variant === "B";
+  const mobile = useIsMobile();
+  const mobileB = redesign && mobile;
   const scheduleZone = zonaDe(pais);
   const tiered = isTieredCourse(course);
   const isEmpresa = view === "empresas";
@@ -605,10 +613,11 @@ export default function CourseDetailClient({
 
   return (
     <>
-      <section className="bg-canvas px-4 pt-3 sm:px-6 sm:pt-8 lg:px-8 lg:pt-14">
+      <section data-course-content="" className="bg-canvas px-4 pt-3 sm:px-6 sm:pt-8 lg:px-8 lg:pt-14">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="contents lg:col-span-7 lg:block lg:min-w-0">
-            <div className="min-w-0">
+            <div className="min-w-0" data-course-intro="">
+              {redesign && <CourseMark slug={course.slug} href={rutaLocal(pais, "/cursos")} />}
               {view === "empresas" ? (
                 <p className="mb-3 text-sm font-semibold text-mute">Para empresas</p>
               ) : view === "avanzado" ? (
@@ -628,7 +637,7 @@ export default function CourseDetailClient({
               </ul>
 
               {!isEmpresa && (descuentoLocalCliente > 0 || giftCampaignActive) ? (
-                <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                <div data-course-offer="" className="mt-3.5 flex flex-wrap items-center gap-2">
                   {descuentoLocalCliente > 0 ? (
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#15803D]/10 px-3 py-1 text-xs font-semibold text-[#126c34]">
                       {descuentoLocalCliente}% off
@@ -724,7 +733,8 @@ export default function CourseDetailClient({
               )}
             </div>
 
-            <div className="order-2 min-w-0 max-lg:-mt-10 lg:hidden">
+            {redesign && <CourseSections />}
+            <div data-course-dates="" className="order-2 min-w-0 max-lg:-mt-10 lg:hidden">
               <CourseCohortStrip
                 pending={false}
                 startLabel={nextStart?.date ?? OPEN_COHORT_LABEL}
@@ -733,7 +743,7 @@ export default function CourseDetailClient({
               />
             </div>
 
-            <div className="cv-auto order-4 min-w-0 max-lg:-mt-12 lg:order-none">
+            <div id={redesign ? "detalle-curso" : undefined} className="cv-auto order-4 min-w-0 max-lg:-mt-12 lg:order-none">
               {resumen}
               <CourseAudienceAndResults
                 course={course}
@@ -928,7 +938,7 @@ export default function CourseDetailClient({
                     ) : null}
                     {precioLocalCliente == null ? (
                       // Paraguay todavía no tiene monto aprobado: se consulta por WhatsApp.
-                      <div>
+                      <div id={redesign ? "solicitar-temario" : undefined}>
                         <p className="text-sm leading-relaxed text-mute">
                           El valor de este curso se confirma por WhatsApp según tu país.
                         </p>
@@ -946,7 +956,7 @@ export default function CourseDetailClient({
                         </WhatsAppCta>
                       </div>
                     ) : (
-                      <div>
+                      <div id={redesign ? "solicitar-temario" : undefined}>
                         <BrochureGateForm
                           slug={course.slug}
                           courseTitle={course.title}
@@ -1072,6 +1082,7 @@ export default function CourseDetailClient({
 
           <div className="cv-auto order-5 min-w-0 lg:order-none lg:col-span-7">
             <TemarioSection
+              directAccess={mobileB}
               course={course}
               syllabus={syllabus}
               selectedLevel={syllabusIndex}
@@ -1141,6 +1152,7 @@ export default function CourseDetailClient({
 
       {!isEmpresa ? (
         <BarraFijaFicha
+          mobileB={mobileB}
           curso={course.title}
           cursoSlug={course.slug}
           pais={pais}
@@ -1205,6 +1217,7 @@ function CourseCardDescription({ lead, more, pais }: { lead: string; more: strin
  * fichas que la tienen (regla `:has()` en `globals.css`).
  */
 function BarraFijaFicha({
+  mobileB,
   curso,
   cursoSlug,
   pais,
@@ -1216,6 +1229,7 @@ function BarraFijaFicha({
   totalGiftDiscountPct,
   giftCampaignActive,
 }: {
+  mobileB: boolean;
   curso: string;
   cursoSlug: string;
   pais: string;
@@ -1341,7 +1355,7 @@ function BarraFijaFicha({
               <span className="truncate">Temario y precios</span>
             </a>
           ) : (
-            <a href="#inscripcion" className={principal}>
+            <a href={mobileB ? "#solicitar-temario" : "#inscripcion"} className={principal}>
               <FileText size={16} aria-hidden />
               <span className="truncate">Temario y precios</span>
             </a>
@@ -1383,7 +1397,8 @@ function BarraFijaFicha({
             aria-label="Consultar por WhatsApp"
             className={whatsappIconBtn}
           >
-            <MessageCircle size={20} aria-hidden />
+            {mobileB ? <WhatsAppGlyph className="fill-current" /> : <MessageCircle size={20} aria-hidden />}
+            <span className="sr-only">Consultar por WhatsApp</span>
           </WhatsAppCta>
         </div>
       </div>

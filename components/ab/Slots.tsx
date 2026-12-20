@@ -4,23 +4,29 @@ import { getAssignments } from "@/lib/ab/server";
 import { AbProvider, PreviewPill } from "./AbProvider";
 import { ExperimentSwitch } from "./ExperimentSwitch";
 
-type Slot = "home" | "course" | "guide" | "mobileNav";
+export type PublicPage = "catalog" | "course" | "business" | "guide" | "data" | "resources";
+type Slot = "home" | PublicPage | "mobileNav";
 type DesignProps = { children: ReactNode; pageProps?: { params: Promise<{ pais?: string }> } };
 type Props = { name: Slot; a: ReactNode; pageProps?: DesignProps["pageProps"] };
 
 // Los imports se ejecutan solo si ExperimentSwitch renderiza B. A mantiene
 // sus componentes originales y en escritorio B conserva el mismo contenido.
-const designs: Partial<Record<Slot, ComponentType<DesignProps>>> = {
-  async home({ pageProps, children }) {
-    if (!pageProps) return children;
+async function VariantB({ name, pageProps, children }: DesignProps & { name: Slot }) {
+  if (name === "mobileNav") {
+    const { default: styles } = await import("./mobile/Header.module.css");
+    return <span className={styles.brand} aria-hidden hidden />;
+  }
+  if (!pageProps) return children;
+  if (name === "home") {
     const { HomeV2 } = await import("./mobile/HomeV2");
     return <HomeV2 params={pageProps.params} />;
-  },
-};
+  }
+  const { PublicPageV2 } = await import("./mobile/PublicPageV2");
+  return <PublicPageV2 kind={name} params={pageProps.params}>{children}</PublicPageV2>;
+}
 
 export function DesignSlot({ name, a, pageProps }: Props) {
-  const V2 = designs[name];
-  return <ExperimentSwitch experiment="redesign_2026" a={a} b={V2 ? <V2 pageProps={pageProps}>{a}</V2> : undefined} />;
+  return <ExperimentSwitch experiment="redesign_2026" a={a} b={<VariantB name={name} pageProps={pageProps}>{a}</VariantB>} />;
 }
 
 type LayoutProps = { children: ReactNode; params: Promise<Record<string, string>> };

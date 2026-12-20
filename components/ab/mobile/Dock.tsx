@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { PublicPage } from "../Slots";
 import { ArrowUpRight, BookOpen, ChartNoAxesColumn, GraduationCap, House, Search, X } from "lucide-react";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import WhatsAppGlyph from "@/components/marketing/WhatsAppGlyph";
@@ -118,7 +120,10 @@ function useLens() {
   };
 }
 
-export function Dock({ courses, pais }: { courses: Course[]; pais: string }) {
+export function Dock({ courses, pais, kind = "home" }: { courses: Course[]; pais: string; kind?: PublicPage | "home" }) {
+  const pathname = usePathname();
+  const active = { home: 0, course: 2, catalog: 2, guide: 3, data: 4, business: -1, resources: -1 }[kind];
+  const Current = sections[active]?.Icon ?? House;
   const local = (href: string) => href === "/datos" && ["ar", "co", "pe", "mx"].includes(pais)
     ? "/" + pais + href : rutaLocal(pais, href);
   const [searching, setSearching] = useState(false);
@@ -126,7 +131,7 @@ export function Dock({ courses, pais }: { courses: Course[]; pais: string }) {
   const [pastIntro, setPastIntro] = useState(false);
   const nav = useRef<HTMLElement>(null);
   const lens = useLens();
-  const highlighted = lens.drag ?? 0;
+  const highlighted = lens.drag ?? active;
   function navigate() {
     setSearching(false);
     setCompact(false);
@@ -182,13 +187,13 @@ export function Dock({ courses, pais }: { courses: Course[]; pais: string }) {
             }}>
             {highlighted >= 0 && <span className={styles.lens} aria-hidden />}
             {sections.map(({ path: route, Icon, label }, index) => {
-              const selected = route === "/";
+              const selected = index === active;
               return route ? (
                 <Link key={route} aria-label={label} href={local(route)} prefetch={false} draggable={false}
                   data-lit={Math.round(highlighted) === index || undefined}
-                  aria-current={selected ? "page" : undefined}
+                  aria-current={selected ? pathname === local(route) ? "page" : "location" : undefined}
                   onNavigate={() => {
-                    if (selected) window.scrollTo({ top: 0, behavior: "instant" });
+                    if (pathname === local(route)) window.scrollTo({ top: 0, behavior: "instant" });
                     else navigate();
                   }}>
                   <Icon aria-hidden size={25} strokeWidth={selected ? 2.35 : 1.85}
@@ -202,10 +207,10 @@ export function Dock({ courses, pais }: { courses: Course[]; pais: string }) {
           </div>
           <button className={styles.expand} type="button" aria-label="Expandir navegación"
             disabled={!collapsed} onClick={() => setCompact(false)}>
-            <House size={24} strokeWidth={2.3} fill="currentColor" />
+            <Current size={24} strokeWidth={2.3} fill={Current === House ? "currentColor" : "none"} />
           </button>
         </nav>
-        <WhatsAppCta page={local("/")} country={pais} intent="general"
+        <WhatsAppCta page={pathname} country={pais} intent={kind === "business" || kind === "course" ? "empresas" : "general"}
           ctaPosition="floating" className={styles.whatsapp}>
           <WhatsAppGlyph className={styles.glyph} />
           <span>Hablar por WhatsApp</span>

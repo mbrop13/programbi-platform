@@ -357,6 +357,7 @@ function ContextCards({
 }
 
 export default function TemarioSection({
+  directAccess = false,
   course,
   syllabus,
   selectedLevel,
@@ -364,6 +365,8 @@ export default function TemarioSection({
   embedded,
   levelOverride,
 }: {
+  /** Cada módulo se despliega al primer toque, sin el paso de cargar todos los temas. */
+  directAccess?: boolean;
   course: Course;
   syllabus: CourseSyllabusData;
   selectedLevel: number;
@@ -371,7 +374,8 @@ export default function TemarioSection({
   embedded?: boolean;
   levelOverride?: SyllabusLevelContent;
 }) {
-  const [showAllModules, setShowAllModules] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const showAllModules = directAccess || expanded;
   const level = useMemo(() => {
     if (levelOverride) return levelOverride;
     const idx = Math.min(Math.max(selectedLevel, 0), syllabus.levels.length - 1);
@@ -418,7 +422,7 @@ export default function TemarioSection({
                       isFreeTrial={isFreeTrial}
                       isPowerBiTrial={course.slug === "power-bi"}
                       deferTopics={!showAllModules}
-                      onExpandAll={() => setShowAllModules(true)}
+                      onExpandAll={() => setExpanded(true)}
                     />
                   ))}
                 </div>
@@ -428,7 +432,7 @@ export default function TemarioSection({
                 <div className="mt-4">
                   <button
                     type="button"
-                    onClick={() => setShowAllModules(true)}
+                    onClick={() => setExpanded(true)}
                     className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-line-strong bg-paper px-5 text-sm font-semibold text-ink transition-colors hover:bg-wash"
                   >
                     Ver temario completo ({modules.length} módulos)

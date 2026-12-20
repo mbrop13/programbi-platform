@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import CourseImage from "@/components/shared/CourseImage";
+import { useExperimentVariant } from "@/components/ab/AbProvider";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { CourseCohortFacts } from "@/components/marketing/CourseCohortStrip";
 import FeaturedCourseStrip from "@/components/marketing/FeaturedCourseStrip";
 import { Clock, Search } from "lucide-react";
@@ -169,6 +171,9 @@ export default function CursosPageClient({
   preciosLocales?: Record<string, string>;
 }) {
   const [searchQuery, setSearchQuery] = useState("");
+  const redesign = useExperimentVariant("redesign_2026").variant === "B";
+  const mobile = useIsMobile();
+  const staticSearch = redesign && mobile;
   const [searchFocused, setSearchFocused] = useState(false);
   const [promptIndex, setPromptIndex] = useState(0);
   const [typedLine, setTypedLine] = useState("");
@@ -185,7 +190,7 @@ export default function CursosPageClient({
   const query = searchQuery.trim();
 
   useEffect(() => {
-    if (searchQuery || searchFocused) return;
+    if (searchQuery || searchFocused || staticSearch) return;
     const prompt = SEARCH_PROMPTS[promptIndex];
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -251,7 +256,7 @@ export default function CursosPageClient({
     }
 
     return;
-  }, [searchQuery, searchFocused, promptIndex, typedLine, typedWord, promptPhase]);
+  }, [searchQuery, searchFocused, promptIndex, typedLine, typedWord, promptPhase, staticSearch]);
 
   const orderedCourses = rankCatalog(catalog, query);
   const featured = query ? undefined : orderedCourses.find((c) => c.slug === "analisis-de-datos");
@@ -347,6 +352,19 @@ export default function CursosPageClient({
               autoComplete="off"
             />
           </div>
+          {redesign && (
+            <div className="hidden" data-course-filters="" role="group" aria-label="Búsquedas frecuentes">
+              {["Todos", "Power BI", "Excel", "Python", "SQL", "Claude"].map(label => {
+                const value = label === "Todos" ? "" : label;
+                const selected = foldSearch(query) === foldSearch(value);
+                return (
+                  <button type="button" key={label} aria-pressed={selected}
+                    onClick={() => setSearchQuery(selected ? "" : value)}>{label}</button>
+                );
+              })}
+              <span className="sr-only" aria-live="polite">{orderedCourses.length} cursos</span>
+            </div>
+          )}
         </div>
       </section>
 

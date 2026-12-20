@@ -1,0 +1,273 @@
+.course { display: contents; }
+.identity, .jumps { display: none; }
+
+@media screen and (width < 768px) {
+  body:has(.course) main, .course [data-course-content] {
+    background: white;
+    color: #171717;
+  }
+  .course [data-course-content] {
+    --ink: #171717;
+    --mute: #626262;
+    --canvas: white;
+    --paper: white;
+    --wash: #f4f4f4;
+    --line: #eaeaea;
+    --line-strong: #dedede;
+    padding: 8px 18px 0;
+  }
+  .course [data-course-content] > div { gap: 0; max-width: 570px; }
+  .course [data-course-intro] { text-align: center; min-width: 0; }
+  .identity {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 66px;
+    margin-bottom: 16px;
+  }
+  .identity a {
+    position: absolute;
+    left: 0;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 510;
+    letter-spacing: -.025em;
+    color: #595959;
+    text-decoration: none;
+  }
+  .identity > span {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 19px;
+    color: #385cce;
+    background: linear-gradient(150deg,#fff 15%,#eef3ff);
+    box-shadow: inset 0 0 0 1px #050a160b, inset 0 -2px 5px #0c0d1710, 0 5px 12px #0716380e, 0 1px 2px #1112;
+  }
+  .identity > span svg { width: 68%; height: 68%; }
+  .identity[data-tool=power-bi] > span { background: linear-gradient(145deg,#fff,#fff6d6); }
+  .identity[data-tool=excel] > span { background: linear-gradient(145deg,#fff,#dbf8e8); }
+  .identity[data-tool=sql-server] > span { background: linear-gradient(145deg,#fff,#ece6ff); }
+  .identity[data-tool=claude] > span { background: linear-gradient(145deg,#fff,#ffebde); color: #c96032; }
+  .course h1 {
+    font-size: clamp(30px, 9.1vw, 46px);
+    font-weight: 625;
+    letter-spacing: -.048em;
+    line-height: 1.04;
+    text-wrap: balance;
+    max-width: 20ch;
+    margin-inline: auto;
+  }
+  .course [data-course-intro] > ul {
+    display: flex;
+    gap: 5px 10px;
+    align-items: center;
+    justify-content: center;
+    margin: 15px auto 20px;
+    font-size: 14px;
+    letter-spacing: -.018em;
+    line-height: 1.4;
+  }
+  .course [data-course-intro] > ul li:not(:first-child)::before {
+    content: "·";
+    color: #999;
+    margin-right: 10px;
+  }
+  .course [data-course-intro] > ul li:nth-child(3) { display: none; }
+  .course [data-course-intro] > ul li:last-child:nth-child(3) { display: list-item; }
+  .course [data-course-offer] { justify-content: center; gap: 6px; margin-block: 12px 18px; }
+  .course [data-course-offer] > span { background: #f1f1f1; color: #383838; font-size: 12px; padding: 6px 12px; }
+  .course [data-course-offer] > a { display: none; }
+  .course [data-course-intro] > div:last-child { margin-top: 20px; }
+  .course [data-course-intro] > div:has(> button img), .course [data-course-intro] > div:has(> img) {
+    border-radius: 23px;
+    border-color: #13131308;
+    box-shadow: 0 2px 4px #1b1e2807, 0 12px 35px -16px #13234e30;
+    overflow: hidden;
+  }
+  .course [data-course-intro] button:has(img) > span:last-child {
+    background: #ffffffed;
+    color: #151515;
+    box-shadow: 0 4px 20px #14141416;
+    padding: 5px 14px 5px 6px;
+    left: 12px;
+    bottom: 12px;
+  }
+  .course [data-course-intro] button:has(img) > span:last-child > span:first-child { background: #161616; color: white; }
+  .course [data-course-intro] button:has(img) > span:last-child > span:first-child svg { fill: white; color: white; }
+  .course [data-course-intro] button:has(img) > span:last-child > span:nth-child(n+3) { color: #646464; }
+  .course [data-testid="ficha-hero-cta-mobile"] { flex-flow: row wrap; justify-content: center; gap: 8px; }
+  .course [data-testid="ficha-hero-cta-mobile"] a { border-radius: 99px; padding-inline: 15px; font-size: 14px; }
+  .course [data-course-dates] { order: 1; margin: 18px 0 6px; }
+  .course [data-cohort-strip] { margin: 0; }
+  .course [data-course-dates] p {
+    text-align: center;
+    text-wrap: balance;
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: -.018em;
+  }
+  .course [data-course-dates] p span:first-child { font-weight: 590; }
+  .course [data-course-dates] [data-cohort-strip] > div { display: none; }
+  .jumps {
+    display: block;
+    position: sticky;
+    order: 2;
+    top: 71px;
+    z-index: 19;
+    margin-inline: -5px;
+    padding: 11px 5px;
+    background: #ffffffef;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  .jumps > div {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    position: relative;
+    padding: 4px;
+    background: #f1f1f1;
+    border-radius: 99px;
+    isolation: isolate;
+  }
+  .jumps > div::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 4px auto 4px 4px;
+    width: calc((100% - 8px) / 3);
+    border-radius: inherit;
+    background: #171717;
+    translate: calc(100% * var(--index)) 0;
+    transition: translate .38s cubic-bezier(.23,.96,.26,1.08);
+  }
+  .jumps a {
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 555;
+    color: #595959;
+    min-height: 41px;
+    display: grid;
+    place-items: center;
+    border-radius: 99px;
+    transition: color .22s;
+  }
+  .jumps a[aria-current] { color: white; }
+  .course :is(:global(#inscripcion), :global(#detalle-curso), :global(#temario), :global(#precios), :global(#solicitar-temario)) { scroll-margin-top: 150px; }
+  .course :global(#inscripcion) > div {
+    padding: 12px 0 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .course :global(#inscripcion) > div > div:first-child { justify-content: center; margin-bottom: 14px; }
+  .course :global(#inscripcion) > div > div:first-child button { font-weight: 520; font-size: 14px; min-height: 38px; }
+  .course :global(#inscripcion) div:has(> button[aria-pressed]) { border: none; background: #f5f5f5; }
+  .course :global(#inscripcion) button[aria-pressed] { font-size: 13px; min-height: 42px; }
+  .course :global(#inscripcion) button[aria-pressed=true] { color: #141414; background: #fff; box-shadow: 0 2px 6px #0001; }
+  .course :global(#inscripcion) button:has(svg + span > span) { border-radius: 20px; padding: 16px; background: #f7f7f7; border: none; }
+  .course :global(#inscripcion) form { min-width: 0; }
+  .course :global(#inscripcion) form input, .course :global(#inscripcion) form select {
+    font-size: 16px;
+    min-height: 48px;
+    background: #f6f6f6;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+  }
+  .course :global(#inscripcion) form input:focus, .course :global(#inscripcion) form select:focus { outline: 2px solid #222; outline-offset: 1px; }
+  .course :global(#inscripcion) form label { letter-spacing: 0; text-transform: none; font-size: 14px; }
+  .course :global(#inscripcion) form button[type=submit] { min-height: 48px; border-radius: 99px; }
+  .course :global(#inscripcion) :is(input,select,button) { scroll-margin-block: 155px 96px; }
+  .course :global(#detalle-curso) { margin-top: 42px; }
+  .course [data-testid="course-summary-box"] { background: #f6f6f6; border: 0; border-radius: 24px; padding: 22px; }
+  .course :global(#temario) { padding-block: 28px 58px; margin-top: 44px; background: white; }
+  .course [data-course-content] :global(.cv-auto) { content-visibility: visible; }
+  .course :global(#temario) > div > div { display: flex; flex-direction: column; gap: 30px; margin-top: 22px; }
+  .course :global(#temario) > div > div > div { margin: 0; }
+  .course :global(#temario) > div > div > div:has(details) { order: -1; }
+  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) { background: #f6f6f6; border: 0; border-radius: 20px; color: #222; }
+  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) :is(p, svg) { color: inherit; }
+  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) > a { border-radius: 99px; background: white; color: #171717; }
+  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) > div > span { background: #222; }
+  .course :global(#temario) details { border: none; border-radius: 20px; background: #f6f6f6; scroll-margin-top: 156px; }
+  .course :global(#temario) details[open] { background: white; box-shadow: inset 0 0 0 1px #e4e4e4; }
+  .course :global(#temario) summary > div:first-child > div { background: white; border-radius: 14px; }
+  .course :global(#temario) details[open] summary > div:first-child > div { background: #171717; color: white; }
+  .course :global(#temario) summary h4 { font-size: 15px; line-height: 1.25; letter-spacing: -.02em; }
+  .course h2:not([id=curso-en-resumen]) { font-weight: 610; line-height: 1.08; letter-spacing: -.042em; text-wrap: balance; }
+  .course :global(#temario) h2 { font-size: 32px; }
+  .course [data-testid="ficha-barra-fija"] {
+    inset-inline: 14px;
+    margin-inline: auto;
+    max-width: 490px;
+    bottom: calc(14px + env(safe-area-inset-bottom,0px));
+    padding: 6px;
+    border: 1px solid #ffffffdf;
+    background: #ffffffd9;
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    backdrop-filter: blur(24px) saturate(165%);
+    box-shadow: inset 0 1px 1px #fff, 0 0 0 .6px #1112, 0 8px 32px #101d3824;
+    border-radius: 99px;
+    transition: translate .4s cubic-bezier(.22,.85,.3,1), opacity .18s;
+  }
+  .course [data-testid="ficha-barra-fija"][aria-hidden=true] { opacity: 0; visibility: hidden; }
+  .course [data-testid="ficha-barra-fija"] > div > div:not(:last-child) { display: none; }
+  .course [data-testid="ficha-barra-fija"] > div > div:has(button[aria-expanded=true]) { display: block; }
+  .course [data-testid="ficha-barra-fija"] > div > div button[aria-expanded] { opacity: 0; pointer-events: none; }
+  .course [data-testid="ficha-barra-fija"] > div > div:last-child { gap: 5px; }
+  .course [data-testid="ficha-barra-fija"] > div > div:last-child > :is(a,button) {
+    box-shadow: none;
+    border-radius: 100px;
+    padding-inline: 10px;
+    color: #545454;
+    background: transparent;
+  }
+  .course [data-testid="ficha-barra-fija"] > div > div:last-child > :first-child {
+    background: #171717;
+    color: white;
+    font-size: 14px;
+    letter-spacing: -.015em;
+  }
+  .course [data-testid="ficha-barra-fija"] > div > div:last-child > :not(:first-child) { width: 48px; padding: 0; }
+  .course [data-testid="ficha-barra-fija"] > div > div:last-child > :not(:first-child) > span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .course [data-testid="ficha-barra-fija"] > div > div:last-child > :not(:first-child):active { color: black; }
+  .course [data-testid="ficha-barra-fija"] > div > div:last-child > :not(:first-child) svg { width: 23px; height: 23px; }
+  body:has([aria-controls=mobile-nav][aria-expanded=true], [role=dialog][aria-modal=true], [data-pbi-promo]) .course [data-testid="ficha-barra-fija"] { visibility: hidden; }
+  @media (height <= 700px) {
+    .identity { min-height: 46px; margin-bottom: 10px; }
+    .identity > span { width: 46px; height: 46px; border-radius: 14px; }
+    .course [data-course-intro] > ul { margin-block: 10px; }
+    .course [data-course-offer] { margin-block: 8px; }
+    .course [data-course-intro] > div:last-child { margin-top: 12px; }
+    .course [data-course-dates] { margin-block: 10px 0; }
+  }
+  @media (width < 360px) {
+    .course [data-course-content] { padding-inline: 13px; }
+    .course [data-course-intro] > ul { font-size: 12px; gap: 5px; }
+    .course [data-course-intro] > ul li:not(:first-child)::before { margin-right: 5px; }
+    .course [data-testid="ficha-barra-fija"] > div > div:last-child > :first-child { font-size: 13px; padding-inline: 5px; }
+  }
+}
+@media screen and (width < 768px) and (prefers-reduced-motion: no-preference) {
+  .identity > span { animation: settle .66s cubic-bezier(.18,.87,.29,1.22) both; }
+  .course [data-course-intro] > :is(h1,ul,div:last-child), .course :global(#temario) details[open] summary ~ * {
+    animation: appear .46s ease-out backwards;
+  }
+  .course [data-course-intro] > ul { animation-delay: 70ms; }
+  .course [data-course-intro] > div:last-child { animation-delay: 125ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jumps > div::before, .jumps a, .course [data-testid="ficha-barra-fija"] { transition: none; }
+}
+@keyframes settle { from { opacity: 0; transform: scale(.82) translateY(6px) rotate(-7deg); } }
+@keyframes appear { from { opacity: 0; translate: 0 9px; } }

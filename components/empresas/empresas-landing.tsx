@@ -306,7 +306,7 @@ function Hero({
   ];
 
   return (
-    <section className="border-b border-[#E4E4E7] bg-[#FFFFFF]">
+    <section data-business-hero="" className="border-b border-[#E4E4E7] bg-[#FFFFFF]">
       <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14 lg:px-8 lg:py-18">
         <div className="min-w-0">
           <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#0B63C5]">
@@ -344,6 +344,7 @@ function Hero({
               Pedir una propuesta
               <ArrowRight size={16} strokeWidth={2.4} aria-hidden="true" />
             </a>
+            <a className="hidden" href="#armar-programa">Armar programa</a>
             <a
               href={WA}
               target="_blank"
@@ -360,7 +361,7 @@ function Hero({
           </p>
         </div>
 
-        <div className="min-w-0 w-full">
+        <div id="armar-programa" className="min-w-0 w-full">
           <ArmaPrograma />
         </div>
       </div>

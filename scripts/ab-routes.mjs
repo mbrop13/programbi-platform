@@ -33,8 +33,13 @@ function generate(group, relative) {
   const dest = join(root, "[abSet]", group, relative.replace(/tsx$/, "jsx"));
   const isRoot = relative === "layout.tsx";
   const slot = relative === "page.tsx" && group !== "(datos-publicos)" ? "home"
+    : relative === "cursos/page.tsx" ? "catalog"
     : relative === "cursos/[slug]/page.tsx" ? "course"
-    : /^guias\/[^/]+\/page.tsx$/.test(relative) ? "guide" : null;
+    : relative === "empresas/page.tsx" ? "business"
+    : /^guias\/(?:[^/]+\/)*page\.tsx$/.test(relative) ? "guide"
+    : relative === "datos/page.tsx" ? "data"
+    : /^(?:profesores|nosotros|casos|faq|preguntas-frecuentes|precios|clase-gratis|capacitacion-empresas|asesorias|herramientas|calculadoras|plantillas|glosario|versus|implementacion-power-bi|migrar-excel-a-power-bi)\/page\.tsx$/.test(relative) ? "resources"
+    : null;
 
   let code = banner;
   if (relative.endsWith("error.tsx")) code += '"use client";\n';
