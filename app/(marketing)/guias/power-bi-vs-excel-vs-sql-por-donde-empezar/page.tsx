@@ -365,6 +365,14 @@ export default async function PowerBiVsExcelVsSqlPage() {
                   </li>
                   <li>
                     <Link
+                      href="/herramientas/practicar-sql"
+                      className="font-medium text-[var(--g-ink)] underline underline-offset-4 hover:text-[var(--g-accent)]"
+                    >
+                      Practicar SQL gratis en el navegador
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
                       href="/test-nivel"
                       className="font-medium text-[var(--g-ink)] underline underline-offset-4 hover:text-[var(--g-accent)]"
                     >

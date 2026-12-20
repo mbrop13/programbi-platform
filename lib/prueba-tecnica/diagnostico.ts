@@ -168,6 +168,7 @@ function construirPlanEstudio(areas: ResultadoArea[]): PlanEstudioPaso[] {
       { label: "Curso Excel en vivo", href: "/cursos/excel" },
     ],
     sql: [
+      { label: "Sandbox SQL interactivo", href: "/herramientas/practicar-sql" },
       { label: "Test de nivel de SQL", href: "/test-nivel/sql" },
       { label: "Plantillas y ejemplos SQL", href: "/plantillas" },
       { label: "Curso SQL Server en vivo", href: "/cursos/sql-server" },

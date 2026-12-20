@@ -26,6 +26,8 @@ function pageKind(path: string): PageKind | null {
   if (path === "/empresas") return "business";
   if (path === "/guias" || path.startsWith("/guias/")) return "guide";
   if (path === "/datos") return "data";
+  if (path === "/herramientas" || path.startsWith("/herramientas/")) return "resources";
+  if (path === "/proyectos" || path.startsWith("/proyectos/")) return "resources";
   return resources.has(path) ? "resources" : null;
 }
 
