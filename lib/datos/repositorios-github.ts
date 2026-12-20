@@ -175,7 +175,7 @@ export const REPOSITORIOS_GITHUB: readonly RepositorioGithub[] = [
     nivel: "Intermedio",
     repoUrl: repoUrlDe("enut-chile-python"),
     colabUrl: colabUrlDe("enut-chile-python", "notebooks/enut_chile.ipynb"),
-    estado: "borrador",
+    estado: "publicado",
     cursosRelacionados: [
       { href: "/cursos/python", label: "Curso de Python" },
       { href: "/cursos/power-bi", label: "Curso de Power BI" },
