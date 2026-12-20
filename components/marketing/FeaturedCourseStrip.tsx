@@ -96,7 +96,7 @@ export default function FeaturedCourseStrip({
   if (total === 0) return null;
 
   const slideClass =
-    "relative aspect-[16/10] w-[calc(100%-4.75rem)] shrink-0 snap-start overflow-hidden rounded-[18px] border border-line bg-wash";
+    "relative aspect-video w-full shrink-0 snap-start overflow-hidden rounded-[18px] border border-line bg-wash";
 
   return (
     <div aria-label={`Imágenes de ${title}`}>

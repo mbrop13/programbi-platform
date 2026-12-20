@@ -274,7 +274,7 @@ export default function CursosPageClient({
                   <Link
                     href={hrefLocal(`/cursos/${featured.slug}`)}
                     onClick={() => trackCourseCardClick(featured.slug, "cursos_catalog")}
-                    className="relative block aspect-[16/10] overflow-hidden rounded-[18px] border border-line bg-wash"
+                    className="relative block aspect-video overflow-hidden rounded-[18px] border border-line bg-wash"
                   >
                     <CourseImage
                       src={featured.imageUrl}
@@ -371,7 +371,7 @@ export default function CursosPageClient({
                     onClick={() => trackCourseCardClick(course.slug, "cursos_catalog")}
                     className="block no-underline"
                   >
-                    <div className="relative aspect-[16/10] bg-wash">
+                    <div className="relative aspect-video bg-wash">
                       <CourseImage
                         src={course.imageUrl}
                         alt={course.title}
@@ -381,12 +381,12 @@ export default function CursosPageClient({
                         className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                       {NUEVOS.has(course.slug) ? (
-                        <span className="absolute right-4 top-4 rounded-full bg-ink px-2.5 py-1 text-xs font-semibold text-canvas shadow-sm">
+                        <span className="absolute right-2 top-2 rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-canvas shadow-sm sm:py-1 xl:right-4 xl:top-4">
                           Nuevo
                         </span>
                       ) : null}
                       {descuentoCurso(course.slug) > 0 ? (
-                        <span className="absolute left-4 top-4 rounded-full bg-paper px-2.5 py-1 text-xs font-bold text-ink shadow-sm">
+                        <span className="absolute left-2 top-2 rounded-full bg-paper px-2.5 py-0.5 text-xs font-bold text-ink shadow-sm sm:py-1 xl:left-4 xl:top-4">
                           {descuentoCurso(course.slug)}% de descuento
                         </span>
                       ) : null}
