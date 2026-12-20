@@ -9,15 +9,15 @@ import { SymbolMark } from "./SymbolMark";
 import { Projects } from "./Projects";
 import s from "./Home.module.css";
 
-const tools = ["power-bi", "python", "excel", "sql-server"];
+// Los tres primeros se ven al inicio. Los demás entran en orden, una línea por turno.
+const tools = ["power-bi", "claude", "excel", "python", "sql-server"];
 
 function Reel({ start }: { start: number }) {
   return (
     <span aria-hidden className={s.reel}>
       {tools.map((_, i) => (
         <span key={i}>
-          {/* Al rotar hacia atrás, entra el único símbolo que no está en otra línea. */}
-          <SymbolMark slug={tools[(start - i + tools.length) % tools.length]} id={`tool-${start}-${i}`} />
+          <SymbolMark slug={tools[(start + i * 3) % tools.length]} id={`tool-${start}-${i}`} />
         </span>
       ))}
     </span>

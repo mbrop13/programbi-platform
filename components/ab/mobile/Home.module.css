@@ -216,16 +216,17 @@
   .lead, .live { --offset: .55em; }
   .tail { --offset: -.55em; }
   .reel { animation: unfold .44s ease-out calc(var(--open) + 90ms) backwards; }
-  /* Cuatro iconos por línea. Cada línea toma uno de los tres turnos. */
+  /* Cinco símbolos en tres líneas. Cada uno ocupa tres de los quince turnos. */
   .reel > span {
     --turn: .8s;
-    animation: swap calc(12 * var(--turn)) infinite both;
+    animation: swap calc(15 * var(--turn)) infinite both;
     animation-delay: calc(1.3s + (var(--row) - 2 + var(--phase)) * var(--turn));
   }
   .reel > span:first-child { --phase: 0; }
-  .reel > span:nth-child(2) { --phase: -9; }
-  .reel > span:nth-child(3) { --phase: -6; }
-  .reel > span:nth-child(4) { --phase: -3; }
+  .reel > span:nth-child(2) { --phase: -12; }
+  .reel > span:nth-child(3) { --phase: -9; }
+  .reel > span:nth-child(4) { --phase: -6; }
+  .reel > span:nth-child(5) { --phase: -3; }
   .projects > p span { animation: type .56s steps(16) both, blink .75s step-end 3 forwards; }
   .rail > a > div { transition: transform .3s var(--ease); }
   .rail > a:active > div { transform: scale(.966); }
@@ -257,10 +258,10 @@
   85% { transform: scale(1.001); }
 }
 @keyframes swap {
-  0%, 29%, 100% { opacity: 0; transform: scale(.78); filter: blur(7px); }
-  2.5% { opacity: 1; transform: scale(1.025); filter: blur(0); }
-  4%, 25% { opacity: 1; transform: none; filter: blur(0); }
-  28% { opacity: 0; transform: scale(.78); filter: blur(7px); }
+  0%, 23%, 100% { opacity: 0; transform: scale(.78); filter: blur(7px); }
+  2% { opacity: 1; transform: scale(1.025); filter: blur(0); }
+  3.2%, 20% { opacity: 1; transform: none; filter: blur(0); }
+  22.4% { opacity: 0; transform: scale(.78); filter: blur(7px); }
 }
 @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes blink { 50%, 100% { border-color: transparent; } }
