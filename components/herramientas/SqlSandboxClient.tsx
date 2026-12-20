@@ -723,7 +723,7 @@ export function SqlSandboxClient() {
         <p className="text-[11px] text-faint">
           Clic en una tabla o columna para insertarla en el editor.
         </p>
-        <Accordion type="single" collapsible className="w-full">
+        <Accordion className="w-full">
           {TABLAS_ESQUEMA.map((tabla) => (
             <AccordionItem key={tabla.name} value={tabla.name} className="border-line">
               <AccordionTrigger className="py-2 text-xs hover:no-underline">
