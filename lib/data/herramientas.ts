@@ -57,6 +57,17 @@ export const HERRAMIENTAS_CATALOGO: readonly ToolItem[] = [
     nueva: true,
   },
   {
+    slug: "practicar-sql",
+    category: "SQL · Sandbox interactivo",
+    tags: ["SQL", "Datos"],
+    title: "Práctica de SQL interactiva",
+    description:
+      "Escribe consultas SQL directo en tu navegador sobre una base comercial de 18.000 ventas y resuelve 18 retos con validación automática.",
+    href: "/herramientas/practicar-sql",
+    cta: "Practicar SQL",
+    nueva: true,
+  },
+  {
     slug: "excel-a-dax",
     category: "Power BI · DAX",
     tags: ["Power BI", "Excel"],
