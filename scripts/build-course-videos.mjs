@@ -21,9 +21,19 @@ const outPostersDir = path.join(root, "public", "images", "courses", "videos");
 
 const COURSES = [
   {
+    slug: "access",
+    video: "Access-ProgramBI.mp4",
+    poster: "Access-ProgramBI-portada.png",
+  },
+  {
     slug: "analisis-de-datos",
     video: "Analisis-de-Datos-ProgramBI.mp4",
     poster: "Analisis-de-Datos-portada.png",
+  },
+  {
+    slug: "analitica-mineria",
+    video: "Mineria-ProgramBI.mp4",
+    poster: "Mineria-ProgramBI-portada.png",
   },
   {
     slug: "claude",
@@ -31,9 +41,29 @@ const COURSES = [
     poster: "Claude-ProgramBI-portada.png",
   },
   {
+    slug: "copilot",
+    video: "Copilot-ProgramBI.mp4",
+    poster: "Copilot-ProgramBI-portada.png",
+  },
+  {
     slug: "excel",
     video: "Excel-ProgramBI.mp4",
     poster: "Excel-ProgramBI-portada.png",
+  },
+  {
+    slug: "ia-productividad",
+    video: "Productividad-ProgramBI.mp4",
+    poster: "Productividad-ProgramBI-portada.png",
+  },
+  {
+    slug: "machine-learning",
+    video: "MachineLearning-ProgramBI.mp4",
+    poster: "MachineLearning-ProgramBI-portada.png",
+  },
+  {
+    slug: "mercado-financiero",
+    video: "Finanzas-ProgramBI.mp4",
+    poster: "Finanzas-ProgramBI-portada.png",
   },
   {
     slug: "power-bi",
