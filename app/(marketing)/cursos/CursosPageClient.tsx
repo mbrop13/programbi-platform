@@ -186,29 +186,31 @@ export default function CursosPageClient({
                       : `Cursos de datos en vivo en ${paisNombre}: Excel, SQL y Python`,
               `Cursos en vivo en ${paisNombre}`)}
           </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-mute sm:text-base">
-            {pais === "pe" ? (
-              <>
-                Cursos de datos e IA en vivo por Zoom, en horario de Lima y con precios en soles.
-                Clase gratis, 3 cuotas sin interés y certificado digital.
-              </>
-            ) : pais === "co" ? (
-              <>
-                Cursos de datos e IA en vivo por Zoom, en horario de Bogotá y con precios en pesos
-                colombianos. Clase gratis, 3 cuotas sin interés y certificado digital.
-              </>
-            ) : (
-              <>
-                {responsiveLabel(
-                  `Catálogo completo de cursos de datos en vivo por Zoom para ${paisNombre}: programas de análisis de datos, SQL Server, Python, Power BI, Excel, automatización e inteligencia artificial.`,
-                  "Aprende Excel, Power BI, SQL, Python e IA por Zoom."
-                )}{" "}
-                {cuotas
-                  ? `Clase gratis, ${cuotas} y certificado digital.`
-                  : "Clase gratis y certificado digital."}
-              </>
-            )}
-          </p>
+          {pais !== "cl" && (
+            <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-mute sm:text-base">
+              {pais === "pe" ? (
+                <>
+                  Cursos de datos e IA en vivo por Zoom, en horario de Lima y con precios en soles.
+                  Clase gratis, 3 cuotas sin interés y certificado digital.
+                </>
+              ) : pais === "co" ? (
+                <>
+                  Cursos de datos e IA en vivo por Zoom, en horario de Bogotá y con precios en pesos
+                  colombianos. Clase gratis, 3 cuotas sin interés y certificado digital.
+                </>
+              ) : (
+                <>
+                  {responsiveLabel(
+                    `Catálogo completo de cursos de datos en vivo por Zoom para ${paisNombre}: programas de análisis de datos, SQL Server, Python, Power BI, Excel, automatización e inteligencia artificial.`,
+                    "Aprende Excel, Power BI, SQL, Python e IA por Zoom."
+                  )}{" "}
+                  {cuotas
+                    ? `Clase gratis, ${cuotas} y certificado digital.`
+                    : "Clase gratis y certificado digital."}
+                </>
+              )}
+            </p>
+          )}
           {pais === "pe" ? (
             <div className="mt-3 flex justify-center">
               <Link
