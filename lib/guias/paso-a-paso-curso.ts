@@ -1,3 +1,4 @@
+import { getCourseCover } from "@/lib/data/course-videos";
 import { textoCuotas } from "@/config/cuotas";
 import { courses } from "@/lib/data/courses";
 import { getCourseSyllabus, type SyllabusTopic } from "@/lib/data/syllabuses";
@@ -104,7 +105,7 @@ export function datosCursoParaGuia(
     descripcionCorta: found?.shortDescription ?? "",
     horas: found?.durationHours ?? 20,
     accentColor: found?.accentColor ?? "#171716",
-    imageUrl: found?.imageUrl ?? "/images/courses/power-bi-card.webp",
+    imageUrl: found?.imageUrl ?? getCourseCover("power-bi"),
     temarioBullets: extraerTresVinetas(curso),
     precio: null,
     precioFormateado: null,

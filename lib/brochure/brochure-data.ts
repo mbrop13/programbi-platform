@@ -516,10 +516,6 @@ export async function getCourseBrochureData(
       ? `${textoCuotas(iso)} de ${formatMonedaBrochure(iso, cuotaMonto)} cada una`
       : textoCuotas(iso);
 
-  // La ficha usa la tarjeta (`-card.webp`, más liviana). El brochure usa la
-  // foto oficial en alta resolución (`<slug>.jpg`) como imagen hero.
-  const heroImageUrl = course.imageUrl.replace(/-card\.webp$/i, ".jpg");
-
   return {
     slug: course.slug,
     title: course.title,
@@ -528,7 +524,7 @@ export async function getCourseBrochureData(
     categoryLabel: course.categoryLabel,
     badgeLabel: course.badgeLabel ?? null,
     accentColor: course.accentColor,
-    imageUrl: heroImageUrl,
+    imageUrl: course.imageUrl,
     techStack: course.techStack,
     modality: "Clases 100% en vivo por Zoom",
     hours,

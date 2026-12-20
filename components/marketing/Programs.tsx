@@ -176,16 +176,16 @@ export default function Programs({
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+                  <div className="absolute inset-x-2 top-2 flex items-start justify-between gap-2 sm:inset-x-3 sm:top-3">
                     {isNew(course) ? (
-                      <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-semibold text-canvas shadow-sm">
+                      <span className="rounded-full bg-ink px-2.5 py-0.5 sm:py-1 text-xs font-semibold text-canvas shadow-sm">
                         Nuevo
                       </span>
                     ) : (
                       <span />
                     )}
                     {descuento > 0 ? (
-                      <span className="rounded-full bg-paper px-2.5 py-1 text-xs font-bold text-ink shadow-sm">
+                      <span className="rounded-full bg-paper px-2.5 py-0.5 sm:py-1 text-xs font-bold text-ink shadow-sm">
                         {descuento}% de descuento
                       </span>
                     ) : null}

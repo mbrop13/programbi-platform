@@ -79,7 +79,7 @@ export default function ProgramsCatalog() {
                   onClick={() => trackCourseCardClick(course.slug, "home_programs")}
                   className="block no-underline"
                 >
-                  <div className="relative aspect-[16/10] bg-wash">
+                  <div className="relative aspect-video bg-wash">
                     <CourseImage
                       src={course.imageUrl}
                       alt={course.title}

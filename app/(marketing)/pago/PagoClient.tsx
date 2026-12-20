@@ -869,7 +869,7 @@ export default function PagoClient({
                       }`}
                     >
                     <div className="flex flex-col md:flex-row">
-                       <div className="relative aspect-[16/10] w-full shrink-0 bg-wash md:aspect-auto md:min-h-[11.5rem] md:w-[11.5rem] md:self-stretch lg:w-52">
+                       <div className="relative aspect-video w-full shrink-0 bg-wash md:w-[11.5rem] md:self-center lg:w-52">
                           <CourseImage src={course.imageUrl} alt={course.title} fill sizes="(max-width: 640px) 100vw, 208px" className="object-cover" />
                           {isBundle && mode === "individual" && (
                              <span className="absolute left-3 top-3 rounded-md bg-ink px-2 py-1 text-[11px] font-semibold text-paper">

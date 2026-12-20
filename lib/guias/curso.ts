@@ -1,3 +1,4 @@
+import { getCourseCover } from "@/lib/data/course-videos";
 import { courseDurationHours, courses } from "@/lib/data/courses";
 import { rutaLocal } from "@/lib/paises/rutas";
 
@@ -54,7 +55,7 @@ export function fichaCurso(slug: string): FichaCursoGuia {
       horas == null ? "20 a 60 horas en vivo" : porNivel ? `${horas} horas por nivel` : `${horas} horas en vivo`,
     porNivel,
     inicio: publicado?.inicio ?? null,
-    imagen: curso?.imageUrl ?? "/images/courses/power-bi-card.webp",
+    imagen: curso?.imageUrl ?? getCourseCover("power-bi"),
     accentColor: curso?.accentColor ?? "#171716",
   };
 }

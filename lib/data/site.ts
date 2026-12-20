@@ -1,3 +1,4 @@
+import { getCourseCover } from "@/lib/data/course-videos";
 import { courseDurationHours } from "@/lib/data/courses";
 
 export const WA_URL =
@@ -29,7 +30,7 @@ export const programs = [
     name: "Análisis de Datos",
     hours: `${courseDurationHours("analisis-de-datos")} h`,
     line: "Programa integral de SQL Server, Power BI y Python.",
-    image: "/images/courses/analisis-de-datos-card.webp",
+    image: getCourseCover("analisis-de-datos"),
     href: "/cursos/analisis-de-datos",
   },
   {
@@ -37,7 +38,7 @@ export const programs = [
     name: "Power BI",
     hours: `${courseDurationHours("power-bi")} h`,
     line: "Dashboards, DAX y modelado para decisiones.",
-    image: "/images/courses/power-bi-card.webp",
+    image: getCourseCover("power-bi"),
     href: "/cursos/power-bi",
   },
   {
@@ -45,7 +46,7 @@ export const programs = [
     name: "SQL Server",
     hours: `${courseDurationHours("sql-server")} h`,
     line: "Consultas, procedimientos y arquitectura de datos.",
-    image: "/images/courses/sql-server-card.webp",
+    image: getCourseCover("sql-server"),
     href: "/cursos/sql-server",
   },
   {
@@ -53,7 +54,7 @@ export const programs = [
     name: "Python para Datos",
     hours: `${courseDurationHours("python")} h`,
     line: "Pandas y análisis aplicado a negocios reales.",
-    image: "/images/courses/python-card.webp",
+    image: getCourseCover("python"),
     href: "/cursos/python",
   },
 ] as const;

@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { getAllPublishedCourses, getMyEnrollments } from "@/lib/supabase/comunidad-ai";
 import { cn } from "@/lib/utils";
+import { getCourseCover } from "@/lib/data/course-videos";
 
 interface CourseWithAccess {
   id: string;
@@ -605,7 +606,7 @@ function StandaloneCourseCard({ curso, onSelectCourse, onBuyCourse, buyingCourse
       )}
     >
        {/* Thumbnail */}
-       <div className="relative aspect-[16/10] w-full overflow-hidden shrink-0 select-none">
+       <div className="relative aspect-video w-full overflow-hidden shrink-0 select-none">
           {isLocked && (
             <div className="absolute inset-0 z-30 bg-black/60 backdrop-blur-[2px] flex flex-col items-center justify-center">
               <div className="w-12 h-12 bg-white/10 backdrop-blur rounded-2xl flex items-center justify-center shadow-md mb-2.5 border border-white/10">
@@ -619,7 +620,7 @@ function StandaloneCourseCard({ curso, onSelectCourse, onBuyCourse, buyingCourse
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-10 transition-colors" />
           
           <Image 
-            src={curso.image_url || "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800"} 
+            src={getCourseCover(curso.slug, curso.image_url || "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800")}
             alt={curso.title}
             fill
             className={cn(

@@ -470,7 +470,7 @@ export default function Navbar() {
                                       onClick={() => setIsMegaOpen(false)}
                                       className="flex items-center gap-2.5 rounded-md px-1.5 py-2 no-underline transition-colors hover:bg-wash"
                                     >
-                                      <span className="relative h-10 w-14 shrink-0 overflow-hidden rounded-md border border-line bg-wash">
+                                      <span className="relative aspect-video w-14 shrink-0 overflow-hidden rounded-md border border-line bg-wash">
                                         <Image
                                           src={course.imageUrl}
                                           alt={course.title}

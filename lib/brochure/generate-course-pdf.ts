@@ -993,7 +993,7 @@ async function construirPdfVectorial(
 
   asegurar(altoHero + 10);
 
-  // Foto oficial del curso, recortada al marco sin deformarse.
+  // Portada completa del curso, sin recortar el texto ni los logos.
   relleno(BLANCO);
   doc.roundedRect(MARGEN, y, anchoHero, altoHero, 3, 3, "F");
   trazo(LINEA);
@@ -1008,7 +1008,7 @@ async function construirPdfVectorial(
       y + 1.5,
       anchoHero - 3,
       altoHero - 3,
-      "cover"
+      "contain"
     )
   ) {
     tinta(TENUE);

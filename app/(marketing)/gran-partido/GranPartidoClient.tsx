@@ -652,7 +652,7 @@ export default function GranPartidoClient() {
                                 : "border-gray-100 hover:border-[#BAE7FF] hover:shadow-[0_16px_40px_-12px_rgba(15,23,42,0.1)] hover:-translate-y-1"
                             }`}
                           >
-                            <div className="relative h-[160px] sm:h-[180px] w-full overflow-hidden bg-slate-50 shrink-0">
+                            <div className="relative aspect-video w-full overflow-hidden bg-slate-50 shrink-0">
                               <Image
                                 src={c.imageUrl}
                                 alt={c.title}
@@ -870,7 +870,7 @@ export default function GranPartidoClient() {
                       key={c.slug}
                       className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition"
                     >
-                      <div className="relative h-20 w-full bg-slate-100">
+                      <div className="relative aspect-video w-full bg-slate-100">
                         <Image
                           src={c.imageUrl}
                           alt={c.title}

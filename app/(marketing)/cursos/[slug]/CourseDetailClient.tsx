@@ -1117,7 +1117,7 @@ export default function CourseDetailClient({
                     href={rutaLocal(pais, `/cursos/${rc.slug}`)}
                     className="group w-[82%] shrink-0 snap-start overflow-hidden rounded-[26px] border border-line bg-paper no-underline transition-colors hover:border-ink/20 sm:w-auto"
                   >
-                    <div className="relative aspect-[16/10] bg-wash">
+                    <div className="relative aspect-video bg-wash">
                       <CourseImage src={rc.image} alt={rc.title} fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                     </div>
                     <div className="px-4 pt-4">

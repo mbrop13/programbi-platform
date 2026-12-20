@@ -1,3 +1,4 @@
+import { getCourseCover } from "@/lib/data/course-videos";
 /** Slim course rows for client nav (avoids shipping full syllabi in the navbar bundle). */
 export type NavCourse = {
   slug: string;
@@ -25,11 +26,11 @@ export const NAV_COURSE_GROUPS: { id: string; label: string; items: NavCourse[] 
     id: "herramientas",
     label: "Herramientas",
     items: [
-      { slug: "excel", title: "Excel", imageUrl: "/images/courses/excel-card.webp", durationHours: 20 },
-      { slug: "access", title: "Microsoft Access", imageUrl: "/images/courses/access-card.webp", durationHours: 20 },
-      { slug: "sql-server", title: "SQL Server", imageUrl: "/images/courses/sql-server-card.webp", durationHours: 20 },
-      { slug: "power-bi", title: "Power BI", imageUrl: "/images/courses/power-bi-card.webp", durationHours: 20 },
-      { slug: "python", title: "Python para Datos", imageUrl: "/images/courses/python-card.webp", durationHours: 20 },
+      { slug: "excel", title: "Excel", imageUrl: getCourseCover("excel"), durationHours: 20 },
+      { slug: "access", title: "Microsoft Access", imageUrl: getCourseCover("access"), durationHours: 20 },
+      { slug: "sql-server", title: "SQL Server", imageUrl: getCourseCover("sql-server"), durationHours: 20 },
+      { slug: "power-bi", title: "Power BI", imageUrl: getCourseCover("power-bi"), durationHours: 20 },
+      { slug: "python", title: "Python para Datos", imageUrl: getCourseCover("python"), durationHours: 20 },
     ],
   },
   {
@@ -39,19 +40,19 @@ export const NAV_COURSE_GROUPS: { id: string; label: string; items: NavCourse[] 
       {
         slug: "analisis-de-datos",
         title: "Análisis de Datos",
-        imageUrl: "/images/courses/analisis-de-datos-card.webp",
+        imageUrl: getCourseCover("analisis-de-datos"),
         durationHours: 60,
       },
       {
         slug: "analitica-mineria",
         title: "Análisis de Datos para la Minería",
-        imageUrl: "/images/courses/analitica-mineria-card.webp",
+        imageUrl: getCourseCover("analitica-mineria"),
         durationHours: 20,
       },
       {
         slug: "mercado-financiero",
         title: "Curso para el mercado financiero con Python Power BI y SQL",
-        imageUrl: "/images/courses/mercado-financiero-card.webp",
+        imageUrl: getCourseCover("mercado-financiero"),
         durationHours: 30,
       },
     ],
@@ -63,31 +64,31 @@ export const NAV_COURSE_GROUPS: { id: string; label: string; items: NavCourse[] 
       {
         slug: "ia-productividad",
         title: "IA en Productividad",
-        imageUrl: "/images/courses/ia-productividad-card.webp",
+        imageUrl: getCourseCover("ia-productividad"),
         durationHours: 20,
       },
       {
         slug: "copilot",
         title: "Copilot y Copilot Studio",
-        imageUrl: "/images/courses/copilot-card.webp",
+        imageUrl: getCourseCover("copilot"),
         durationHours: 20,
       },
       {
         slug: "claude",
         title: "Claude",
-        imageUrl: "/images/courses/claude-card.webp",
+        imageUrl: getCourseCover("claude"),
         durationHours: 20,
       },
       {
         slug: "power-automate",
         title: "Power Automate & RPA",
-        imageUrl: "/images/courses/power-automate-card.webp",
+        imageUrl: getCourseCover("power-automate"),
         durationHours: 20,
       },
       {
         slug: "machine-learning",
         title: "Machine Learning",
-        imageUrl: "/images/courses/machine-learning-card.webp",
+        imageUrl: getCourseCover("machine-learning"),
         durationHours: 20,
       },
     ],

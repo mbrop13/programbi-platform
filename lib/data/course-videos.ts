@@ -103,3 +103,7 @@ export const COURSE_HERO_VIDEOS: Record<string, CourseHeroVideoAsset> = {
 export function getCourseHeroVideo(slug: string): CourseHeroVideoAsset | null {
   return COURSE_HERO_VIDEOS[slug] ?? null;
 }
+
+export function getCourseCover(slug: string, fallback = `/images/courses/${slug}-card.webp`): string {
+  return getCourseHeroVideo(slug === "copilot-studio" ? "copilot" : slug)?.poster ?? fallback;
+}

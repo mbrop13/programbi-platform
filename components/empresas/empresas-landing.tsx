@@ -707,7 +707,7 @@ function Topics({
             href={href(`/cursos/${course.slug}?para=empresas`)}
             className="group flex min-w-0 items-center gap-3.5 rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-3 pr-4 no-underline transition-colors hover:border-[#111214]"
           >
-            <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-[#F4F4F5] sm:h-20 sm:w-28">
+            <div className="relative aspect-video w-20 shrink-0 overflow-hidden rounded-lg bg-[#F4F4F5] sm:w-28">
               <CourseImage
                 src={course.imageUrl}
                 alt={course.title}

@@ -355,8 +355,6 @@ export default function BrochureMobileReader({
     }
   };
 
-  const heroSrc = data.imageUrl || "/images/courses/power-bi.webp";
-
   const metrics = [
     {
       value: `${data.hours}`,
@@ -503,12 +501,12 @@ export default function BrochureMobileReader({
                 background: T.obsidian,
               }}
             >
-              <div className="aspect-[16/10] w-full overflow-hidden" style={{ background: T.obsidian }}>
+              <div className="aspect-video w-full overflow-hidden" style={{ background: T.obsidian }}>
                 <img
-                  src={heroSrc}
+                  src={data.imageUrl}
                   alt={data.title}
                   width={794}
-                  height={496}
+                  height={447}
                   fetchPriority="high"
                   style={{
                     width: "100%",

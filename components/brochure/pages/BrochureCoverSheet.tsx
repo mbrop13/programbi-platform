@@ -39,7 +39,6 @@ export function BrochureCoverSheet({
   const accentText = accentInk(data.accentColor);
 
   const logoSrc = data.brandLogoUrl || "/images/logo.png";
-  const heroSrc = data.imageUrl || "/images/courses/power-bi.webp";
   const heroTitleSize = computeTitleSize(data.title);
   const levelInfo = describeCourseLevels(data);
 
@@ -198,7 +197,7 @@ export function BrochureCoverSheet({
           }}
         >
           <img
-            src={heroSrc}
+            src={data.imageUrl}
             alt={data.title}
             crossOrigin="anonymous"
             style={{

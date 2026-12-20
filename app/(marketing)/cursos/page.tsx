@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { courses } from "@/lib/data/courses";
 import { getCourseGallery } from "@/lib/data/course-gallery";
-import { getCourseHeroVideo } from "@/lib/data/course-videos";
 import { catalogHours, publicLevelCount } from "@/lib/data/course-views";
 import CursosPageClient from "./CursosPageClient";
 import BloqueLocalPais from "@/components/paises/BloqueLocalPais";
@@ -143,25 +142,22 @@ export default async function CursosPage({
       <CursosPageClient
         schedules={schedules}
         promotions={promotions}
-        catalog={courses.map((c) => {
-          const imageUrl = getCourseHeroVideo(c.slug)?.poster ?? c.imageUrl;
-          return {
-            slug: c.slug,
-            title: c.title,
-            shortDescription: c.shortDescription,
-            imageUrl,
-            durationHours: catalogHours(c),
-            levelsCount: publicLevelCount(c),
-            techStack: c.techStack,
-            gallery:
-              c.slug === "analisis-de-datos"
-                ? [
-                    { src: imageUrl, alt: c.title },
-                    ...getCourseGallery(c.slug).map((shot) => ({ src: shot.src, alt: shot.caption })),
-                  ]
-                : undefined,
-          };
-        })}
+        catalog={courses.map((c) => ({
+          slug: c.slug,
+          title: c.title,
+          shortDescription: c.shortDescription,
+          imageUrl: c.imageUrl,
+          durationHours: catalogHours(c),
+          levelsCount: publicLevelCount(c),
+          techStack: c.techStack,
+          gallery:
+            c.slug === "analisis-de-datos"
+              ? [
+                  { src: c.imageUrl, alt: c.title },
+                  ...getCourseGallery(c.slug).map((shot) => ({ src: shot.src, alt: shot.caption })),
+                ]
+              : undefined,
+        }))}
       />
       {(pais === "pe" || pais === "co") && (() => {
         const infoPais = getPais(pais);

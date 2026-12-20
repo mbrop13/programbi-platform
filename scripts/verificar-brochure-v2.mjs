@@ -5,7 +5,7 @@
  * Comprueba, contra el repo y un servidor Next ya levantado, que el visor
  * estudio del brochure está completo y usa activos locales reales:
  *
- *   A. Activos en disco: fotos de los profesores (JPEG > 10 KB), logos de
+ *   A. Activos en disco: fotos de los profesores (WebP > 10 KB), logos de
  *      marca, los 12 logos de empresas, galerías de capturas y los 13 heroes
  *      del catálogo.
  *   B. Los mismos activos por HTTP: status 200 y `content-type` de imagen.
@@ -58,7 +58,7 @@ const EMPRESAS = [
 /** Cursos con galería propia de capturas de clases. */
 const GALERIAS = ["power-bi", "python", "sql-server", "analisis-de-datos"];
 
-/** Heroes oficiales (`<slug>.jpg`) de todo el catálogo. */
+/** Portadas de video (`<slug>-poster.webp`) de todo el catálogo. */
 const HEROES = [
   "analisis-de-datos",
   "copilot",
@@ -234,25 +234,19 @@ function esPowerBi(ruta) {
 // A. Activos en disco
 // ---------------------------------------------------------------------------
 
-/** Fotos de los profesores: existen, pesan > 10.240 bytes y son JPEG. */
+/** Fotos de los profesores: existen, pesan > 10.240 bytes y son WebP. */
 function revisarFotosProfesores() {
   for (const slug of MENTORES) {
-    const ruta = `public/images/mentors/${slug}.jpg`;
-    check(`Activo ${ruta} (JPEG > 10 KB)`, () => {
+    const ruta = `public/images/mentors/${slug}.webp`;
+    check(`Activo ${ruta} (WebP > 10 KB)`, () => {
       if (!existeArchivo(ruta)) throw new Error("no existe");
       const tamano = tamanioArchivo(ruta);
       if (tamano <= 10240) {
         throw new Error(`pesa ${tamano} bytes (se esperan más de 10.240)`);
       }
-      const cabecera = readFileSync(path.resolve(RAIZ, ruta)).subarray(0, 3);
-      const esJpeg =
-        cabecera[0] === 0xff && cabecera[1] === 0xd8 && cabecera[2] === 0xff;
-      if (!esJpeg) {
-        throw new Error(
-          `no empieza con bytes JPEG (${[...cabecera]
-            .map((byte) => byte.toString(16).padStart(2, "0"))
-            .join(" ")})`
-        );
+      const cabecera = readFileSync(path.resolve(RAIZ, ruta)).toString("ascii", 0, 12);
+      if (!cabecera.startsWith("RIFF") || !cabecera.endsWith("WEBP")) {
+        throw new Error("no tiene cabecera WebP");
       }
     });
   }
@@ -281,7 +275,7 @@ function revisarActivosDeMarca() {
 
   check(`Los ${HEROES.length} heroes del catálogo en disco`, () => {
     exigirArchivos(
-      HEROES.map((slug) => `public/images/courses/${slug}.jpg`),
+      HEROES.map((slug) => `public/images/courses/videos/${slug}-poster.webp`),
       1024
     );
   });
@@ -294,7 +288,7 @@ function revisarActivosDeMarca() {
 /** Rutas públicas equivalentes a los activos de disco (sin duplicados). */
 function rutasPublicas() {
   const rutas = [
-    ...MENTORES.map((slug) => `/images/mentors/${slug}.jpg`),
+    ...MENTORES.map((slug) => `/images/mentors/${slug}.webp`),
     "/images/logo.png",
     "/images/logo-nav.webp",
     "/logo.png",
@@ -303,7 +297,7 @@ function rutasPublicas() {
       `/images/courses/galeria/${slug}/01.webp`,
       `/images/courses/galeria/${slug}/02.webp`,
     ]),
-    ...HEROES.map((slug) => `/images/courses/${slug}.jpg`),
+    ...HEROES.map((slug) => `/images/courses/videos/${slug}-poster.webp`),
   ];
   return [...new Set(rutas)];
 }
@@ -330,6 +324,15 @@ async function revisarActivosHttp() {
 
 /** Verifica una ruta del brochure ya descargada. */
 function revisarBrochure(ruta, html) {
+  check(`Brochure ${ruta} muestra la portada del curso en la primera hoja`, () => {
+    const slug = ruta.split("/").at(-2);
+    const portada = `/images/courses/videos/${slug}-poster.webp`;
+    const primeraHoja = html.match(/data-brochure-sheet="1"[\s\S]*?<\/footer>/)?.[0];
+    if (!primeraHoja?.includes(`src="${portada}"`)) {
+      throw new Error(`falta ${portada}`);
+    }
+  });
+
   check(`Brochure ${ruta} usa el visor estudio v2`, () => {
     if (!html.includes('data-brochure-studio="v2"')) {
       throw new Error('falta data-brochure-studio="v2"');
@@ -369,7 +372,7 @@ function revisarBrochure(ruta, html) {
   });
 
   check(`Brochure ${ruta} usa las 3 fotos locales de profesores`, () => {
-    const faltan = MENTORES.map((slug) => `/images/mentors/${slug}.jpg`).filter(
+    const faltan = MENTORES.map((slug) => `/images/mentors/${slug}.webp`).filter(
       (foto) => !html.includes(foto)
     );
     if (faltan.length > 0) throw new Error(`faltan ${faltan.join(", ")}`);
