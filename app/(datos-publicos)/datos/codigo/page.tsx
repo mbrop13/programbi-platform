@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import {
   REPOSITORIOS_GITHUB,
   esRepositorioPublicado,
+  esRepositorioVisible,
   hayRepositoriosPublicados,
 } from "@/lib/datos/repositorios-github";
 import { MIGAS_DATOS, breadcrumbs } from "@/lib/datos/seo";
@@ -61,7 +62,8 @@ const MIGAS_CODIGO = [
 ];
 
 export default function DatosCodigoPage() {
-  const reposPublicados = REPOSITORIOS_GITHUB.filter(esRepositorioPublicado);
+  const reposVisibles = REPOSITORIOS_GITHUB.filter(esRepositorioVisible);
+  const reposPublicados = reposVisibles.filter(esRepositorioPublicado);
 
   const nodosJsonLd: Record<string, unknown>[] = [
     breadcrumbs(MIGAS_CODIGO),
@@ -76,11 +78,11 @@ export default function DatosCodigoPage() {
       publisher: { "@id": ORG_ID },
       mainEntity: {
         "@type": "ItemList",
-        itemListElement: REPOSITORIOS_GITHUB.map((repo, idx) => ({
+        itemListElement: reposPublicados.map((repo, idx) => ({
           "@type": "ListItem",
           position: idx + 1,
           name: repo.titulo,
-          url: esRepositorioPublicado(repo) && repo.repoUrl ? repo.repoUrl : CANONICAL,
+          url: repo.repoUrl ?? CANONICAL,
         })),
       },
     },
@@ -114,7 +116,7 @@ export default function DatosCodigoPage() {
         </p>
       </header>
 
-      <CatalogoCodigoAbierto repositorios={REPOSITORIOS_GITHUB} />
+      <CatalogoCodigoAbierto repositorios={reposVisibles} />
 
       <section
         aria-labelledby="titulo-licencias-codigo"
@@ -192,6 +194,15 @@ export default function DatosCodigoPage() {
                 )}
               >
                 Ver Análisis de Datos
+              </Link>
+              <Link
+                href="/proyectos"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "min-h-11 w-full justify-center gap-2 rounded-xl border-line-strong px-4 text-sm font-semibold sm:w-auto"
+                )}
+              >
+                Ver proyectos
               </Link>
             </div>
           </div>

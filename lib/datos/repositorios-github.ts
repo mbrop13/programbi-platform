@@ -21,7 +21,7 @@ export const HERRAMIENTAS_CODIGO = [
 
 export type HerramientaCodigo = (typeof HERRAMIENTAS_CODIGO)[number];
 export type NivelRepositorio = "Inicial" | "Intermedio" | "Avanzado";
-export type EstadoRepositorio = "publicado" | "proximamente";
+export type EstadoRepositorio = "publicado" | "proximamente" | "borrador";
 
 export interface EnlaceRelacionado {
   href: string;
@@ -76,6 +76,10 @@ export function contienePlaceholderGithub(url: string | null | undefined): boole
     PATRON_PLACEHOLDER_GITHUB.test(GITHUB_ORG_URL) ||
     PATRON_PLACEHOLDER_GITHUB.test(url)
   );
+}
+
+export function esRepositorioVisible(repo: RepositorioGithub): boolean {
+  return repo.estado !== "borrador";
 }
 
 export function esRepositorioPublicado(repo: RepositorioGithub): boolean {
@@ -145,6 +149,48 @@ export const REPOSITORIOS_GITHUB: readonly RepositorioGithub[] = [
     basadoEn: {
       nombre: "INE-CHILE-OFICIAL/Replica_IR_ICL_Base2023",
       url: "https://github.com/INE-CHILE-OFICIAL/Replica_IR_ICL_Base2023",
+    },
+    licenciaCodigo: "MIT",
+  },
+  {
+    slug: "enut-chile-python",
+    titulo: "ENUT Chile en Python: uso del tiempo y trabajo no remunerado",
+    descripcion:
+      "Análisis reproducible en Python de la II Encuesta Nacional sobre Uso del Tiempo (II ENUT 2023) del INE Chile, con diseño muestral complejo, gráficos editoriales, exportaciones para Power BI y DuckDB/SQL, validación y notebook para Google Colab.",
+    herramientas: ["Python", "SQL", "Power BI", "Excel"],
+    entregables: [
+      "Python",
+      "Google Colab",
+      "SQL/DuckDB",
+      "Power BI",
+      "Gráficos",
+      "Tests",
+    ],
+    fuente: {
+      nombre: "INE Chile, II ENUT 2023",
+      licencia: "CC BY-SA 4.0",
+      url: "https://www.ine.gob.cl/estadisticas-por-tema/mercado-laboral/uso-del-tiempo-trabajo-no-remunerado",
+    },
+    tecnologias: ["pandas", "DuckDB", "Plotly", "Jupyter", "pyreadr", "pytest"],
+    nivel: "Intermedio",
+    repoUrl: repoUrlDe("enut-chile-python"),
+    colabUrl: colabUrlDe("enut-chile-python", "notebooks/enut_chile.ipynb"),
+    estado: "borrador",
+    cursosRelacionados: [
+      { href: "/cursos/python", label: "Curso de Python" },
+      { href: "/cursos/power-bi", label: "Curso de Power BI" },
+      { href: "/cursos/sql-server", label: "Curso de SQL Server" },
+    ],
+    guiasRelacionadas: [
+      {
+        href: "/guias/python-para-analisis-de-datos",
+        label: "Python para análisis de datos",
+      },
+    ],
+    datosRelacionados: [{ href: "/datos", label: "Datos de Chile" }],
+    basadoEn: {
+      nombre: "INE-CHILE-OFICIAL/ENUT",
+      url: "https://github.com/INE-CHILE-OFICIAL/ENUT",
     },
     licenciaCodigo: "MIT",
   },

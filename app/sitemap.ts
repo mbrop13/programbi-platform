@@ -49,6 +49,7 @@ import { PRESET_SLUGS } from "@/lib/datos/presets";
 import { ogUrlDe } from "@/lib/datos/seo-carreras";
 import { alternatesSitemapDatosDe } from "@/lib/seo/datos-hreflang";
 import { hayRepositoriosPublicados } from "@/lib/datos/repositorios-github";
+import { proyectosPublicados } from "@/lib/proyectos/egresados";
 
 /**
  * Sitemap único del sitio.
@@ -236,6 +237,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(hayRepositoriosPublicados()
       ? [entrada("/datos/codigo", 0.75, "monthly", "2026-12-20")]
       : []),
+    entrada("/proyectos", 0.75, "weekly", "2026-12-20"),
+    ...proyectosPublicados().map((p) =>
+      entrada(`/proyectos/${p.slug}`, 0.7, "monthly", p.fecha)
+    ),
     entrada("/empresas", 0.95, "weekly"),
     // Herramientas B2B de autoservicio (diagnóstico de madurez y calculadora de
     // ahorro): páginas propias e indexables, solo en Chile (sin carpeta de país).

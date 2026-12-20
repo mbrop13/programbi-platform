@@ -37,6 +37,7 @@ const companyLinks = [
   { label: "Capacitación para empresas", href: "/capacitacion-empresas" },
   { label: "Verificar certificado", href: "/verificar-certificado" },
   { label: "Casos y testimonios de alumnos", href: "/casos" },
+  { label: "Proyectos", href: "/proyectos" },
   { label: "Glosario de datos", href: "/glosario" },
   { label: "Comparativas de herramientas", href: "/versus" },
 ];
