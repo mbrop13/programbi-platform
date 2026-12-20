@@ -41,9 +41,7 @@
   .catalog section:has(:global(#course-search)) { padding: 42px 20px 0; }
   .catalog h1 { max-width: 18ch; margin-inline: auto; }
   .catalog h1 + p { max-width: 39ch; margin: 18px auto 30px; font-size: 15px; text-wrap: balance; }
-  .catalog p[aria-hidden=true], .catalog label[for=course-search] + span > span { display: none; }
-  .catalog label[for=course-search] + span { font-size: 0; }
-  .catalog label[for=course-search] + span::before { content: "Buscar cursos"; font-size: 16px; color: #666; }
+  .catalog :global(#course-search)::placeholder { color: #666; }
   .catalog :global(#course-search), .guide form[role=search] input {
     background: #f4f4f4;
     border-radius: 99px;
@@ -260,3 +258,130 @@
 }
 @keyframes lift { from { opacity: 0; transform: translateY(9px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(13px) scale(.88); } }
+
+@media screen and (min-width: 768px) {
+  .catalog section:has(:global(#course-search)) { padding: clamp(38px,6vh,80px) 4% 0; }
+  .catalog section:has(:global(#course-search)) > div { max-width: 1000px; }
+  .catalog h1 {
+    margin: auto;
+    font-size: clamp(42px,4.4vw,68px);
+    max-width: 32ch;
+    line-height: 1.04;
+    letter-spacing: -.053em;
+    font-weight: 615;
+    text-wrap: balance;
+  }
+  .catalog h1 + p { max-width: 66ch; margin-top: 18px; font-size: 17px; letter-spacing: -.018em; line-height: 1.38; text-wrap: balance; }
+  .catalog div:has(> :global(#course-search)) { max-width: 606px; margin-top: 28px; }
+  .catalog div:has(> :global(#course-search)) > svg { left: 22px; height: 21px; width: 21px; }
+  .catalog :global(#course-search) {
+    padding-inline: 54px 22px;
+    border-radius: 99px;
+    height: 56px;
+    border: 1px solid transparent;
+    background: #f3f3f3;
+    transition: border-color .25s, background .25s, box-shadow .25s;
+  }
+  .catalog :global(#course-search):hover { border-color: #d9d9d9; }
+  .catalog :global(#course-search):focus { background: #fff; border-color: var(--ink); box-shadow: 0 5px 20px #0001; }
+  .catalog [data-course-filters] { display: flex; gap: 8px; justify-content: center; margin: 15px auto 0; flex-wrap: wrap; }
+  .catalog [data-course-filters] button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 18px;
+    font-size: 14px;
+    font-weight: 530;
+    letter-spacing: -.015em;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    transition: background .2s, color .2s, transform .2s;
+  }
+  .catalog [data-course-filters] button:hover { background: var(--wash); }
+  .catalog [data-course-filters] button:active { transform: scale(.95); }
+  .catalog [data-course-filters] button[aria-pressed=true] { color: white; background: var(--ink); border-color: var(--ink); }
+  .catalog section:has(:global(#course-search)) + section { padding: 40px 4% 84px; }
+  .catalog section:has(:global(#course-search)) + section > div {
+    max-width: var(--content);
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 24px 20px;
+  }
+  .catalog section:has(:global(#course-search)) + section > div > * { margin: 0; }
+  .catalog section:has(:global(#course-search)) + section > div > div:first-of-type { display: contents; }
+  .catalog section:has(:global(#course-search)) + section > div > div:not(:first-of-type) { grid-column: 1 / -1; }
+  .catalog article {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-width: 0;
+    padding: 12px;
+    border: none;
+    background: var(--wash);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .catalog article:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -16px #1717172b; }
+  .catalog article > a:first-child { overflow: hidden; border-radius: 16px; }
+  .catalog article > a:first-child > div, .catalog [data-featured-course] > div:first-child a { aspect-ratio: 16/9; }
+  .catalog article > div:has(h2) { padding: 20px 10px 0; display: flex; flex: 1; flex-direction: column; justify-content: start; }
+  .catalog article h2 { font-size: clamp(21px,1.75vw,26px); margin: 0; text-wrap: pretty; letter-spacing: -.035em; }
+  .catalog article h2 + p { margin: 9px 0 14px; font-size: 14px; line-height: 1.43; color: #606060; }
+  .catalog article h2 + p + p, .catalog [data-featured-course] p:has(+ h2) { margin: auto 0 0; font-size: 13px; color: #595959; font-weight: 475; }
+  .catalog article > div:has(> [data-cohort-strip]):not(:has(h2)) { padding: 0 10px; order: 2; }
+  .catalog article [data-cohort-strip] { padding: 14px 0 0; border-top: 1px solid #ddd; margin: 14px 0 0; }
+  .catalog article [data-cohort-strip] p { font-size: 13px; margin-bottom: 0; }
+  .catalog article [data-cohort-strip] > div { background: transparent; border: 0; border-radius: 0; }
+  .catalog article [data-cohort-strip] dl { display: flex; flex-wrap: wrap; gap: 2px 5px; margin-top: 4px; }
+  .catalog article [data-cohort-strip] dl > div { border: 0; padding: 0; min-height: 0; }
+  .catalog article [data-cohort-strip] dl > div:is(:first-child,:last-child), .catalog article [data-cohort-strip] dt { display: none; }
+  .catalog article [data-cohort-strip] dd { margin: 0; font-size: 13px; color: #646464; font-weight: 455; text-align: left; }
+  .catalog article [data-cohort-strip] dl > div:nth-child(2) dd::after { content: " ·"; }
+  .catalog article [data-cohort-time=""] dl > div:nth-child(2) { display: none; }
+  .catalog article [data-cohort-time=""] dl > div:nth-child(3) dd::before { content: "Horario · "; }
+  .catalog article > div:has(h2) > div:has(> a) { order: 3; margin-top: 18px; gap: 8px; padding-bottom: 8px; }
+  .catalog article > div:has(h2) > div > a {
+    font-weight: 545;
+    font-size: 14px;
+    justify-content: center;
+    background: white;
+    color: #333;
+    border-radius: 99px;
+    padding: 0 16px;
+    min-height: 42px;
+    align-items: center;
+    white-space: nowrap;
+    transition: background .24s;
+  }
+  .catalog article > div:has(h2) > div > a:hover { background: #e8e8e8; }
+  .catalog article > div:has(h2) > div > a:not([target]) { order: -1; color: white; background: var(--ink); }
+  .catalog article > div:has(h2) > div > a:not([target]):hover { background: #393939; }
+  .catalog article:not([data-featured-course]) > div:has(h2) { display: contents; }
+  .catalog article:not([data-featured-course]) h2 { margin: 20px 10px 0; }
+  .catalog article:not([data-featured-course]) h2 ~ * { margin-inline: 10px; }
+  .catalog [data-featured-course] > div:first-child { padding: 0; position: relative; }
+  .catalog [data-featured-course] [aria-label^="Imágenes"] a { width: 100%; border: 0; border-radius: 16px; }
+  .catalog [data-featured-course] [aria-label^="Imágenes"] > div:last-child { position: absolute; bottom: 10px; right: 10px; gap: 4px; }
+  .catalog [data-featured-course] [aria-label^="Imágenes"] > div:last-child > :not(button) { display: none; }
+  .catalog [data-featured-course] [aria-label^="Imágenes"] button { background: #ffffffef; border: none; }
+  .catalog [data-featured-course] > div:has(h2) > p:first-child:has(span) {
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    pointer-events: none;
+    background: white;
+    font-weight: 650;
+    box-shadow: 0 1px 3px #0001;
+  }
+  .catalog [data-featured-course] p:has(+ h2) { order: 1; }
+  .catalog [data-featured-course] h2 + p + p { display: none; }
+  .catalog [data-featured-course] > div:has(h2) > div:has([data-cohort-strip]) { order: 2; margin: 0; }
+  @media (width < 1120px) {
+    .catalog section:has(:global(#course-search)) + section > div { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .catalog h1, .catalog h1 + p, .catalog article { animation: enterCatalog .45s var(--ease) backwards; }
+    .catalog h1 + p { animation-delay: 60ms; }
+  }
+}
+@keyframes enterCatalog { from { opacity: .25; translate: 0 14px; } }

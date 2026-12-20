@@ -178,6 +178,8 @@
   .course :global(#temario) summary h4 { font-size: 15px; line-height: 1.25; letter-spacing: -.02em; }
   .course h2:not([id=curso-en-resumen]) { font-weight: 610; line-height: 1.08; letter-spacing: -.042em; text-wrap: balance; }
   .course :global(#temario) h2 { font-size: 32px; }
+}
+@media screen and (width < 1024px) {
   .course [data-testid="ficha-barra-fija"] {
     inset-inline: 14px;
     margin-inline: auto;
@@ -221,6 +223,8 @@
   .course [data-testid="ficha-barra-fija"] > div > div:last-child > :not(:first-child):active { color: black; }
   .course [data-testid="ficha-barra-fija"] > div > div:last-child > :not(:first-child) svg { width: 23px; height: 23px; }
   body:has([aria-controls=mobile-nav][aria-expanded=true], [role=dialog][aria-modal=true], [data-pbi-promo]) .course [data-testid="ficha-barra-fija"] { visibility: hidden; }
+}
+@media screen and (width < 768px) {
   @media (height <= 700px) {
     .course [data-course-intro] > ul { margin-block: 10px; }
     .course [data-course-offer] { margin-block: 8px; }
@@ -245,3 +249,149 @@
   .jumps > div::before, .jumps a, .course [data-testid="ficha-barra-fija"] { transition: none; }
 }
 @keyframes appear { from { opacity: 0; translate: 0 9px; } }
+
+@media screen and (min-width: 768px) {
+  .course [data-course-content] { padding: 36px 4% 0; background: white; }
+  .course [data-course-content] > div {
+    max-width: var(--content);
+    grid-template-columns: minmax(0,1fr) minmax(390px,36%);
+    gap: 48px clamp(24px,4.2vw,72px);
+  }
+  .course [data-course-content] > div > div { grid-column: 1; min-width: 0; }
+  .course [data-course-content] > div > div:first-child { display: block; }
+  .course [data-course-intro] { position: relative; }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #5e5e5e;
+    font-weight: 515;
+    font-size: 15px;
+    letter-spacing: -.02em;
+    text-decoration: none;
+    margin-bottom: 22px;
+    min-height: 32px;
+  }
+  .back svg { transition: transform .3s var(--ease); }
+  .back:hover { color: #111; }
+  .back:hover svg { transform: translateX(-4px); }
+  .course h1 {
+    font-size: clamp(42px,4.25vw,64px);
+    line-height: 1.04;
+    font-weight: 615;
+    letter-spacing: -.052em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .course [data-course-intro] > ul { margin-top: 20px; gap: 6px 14px; font-size: 15px; letter-spacing: -.015em; }
+  .course [data-course-intro] > ul li:not(:first-child)::before { content: "·"; color: #999; margin-right: 14px; }
+  .course [data-course-offer] { margin-top: 16px; gap: 7px; }
+  .course [data-course-offer] > :is(span,a) { font-size: 13px; font-weight: 520; padding: 6px 13px; color: #383838; background: var(--wash); border: 0; }
+  .course [data-course-offer] > a:hover { background: #ebebeb; }
+  .course [data-course-intro] > div:last-child { margin-top: 28px; }
+  .course [data-course-intro] > div:has(> button img), .course [data-course-intro] > div:has(> img) {
+    border: 1px solid #1515150d;
+    border-radius: 28px;
+    box-shadow: 0 2px 5px #00000005, 0 16px 42px -20px #17213f30;
+  }
+  .course [data-course-intro] button:has(img) > span:last-child {
+    background: #ffffffed;
+    color: #161616;
+    box-shadow: 0 5px 22px #0001;
+    padding: 7px 18px 7px 8px;
+    left: 18px;
+    bottom: 18px;
+    transition: transform .32s var(--ease);
+  }
+  .course [data-course-intro] button:has(img):hover > span:last-child { transform: scale(1.045); }
+  .course [data-course-intro] button:has(img) > span:last-child > span:first-child { background: var(--ink); }
+  .course [data-course-intro] button:has(img) > span:last-child svg { fill: white; color: white; }
+  .course [data-course-intro] button:has(img) > span:last-child > span:nth-child(n+3) { color: #686868; }
+  .course :global(#inscripcion) { grid-area: 1 / 2 / span 2; min-width: 0; }
+  .course :global(#inscripcion) > div {
+    padding: clamp(20px,1.9vw,30px);
+    border-radius: 30px;
+    border: 1px solid #e8e8e8;
+    box-shadow: 0 2px 4px #13131303, 0 12px 48px -15px #10101016;
+    scrollbar-color: #d7d7d7 transparent;
+    overscroll-behavior-y: auto;
+  }
+  .course :global(#inscripcion) > div > div:first-child { margin-bottom: 18px; }
+  .course :global(#inscripcion) > div > div:first-child button { font-size: 14px; font-weight: 510; letter-spacing: -.012em; }
+  .course :global(#inscripcion) div:has(> button[aria-pressed]) { background: #f2f2f2; border: 0; padding: 4px; }
+  .course :global(#inscripcion) button[aria-pressed] { min-height: 40px; font-weight: 550; letter-spacing: -.02em; transition: background .25s, color .25s; }
+  .course :global(#inscripcion) button[aria-pressed=true] { background: #181818; color: white; }
+  .course :global(#inscripcion) button:has(svg + span > span) { padding: 15px; border-radius: 18px; border: 0; background: var(--wash); }
+  .course :global(#inscripcion) button:has(svg + span > span):hover { background: #ededed; }
+  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) {
+    padding: 14px;
+    border-radius: 18px;
+    border: none;
+    background: var(--wash);
+  }
+  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) :is(p,svg) { color: #333; }
+  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) > div > span { background: var(--ink); }
+  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) > a { background: white; color: #222; font-size: 14px; }
+  .course :global(#inscripcion) div:has(> :global(#solicitar-temario)) { display: flex; flex-direction: column; margin-bottom: 0; padding-top: 18px; }
+  .course :global(#inscripcion) div:has(> :global(#solicitar-temario)) > div:has(> a[href*="/regalo/comprar"]) { order: 2; margin: 20px 0 0; }
+  .course :global(#solicitar-temario) form { border: none; padding: 6px 0; box-shadow: none; }
+  .course :global(#solicitar-temario) h3 { font-size: 23px; font-weight: 600; letter-spacing: -.035em; }
+  .course :global(#solicitar-temario) form label { font-size: 14px; text-transform: none; letter-spacing: -.01em; font-weight: 510; }
+  .course :global(#solicitar-temario) :is(input,select) { border: 1px solid transparent; background: var(--wash); border-radius: 14px; font-size: 15px; min-height: 46px; }
+  .course :global(#solicitar-temario) :is(input,select):focus { background: white; border-color: #181818; outline: 0; }
+  .course :global(#solicitar-temario) button[type=submit] { box-shadow: none; font-weight: 560; }
+  .course :global(#inscripcion) :is(a,button[type=submit]):hover { filter: brightness(.94); }
+  .course :global(#detalle-curso) { margin-top: 28px; }
+  .course :global(#detalle-curso), .course :global(#temario), .course :global(#inscripcion) { scroll-margin-top: 92px; }
+  .course [data-testid="course-summary-box"] { border: 0; border-radius: 26px; background: var(--wash); padding: 28px; }
+  .course [data-testid="course-summary-box"] h2 { font-size: 23px; text-transform: none; margin-bottom: 16px; color: #171717; }
+  .course :global(#detalle-curso) p { line-height: 1.65; }
+  .jumps { display: block; margin-top: 28px; }
+  .jumps > div { display: flex; gap: 8px; }
+  .jumps a { border-radius: 99px; color: var(--ink); background: var(--wash); font-weight: 540; font-size: 14px; text-decoration: none; padding: 11px 21px; transition: background .22s; }
+  .jumps a:hover { background: #e9e9e9; }
+  .jumps a:last-child { background: var(--ink); color: white; }
+  .jumps a:last-child::after { content: " ↓"; }
+  .course :global(#temario) { padding-block: 50px 80px; background: white; }
+  .course :global(#temario) h2 { font-size: 44px; }
+  .course :global(#temario) > div > div { display: flex; flex-direction: column; gap: 36px; margin-top: 28px; }
+  .course :global(#temario) > div > div > div { margin: 0; }
+  .course :global(#temario) > div > div > div:has(details) { order: -1; }
+  .course :global(#temario) details { background: var(--wash); border: 1px solid transparent; border-radius: 20px; scroll-margin-top: 95px; }
+  .course :global(#temario) details[open] { border-color: var(--line); background: white; }
+  .course :global(#temario) summary > div:first-child > div { background: white; border-radius: 14px; }
+  .course :global(#temario) details[open] summary > div:first-child > div { background: var(--ink); color: white; }
+  .course :global(#temario) summary h4 { font-size: 17px; font-weight: 575; letter-spacing: -.02em; line-height: 1.25; }
+  .course [data-course-content] :global(.cv-auto) { content-visibility: visible; }
+  @media (min-width: 1024px) {
+    .course [data-course-content] > div > div:first-child { position: relative; }
+    .jumps { position: absolute; right: 0; top: 0; margin: 0; }
+    .jumps a { padding: 8px 15px; }
+  }
+  @media (min-width: 1024px) and (max-height: 840px) {
+    .course [data-course-content] { padding-top: 22px; }
+    .course h1 { font-size: clamp(40px,3.8vw,54px); }
+    .course :global(#inscripcion) > div { padding: 19px 22px; }
+    .course :global(#inscripcion) > div > div:first-child { margin-bottom: 10px; }
+    .course :global(#inscripcion) button:has(svg + span > span) { padding: 10px 14px; }
+    .course :global(#inscripcion) div:has(> :global(#solicitar-temario)) { padding-top: 12px; }
+    .course :global(#solicitar-temario) form > div:has(input) { margin-top: 10px; }
+    .course :global(#solicitar-temario) form > div:has(input) > div { margin-bottom: 7px; }
+    .course :global(#solicitar-temario) :is(input,select) { min-height: 40px; height: 40px; }
+  }
+  @media (width < 1024px) {
+    .course :global(#solicitar-temario) { scroll-margin-block: 94px 110px; }
+    .course [data-course-content] > div { grid-template-columns: minmax(0,1fr); max-width: 720px; gap: 28px; }
+    .course [data-course-content] > div > div:first-child { display: contents; }
+    .course :global(#inscripcion) { grid-area: auto; }
+    .course [data-course-dates] { display: none; }
+    .course :global(#detalle-curso) { margin-top: 0; }
+    .jumps { margin: 0; }
+    .jumps > div { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .course [data-course-intro] > :is(h1,ul,div:last-child), .course :global(#temario) details[open] summary ~ * { animation: appear .5s var(--ease) backwards; }
+    .course [data-course-intro] > ul { animation-delay: 65ms; }
+    .course [data-course-intro] > div:last-child { animation-delay: .12s; }
+  }
+}

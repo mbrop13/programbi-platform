@@ -1,4 +1,3 @@
-import { insertAttributed } from "@/lib/ab/attribution";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -79,11 +78,11 @@ export async function POST(req: NextRequest) {
     // La tabla no acepta INSERT anónimo: solo el backend (service_role) escribe.
     // Así el rate limit y el antibot no se pueden saltar llamando a Supabase.
     const supabase = createAdminClient();
-    const { error } = await insertAttributed(req, {
+    const { error } = await supabase.from("leads_magnet").insert({
       email: data.email,
       pais,
       recurso,
-    }, row => supabase.from("leads_magnet").insert(row));
+    });
 
     if (error) {
       // Duplicado email + recurso: el lead ya estaba guardado, así que la

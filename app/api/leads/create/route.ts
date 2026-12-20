@@ -1,4 +1,3 @@
-import { insertAttributed } from "@/lib/ab/attribution";
 import { NextRequest, NextResponse, after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { z } from "zod";
@@ -252,13 +251,11 @@ export async function POST(req: NextRequest) {
     const insertPayload: Record<string, unknown> = { ...insertData };
     if (pricingVariant) insertPayload.pricing_variant = pricingVariant;
 
-    const saveLead = (row: Record<string, unknown>) =>
-      insertAttributed(req, row, payload => adminDb.from("course_leads").insert(payload));
-    let { error } = await saveLead(insertPayload);
+    let { error } = await adminDb.from("course_leads").insert(insertPayload);
 
     if (error && pricingVariant && isMissingPricingVariantError(error)) {
       console.warn("[leads] pricing_variant no disponible en course_leads; se guarda sin la columna.");
-      ({ error } = await saveLead(insertData));
+      ({ error } = await adminDb.from("course_leads").insert(insertData));
     }
 
     if (error) {

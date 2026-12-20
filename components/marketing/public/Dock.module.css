@@ -166,20 +166,9 @@
     scale: 1;
     translate: none;
   }
-  body:has(.quick[data-show]) [data-ab-preview="B"] {
-    left: 56px !important;
-    right: auto !important;
-    translate: none;
-    width: min(25vw, 98px);
-    font-size: 9px !important;
-    padding: 4px !important;
-  }
   body:has(.quick[data-show]) header:has(a[aria-label="ProgramBI"]) { border-bottom: 1px solid #0000000b; }
-  body:has(.dock) [data-ab-preview="B"] { transition: opacity .18s; }
   @media (width < 370px) {
-    body:has(.dock) [data-ab-preview="B"] { width: 84px; font-size: 9px !important; translate: 64% 0; padding-inline: 3px !important; }
     body:has(.dock) .quick { padding-inline: 12px; font-size: 14px; }
-    body:has(.quick[data-show]) [data-ab-preview="B"] { translate: none; }
     .dock { --rail: 56px; --channel: 8px; inset-inline: 12px; }
   }
   @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {

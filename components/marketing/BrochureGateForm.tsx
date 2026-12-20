@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowRight, FileText } from "lucide-react";
 import { COUNTRIES } from "@/lib/context/CountryContext";
 import {
@@ -13,6 +13,8 @@ import { getAntiBotFields, honeypotStyle } from "@/lib/antibot";
 import { captureAndReadAttribution } from "@/lib/utm";
 import { trackCourseGateEvent, trackLeadSubmit, trackTemario } from "@/lib/analytics/marketing";
 import { muestraPrecioDirecto } from "@/config/paises";
+
+const subscribe = () => () => {};
 
 export type BrochureGateFormProps = {
   /** Slug del curso cuyo temario se abre al enviar. */
@@ -109,6 +111,8 @@ export function BrochureGateForm({
   className = "",
 }: BrochureGateFormProps) {
   const soloEmail = muestraPrecioDirecto(pais);
+  // El HTML puede mostrarse antes de que React conecte handleSubmit.
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const resolvedHeading =
     heading ?? (soloEmail ? "Descarga el temario (PDF)" : BROCHURE_GATE_HEADING);
   const [name, setName] = useState("");
@@ -240,6 +244,7 @@ export function BrochureGateForm({
 
   return (
     <form
+      method="post"
       onSubmit={handleSubmit}
       noValidate
       data-gate-form="brochure"
@@ -368,7 +373,7 @@ export function BrochureGateForm({
 
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={!ready || isSubmitting}
         className="mt-3 inline-flex h-12 min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-ink px-5 text-[15px] font-bold text-canvas shadow-md transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
       >
         <FileText size={18} aria-hidden /> {buttonLabel} <ArrowRight size={18} aria-hidden />

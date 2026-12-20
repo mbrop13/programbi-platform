@@ -14,6 +14,8 @@ import {
   trackDatosEmbedCopy,
   trackDatosEmbedView,
   trackEvent,
+  trackCheckoutStart,
+  trackPurchase,
   trackGenerateLead,
   trackGuiaCursoClick,
   trackLeadSubmit,
@@ -82,6 +84,24 @@ function setupBrowserEnv(opts: { hostname: string; pathname?: string; search?: s
 
   return { gtagCalls, beaconCalls, storage };
 }
+
+test("el checkout conserva importe, artículos y una sola compra por transacción", () => {
+  const { gtagCalls } = setupBrowserEnv({ hostname: "www.programbi.com", pathname: "/pago" });
+  const order = { courseSlugs: ["power-bi"], value: 169000, currency: "CLP", pais: "cl" };
+  for (let i = 0; i < 2; i++) {
+    trackCheckoutStart(order);
+    trackPurchase({ ...order, transactionId: "test-order" });
+  }
+  for (const name of ["begin_checkout", "purchase"]) {
+    const hits = gtagCalls.filter(([type, event]) => type === "event" && event === name);
+    assert.equal(hits.length, 1, name);
+    const payload = hits[0][2] as Record<string, unknown>;
+    assert.equal(payload.value, order.value);
+    assert.equal(payload.currency, order.currency);
+    assert.ok(Array.isArray(payload.items) && payload.items.length === 1);
+    if (name === "purchase") assert.equal(payload.transaction_id, "test-order");
+  }
+});
 
 test("isProductionAnalyticsHost permite solo www.programbi.com", () => {
   assert.equal(isProductionAnalyticsHost("www.programbi.com"), true);

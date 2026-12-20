@@ -1,0 +1,72 @@
+/* Solo la portada, el catálogo y las fichas B incluyen esta marca. */
+@media screen and (min-width: 768px) {
+  body:has(.surface) {
+    --ink: #161616;
+    --mute: #646464;
+    --faint: #707070;
+    --paper: #fff;
+    --canvas: #fff;
+    --wash: #f5f5f5;
+    --line: #e9e9e9;
+    --line-strong: #dcdcdc;
+    --ease: cubic-bezier(.22,.8,.22,1);
+    --content: 1264px;
+    background: white;
+  }
+  body:has(.surface) main { background: #fff; color: var(--ink); }
+  body:has(.surface) header:has(a[aria-label="ProgramBI"]) {
+    background: #ffffffe8;
+    backdrop-filter: blur(20px) saturate(150%);
+    box-shadow: none;
+  }
+  body:has(.surface) header a[aria-label="ProgramBI"] {
+    width: 148px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    padding-left: 45px;
+    background: url("/images/programbi-symbol.webp") left center / 40px auto no-repeat;
+    text-decoration: none;
+  }
+  body:has(.surface) header a[aria-label="ProgramBI"] img { display: none; }
+  body:has(.surface) header a[aria-label="ProgramBI"]::after {
+    content: "ProgramBI";
+    font-size: 21px;
+    letter-spacing: -.055em;
+    font-weight: 660;
+    color: var(--ink);
+  }
+  body:has(.surface) header button[aria-label^="Regalar"] { background: var(--wash); color: #383838; }
+  body:has(.surface) header nav[aria-label=Principal] { color: #343434; font-weight: 525; }
+  body:has(.surface) header nav[aria-label=Principal] > a:hover { color: #000; }
+  body:has(.surface) header button[aria-label^="Regalar"] span { color: inherit; }
+  body:has(.surface) header button[aria-label^="Regalar"] span[aria-hidden=true] { background: #888; }
+  body:has(.surface) :global(.wa-flotante):not(:hover) > div:first-child:not(:last-child) { display: none; }
+  body:has(.surface) :global(.wa-flotante) a {
+    background: #ffffffdc;
+    backdrop-filter: blur(18px);
+    border: 1px solid #ffffffea;
+    box-shadow: 0 0 0 1px #0000000d, 0 5px 28px #0002 !important;
+    color: #585858;
+  }
+  body:has(.surface) :global(.wa-flotante) a svg { color: inherit; }
+  @media (width < 1420px) {
+    body:has(.surface) :global(.wa-flotante) { right: 10px; bottom: 16px; }
+    body:has(.surface) :global(.wa-flotante) a { width: 46px; height: 46px; }
+    body:has(.surface) :global(.wa-flotante) a svg { width: 24px; height: 24px; }
+  }
+  body:has(.surface) :global(.wa-flotante) a:is(:hover,:active,:focus-visible) { color: #000; background: white; }
+  body:has(.surface) main h2 { font-weight: 610; letter-spacing: -.043em; line-height: 1.1; text-wrap: balance; }
+  body:has(.surface) main :is(a,button,input,select,summary):focus-visible { outline: 2px solid #191919; outline-offset: 3px; }
+  body:has(.surface) main section:has(article a[href*="linkedin.com"]) article { border: 0; background: var(--wash); }
+  @media (1024px <= width < 1200px) {
+    body:has(.surface) header nav[aria-label=Principal] { left: 44%; gap: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body:has(.surface) main *, body:has(.surface) :global(.wa-flotante) a {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}

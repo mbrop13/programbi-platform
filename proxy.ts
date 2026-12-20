@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { updateSession } from '@/lib/supabase/proxy'
-import { applyAb } from '@/lib/ab/middleware'
 import { normalizeReferralCode, referralCookieOptions } from '@/lib/referrals/cookie'
 
 const BAD_BOT_UA_REGEX = /bytespider|petalbot|mj12bot|zgrab|sqlmap|python-requests|go-http-client|scrapy|nikto|curl\/7\.\d+|wget/i;
@@ -41,7 +40,7 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const userAgent = request.headers.get('user-agent') || ''
   const finalize = (response: NextResponse) =>
-    attachRobotsHeader(pathname, attachReferralCookie(request, applyAb(request, response)))
+    attachRobotsHeader(pathname, attachReferralCookie(request, response))
 
   // Apex → www is the single 301 in vercel.json. Do not redirect here too.
 

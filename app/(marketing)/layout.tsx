@@ -1,3 +1,4 @@
+import { PublicContent } from "@/components/marketing/public/PublicContent";
 import type { Metadata } from "next";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
@@ -26,7 +27,7 @@ export default function MarketingLayout({
       </a>
       <Navbar />
       <main id="contenido" className="flex-1 bg-canvas">
-        {children}
+        <PublicContent>{children}</PublicContent>
       </main>
       <Footer />
       <MarketingChrome />

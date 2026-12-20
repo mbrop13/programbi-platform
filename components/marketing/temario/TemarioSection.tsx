@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   ArrowRight,
   BarChart3,
@@ -139,70 +139,16 @@ function ModuleCard({
   index,
   isFreeTrial,
   isPowerBiTrial,
-  deferTopics,
-  onExpandAll,
 }: {
   module: SyllabusModule;
   index: number;
   isFreeTrial?: boolean;
   isPowerBiTrial?: boolean;
-  deferTopics?: boolean;
-  onExpandAll?: () => void;
 }) {
   const Icon = module.icon ? ICON_MAP[module.icon] : null;
   const topics = module.topics.map(normalizeTopic);
   const hours = module.hours;
   const isIa = module.highlight || module.icon === "star" || module.icon === "bot";
-
-  if (deferTopics && index > 0) {
-    return (
-      <div className="group/modulo relative overflow-hidden rounded-[22px] border border-line bg-paper">
-        <button
-          type="button"
-          onClick={onExpandAll}
-          className="flex w-full cursor-pointer items-center gap-3 p-4 text-left transition-colors hover:bg-wash/50 sm:gap-4 sm:p-5 lg:px-6"
-        >
-          <div className="relative shrink-0">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-wash text-sm font-bold text-ink sm:h-12 sm:w-12">
-              {Icon ? <Icon className="h-5 w-5" /> : index + 1}
-            </div>
-          </div>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h4 className="text-sm font-bold leading-snug text-ink sm:text-base">
-                {module.title}
-              </h4>
-              {isIa && (
-                <span className="rounded-full border border-line px-2 py-0.5 text-[10px] font-semibold text-mute">
-                  IA
-                </span>
-              )}
-            </div>
-            <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] font-medium text-mute sm:text-xs">
-              {hours != null && hours > 0 && (
-                <span className="inline-flex items-center gap-1">
-                  <Clock className="h-3 w-3" />
-                  {hours} h
-                </span>
-              )}
-              {module.subtitle && (
-                <span>
-                  {hours != null && hours > 0
-                    ? module.subtitle
-                        .replace(/^\d+\s*Horas?\s*•\s*/i, "")
-                        .replace(/^\d+h\s*·\s*/i, "")
-                    : module.subtitle}
-                </span>
-              )}
-              <span className="text-faint">· {topics.length} temas</span>
-            </div>
-          </div>
-          <ChevronDown aria-hidden className="h-5 w-5 shrink-0 text-mute" />
-        </button>
-      </div>
-    );
-  }
 
   // Acordeón: el primer módulo abre solo y el resto se despliega al tocarlo.
   return (
@@ -357,7 +303,6 @@ function ContextCards({
 }
 
 export default function TemarioSection({
-  directAccess = false,
   course,
   syllabus,
   selectedLevel,
@@ -365,8 +310,6 @@ export default function TemarioSection({
   embedded,
   levelOverride,
 }: {
-  /** Cada módulo se despliega al primer toque, sin el paso de cargar todos los temas. */
-  directAccess?: boolean;
   course: Course;
   syllabus: CourseSyllabusData;
   selectedLevel: number;
@@ -374,8 +317,6 @@ export default function TemarioSection({
   embedded?: boolean;
   levelOverride?: SyllabusLevelContent;
 }) {
-  const [expanded, setExpanded] = useState(false);
-  const showAllModules = directAccess || expanded;
   const level = useMemo(() => {
     if (levelOverride) return levelOverride;
     const idx = Math.min(Math.max(selectedLevel, 0), syllabus.levels.length - 1);
@@ -421,24 +362,11 @@ export default function TemarioSection({
                       index={idx}
                       isFreeTrial={isFreeTrial}
                       isPowerBiTrial={course.slug === "power-bi"}
-                      deferTopics={!showAllModules}
-                      onExpandAll={() => setExpanded(true)}
                     />
                   ))}
                 </div>
               </div>
 
-              {!showAllModules && modules.length > 1 ? (
-                <div className="mt-4">
-                  <button
-                    type="button"
-                    onClick={() => setExpanded(true)}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-line-strong bg-paper px-5 text-sm font-semibold text-ink transition-colors hover:bg-wash"
-                  >
-                    Ver temario completo ({modules.length} módulos)
-                  </button>
-                </div>
-              ) : null}
             </div>
 
             <div

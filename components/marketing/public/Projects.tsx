@@ -22,7 +22,6 @@ export function Projects({ pais }: { pais: string }) {
   const [nearby, setNearby] = useState(false);
 
   // Precargar el grupo al acercarse para que el gesto no adelante a la imagen.
-  // La galería oculta de escritorio nunca intersecta el área visible.
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
@@ -61,7 +60,7 @@ export function Projects({ pais }: { pais: string }) {
                 width={1280} height={678} unoptimized loading={nearby ? "eager" : "lazy"} />
               <span><SymbolMark slug={slug} id={"project-" + i} /></span>
             </div>
-            <strong>{tool}<ArrowUpRight size={18} aria-hidden /></strong>
+            <strong><span className={s.subject}>{subject}</span>{tool}<ArrowUpRight size={18} aria-hidden /></strong>
           </Link>
         ))}
       </div>

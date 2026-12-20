@@ -7,9 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import CourseImage from "@/components/shared/CourseImage";
 import CourseGallery from "@/components/marketing/CourseGallery";
 import CourseHeroVideo from "@/components/marketing/CourseHeroVideo";
-import { useExperimentVariant } from "@/components/ab/AbProvider";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { BackToCourses, CourseSections } from "@/components/ab/mobile/CourseTools";
+import { BackToCourses, CourseSections } from "@/components/marketing/public/CourseTools";
 import WhatsAppGlyph from "@/components/marketing/WhatsAppGlyph";
 import { hasCourseGallery } from "@/lib/data/course-gallery";
 import { getCourseHeroVideo } from "@/lib/data/course-videos";
@@ -235,7 +233,6 @@ export default function CourseDetailClient({
   initialLevelName,
   courseSeo,
   introLocal,
-  detalleLocal,
   promotions = [],
   referenceDateIso,
   resumen,
@@ -304,9 +301,6 @@ export default function CourseDetailClient({
   const [selectedScheduleIndex, setSelectedScheduleIndex] = useState(0);
   const [isScheduleDropdownOpen, setIsScheduleDropdownOpen] = useState(false);
   const pais = usePaisRuta();
-  const redesign = useExperimentVariant("redesign_2026").variant === "B";
-  const mobile = useIsMobile();
-  const mobileB = redesign && mobile;
   const scheduleZone = zonaDe(pais);
   const tiered = isTieredCourse(course);
   const isEmpresa = view === "empresas";
@@ -617,7 +611,7 @@ export default function CourseDetailClient({
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="contents lg:col-span-7 lg:block lg:min-w-0">
             <div className="min-w-0" data-course-intro="">
-              {redesign && <BackToCourses href={rutaLocal(pais, "/cursos")} />}
+              <BackToCourses href={rutaLocal(pais, "/cursos")} />
               {view === "empresas" ? (
                 <p className="mb-3 text-sm font-semibold text-mute">Para empresas</p>
               ) : view === "avanzado" ? (
@@ -733,7 +727,7 @@ export default function CourseDetailClient({
               )}
             </div>
 
-            {redesign && <CourseSections />}
+            <CourseSections />
             <div data-course-dates="" className="order-2 min-w-0 max-lg:-mt-10 lg:hidden">
               <CourseCohortStrip
                 pending={false}
@@ -743,7 +737,7 @@ export default function CourseDetailClient({
               />
             </div>
 
-            <div id={redesign ? "detalle-curso" : undefined} className="cv-auto order-4 min-w-0 max-lg:-mt-12 lg:order-none">
+            <div id="detalle-curso" className="cv-auto order-4 min-w-0 max-lg:-mt-12 lg:order-none">
               {resumen}
               <CourseAudienceAndResults
                 course={course}
@@ -938,7 +932,7 @@ export default function CourseDetailClient({
                     ) : null}
                     {precioLocalCliente == null ? (
                       // Paraguay todavía no tiene monto aprobado: se consulta por WhatsApp.
-                      <div id={redesign ? "solicitar-temario" : undefined}>
+                      <div id="solicitar-temario">
                         <p className="text-sm leading-relaxed text-mute">
                           El valor de este curso se confirma por WhatsApp según tu país.
                         </p>
@@ -956,7 +950,7 @@ export default function CourseDetailClient({
                         </WhatsAppCta>
                       </div>
                     ) : (
-                      <div id={redesign ? "solicitar-temario" : undefined}>
+                      <div id="solicitar-temario">
                         <BrochureGateForm
                           slug={course.slug}
                           courseTitle={course.title}
@@ -1082,7 +1076,6 @@ export default function CourseDetailClient({
 
           <div className="cv-auto order-5 min-w-0 lg:order-none lg:col-span-7">
             <TemarioSection
-              directAccess={mobileB}
               course={course}
               syllabus={syllabus}
               selectedLevel={syllabusIndex}
@@ -1152,7 +1145,6 @@ export default function CourseDetailClient({
 
       {!isEmpresa ? (
         <BarraFijaFicha
-          mobileB={mobileB}
           curso={course.title}
           cursoSlug={course.slug}
           pais={pais}
@@ -1217,7 +1209,6 @@ function CourseCardDescription({ lead, more, pais }: { lead: string; more: strin
  * fichas que la tienen (regla `:has()` en `globals.css`).
  */
 function BarraFijaFicha({
-  mobileB,
   curso,
   cursoSlug,
   pais,
@@ -1229,7 +1220,6 @@ function BarraFijaFicha({
   totalGiftDiscountPct,
   giftCampaignActive,
 }: {
-  mobileB: boolean;
   curso: string;
   cursoSlug: string;
   pais: string;
@@ -1339,7 +1329,6 @@ function BarraFijaFicha({
           ) : null}
         </div>
 
-        {/* Opción A mejorada: Temario y precios + Regalar + WhatsApp compacto */}
         <div className="flex items-stretch gap-2">
           {brochureUrl ? (
             <a
@@ -1355,7 +1344,7 @@ function BarraFijaFicha({
               <span className="truncate">Temario y precios</span>
             </a>
           ) : (
-            <a href={mobileB ? "#solicitar-temario" : "#inscripcion"} className={principal}>
+            <a href="#solicitar-temario" className={principal}>
               <FileText size={16} aria-hidden />
               <span className="truncate">Temario y precios</span>
             </a>
@@ -1397,7 +1386,7 @@ function BarraFijaFicha({
             aria-label="Consultar por WhatsApp"
             className={whatsappIconBtn}
           >
-            {mobileB ? <WhatsAppGlyph className="fill-current" /> : <MessageCircle size={20} aria-hidden />}
+            <WhatsAppGlyph className="fill-current" />
             <span className="sr-only">Consultar por WhatsApp</span>
           </WhatsAppCta>
         </div>

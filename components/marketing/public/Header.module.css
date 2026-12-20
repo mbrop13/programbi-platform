@@ -27,20 +27,4 @@
   body:has(.brand) header button[aria-label="Abrir menú de navegación"] span { display: none; }
   body:has(.brand) header button[aria-label="Abrir menú de navegación"] { border: 0; padding: 0; background: none; box-shadow: none; }
   body:has(.brand) header button[aria-label="Abrir menú de navegación"] svg { width: 22px; height: 22px; }
-  body:has(.brand) [data-ab-preview="B"] {
-    top: calc(19px + env(safe-area-inset-top, 0px)) !important;
-    right: 50% !important;
-    translate: 50% 0;
-    font-size: 10px !important;
-    line-height: 1.28 !important;
-    padding: 4px 8px !important;
-    width: 102px;
-    text-align: center;
-    background: #f3f3f3 !important;
-    color: #515151 !important;
-    box-shadow: none !important;
-    pointer-events: none;
-  }
-  body:has(.brand) [data-ab-preview] a { pointer-events: auto; padding: 4px; }
-
 }

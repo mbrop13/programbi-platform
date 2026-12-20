@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { PublicPage } from "../Slots";
+import type { PageKind } from "./PublicPage";
 import { ArrowUpRight, BookOpen, ChartNoAxesColumn, GraduationCap, House, Search, X } from "lucide-react";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import WhatsAppGlyph from "@/components/marketing/WhatsAppGlyph";
 import { rutaLocal } from "@/lib/paises/rutas";
 import styles from "./Dock.module.css";
 
-type Course = { slug: string; title: string };
+export type Course = { slug: string; title: string };
 const sections = [
   { path: "/", label: "Inicio", Icon: House },
   { path: "/cursos", label: "Cursos", Icon: GraduationCap },
@@ -120,7 +120,7 @@ function useLens() {
   };
 }
 
-export function Dock({ courses, pais, kind = "home" }: { courses: Course[]; pais: string; kind?: PublicPage | "home" }) {
+export function Dock({ courses, pais, kind }: { courses: Course[]; pais: string; kind: PageKind }) {
   const pathname = usePathname();
   const activePath = { home: "/", course: "/cursos", catalog: "/cursos", guide: "/guias", data: "/datos", business: null, resources: null }[kind];
   const active = sections.findIndex(section => section.path === activePath);

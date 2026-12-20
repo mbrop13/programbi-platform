@@ -1,27 +1,14 @@
-import WhatsAppGlyph from "./WhatsAppGlyph";
-import Image from "next/image";
 import Link from "next/link";
-import { Check, Gift } from "lucide-react";
+import { ArrowRight, Check, Gift } from "lucide-react";
 import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
-import HeroPreview from "@/components/marketing/HeroPreview";
-import { HERO_TABS, type HeroCursos } from "@/components/marketing/hero-demo";
-import WhatsAppCta from "@/components/marketing/WhatsAppCta";
-import { stats } from "@/components/marketing/Metrics";
-import { mentors } from "@/lib/data/mentors";
-import { courses } from "@/lib/data/courses";
-import { catalogHours } from "@/lib/data/course-views";
-import {
-  formatShortDate,
-  getNearestSchedule,
-  nextCohortForCourse,
-  type CourseSchedule,
-} from "@/lib/data/course-schedules";
-import { zonaDe } from "@/lib/paises/horarios";
+import { stats } from "./Metrics";
+import { SymbolMark } from "./public/SymbolMark";
+import desktop from "./public/Desktop.module.css";
+import s from "./public/Home.module.css";
 import { PAGE_SEO } from "@/lib/seo/money";
-import { getPais, ISO_CHILE, muestraPrecioDirecto } from "@/config/paises";
+import { getPais } from "@/config/paises";
 import type { ContenidoPais } from "@/lib/data/contenido-paises/tipos";
-import { textoCuotas } from "@/config/cuotas";
-import { descuentoPublico, localizarMercado, type PromocionAplicable } from "@/lib/paises/precios";
+import { localizarMercado } from "@/lib/paises/precios";
 import { rutaLocal } from "@/lib/paises/rutas";
 
 /** Próxima cohorte con fecha real; la arma la página desde los horarios activos. */
@@ -34,102 +21,47 @@ const BENEFICIOS = [
   "Certificado digital",
 ] as const;
 
-/** «en vivo» no se parte entre líneas: es la promesa del titular. */
-function SinCorte({ texto }: { texto: string }) {
-  const i = texto.indexOf("en vivo");
-  if (i < 0) return texto;
+// Los tres primeros se ven al inicio. Los demás entran en orden, una línea por turno.
+const tools = ["power-bi", "claude", "excel", "python", "sql-server"];
+
+function Reel({ start }: { start: number }) {
+  return (
+    <span aria-hidden className={s.reel}>
+      {tools.map((_, i) => (
+        <span key={i}>
+          <SymbolMark slug={tools[(start + i * 3) % tools.length]} id={`tool-${start}-${i}`} />
+        </span>
+      ))}
+    </span>
+  );
+}
+
+// El titular y el énfasis de escritorio siguen viniendo del mercado activo.
+function title(h1: string, nombre: string) {
+  const prefix = "Cursos de análisis de datos en vivo ";
+  if (!h1.startsWith(prefix) || !h1.endsWith(nombre)) return h1;
   return (
     <>
-      {texto.slice(0, i)}
-      <span className="whitespace-nowrap">en vivo</span>
-      {texto.slice(i + "en vivo".length)}
+      <span className={s.line}><span className={s.lead}>Cursos</span> <Reel start={0} /><span className={s.tail}>de</span></span>{" "}
+      <span className={s.line}><span className={s.lead}>análisis</span> <Reel start={1} /><br className={s.wrap} /><span className={s.tail}>de datos</span></span>{" "}
+      <span className={s.line}><span className={s.live}>en vivo</span> <Reel start={2} /></span>{" "}
+      <span className={s.line} data-long={nombre.length > 12 || undefined}>{h1.slice(prefix.length, -nombre.length)}<em className="italic font-semibold">{nombre}</em><span aria-hidden className={s.stop} /></span>
     </>
   );
 }
 
-function HomeH1({ h1, nombre }: { h1: string; nombre: string }) {
-  const marca = h1.lastIndexOf(nombre);
-  if (marca <= 0) return <SinCorte texto={h1} />;
-  return (
-    <>
-      <SinCorte texto={h1.slice(0, marca)} />
-      <em className="italic font-semibold">{nombre}</em>
-      {h1.slice(marca + nombre.length)}
-    </>
-  );
-}
-
-/** Próxima cohorte, horas y descuento de los tres cursos que muestra el panel. */
-function cursosDelPanel(
-  pais: string,
-  schedules: CourseSchedule[],
-  promotions: readonly PromocionAplicable[] = [],
-): HeroCursos {
-  const zona = zonaDe(pais);
-  return Object.fromEntries(
-    HERO_TABS.map((tab) => {
-      const curso = courses.find((c) => c.slug === tab.slug);
-      // El hero promete «desde cero»: primero la cohorte del nivel básico, que
-      // es la misma que abre la ficha. Si no hay, la más cercana de otro nivel.
-      const propias = schedules
-        .filter((s) => s.course_slug === tab.slug)
-        .map((s) => ({ ...s, is_active: s.is_active !== false }));
-      const cercana =
-        getNearestSchedule(propias.filter((s) => s.level_name === "Básico")) ??
-        getNearestSchedule(propias);
-      const cohorte = cercana ? nextCohortForCourse(tab.slug, [cercana], zona) : null;
-      return [
-        tab.id,
-        {
-          href: rutaLocal(pais, `/cursos/${tab.slug}`),
-          inicio: cercana ? formatShortDate(cercana.start_date) : null,
-          dias: cohorte?.days ?? null,
-          hora: cohorte?.time ?? null,
-          horas: curso ? catalogHours(curso) : 0,
-          descuento: descuentoPublico(pais, tab.slug, promotions),
-        },
-      ];
-    }),
-  ) as HeroCursos;
-}
-
-export type MobileHero = {
-  title: (h1: string, nombre: string) => React.ReactNode;
-  intro: React.ReactNode;
-  previewClass: string;
-  Preview: React.ComponentType<React.ComponentProps<typeof HeroPreview>>;
-};
-
-export default function HeroSection({
-  mobile,
-  pais = ISO_CHILE,
-  contenido = null,
-  proximo = null,
-  schedules = [],
-  promotions = [],
-}: {
-  pais?: string;
-  mobile?: MobileHero;
-  contenido?: ContenidoPais | null;
-  proximo?: ProximoInicio | null;
-  schedules?: CourseSchedule[];
-  promotions?: readonly PromocionAplicable[];
+export default function HeroSection({ pais, contenido, proximo }: {
+  pais: string;
+  contenido: ContenidoPais | null;
+  proximo: ProximoInicio | null;
 }) {
   const nombre = getPais(pais).nombre;
-  const Preview = mobile?.Preview ?? HeroPreview;
   const h1 = contenido?.hero.h1 ?? localizarMercado(PAGE_SEO.home.h1, pais);
-  const profesor = mentors.find((m) => m.isFounder && m.imageUrl) ?? null;
-  const cuotas = textoCuotas(pais);
 
   return (
-    <section id="inicio" className="bg-bg text-text-primary">
-      {/*
-        Tres celdas: texto + botones, panel y prueba (checks + cifras). En móvil van en ese
-        orden para que el panel entre en la primera pantalla; en escritorio el texto y la
-        prueba comparten la columna izquierda y el panel ocupa la derecha, como antes.
-      */}
-      <div className="mx-auto grid max-w-[1440px] gap-8 px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-14 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-x-10 lg:gap-y-0 lg:px-8 lg:pt-10 lg:pb-16 xl:gap-x-14 xl:px-10">
-        <div className="min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end" data-oculta-wa-flotante>
+    <section id="inicio">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="min-w-0" data-hero-copy="">
           {proximo ? (
             <Link
               href={proximo.href}
@@ -151,49 +83,15 @@ export default function HeroSection({
             </p>
           )}
 
-          <h1 className="max-w-[18ch] text-balance text-[2.35rem] font-bold leading-[1.08] tracking-[-0.03em] text-text-primary sm:text-5xl sm:leading-[1.06] xl:text-[3.5rem]">
-            {mobile?.title(h1, nombre) ?? <HomeH1 h1={h1} nombre={nombre} />}
-          </h1>
-          {mobile?.intro}
-
-          <p className="mt-5 max-w-[34rem] text-pretty text-base leading-relaxed text-text-secondary sm:text-lg">
-            {contenido?.hero.parrafo ??
-              "Aprende Power BI, SQL y Python en clases en vivo por Zoom, con profesores que trabajan con datos en banca, retail y minería."}
-          </p>
-
-          {contenido ? (
-            <p className="mt-3 text-xs font-medium text-text-muted">{contenido.hero.nota}</p>
-          ) : null}
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link
-              href={rutaLocal(pais, "/cursos")}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-text-primary px-6 text-[15px] font-semibold text-surface no-underline transition-colors hover:bg-text-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b63c5]"
-            >
-              Ver cursos y fechas
-            </Link>
-            {muestraPrecioDirecto(pais) ? (
-              <a
-                href="#cotizar"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-border-strong bg-surface px-5 text-[15px] font-semibold text-text-primary no-underline transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b63c5]"
-              >
-                Cotizar o recibir temario
-              </a>
-            ) : (
-              <WhatsAppCta
-                page="/"
-                intent="general"
-                country={pais}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl border border-border-strong bg-surface px-5 text-[15px] font-semibold text-text-primary no-underline transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b63c5]"
-              >
-                <WhatsAppGlyph />
-                Hablar por WhatsApp
-              </WhatsAppCta>
-            )}
+          <h1>{title(h1, nombre)}</h1>
+          <div className={`${s.intro} ${desktop.surface}`}>
+            <p>Aprende Power BI, SQL y Python por Zoom con profesionales de banca, retail y minería.</p>
+            <div>
+              <Link href={rutaLocal(pais, "/cursos")}>Ver cursos</Link>
+              <a href="#ejemplos">Ver ejemplos <ArrowRight size={18} strokeWidth={2.3} aria-hidden /></a>
+            </div>
           </div>
-          <p className="mt-3 text-sm text-text-muted">
-            Clase gratis · {cuotas ? `${cuotas} · ` : ""}Te respondemos con fechas y valores.
-          </p>
+          {contenido && <p className="text-xs font-medium text-text-muted">{contenido.hero.nota}</p>}
           {campanaRegalosActiva() ? (
             <Link
               href="/regalo"
@@ -207,32 +105,7 @@ export default function HeroSection({
           ) : null}
         </div>
 
-        <div className={`min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center${mobile ? " " + mobile.previewClass : ""}`}>
-          <Preview cursos={cursosDelPanel(pais, schedules, promotions)}>
-            {profesor?.imageUrl ? (
-              <div className="flex shrink-0 items-center gap-2.5">
-                <div className="relative size-10 shrink-0 overflow-hidden rounded-full border border-white/20 bg-white/10">
-                  <Image
-                    src={profesor.imageUrl}
-                    alt={`${profesor.name}, profesor de ProgramBI`}
-                    width={40}
-                    height={40}
-                    className="size-full object-cover object-[center_18%]"
-                  />
-                </div>
-                <div className="hidden min-w-0 sm:block">
-                  <p className="truncate text-xs font-medium text-white">{profesor.name}</p>
-                  <p className="inline-flex items-center gap-1.5 text-[11px] text-[#b4b7c0]">
-                    <span className="size-1.5 rounded-full bg-[#4ade80]" aria-hidden="true" />
-                    En vivo
-                  </p>
-                </div>
-              </div>
-            ) : null}
-          </Preview>
-        </div>
-
-        <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start">
+        <div className={s.proof}>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-text-primary lg:mt-6">
             {BENEFICIOS.map((item) => (
               <li key={item} className="inline-flex items-center gap-2">

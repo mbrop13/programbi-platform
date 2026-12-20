@@ -1,4 +1,3 @@
-import { insertAttributed } from "@/lib/ab/attribution";
 import { NextRequest, NextResponse, after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { sendNotifyMeConfirmation } from "@/lib/email/mailersend";
@@ -69,14 +68,12 @@ export async function POST(req: NextRequest) {
       lead_type: "avisame_proxima_fecha",
     };
 
-    const saveLead = (row: typeof baseRow) =>
-      insertAttributed(req, row, payload => adminDb.from("course_leads").insert(payload));
-    let { error } = await saveLead(baseRow);
+    let { error } = await adminDb.from("course_leads").insert(baseRow);
 
     // Si `course_leads.email` tiene restricción NOT NULL en este entorno, reintenta
     // con un placeholder determinístico basado en el número de WhatsApp.
     if (error && !cleanEmail && isEmailNotNullError(error)) {
-      ({ error } = await saveLead({
+      ({ error } = await adminDb.from("course_leads").insert({
         ...baseRow,
         email: `wa-${waDigits}@whatsapp.programbi.local`,
       }));

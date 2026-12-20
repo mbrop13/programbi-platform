@@ -1,3 +1,4 @@
+import { PublicContent } from "@/components/marketing/public/PublicContent";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { esIndexable, esIsoPais, getPais, ISO_CHILE } from "@/config/paises";
@@ -63,7 +64,7 @@ export default async function PaisLayout({
       </a>
       <Navbar />
       <main id="contenido" className="flex-1 bg-canvas">
-        {children}
+        <PublicContent pais={pais}>{children}</PublicContent>
       </main>
       <Footer />
       <MarketingChrome />

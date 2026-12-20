@@ -1,4 +1,4 @@
-.intro, .projects, .reel, .stop { display: none; }
+.intro, .projects, .reel, .stop, .wrap, .subject { display: none; }
 .live { white-space: nowrap; }
 
 @media screen and (width < 768px) {
@@ -20,10 +20,9 @@
     gap: 0;
     padding: 0;
   }
-  :global(#inicio) [data-oculta-wa-flotante]:has(.intro) { display: contents; }
-  :global(#inicio) [data-oculta-wa-flotante]:has(.intro) > :first-child,
-  .intro + p, .intro ~ div, .intro ~ div + p { display: none; }
-  .intro + p + p { margin: 20px 20px 0; color: #666; text-wrap: balance; }
+  :global(#inicio) [data-hero-copy]:has(.intro) { display: contents; }
+  :global(#inicio) [data-hero-copy]:has(.intro) > :first-child { display: none; }
+  .intro + p { margin: 20px 20px 0; color: #666; text-wrap: balance; }
   :global(#inicio):has(.intro) h1 {
     width: calc(100% - 32px);
     max-width: 530px;
@@ -36,6 +35,8 @@
     line-height: 1.025;
     text-wrap: balance;
   }
+}
+@media screen {
   .line { display: block; }
   .line em { font-style: normal; font-weight: inherit; }
   .stop { display: inline; }
@@ -105,6 +106,8 @@
   .intro a svg { transition: translate .25s var(--ease); }
   .intro a:is(:active,:focus-visible) svg { translate: 3px; }
   .intro a:active, .projects button:active, body:has(.intro) :global(#programas) [role=group] button:active { transform: scale(.945); }
+}
+@media screen and (width < 768px) {
   .intro ~ a {
     margin: 20px 20px 0;
     max-width: 450px;
@@ -113,11 +116,10 @@
     background: #f6f6f6;
     border-color: transparent;
   }
-  .desktopPreview { display: none; }
-  .desktopPreview + div { padding: 26px 20px 0; width: min(100%,510px); }
-  .desktopPreview + div ul { justify-content: center; font-size: 13px; gap: 8px 14px; }
-  .desktopPreview + div dl > div { padding: 0 6px; justify-content: flex-end; }
-  .desktopPreview + div dd { font-weight: 600; letter-spacing: -.045em; }
+  .proof { padding: 26px 20px 0; width: min(100%,510px); }
+  .proof ul { justify-content: center; font-size: 13px; gap: 8px 14px; }
+  .proof dl > div { padding: 0 6px; justify-content: flex-end; }
+  .proof dd { font-weight: 600; letter-spacing: -.045em; }
   body:has(.intro) :global(#empresas-logos) { padding: 64px 0; background: #fff; border: 0; }
   body:has(.intro) :global(#empresas-logos) > p { font-weight: 450; color: #747474; font-size: 14px; text-transform: none; letter-spacing: -.012em; }
   body:has(.intro) :global(.logo-track) { filter: grayscale(1); opacity: .64; }
@@ -163,7 +165,7 @@
   .rail > a > div { position: relative; background: #f4f4f4; padding: 36px 15px 20px; border-radius: 24px; }
   .rail img { border-radius: 10px; width: 100%; height: auto; aspect-ratio: 1.25; object-fit: cover; box-shadow: 0 8px 22px #0001; }
   .rail a:nth-child(2) img { object-position: 8%; }
-  .rail span {
+  .rail > a > div > span {
     position: absolute;
     top: 14px;
     left: 14px;
@@ -197,7 +199,7 @@
     .intro a { padding-inline: 13px; }
   }
 }
-@media screen and (width < 768px) and (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .line {
     --row: 0;
     --stagger: calc(var(--row) * 60ms);
@@ -230,6 +232,8 @@
   .projects > p span { animation: type .56s steps(16) both, blink .75s step-end 3 forwards; }
   .rail > a > div { transition: transform .3s var(--ease); }
   .rail > a:active > div { transform: scale(.966); }
+}
+@media screen and (width < 768px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .projects h2 span, body:has(.intro) :global(#programas) [role=group] + div > a {
       animation: expose linear backwards;
@@ -241,6 +245,130 @@
       animation-timeline: view(inline);
     }
   }
+}
+@media screen and (min-width: 768px) {
+  :global(#inicio):has(.intro) { background: white; }
+  :global(#inicio):has(.intro) > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+    padding: clamp(46px,10svh - 23px,116px) 24px clamp(58px,10svh,130px);
+  }
+  :global(#inicio) [data-hero-copy]:has(.intro) { align-self: center; }
+  :global(#inicio) [data-hero-copy]:has(.intro) > :first-child {
+    border-radius: 99px;
+    background: #f6f6f6;
+    color: #565656;
+    font-size: 14px;
+    min-height: 36px;
+    padding: 7px 16px;
+    border-color: transparent;
+    margin: 0 0 clamp(26px,4svh,48px);
+    letter-spacing: -.015em;
+  }
+  :global(#inicio) [data-hero-copy]:has(.intro) > a:first-child:hover { background: #ededed; }
+  :global(#inicio):has(.intro) h1 {
+    font-size: clamp(46px,6.1vw,98px);
+    font-weight: 610;
+    letter-spacing: -.055em;
+    line-height: 1.075;
+    max-width: 100%;
+    color: #131313;
+    text-wrap: balance;
+    margin: 0 auto;
+  }
+  :global(#inicio):has(.intro) h1:has([data-long]) { font-size: clamp(33px,4.38vw,70px); }
+  .line { display: contents; }
+  .line:last-child { white-space: nowrap; display: inline-block; }
+  .line em { font-style: normal; font-weight: inherit; }
+  .wrap { display: inline; }
+  .reel { width: .82em; height: .82em; margin: 0 .22em 0 .025em; vertical-align: -.065em; }
+  .line:nth-child(2) .reel { margin-right: 0; }
+  .reel > span {
+    background: linear-gradient(155deg,#fff 12%,#f6f6f6 75%,#eee);
+    box-shadow: inset 0 0 0 1px #0000000a, 0 2px 2px #0001, 0 6px 16px -6px #0002;
+  }
+  .reel svg { width: 79%; height: 79%; }
+  .intro {
+    display: block;
+    margin: clamp(24px,3.7svh,42px) auto 0;
+    max-width: 610px;
+  }
+  .intro p { font-size: clamp(19px,1.65vw,24px); max-width: 25em; line-height: 1.35; letter-spacing: -.025em; color: #707070; }
+  .intro > div { gap: 12px; margin-top: clamp(28px,4.4svh,50px); }
+  .intro a { min-height: 54px; padding: 0 26px; font-size: 17px; }
+  .intro a:hover { background: #333; }
+  .intro a + a:hover { background: #e6e6e6; }
+  .intro a:hover svg { translate: 3px; }
+  .intro ~ a { display: none; }
+  .intro + p { margin: 20px auto 0; max-width: 60ch; color: #666; text-wrap: balance; }
+  .proof { display: none; }
+  body:has(.intro) :global(#empresas-logos) { padding: 12px 0 clamp(62px,9vw,140px); max-width: var(--content); margin: auto; background: white; border: 0; }
+  body:has(.intro) :global(#empresas-logos) > p { margin-bottom: 20px; font-size: 15px; color: #777; text-transform: none; letter-spacing: -.014em; font-weight: 450; }
+  body:has(.intro) :global(.logo-track) { filter: grayscale(1); opacity: .72; }
+  body:has(.intro) :global(.logo-track) > div { width: 180px; }
+  .projects {
+    display: block;
+    margin: auto;
+    border-top: 1px solid var(--line);
+    padding: clamp(60px,7vw,100px) 0;
+    width: min(var(--content), 92%);
+    scroll-margin-top: 68px;
+  }
+  .projects h2, body:has(.intro) :global(#programas) h2 { font-size: clamp(44px,4.45vw,66px); line-height: 1.05; }
+  .projects h2 span { display: block; color: #929292; }
+  .projects > p, .controls { display: none; }
+  .rail { margin-top: 44px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 34px 24px; }
+  .rail > a { text-decoration: none; color: var(--ink); }
+  .rail > a > div {
+    position: relative;
+    background: #f5f5f5;
+    border-radius: 28px;
+    overflow: hidden;
+    padding: 8% 7% 0;
+    aspect-ratio: 1.85;
+  }
+  .rail img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 34px #16161620, 0 0 0 1px #0001;
+    transition: transform .5s var(--ease);
+  }
+  .rail a:hover img { transform: translateY(-3%) scale(1.035); }
+  .rail > a > div > span {
+    position: absolute;
+    top: 5%;
+    left: 4%;
+    width: clamp(46px,4.6vw,66px);
+    display: grid;
+    padding: 10px;
+    border-radius: 27%;
+    background: white;
+    box-shadow: 0 3px 18px #0002;
+    transition: transform .48s var(--ease);
+  }
+  .rail a:hover > div > span { transform: rotate(-8deg) scale(1.08); }
+  .rail strong { display: flex; align-items: center; gap: 8px; padding: 16px 4px 0; font-weight: 470; font-size: 15px; color: var(--mute); }
+  .subject { display: block; margin-right: auto; font-size: clamp(17px,1.6vw,23px); font-weight: 580; color: var(--ink); letter-spacing: -.03em; }
+  body:has(.intro) :global(#programas) { max-width: var(--content); width: 92%; margin: auto; padding: 86px 0; }
+  body:has(.intro) :global(#programas) > div { padding: 0; }
+  body:has(.intro) :global(#programas) h2 + p { font-size: 18px; max-width: 54ch; line-height: 1.4; letter-spacing: -.02em; }
+  body:has(.intro) :global(#programas) [role=group] button { min-height: 44px; font-weight: 530; }
+  body:has(.intro) :global(#programas) [role=group] button[aria-pressed=false]:hover { background: var(--wash); border-color: transparent; }
+  body:has(.intro) :global(#programas) [role=group] + div > a { background: var(--wash); border: none; border-radius: 26px; padding: 12px; }
+  body:has(.intro) :global(#programas) [role=group] + div > a > div:first-child { border-radius: 16px; }
+  body:has(.intro) :global(#programas) [role=group] + div > a > div:last-child { padding: 20px 10px 10px; }
+  body:has(.intro) :global(#programas) a h3 { font-size: 24px; font-weight: 610; letter-spacing: -.035em; }
+  @media (width < 1024px) {
+    body:has(.intro) :global(#programas) [role=group] + div { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+}
+@media screen and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  :global(#inicio):has(.intro) h1 { animation: titleIn .55s var(--ease) backwards; }
+  .line:last-child { --offset: -.55em; animation: separate .26s var(--ease) 1.52s backwards; }
+  .line:nth-child(2) .tail { --offset: .55em; }
+  .line:nth-child(2) .lead { --offset: -.55em; }
 }
 @keyframes titleIn {
   from { opacity: .15; transform: translateY(.25em); filter: blur(8px); }

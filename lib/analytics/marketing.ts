@@ -12,7 +12,6 @@ import {
   isPricingVisibilityVariant,
 } from "@/lib/experiments/config";
 import { analyticsContext } from "@/lib/analytics/context";
-import { conversionParams } from "@/lib/ab/analytics";
 
 export type AnalyticsEcommerceItem = {
   item_id: string;
@@ -927,7 +926,6 @@ export function trackEvent(eventName: string, params?: AnalyticsParams): void {
   const payload = definedParams({
     ...analyticsContext(),
     ...withUtm(stripReservedCampaignParams(params)),
-    ...conversionParams(eventName),
     ...debugHitParams(),
   });
 

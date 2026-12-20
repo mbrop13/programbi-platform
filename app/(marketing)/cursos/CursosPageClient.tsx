@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import CourseImage from "@/components/shared/CourseImage";
-import { useExperimentVariant } from "@/components/ab/AbProvider";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { SymbolMark } from "@/components/marketing/public/SymbolMark";
 import { CourseCohortFacts } from "@/components/marketing/CourseCohortStrip";
 import FeaturedCourseStrip from "@/components/marketing/FeaturedCourseStrip";
 import { Clock, Search } from "lucide-react";
@@ -38,17 +37,6 @@ const CATALOG_ORDER = [
 
 const NUEVOS = new Set(["access", "mercado-financiero"]);
 
-const SEARCH_PROMPTS = [
-  { line: "¿Te interesa el análisis de datos?", word: "Análisis de datos" },
-  { line: "¿Buscas SQL Server?", word: "SQL Server" },
-  { line: "¿Quieres aprender Python?", word: "Python" },
-  { line: "¿Sabes cómo podría ayudarte Claude?", word: "Claude" },
-  { line: "¿Te interesa aprender Power BI?", word: "Power BI" },
-  { line: "¿Automatizas con Power Automate?", word: "Power Automate" },
-  { line: "¿Quieres manejar Excel?", word: "Excel" },
-  { line: "¿Te sirve Copilot en el trabajo?", word: "Copilot" },
-] as const;
-
 function courseHeadingLabel(course: CourseCatalogItem, pais: string): string {
   if (course.slug === "power-bi") {
     if (pais === "pe") return "Curso de Power BI en Perú";
@@ -75,15 +63,6 @@ function courseDetailAnchor(course: CourseCatalogItem, pais: string): string {
   }
   return `Ver curso de ${course.title} →`;
 }
-
-const TYPE_LINE_MS = 92;
-const TYPE_WORD_MS = 135;
-const HOLD_MS = 2400;
-const DELETE_WORD_MS = 85;
-const DELETE_LINE_MS = 46;
-const GAP_MS = 700;
-
-type PromptPhase = "type-line" | "type-word" | "delete-word" | "delete-line";
 
 function orderCatalog(list: CourseCatalogItem[]): CourseCatalogItem[] {
   const bySlug = new Map(list.map((course) => [course.slug, course]));
@@ -171,14 +150,6 @@ export default function CursosPageClient({
   preciosLocales?: Record<string, string>;
 }) {
   const [searchQuery, setSearchQuery] = useState("");
-  const redesign = useExperimentVariant("redesign_2026").variant === "B";
-  const mobile = useIsMobile();
-  const staticSearch = redesign && mobile;
-  const [searchFocused, setSearchFocused] = useState(false);
-  const [promptIndex, setPromptIndex] = useState(0);
-  const [typedLine, setTypedLine] = useState("");
-  const [typedWord, setTypedWord] = useState("");
-  const [promptPhase, setPromptPhase] = useState<PromptPhase>("type-line");
   const pais = usePaisRuta();
   const paisNombre = getPais(pais).nombre;
   const hrefLocal = useRutaLocal();
@@ -189,86 +160,20 @@ export default function CursosPageClient({
 
   const query = searchQuery.trim();
 
-  useEffect(() => {
-    if (searchQuery || searchFocused || staticSearch) return;
-    const prompt = SEARCH_PROMPTS[promptIndex];
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduce) {
-      // Reduced motion: sync the static prompt once, without the typewriter animation.
-      /* eslint-disable react-hooks/set-state-in-effect */
-      setTypedLine(prompt.line);
-      setTypedWord(prompt.word);
-      /* eslint-enable react-hooks/set-state-in-effect */
-      const id = window.setTimeout(() => {
-        setPromptIndex((current) => (current + 1) % SEARCH_PROMPTS.length);
-      }, 5600);
-      return () => window.clearTimeout(id);
-    }
-
-    if (promptPhase === "type-line") {
-      if (typedLine.length < prompt.line.length) {
-        const id = window.setTimeout(() => {
-          setTypedLine(prompt.line.slice(0, typedLine.length + 1));
-        }, TYPE_LINE_MS);
-        return () => window.clearTimeout(id);
-      }
-      const id = window.setTimeout(() => setPromptPhase("type-word"), 0);
-      return () => window.clearTimeout(id);
-    }
-
-    if (promptPhase === "type-word") {
-      if (typedWord.length < prompt.word.length) {
-        const id = window.setTimeout(() => {
-          setTypedWord(prompt.word.slice(0, typedWord.length + 1));
-        }, TYPE_WORD_MS);
-        return () => window.clearTimeout(id);
-      }
-      const id = window.setTimeout(() => setPromptPhase("delete-word"), HOLD_MS);
-      return () => window.clearTimeout(id);
-    }
-
-    if (promptPhase === "delete-word") {
-      if (typedWord.length > 0) {
-        const id = window.setTimeout(() => {
-          setTypedWord((current) => current.slice(0, -1));
-        }, DELETE_WORD_MS);
-        return () => window.clearTimeout(id);
-      }
-      const id = window.setTimeout(() => setPromptPhase("delete-line"), 0);
-      return () => window.clearTimeout(id);
-    }
-
-    if (promptPhase === "delete-line") {
-      if (typedLine.length > 0) {
-        const id = window.setTimeout(() => {
-          setTypedLine((current) => current.slice(0, -1));
-        }, DELETE_LINE_MS);
-        return () => window.clearTimeout(id);
-      }
-      const id = window.setTimeout(() => {
-        setTypedLine("");
-        setTypedWord("");
-        setPromptIndex((current) => (current + 1) % SEARCH_PROMPTS.length);
-        setPromptPhase("type-line");
-      }, GAP_MS);
-      return () => window.clearTimeout(id);
-    }
-
-    return;
-  }, [searchQuery, searchFocused, promptIndex, typedLine, typedWord, promptPhase, staticSearch]);
-
   const orderedCourses = rankCatalog(catalog, query);
   const featured = query ? undefined : orderedCourses.find((c) => c.slug === "analisis-de-datos");
   const rest = featured ? orderedCourses.filter((c) => c.slug !== featured.slug) : orderedCourses;
   const descuentoCurso = (slug: string) => descuentoPublico(pais, slug, promotions);
+  const responsiveLabel = (long: string, short: string) => (
+    <><span className="md:hidden">{long}</span><span className="hidden md:inline">{short}</span></>
+  );
 
   return (
     <>
       <section className="px-4 pt-2 pb-2 sm:px-6 sm:pt-8 lg:px-8 lg:pt-10">
         <div className="mx-auto max-w-3xl">
           <h1 className="text-center text-[1.7rem] font-bold leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-[2.65rem]">
-            {pais === "pe"
+            {responsiveLabel(pais === "pe"
               ? "Cursos de datos en vivo en Perú: SQL, Python, Excel y más"
               : pais === "co"
                 ? "Catálogo de cursos en vivo de datos, Excel e IA en Colombia"
@@ -278,7 +183,8 @@ export default function CursosPageClient({
                     ? "Cursos en vivo de análisis de datos, Excel e IA en Argentina"
                     : pais === "cl"
                       ? "Cursos de datos en vivo en Chile: Excel, SQL y Python"
-                      : `Cursos de datos en vivo en ${paisNombre}: Excel, SQL y Python`}
+                      : `Cursos de datos en vivo en ${paisNombre}: Excel, SQL y Python`,
+              `Cursos en vivo en ${paisNombre}`)}
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-mute sm:text-base">
             {pais === "pe" ? (
@@ -293,9 +199,10 @@ export default function CursosPageClient({
               </>
             ) : (
               <>
-                Catálogo completo de cursos de datos en vivo por Zoom para {paisNombre}: programas
-                de análisis de datos, SQL Server, Python, Power BI, Excel, automatización e
-                inteligencia artificial.{" "}
+                {responsiveLabel(
+                  `Catálogo completo de cursos de datos en vivo por Zoom para ${paisNombre}: programas de análisis de datos, SQL Server, Python, Power BI, Excel, automatización e inteligencia artificial.`,
+                  "Aprende Excel, Power BI, SQL, Python e IA por Zoom."
+                )}{" "}
                 {cuotas
                   ? `Clase gratis, ${cuotas} y certificado digital.`
                   : "Clase gratis y certificado digital."}
@@ -312,66 +219,43 @@ export default function CursosPageClient({
               </Link>
             </div>
           ) : null}
-          <p
-            aria-hidden="true"
-            className="mt-3 min-h-[3rem] text-center text-base font-medium leading-snug tracking-tight text-mute sm:min-h-[1.75rem] sm:text-lg"
-          >
-            {searchQuery ? (
-              "\u00a0"
-            ) : (
-              <>
-                {typedLine}
-                {typedLine.length > 0 ? (
-                  <span className="ml-px inline-block h-[0.9em] w-px translate-y-px bg-ink/70 align-middle motion-safe:animate-pulse" />
-                ) : null}
-              </>
-            )}
-          </p>
           <div className="relative mx-auto mt-3 max-w-2xl sm:mt-5">
             <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
             <label htmlFor="course-search" className="sr-only">
               Buscar curso
             </label>
-            {searchQuery || searchFocused ? null : (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 right-4 left-12 flex -translate-y-1/2 items-center truncate text-base text-ink"
-              >
-                {typedWord}
-                <span className="ml-px inline-block h-5 w-px shrink-0 bg-ink/70 motion-safe:animate-pulse" />
-              </span>
-            )}
             <input
               id="course-search"
               type="search"
+              placeholder="Buscar cursos"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setSearchFocused(false)}
               className="h-14 w-full rounded-2xl border border-line-strong bg-paper pl-12 pr-4 text-base text-ink outline-none transition-colors focus:border-ink/40"
               autoComplete="off"
             />
           </div>
-          {redesign && (
-            <div className="hidden" data-course-filters="" role="group" aria-label="Búsquedas frecuentes">
-              {["Todos", "Power BI", "Excel", "Python", "SQL", "Claude"].map(label => {
-                const value = label === "Todos" ? "" : label;
-                const selected = foldSearch(query) === foldSearch(value);
-                return (
-                  <button type="button" key={label} aria-pressed={selected}
-                    onClick={() => setSearchQuery(selected ? "" : value)}>{label}</button>
-                );
-              })}
-              <span className="sr-only" aria-live="polite">{orderedCourses.length} cursos</span>
-            </div>
-          )}
+          <div className="hidden" data-course-filters="" role="group" aria-label="Búsquedas frecuentes">
+            {["Todos", "Power BI", "Excel", "Python", "SQL", "Claude"].map(label => {
+              const value = label === "Todos" ? "" : label;
+              const tool = label === "Power BI" ? "power-bi" : label === "SQL" ? "sql-server" : label.toLowerCase();
+              const selected = foldSearch(query) === foldSearch(value);
+              return (
+                <button type="button" key={label} aria-pressed={selected}
+                  onClick={() => setSearchQuery(selected ? "" : value)}>
+                  {value && <span className="hidden size-5 md:block"><SymbolMark slug={tool} id={"filter-" + tool} /></span>}
+                  {label}
+                </button>
+              );
+            })}
+            <span className="sr-only" aria-live="polite">{orderedCourses.length} cursos</span>
+          </div>
         </div>
       </section>
 
       <section className="px-4 pt-8 pb-12 sm:px-6 lg:px-8 lg:pt-10 lg:pb-16">
         <div className="mx-auto max-w-[1400px] space-y-5">
           {featured && (
-            <article className="grid overflow-hidden rounded-[26px] border border-line bg-paper transition-colors hover:border-ink/20 lg:grid-cols-12">
+            <article data-featured-course="" className="grid overflow-hidden rounded-[26px] border border-line bg-paper transition-colors hover:border-ink/20 lg:grid-cols-12">
               <div className="min-w-0 p-3 pb-0 sm:p-4 sm:pb-0 lg:col-span-7 lg:p-5 lg:pb-0">
                 {featured.gallery && featured.gallery.length > 1 ? (
                   <FeaturedCourseStrip
@@ -431,11 +315,11 @@ export default function CursosPageClient({
                       onClick={() => trackCourseCardClick(featured.slug, "cursos_catalog")}
                       className="inline-flex text-sm font-semibold text-ink no-underline hover:text-mute"
                     >
-                      {pais === "pe"
+                      {responsiveLabel(pais === "pe"
                         ? "Ver curso de Análisis de Datos en Perú →"
                         : pais === "cl"
                           ? "Ver curso de Análisis de Datos en Chile →"
-                          : "Ver curso de Análisis de Datos →"}
+                          : "Ver curso de Análisis de Datos →", "Ver curso →")}
                     </Link>
                   ) : (
                     <>
@@ -445,18 +329,18 @@ export default function CursosPageClient({
                         rel="noopener noreferrer"
                         className="inline-flex text-sm font-semibold text-ink no-underline hover:text-mute"
                       >
-                        Ver temario y precios (PDF) →
+                        {responsiveLabel("Ver temario y precios (PDF) →", "Temario y precios ↗")}
                       </Link>
                       <Link
                         href={hrefLocal(`/cursos/${featured.slug}`)}
                         onClick={() => trackCourseCardClick(featured.slug, "cursos_catalog")}
                         className="inline-flex text-sm font-medium text-mute no-underline hover:text-ink"
                       >
-                        {pais === "pe"
+                        {responsiveLabel(pais === "pe"
                           ? "Ver curso de Análisis de Datos en Perú"
                           : pais === "cl"
                             ? "Ver curso de Análisis de Datos en Chile"
-                            : "Ver curso de Análisis de Datos"}
+                            : "Ver curso de Análisis de Datos", "Ver curso →")}
                       </Link>
                     </>
                   )}
@@ -549,7 +433,7 @@ export default function CursosPageClient({
                         onClick={() => trackCourseCardClick(course.slug, "cursos_catalog")}
                         className="inline-flex text-sm font-semibold text-ink no-underline hover:text-mute"
                       >
-                        {courseDetailAnchor(course, pais)}
+                        {responsiveLabel(courseDetailAnchor(course, pais), "Ver curso →")}
                       </Link>
                       {showPrices ? null : (
                         <Link
@@ -558,7 +442,7 @@ export default function CursosPageClient({
                           rel="noopener noreferrer"
                           className="inline-flex text-sm font-medium text-mute no-underline hover:text-ink"
                         >
-                          Ver temario y precios (PDF) →
+                          {responsiveLabel("Ver temario y precios (PDF) →", "Temario y precios ↗")}
                         </Link>
                       )}
                     </div>

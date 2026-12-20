@@ -1,4 +1,5 @@
-import HeroSection, { type MobileHero } from "@/components/marketing/HeroSection";
+import { Projects } from "./public/Projects";
+import HeroSection from "@/components/marketing/HeroSection";
 import LogoSlider from "@/components/marketing/LogoSlider";
 import Programs from "@/components/marketing/Programs";
 import Team from "@/components/marketing/Team";
@@ -33,14 +34,11 @@ import { rutaLocal } from "@/lib/paises/rutas";
 
 export default async function HomeContent({
   params,
-  mobile,
 }: {
-  mobile?: (pais: string) => MobileHero & { projects: React.ReactNode };
   params: Promise<{ pais?: string }>;
 }) {
   const { pais: raw } = await params;
   const pais = normalizarPais(raw);
-  const design = mobile?.(pais);
   const contenido = getContenidoPais(pais);
   const bloque = getBloqueLocal(pais);
   const homeUrl = absoluteUrl(rutaLocal(pais, "/"));
@@ -115,16 +113,9 @@ export default async function HomeContent({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(homeJsonLd) }} />
-      <HeroSection
-        mobile={design}
-        pais={pais}
-        contenido={contenido}
-        proximo={proximo}
-        schedules={schedules}
-        promotions={promotions}
-      />
+      <HeroSection pais={pais} contenido={contenido} proximo={proximo} />
       <LogoSlider />
-      {design?.projects}
+      <Projects pais={pais} />
       <Programs
         schedules={schedules}
         promotions={promotions}
