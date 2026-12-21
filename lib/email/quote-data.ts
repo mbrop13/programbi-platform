@@ -13,14 +13,15 @@ import {
 } from "@/lib/data/course-views";
 import { getCourseSyllabus } from "@/lib/data/syllabuses";
 import { mentors } from "@/lib/data/mentors";
-import { esIsoPais, getPais, ISO_CHILE, normalizarPais } from "@/config/paises";
+import { esIsoPais, getPais, ISO_CHILE, normalizarPais, ofreceCuotas } from "@/config/paises";
 import { precioDescontadoClp } from "@/lib/pago/precio-clp";
 import { montoConCodigo } from "@/lib/paises/detalle-curso";
 import { conHoraPais, zonaDe } from "@/lib/paises/horarios";
-import { notaCobroClp, porcentajeDescuento, precioCurso, precioLista } from "@/lib/paises/precios";
+import { calcularMontoCuota, notaCobroClp, porcentajeDescuento, precioCurso, precioLista } from "@/lib/paises/precios";
 import { resolverCobro } from "@/lib/paises/cobro";
 import { paisDesdeRuta, rutaLocal } from "@/lib/paises/rutas";
 import { SITE_URL } from "@/lib/seo";
+import { EMAIL_MENTOR_JPG } from "./atelier-layout";
 import type { EmailCourseItem, EmailInstructor, EmailPackInfo } from "./quote-template";
 
 export type PriceOverrideRow = {
@@ -462,28 +463,30 @@ function presentedPrice(
   pais: string
 ) {
   const iso = normalizarPais(pais);
+  const paisObj = getPais(iso);
   const clp = calculateQuotePrice(slug, levelName, priceOverrides, promotions);
   const local = precioCurso(iso, slug, promotions);
   if (local == null) {
     const savings = Math.max(0, clp.originalPrice - clp.finalPrice);
+    const hasDiscount = !paisObj.sinDescuento && clp.hasDiscount;
     return {
-      originalPrice: formatCLP(clp.originalPrice),
-      finalPrice: formatCLP(clp.finalPrice),
+      originalPrice: `${formatCLP(clp.originalPrice)} CLP`,
+      finalPrice: `${formatCLP(clp.finalPrice)} CLP`,
       originalPriceValue: clp.originalPrice,
       finalPriceValue: clp.finalPrice,
-      hasDiscount: clp.hasDiscount,
-      discountPercent: clp.discountPercent,
-      savings: savings > 0 ? formatCLP(savings) : "",
+      hasDiscount,
+      discountPercent: hasDiscount ? clp.discountPercent : 0,
+      savings: hasDiscount && savings > 0 ? `${formatCLP(savings)} CLP` : "",
       priceNote: "",
     };
   }
 
-  const lista = precioLista(iso, slug, promotions);
+  const lista = paisObj.sinDescuento ? null : precioLista(iso, slug, promotions);
   const original = lista ?? local;
-  const hasDiscount = original > local;
+  const hasDiscount = !paisObj.sinDescuento && original > local;
   const priceNote =
     resolverCobro(iso).modo === "local" || clp.finalPrice <= 0 ? "" : notaCobroClp(clp.finalPrice);
-  const decimales = getPais(iso).decimales;
+  const decimales = paisObj.decimales;
   const ahorro = Math.round((original - local) * 10 ** decimales) / 10 ** decimales;
   return {
     originalPrice: montoConCodigo(iso, original),
@@ -522,7 +525,7 @@ function brochurePublicUrl(pais: string, slug: string): string {
   return `${SITE_URL}${finalPath}?pais=${iso}`;
 }
 
-/** Los tres docentes del equipo, en el orden en que se presentan en el sitio. */
+/** Los tres docentes del equipo, con URLs absolutas email-safe. */
 const EMAIL_INSTRUCTORS: EmailInstructor[] = [...mentors]
   .sort((a, b) => a.sortOrder - b.sortOrder)
   .slice(0, 3)
@@ -530,7 +533,7 @@ const EMAIL_INSTRUCTORS: EmailInstructor[] = [...mentors]
     name: mentor.name,
     role: mentor.role,
     title: mentor.title,
-    imageUrl: mentor.imageUrl || "",
+    imageUrl: EMAIL_MENTOR_JPG[mentor.name] || (mentor.imageUrl ? `${SITE_URL}${mentor.imageUrl}` : ""),
     credentials: mentor.credentials.slice(0, 2),
   }));
 
@@ -566,15 +569,34 @@ function toEmailItem(
   schedules: ScheduleRow[],
   pais: string
 ): EmailCourseItem {
+  const iso = normalizarPais(pais);
+  const paisObj = getPais(iso);
   const level = findLevel(course, levelName);
   const resolvedLevel = level?.name || levelName;
   const hours = quoteHours(course, resolvedLevel);
-  const pricing = presentedPrice(course.slug, resolvedLevel, priceOverrides, promotions, pais);
+  const pricing = presentedPrice(course.slug, resolvedLevel, priceOverrides, promotions, iso);
   const scheduleLevels = quotedScheduleLevels(course, resolvedLevel);
   const packSchedule =
     course.slug === "analisis-de-datos"
-      ? getAnalisisSchedule(schedules, scheduleLevels ?? ["Básico", "Intermedio"], pais)
+      ? getAnalisisSchedule(schedules, scheduleLevels ?? ["Básico", "Intermedio"], iso)
       : null;
+
+  const firstSched = packSchedule
+    ? null
+    : rowsForSlug(schedules, course.slug, scheduleLevels)[0] ?? null;
+  const convFirst = firstSched
+    ? convertSchedule(firstSched.start_date, firstSched.schedule_time, firstSched.schedule_days, zonaDe(iso))
+    : null;
+
+  const hasInstallments = ofreceCuotas(iso) && pricing.finalPriceValue > 0;
+  const cuotaMonto = hasInstallments ? calcularMontoCuota(iso, pricing.finalPriceValue, 3) : 0;
+  const installmentsText = hasInstallments
+    ? `3 cuotas sin interés de ${montoConCodigo(iso, cuotaMonto)}`
+    : "";
+
+  const timeShortClean = convFirst?.time
+    ? convFirst.time.replace(/\s*·\s*hora\s+de[^·]*$/i, "").trim()
+    : "";
 
   return {
     slug: course.slug,
@@ -585,7 +607,7 @@ function toEmailItem(
     durationHours: hours,
     startDate: packSchedule
       ? packSchedule.summary
-      : getCourseScheduleString(course.slug, resolvedLevel, schedules, hours <= 48, pais),
+      : getCourseScheduleString(course.slug, resolvedLevel, schedules, hours <= 48, iso),
     startDateLines: packSchedule && packSchedule.lines.length > 0 ? packSchedule.lines : undefined,
     originalPrice: pricing.originalPrice,
     finalPrice: pricing.finalPrice,
@@ -596,12 +618,21 @@ function toEmailItem(
     savings: pricing.savings,
     priceNote: pricing.priceNote,
     color: course.accentColor || "#171716",
-    checkoutUrl: checkoutPublicUrl(pais, course.slug),
-    courseUrl: coursePublicUrl(pais, course.slug),
-    brochureUrl: brochurePublicUrl(pais, course.slug),
+    checkoutUrl: checkoutPublicUrl(iso, course.slug),
+    courseUrl: coursePublicUrl(iso, course.slug),
+    brochureUrl: brochurePublicUrl(iso, course.slug),
     highlights: courseHighlights(course),
     instructors: EMAIL_INSTRUCTORS,
     includes: course.slug === "analisis-de-datos" ? packIncludes() : undefined,
+    pais: iso,
+    countryName: paisObj.nombre,
+    currencyCode: paisObj.moneda,
+    hasInstallments,
+    installmentsText,
+    scheduleDateShort: convFirst ? formatEmailDate(convFirst.date || firstSched!.start_date) : packSchedule?.summary,
+    scheduleDaysShort: convFirst ? formatEmailDays(convFirst.days || firstSched!.schedule_days) : "Clases en vivo",
+    scheduleTimeShort: timeShortClean || "Por confirmar",
+    scheduleZoneLabel: `Hora de ${paisObj.nombre}`,
   };
 }
 
@@ -683,14 +714,32 @@ export function buildQuoteModel(
   };
 
   if (showPackRecommendation) {
-    const packPricing = presentedPrice("analisis-de-datos", "Básico", priceOverrides, promotions, pais);
+    const iso = normalizarPais(pais);
+    const packPricing = presentedPrice("analisis-de-datos", "Básico", priceOverrides, promotions, iso);
+    const individualVal = selected[0]?.finalPriceValue || 0;
+    const decimales = getPais(iso).decimales;
+    const diffRaw = individualVal > 0 && packPricing.finalPriceValue > 0
+      ? Math.round((individualVal * 3 - packPricing.finalPriceValue) * 10 ** decimales) / 10 ** decimales
+      : 0;
+    const savingsVsThree =
+      diffRaw > 0
+        ? `Ahorras ${montoConCodigo(iso, diffRaw)} frente a 3 cursos`
+        : "Valor preferencial por los 3 cursos";
+    const savingBadge =
+      packPricing.hasDiscount && packPricing.discountPercent > 0
+        ? `${packPricing.discountPercent}% vs lista · Pagas 2 y llevas 3`
+        : "3 cursos · 60 horas en vivo";
+
     pack = {
       showPackRecommendation: true,
       origPrice: packPricing.originalPrice,
       offerPrice: packPricing.finalPrice,
       savingPercent: packPricing.discountPercent,
-      url: coursePublicUrl(pais, "analisis-de-datos"),
-      checkoutUrl: checkoutPublicUrl(pais, "analisis-de-datos"),
+      url: coursePublicUrl(iso, "analisis-de-datos"),
+      checkoutUrl: checkoutPublicUrl(iso, "analisis-de-datos"),
+      hasDiscount: packPricing.hasDiscount,
+      savingBadge,
+      savingsVsThree,
     };
   }
 

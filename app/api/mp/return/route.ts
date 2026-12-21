@@ -260,6 +260,8 @@ export async function GET(req: NextRequest) {
             orderId: externalReference,
             totalPaid: payment.amount,
             paymentMethod: mpPayment?.payment_method_id || "MercadoPago",
+            pais: metaPago.pais,
+            currency: metaPago.currency,
           });
 
           try {

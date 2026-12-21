@@ -75,12 +75,13 @@ export async function GET(req: NextRequest) {
           name: "Ana Torres",
           email,
           courses: [
-            { title: "Análisis de Datos", levelName: "Básico", price: 338000 },
-            { title: "Power BI", levelName: "Intermedio", price: 169000 },
+            { slug: "power-bi", title: "Power BI", levelName: "Básico-Intermedio", price: 169000 },
           ],
           orderId: "PROG-2026-00142",
-          totalPaid: 747000,
-          paymentMethod: "Flow (Tarjeta de crédito)",
+          totalPaid: 169000,
+          paymentMethod: "Mercado Pago",
+          pais: searchParams.get("pais"),
+          currency: searchParams.get("currency") || undefined,
         });
         break;
 

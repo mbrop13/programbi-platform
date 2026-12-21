@@ -124,6 +124,8 @@ export async function POST(req: NextRequest) {
                  let schedulingSlots: any[] = [];
                  let couponCodeToIncrement: string | null = null;
                  let isGiftOrder = false;
+                 let orderPais = "cl";
+                 let orderCurrency = "CLP";
 
                  try {
                    if (paymentRecord.payment_method && paymentRecord.payment_method.startsWith('{')) {
@@ -132,6 +134,8 @@ export async function POST(req: NextRequest) {
                      if (parsed.slots) schedulingSlots = parsed.slots;
                      if (parsed.couponCode) couponCodeToIncrement = parsed.couponCode;
                      if (parsed.gift === true) isGiftOrder = true;
+                     if (typeof parsed.pais === "string" && parsed.pais.trim()) orderPais = parsed.pais.trim();
+                     if (typeof parsed.currency === "string" && parsed.currency.trim()) orderCurrency = parsed.currency.trim();
                    }
                  } catch (parseErr) {
                    console.error("MP Webhook: Error parsing cart data:", parseErr);
@@ -212,6 +216,8 @@ export async function POST(req: NextRequest) {
                          orderId: commerceOrder,
                          totalPaid: paymentRecord.amount,
                          paymentMethod: payment.payment_method_id || "MercadoPago",
+                         pais: orderPais,
+                         currency: orderCurrency,
                        });
                        console.log(`📧 Course purchase confirmation sent to ${email} via webhook`);
 

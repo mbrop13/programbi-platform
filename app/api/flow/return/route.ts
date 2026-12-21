@@ -132,6 +132,8 @@ async function handleReturn(req: NextRequest, token: string | null) {
             orderId: flowStatus.commerceOrder || payment?.flow_order,
             totalPaid: payment?.amount || flowStatus.amount,
             paymentMethod: flowStatus.paymentData?.media || "Flow",
+            pais: "cl",
+            currency: "CLP",
           });
           console.log(`📧 Purchase confirmation email sent successfully to ${email} via return redirect`);
 
