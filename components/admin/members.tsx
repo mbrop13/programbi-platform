@@ -385,7 +385,6 @@ export default function AdminMembersPage() {
                 <th className="px-3 py-2.5 font-medium">Contacto</th>
                 <th className="px-3 py-2.5 font-medium">Rol</th>
                 <th className="px-3 py-2.5 font-medium hidden md:table-cell">Origen</th>
-                <th className="px-3 py-2.5 font-medium hidden lg:table-cell">A/B</th>
                 <th className="px-3 py-2.5 font-medium hidden sm:table-cell">Alta</th>
                 <th className="px-3 py-2.5 font-medium text-right"> </th>
               </tr>
@@ -394,14 +393,14 @@ export default function AdminMembersPage() {
               {loading ? (
                 Array.from({ length: 8 }).map((_, i) => (
                   <tr key={i} className="border-b border-border last:border-0">
-                    <td colSpan={8} className="px-3 py-3">
+                    <td colSpan={7} className="px-3 py-3">
                       <div className="h-4 w-full max-w-md rounded bg-muted animate-pulse" />
                     </td>
                   </tr>
                 ))
               ) : users.length === 0 ? (
                 <tr>
-                  <td colSpan={8}>
+                  <td colSpan={7}>
                     <AdminEmpty title="Sin miembros" description="Prueba otro filtro o término de búsqueda." />
                   </td>
                 </tr>
@@ -445,9 +444,6 @@ export default function AdminMembersPage() {
                         <Globe className="size-3 shrink-0" />
                         {formatRegistrationSource(u.registration_source)}
                       </span>
-                    </td>
-                    <td className="px-3 py-2.5 hidden lg:table-cell">
-                      <AbPill value={u.pricing_variant} />
                     </td>
                     <td className="px-3 py-2.5 hidden sm:table-cell text-muted-foreground text-xs whitespace-nowrap">
                       {u.created_at
@@ -504,7 +500,6 @@ export default function AdminMembersPage() {
                     <Globe className="size-3" />
                     {formatRegistrationSource(selectedUser.registration_source)}
                   </span>
-                  <AbPill value={selectedUser.pricing_variant} />
                 </div>
 
                 <div>
@@ -629,16 +624,6 @@ function RolePill({ role }: { role: string | null }) {
       {value}
     </span>
   );
-}
-
-function AbPill({ value }: { value: string | null }) {
-  if (value === "direct") {
-    return <span className="text-[11px] text-muted-foreground">Vio precio</span>;
-  }
-  if (value === "gate") {
-    return <span className="text-[11px] text-muted-foreground">Candado</span>;
-  }
-  return <span className="text-[11px] text-muted-foreground/50">—</span>;
 }
 
 function downloadCsv(filename: string, content: string) {

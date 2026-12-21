@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Loader2, Search } from "lucide-react";
 import {
   adminGetDetailedDashboardStats,
   adminGetProgressLeaderboard,
 } from "@/lib/supabase/comunidad-ai";
-import PricingExperimentCard from "./PricingExperimentCard";
+import DailySalesChart from "./DailySalesChart";
 import { AdminPageHeader, AdminStat, AdminTableWrap } from "@/components/admin/ui";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +17,7 @@ type DashTab = "overview" | "subscribers" | "progress";
 export default function AdminOverview() {
   const [stats, setStats] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [dashTab, setDashTab] = useState<DashTab>("overview");
   const [subscriberPlanFilter, setSubscriberPlanFilter] = useState("all");
   const [subscriberSearch, setSubscriberSearch] = useState("");
@@ -24,19 +26,23 @@ export default function AdminOverview() {
   const [leaderboard, setLeaderboard] = useState<any[] | null>(null);
   const [loadingBoard, setLoadingBoard] = useState(false);
 
-  useEffect(() => {
-    async function load() {
-      try {
-        const data = await adminGetDetailedDashboardStats();
-        setStats(data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
+  const loadStats = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await adminGetDetailedDashboardStats();
+      setStats(data);
+    } catch (err) {
+      console.error(err);
+      setError("No se pudieron cargar las métricas del panel.");
+    } finally {
+      setLoading(false);
     }
-    load();
   }, []);
+
+  useEffect(() => {
+    loadStats();
+  }, [loadStats]);
 
   useEffect(() => {
     if (dashTab !== "progress" || leaderboard) return;
@@ -61,11 +67,43 @@ export default function AdminOverview() {
     return `$${n.toLocaleString("es-CL")}`;
   };
 
+  const formatExactCLP = (n: number) =>
+    new Intl.NumberFormat("es-CL", {
+      style: "currency",
+      currency: "CLP",
+      maximumFractionDigits: 0,
+    }).format(Math.round(n || 0));
+
+  const formatRevenueHint = () => {
+    const rawChange = String(stats?.revenue?.change ?? "0");
+    const numeric = Number(rawChange);
+    const formattedChange =
+      Number.isFinite(numeric) && numeric > 0 && !rawChange.startsWith("+")
+        ? `+${rawChange}%`
+        : `${rawChange}%`;
+    const salesCount = Number(stats?.sales?.thisMonth ?? 0);
+    return `${salesCount} ${salesCount === 1 ? "venta" : "ventas"} · ${formattedChange} vs mes anterior`;
+  };
+
   if (loading) {
     return (
       <div className="flex items-center gap-2 py-20 text-sm text-muted-foreground">
         <Loader2 className="size-4 animate-spin" />
         Cargando métricas…
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="rounded-xl border border-border bg-surface p-6 space-y-3">
+        <p className="text-sm font-medium text-foreground">{error}</p>
+        <p className="text-xs text-muted-foreground">
+          Revisa tu conexión o vuelve a intentarlo en unos segundos.
+        </p>
+        <Button variant="outline" size="sm" onClick={loadStats}>
+          Reintentar
+        </Button>
       </div>
     );
   }
@@ -128,7 +166,7 @@ export default function AdminOverview() {
             <AdminStat
               label="Ingresos este mes"
               value={formatCLP(stats?.revenue?.thisMonth || 0)}
-              hint={`${stats?.revenue?.change || 0}% vs mes anterior`}
+              hint={formatRevenueHint()}
             />
             <AdminStat label="Suscriptores activos" value={String(stats?.subscribers?.length || 0)} />
             <AdminStat label="Matrículas activas" value={String(stats?.enrollments?.total || 0)} />
@@ -139,7 +177,7 @@ export default function AdminOverview() {
             />
           </div>
 
-          <PricingExperimentCard />
+          <DailySalesChart dailySales={stats?.dailySales || []} />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <AdminStat label="Ingresos acumulados" value={formatCLP(stats?.revenue?.total || 0)} />
@@ -183,7 +221,7 @@ export default function AdminOverview() {
                               })
                             : "—"}
                         </td>
-                        <td className="px-4 py-2.5 text-right tabular-nums">{formatCLP(p.amount)}</td>
+                        <td className="px-4 py-2.5 text-right tabular-nums">{formatExactCLP(p.amount)}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -27,7 +27,6 @@ import {
 } from "@/lib/supabase/comunidad-ai";
 import { courses as allCourses } from "@/lib/data/courses";
 import ArticleBlockEditor from "@/components/shared/ArticleBlockEditor";
-import PricingExperimentCard from "@/components/comunidad/tabs/admin/PricingExperimentCard";
 import { HoldToDeleteButton } from "@/components/admin/HoldToDeleteButton";
 import {
   formatRegistrationSource,

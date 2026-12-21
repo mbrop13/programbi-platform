@@ -11,7 +11,6 @@ import {
   adminGetAllUsers,
   adminGetLeads,
 } from "@/lib/supabase/comunidad-ai";
-import PricingExperimentCard from "@/components/comunidad/tabs/admin/PricingExperimentCard";
 import { HoldToDeleteButton } from "./HoldToDeleteButton";
 import { AdminEmpty, AdminPageHeader, AdminPagination, AdminTableWrap, SelectCheck } from "./ui";
 
@@ -272,10 +271,6 @@ export default function AdminLeadsPage() {
         }
       />
 
-      <div className="mb-4">
-        <PricingExperimentCard />
-      </div>
-
       <div className="flex flex-col sm:flex-row gap-2 mb-4">
         <div className="relative flex-1">
           <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
@@ -309,7 +304,6 @@ export default function AdminLeadsPage() {
                 </th>
                 <th className="px-3 py-2.5 font-medium">Contacto</th>
                 <th className="px-3 py-2.5 font-medium">Tipo</th>
-                <th className="px-3 py-2.5 font-medium hidden lg:table-cell">A/B</th>
                 <th className="px-3 py-2.5 font-medium">Detalle</th>
                 <th className="px-3 py-2.5 font-medium hidden md:table-cell">Mensaje</th>
                 <th className="px-3 py-2.5 font-medium">Fecha</th>
@@ -320,14 +314,14 @@ export default function AdminLeadsPage() {
               {loading ? (
                 Array.from({ length: 8 }).map((_, i) => (
                   <tr key={i} className="border-b border-border last:border-0">
-                    <td colSpan={8} className="px-3 py-3">
+                    <td colSpan={7} className="px-3 py-3">
                       <div className="h-4 w-full max-w-md rounded bg-muted animate-pulse" />
                     </td>
                   </tr>
                 ))
               ) : leads.length === 0 ? (
                 <tr>
-                  <td colSpan={8}>
+                  <td colSpan={7}>
                     <AdminEmpty title="Sin formularios" description="Aún no hay solicitudes con estos filtros." />
                   </td>
                 </tr>
@@ -361,9 +355,6 @@ export default function AdminLeadsPage() {
                           ? "Contacto / Brochure PDF"
                           : "Contacto"}
                       </span>
-                    </td>
-                    <td className="px-3 py-2.5 hidden lg:table-cell text-[11px] text-muted-foreground">
-                      {lead.pricing_variant === "direct" ? "Vio precio" : lead.pricing_variant === "gate" ? "Candado" : "—"}
                     </td>
                     <td className="px-3 py-2.5">
                       <div className="flex flex-wrap gap-1 max-w-[200px]">

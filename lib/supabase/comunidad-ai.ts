@@ -2945,6 +2945,112 @@ export async function adminDeleteCertificate(id: string) {
   return true;
 }
 
+export type DailySaleItem = {
+  id: string;
+  email: string;
+  course: string;
+  amount: number;
+  paidAt: string;
+};
+
+export type DailySalesPoint = {
+  date: string; // YYYY-MM-DD en zona horaria America/Santiago
+  salesCount: number;
+  revenue: number;
+  items: DailySaleItem[];
+};
+
+const CHILE_DATE_FORMATTER = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Santiago",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+function toChileDateKey(iso: string | null | undefined): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  return CHILE_DATE_FORMATTER.format(d);
+}
+
+function extractPaymentCourseLabel(payment: {
+  payment_method?: string | null;
+  course?: { title?: string | null } | { title?: string | null }[] | null;
+}): string {
+  const courseRel = payment.course;
+  const courseTitle = Array.isArray(courseRel) ? courseRel[0]?.title : courseRel?.title;
+  if (courseTitle && courseTitle.trim()) return courseTitle.trim();
+
+  if (payment.payment_method && payment.payment_method.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(payment.payment_method) as {
+        gift?: boolean;
+        items?: Array<{ title?: string; name?: string }>;
+      };
+      if (parsed.gift === true) return "Regalo";
+      const firstTitle = parsed.items?.[0]?.title || parsed.items?.[0]?.name;
+      if (firstTitle && firstTitle.trim()) return firstTitle.trim();
+    } catch {
+      // ignorar JSON malformado en payment_method
+    }
+  }
+
+  return "Curso / Plan";
+}
+
+function buildDailySalesSeries(
+  payments: Array<{
+    id: string;
+    amount: number | null;
+    paid_at: string | null;
+    created_at: string | null;
+    payer_email: string | null;
+    payment_method?: string | null;
+    course?: { title?: string | null } | { title?: string | null }[] | null;
+  }>,
+  days = 90
+): DailySalesPoint[] {
+  const todayKey = CHILE_DATE_FORMATTER.format(new Date());
+  const [year, month, day] = todayKey.split("-").map(Number);
+
+  const buckets = new Map<string, DailySalesPoint>();
+  const orderedKeys: string[] = [];
+
+  for (let i = days - 1; i >= 0; i -= 1) {
+    const dt = new Date(Date.UTC(year, month - 1, day - i));
+    const key = dt.toISOString().slice(0, 10);
+    orderedKeys.push(key);
+    buckets.set(key, {
+      date: key,
+      salesCount: 0,
+      revenue: 0,
+      items: [],
+    });
+  }
+
+  for (const p of payments) {
+    const timestamp = p.paid_at || p.created_at;
+    const key = toChileDateKey(timestamp);
+    if (!key) continue;
+    const bucket = buckets.get(key);
+    if (!bucket) continue;
+
+    const amount = Number(p.amount) || 0;
+    bucket.salesCount += 1;
+    bucket.revenue += amount;
+    bucket.items.push({
+      id: p.id,
+      email: p.payer_email || "Sin correo",
+      course: extractPaymentCourseLabel(p),
+      amount,
+      paidAt: timestamp || "",
+    });
+  }
+
+  return orderedKeys.map((key) => buckets.get(key)!);
+}
+
 /**
  * Obtener estadísticas detalladas del dashboard para la administración.
  */
@@ -2956,12 +3062,16 @@ export async function adminGetDetailedDashboardStats() {
   const thirtyDaysAgo = new Date();
   thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
+  const ninetyFiveDaysAgo = new Date();
+  ninetyFiveDaysAgo.setDate(ninetyFiveDaysAgo.getDate() - 95);
+
   const [
     basicStats,
     { data: subscribers },
     { count: totalProgressRecords },
     { count: completedClassesCount },
     { count: watchedLastMonthCount },
+    { data: recentPaidPayments },
   ] = await Promise.all([
     adminGetDashboardStats(),
     adminDb
@@ -2975,6 +3085,13 @@ export async function adminGetDetailedDashboardStats() {
       .from("user_progress")
       .select("id", { count: "exact", head: true })
       .gte("updated_at", thirtyDaysAgo.toISOString()),
+    adminDb
+      .from("payments")
+      .select("id, amount, paid_at, created_at, payer_email, payment_method, course:courses(title)")
+      .eq("status", "paid")
+      .gte("created_at", ninetyFiveDaysAgo.toISOString())
+      .order("created_at", { ascending: false })
+      .limit(2000),
   ]);
 
   const now = new Date();
@@ -2989,6 +3106,7 @@ export async function adminGetDetailedDashboardStats() {
   return {
     ...basicStats,
     subscribers: activeSubscribers,
+    dailySales: buildDailySalesSeries(recentPaidPayments || [], 90),
     activity: {
       avgProgressPercent: total > 0 ? Math.round((completed / total) * 100) : 0,
       completedClassesCount: completed,
