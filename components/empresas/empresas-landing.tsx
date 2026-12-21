@@ -16,6 +16,7 @@ import {
   ChevronDown,
   ClipboardList,
   Database,
+  Download,
   Linkedin,
   MessageCircle,
   Receipt,
@@ -61,6 +62,12 @@ const WA = whatsappHref({
   page: "/empresas",
   intent: "empresas",
 });
+
+const FOLLETO = {
+  href: "/folletos/programbi-empresas.pdf",
+  download: true,
+  "data-analytics-event": "click_folleto_empresas",
+};
 
 const INCLUDES = [
   {
@@ -266,6 +273,11 @@ function Hero({ paisNombre, esUs, esEs }: Market & { paisNombre: string }) {
             </span>
           </div>
         )}
+        <a {...FOLLETO} data-cta-id="empresas_hero" className={s.download}>
+          <Download size={17} aria-hidden />
+          Descargar catálogo de cursos
+          <span>PDF</span>
+        </a>
       </div>
       <div className={s.visual}>
         <Image
@@ -494,6 +506,24 @@ function Tools({ href }: LocalLinks) {
       <p className={s.label}>Recursos gratuitos</p>
       <h2>Prepara tu propuesta interna</h2>
       <div className={s.resources}>
+        <a {...FOLLETO} data-cta-id="empresas_recursos" className={s.brochure}>
+          <div>
+            <small>PDF · 9 páginas</small>
+            <h3>Catálogo de cursos para empresas</h3>
+            <p>
+              Compara los {EMPRESA_COURSES.length} cursos por nivel, duración y aplicación en el
+              trabajo. Incluye ejemplos de clase y perfiles de los profesores.
+            </p>
+            <span>Descargar catálogo <Download size={17} aria-hidden /></span>
+          </div>
+          <Image
+            src="/folletos/programbi-empresas.webp"
+            width={510}
+            height={720}
+            unoptimized
+            alt=""
+          />
+        </a>
         {TOOLS.map((tool, i) => (
           <Link key={tool.href} href={tool.href}>
             {i === 0 ? <ClipboardList size={26} /> : <Calculator size={26} />}

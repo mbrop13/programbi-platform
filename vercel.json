@@ -193,6 +193,31 @@
       "statusCode": 301
     },
     {
+      "source": "/images/courses/analitica-financiera.webp",
+      "destination": "/images/courses/videos/mercado-financiero-poster.webp",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/courses/analitica-financiera-card.webp",
+      "destination": "/images/courses/videos/mercado-financiero-poster.webp",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/courses/:curso(access|analisis-de-datos|analitica-mineria|claude|copilot|excel|ia-productividad|machine-learning|mercado-financiero|power-automate|power-bi|python|sql-server)-card.webp",
+      "destination": "/images/courses/videos/:curso-poster.webp",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/courses/:curso(access|analisis-de-datos|analitica-mineria|claude|copilot|excel|ia-productividad|machine-learning|mercado-financiero|power-automate|power-bi|python|sql-server).webp",
+      "destination": "/images/courses/videos/:curso-poster.webp",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/courses/:curso(access|analisis-de-datos|analitica-mineria|claude|copilot|excel|ia-productividad|machine-learning|mercado-financiero|power-automate|power-bi|python|sql-server).jpg",
+      "destination": "/images/courses/videos/:curso-poster.webp",
+      "statusCode": 301
+    },
+    {
       "source": "/curso-power-bi",
       "destination": "/cursos/power-bi",
       "statusCode": 301

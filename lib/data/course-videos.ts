@@ -104,6 +104,7 @@ export function getCourseHeroVideo(slug: string): CourseHeroVideoAsset | null {
   return COURSE_HERO_VIDEOS[slug] ?? null;
 }
 
-export function getCourseCover(slug: string, fallback = `/images/courses/${slug}-card.webp`): string {
-  return getCourseHeroVideo(slug === "copilot-studio" ? "copilot" : slug)?.poster ?? fallback;
+export function getCourseCover(slug: string, fallback = "/images/logo.png"): string {
+  const current = slug === "analitica-financiera" ? "mercado-financiero" : slug;
+  return getCourseHeroVideo(current === "copilot-studio" ? "copilot" : current)?.poster ?? fallback;
 }

@@ -136,6 +136,24 @@
   color: var(--dim);
   margin-top: 20px;
 }
+.download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 570;
+  color: var(--blue);
+}
+.download span {
+  background: #edf4ff;
+  font-size: 10px;
+  font-weight: 660;
+  letter-spacing: 0.03em;
+  border-radius: 5px;
+  padding: 3px 6px;
+}
 .visual {
   position: relative;
   aspect-ratio: 1.23;
@@ -648,6 +666,37 @@
   font-weight: 560;
   margin-top: auto;
 }
+.resources .brochure {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 20px;
+  overflow: hidden;
+  background: linear-gradient(112deg, #f6f9ff 35%, #dcecff 85%, #c1deff);
+  border-color: #dbe9fd;
+}
+.brochure small {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--blue);
+}
+.brochure h3 {
+  margin-top: 10px;
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+.brochure img {
+  width: 188px;
+  justify-self: center;
+  margin-block: -6px -75px;
+  border-radius: 2px 6px 6px 2px;
+  transform: rotate(9deg);
+  box-shadow:
+    2px 2px 0 #e5e9f0,
+    4px 4px 0 #fff,
+    6px 6px 0 #d1d9e8,
+    0 16px 34px #103b7f40;
+}
 .links {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -965,6 +1014,14 @@
   .resources a {
     padding: 22px;
   }
+  .resources .brochure {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .brochure img {
+    width: 158px;
+    margin-block: 0 -64px;
+  }
   .includes {
     padding: 22px 18px;
   }
@@ -1013,6 +1070,9 @@
   }
 }
 @media (hover: hover) {
+  .download:hover {
+    color: #073a89;
+  }
   .primary:hover,
   .page form button[type="submit"]:hover {
     background: #31343b;
@@ -1051,6 +1111,16 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .brochure img {
+    transition: transform 0.55s var(--ease);
+  }
+  .brochure:is(:hover, :focus-visible) img {
+    transform: translateY(-12px) rotate(4deg);
+  }
+  .download:hover svg,
+  .brochure:hover svg {
+    translate: 0 3px;
+  }
   .page :is(button, a, svg),
   .marks span,
   .clients :global(.logo-track) {

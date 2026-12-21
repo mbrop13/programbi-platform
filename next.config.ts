@@ -120,6 +120,33 @@ const nextConfig: NextConfig = {
       },
       // Los redirects del host capacitaciones.programbi.cl viven únicamente en vercel.json.
 
+      // Las URL de portadas que ya se compartieron apuntan al póster vigente.
+      {
+        source: "/images/courses/analitica-financiera.webp",
+        destination: "/images/courses/videos/mercado-financiero-poster.webp",
+        statusCode: 301,
+      },
+      {
+        source: "/images/courses/analitica-financiera-card.webp",
+        destination: "/images/courses/videos/mercado-financiero-poster.webp",
+        statusCode: 301,
+      },
+      {
+        source: "/images/courses/:curso(access|analisis-de-datos|analitica-mineria|claude|copilot|excel|ia-productividad|machine-learning|mercado-financiero|power-automate|power-bi|python|sql-server)-card.webp",
+        destination: "/images/courses/videos/:curso-poster.webp",
+        statusCode: 301,
+      },
+      {
+        source: "/images/courses/:curso(access|analisis-de-datos|analitica-mineria|claude|copilot|excel|ia-productividad|machine-learning|mercado-financiero|power-automate|power-bi|python|sql-server).webp",
+        destination: "/images/courses/videos/:curso-poster.webp",
+        statusCode: 301,
+      },
+      {
+        source: "/images/courses/:curso(access|analisis-de-datos|analitica-mineria|claude|copilot|excel|ia-productividad|machine-learning|mercado-financiero|power-automate|power-bi|python|sql-server).jpg",
+        destination: "/images/courses/videos/:curso-poster.webp",
+        statusCode: 301,
+      },
+
       // ── Canibalización de rutas → URLs canónicas ────────────────────────
       {
         source: "/curso-power-bi",
