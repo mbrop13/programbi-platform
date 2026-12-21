@@ -1528,11 +1528,39 @@ export async function adminGetDashboardStats() {
   }
 
   // Recent transactions
-  const { data: recentPayments } = await adminDb
+  const { data: recentPaymentsRaw, error: recentPaymentsError } = await adminDb
     .from("payments")
-    .select("id, amount, status, payer_email, paid_at, created_at, course:courses(title)")
+    .select("id, amount, status, user_id, payment_method, paid_at, created_at, course:courses(title)")
     .order("created_at", { ascending: false })
     .limit(10);
+
+  if (recentPaymentsError) {
+    console.error("adminGetDashboardStats recentPayments:", recentPaymentsError);
+  }
+
+  const recentUserIds = Array.from(
+    new Set((recentPaymentsRaw || []).map((p) => p.user_id).filter((id): id is string => Boolean(id)))
+  );
+  const recentProfileMap = new Map<string, string>();
+  if (recentUserIds.length > 0) {
+    const { data: recentProfiles } = await adminDb
+      .from("profiles")
+      .select("id, email, full_name")
+      .in("id", recentUserIds);
+    for (const prof of recentProfiles || []) {
+      recentProfileMap.set(prof.id, prof.email || prof.full_name || "Cliente");
+    }
+  }
+
+  const recentPayments = (recentPaymentsRaw || []).map((p) => ({
+    id: p.id,
+    amount: p.amount,
+    status: p.status,
+    payer_email: (p.user_id && recentProfileMap.get(p.user_id)) || "Cliente",
+    paid_at: p.paid_at,
+    created_at: p.created_at,
+    course: { title: extractPaymentCourseLabel(p) },
+  }));
 
   return {
     revenue: {
@@ -1551,7 +1579,7 @@ export async function adminGetDashboardStats() {
       change: salesChange,
     },
     bestCourse: bestCourseName,
-    recentPayments: recentPayments || [],
+    recentPayments,
   };
 }
 
@@ -2989,8 +3017,10 @@ function extractPaymentCourseLabel(payment: {
         items?: Array<{ title?: string; name?: string }>;
       };
       if (parsed.gift === true) return "Regalo";
-      const firstTitle = parsed.items?.[0]?.title || parsed.items?.[0]?.name;
-      if (firstTitle && firstTitle.trim()) return firstTitle.trim();
+      const titles = (parsed.items || [])
+        .map((item) => (item?.title || item?.name || "").trim())
+        .filter(Boolean);
+      if (titles.length > 0) return titles.join(", ");
     } catch {
       // ignorar JSON malformado en payment_method
     }
@@ -3005,11 +3035,12 @@ function buildDailySalesSeries(
     amount: number | null;
     paid_at: string | null;
     created_at: string | null;
-    payer_email: string | null;
+    user_id: string | null;
     payment_method?: string | null;
     course?: { title?: string | null } | { title?: string | null }[] | null;
   }>,
-  days = 90
+  days = 90,
+  profileEmailById?: Map<string, string>
 ): DailySalesPoint[] {
   const todayKey = CHILE_DATE_FORMATTER.format(new Date());
   const [year, month, day] = todayKey.split("-").map(Number);
@@ -3037,11 +3068,12 @@ function buildDailySalesSeries(
     if (!bucket) continue;
 
     const amount = Number(p.amount) || 0;
+    const email = (p.user_id && profileEmailById?.get(p.user_id)) || "Cliente";
     bucket.salesCount += 1;
     bucket.revenue += amount;
     bucket.items.push({
       id: p.id,
-      email: p.payer_email || "Sin correo",
+      email,
       course: extractPaymentCourseLabel(p),
       amount,
       paidAt: timestamp || "",
@@ -3071,7 +3103,7 @@ export async function adminGetDetailedDashboardStats() {
     { count: totalProgressRecords },
     { count: completedClassesCount },
     { count: watchedLastMonthCount },
-    { data: recentPaidPayments },
+    { data: recentPaidPayments, error: recentPaidError },
   ] = await Promise.all([
     adminGetDashboardStats(),
     adminDb
@@ -3087,12 +3119,30 @@ export async function adminGetDetailedDashboardStats() {
       .gte("updated_at", thirtyDaysAgo.toISOString()),
     adminDb
       .from("payments")
-      .select("id, amount, paid_at, created_at, payer_email, payment_method, course:courses(title)")
+      .select("id, amount, paid_at, created_at, user_id, payment_method, course:courses(title)")
       .eq("status", "paid")
       .gte("created_at", ninetyFiveDaysAgo.toISOString())
       .order("created_at", { ascending: false })
       .limit(2000),
   ]);
+
+  if (recentPaidError) {
+    console.error("adminGetDetailedDashboardStats payments:", recentPaidError);
+  }
+
+  const paidUserIds = Array.from(
+    new Set((recentPaidPayments || []).map((p) => p.user_id).filter((id): id is string => Boolean(id)))
+  );
+  const profileEmailById = new Map<string, string>();
+  if (paidUserIds.length > 0) {
+    const { data: buyerProfiles } = await adminDb
+      .from("profiles")
+      .select("id, email, full_name")
+      .in("id", paidUserIds);
+    for (const prof of buyerProfiles || []) {
+      profileEmailById.set(prof.id, prof.email || prof.full_name || "Cliente");
+    }
+  }
 
   const now = new Date();
   const activeSubscribers = (subscribers || []).filter(p => {
@@ -3106,7 +3156,7 @@ export async function adminGetDetailedDashboardStats() {
   return {
     ...basicStats,
     subscribers: activeSubscribers,
-    dailySales: buildDailySalesSeries(recentPaidPayments || [], 90),
+    dailySales: buildDailySalesSeries(recentPaidPayments || [], 90, profileEmailById),
     activity: {
       avgProgressPercent: total > 0 ? Math.round((completed / total) * 100) : 0,
       completedClassesCount: completed,

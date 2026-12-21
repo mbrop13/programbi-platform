@@ -97,11 +97,11 @@ function dayCellTone(salesCount: number, isSelected: boolean): string {
 const CHART_CONFIG: ChartConfig = {
   salesCount: {
     label: "Ventas",
-    color: "var(--foreground)",
+    color: "var(--text)",
   },
   revenue: {
     label: "Ingresos",
-    color: "var(--foreground)",
+    color: "var(--text)",
   },
 };
 
@@ -380,6 +380,7 @@ export default function DailySalesChart({ dailySales }: { dailySales: DailySales
           />
           <Bar
             dataKey={metric === "count" ? "salesCount" : "revenue"}
+            fill="var(--text)"
             radius={[4, 4, 0, 0]}
             maxBarSize={28}
             isAnimationActive={false}
@@ -390,7 +391,7 @@ export default function DailySalesChart({ dailySales }: { dailySales: DailySales
               return (
                 <Cell
                   key={entry.date}
-                  fill={isSelected ? "var(--ok)" : "var(--foreground)"}
+                  fill={isSelected ? "var(--ok)" : "var(--text)"}
                   fillOpacity={entry.salesCount > 0 ? 1 : 0}
                 />
               );
