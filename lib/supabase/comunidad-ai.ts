@@ -3083,6 +3083,263 @@ function buildDailySalesSeries(
   return orderedKeys.map((key) => buckets.get(key)!);
 }
 
+export type LeadRangeKey = 14 | 30 | 90;
+
+export type DailyLeadPoint = {
+  date: string; // YYYY-MM-DD en zona horaria America/Santiago
+  guideEmails: number;
+  formLeads: number;
+  abandonedCarts: number;
+  signups: number;
+  total: number;
+};
+
+export type GuideResourceSummary = {
+  recurso: string;
+  pais: string;
+  count: number;
+};
+
+export type RecentGuideLead = {
+  id: string;
+  email: string;
+  pais: string;
+  recurso: string;
+  createdAt: string;
+};
+
+export type LeadRangeBreakdown = {
+  uniqueGuideEmails: number;
+  topResources: GuideResourceSummary[];
+  byCountry: Array<{ pais: string; count: number }>;
+  formBreakdown: {
+    contacto: number;
+    empresas: number;
+    webinar: number;
+    carritos: number;
+  };
+};
+
+export type LeadAcquisitionStats = {
+  totals: {
+    guideEmails: number;
+    formLeads: number;
+    abandonedCarts: number;
+    signups: number;
+    newsletterActive: number;
+  };
+  daily: DailyLeadPoint[];
+  byRange: Record<LeadRangeKey, LeadRangeBreakdown>;
+  recentGuideLeads: RecentGuideLead[];
+};
+
+type LeadFormCategory = "contacto" | "empresas" | "webinar" | "carritos";
+
+function classifyCourseLead(leadType: string | null | undefined): LeadFormCategory {
+  const t = (leadType || "").toLowerCase().trim();
+  if (t === "abandoned_cart") return "carritos";
+  if (
+    t === "enterprise" ||
+    t === "empresa" ||
+    t === "asesoria_b2b" ||
+    t === "asesoria_b2c" ||
+    t === "asesoria_schedule"
+  ) {
+    return "empresas";
+  }
+  if (t === "webinar" || t === "avisame_proxima_fecha" || t === "notify") {
+    return "webinar";
+  }
+  return "contacto";
+}
+
+async function fetchPagedRows<T>(
+  fetchPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>,
+  pageSize = 1000,
+  maxRows = 5000,
+  label = "query"
+): Promise<T[]> {
+  const out: T[] = [];
+  for (let from = 0; from < maxRows; from += pageSize) {
+    const to = Math.min(from + pageSize - 1, maxRows - 1);
+    const { data, error } = await fetchPage(from, to);
+    if (error) {
+      console.error(`fetchPagedRows(${label}):`, error);
+      break;
+    }
+    const batch = data || [];
+    out.push(...batch);
+    if (batch.length < pageSize) break;
+  }
+  return out;
+}
+
+function buildLeadAcquisitionStats(params: {
+  totals: LeadAcquisitionStats["totals"];
+  guideRows: Array<{
+    id: string;
+    email: string | null;
+    pais: string | null;
+    recurso: string | null;
+    created_at: string | null;
+  }>;
+  courseLeadRows: Array<{
+    lead_type: string | null;
+    created_at: string | null;
+  }>;
+  signupRows: Array<{
+    created_at: string | null;
+  }>;
+}): LeadAcquisitionStats {
+  const todayKey = CHILE_DATE_FORMATTER.format(new Date());
+  const [year, month, day] = todayKey.split("-").map(Number);
+
+  const buckets = new Map<string, DailyLeadPoint>();
+  const orderedKeys: string[] = [];
+  for (let i = 89; i >= 0; i -= 1) {
+    const dt = new Date(Date.UTC(year, month - 1, day - i));
+    const key = dt.toISOString().slice(0, 10);
+    orderedKeys.push(key);
+    buckets.set(key, {
+      date: key,
+      guideEmails: 0,
+      formLeads: 0,
+      abandonedCarts: 0,
+      signups: 0,
+      total: 0,
+    });
+  }
+
+  const keyedGuides: Array<{ date: string; email: string; pais: string; recurso: string }> = [];
+  for (const row of params.guideRows) {
+    const key = toChileDateKey(row.created_at);
+    if (!key) continue;
+    const bucket = buckets.get(key);
+    if (!bucket) continue;
+    bucket.guideEmails += 1;
+    bucket.total += 1;
+    keyedGuides.push({
+      date: key,
+      email: (row.email || "").trim().toLowerCase(),
+      pais: (row.pais || "cl").trim().toLowerCase(),
+      recurso: (row.recurso || "sin-recurso").trim().toLowerCase(),
+    });
+  }
+
+  const keyedCourseLeads: Array<{ date: string; category: LeadFormCategory }> = [];
+  for (const row of params.courseLeadRows) {
+    const key = toChileDateKey(row.created_at);
+    if (!key) continue;
+    const bucket = buckets.get(key);
+    if (!bucket) continue;
+    const category = classifyCourseLead(row.lead_type);
+    if (category === "carritos") {
+      bucket.abandonedCarts += 1;
+    } else {
+      bucket.formLeads += 1;
+    }
+    bucket.total += 1;
+    keyedCourseLeads.push({ date: key, category });
+  }
+
+  for (const row of params.signupRows) {
+    const key = toChileDateKey(row.created_at);
+    if (!key) continue;
+    const bucket = buckets.get(key);
+    if (!bucket) continue;
+    bucket.signups += 1;
+    bucket.total += 1;
+  }
+
+  const computeRange = (days: LeadRangeKey): LeadRangeBreakdown => {
+    const validDates = new Set(orderedKeys.slice(-days));
+    const uniqueEmails = new Set<string>();
+    const resourceCounts = new Map<string, { count: number; paisCounts: Map<string, number> }>();
+    const countryCounts = new Map<string, number>();
+
+    for (const g of keyedGuides) {
+      if (!validDates.has(g.date)) continue;
+      if (g.email) uniqueEmails.add(g.email);
+      countryCounts.set(g.pais, (countryCounts.get(g.pais) || 0) + 1);
+      let entry = resourceCounts.get(g.recurso);
+      if (!entry) {
+        entry = { count: 0, paisCounts: new Map<string, number>() };
+        resourceCounts.set(g.recurso, entry);
+      }
+      entry.count += 1;
+      entry.paisCounts.set(g.pais, (entry.paisCounts.get(g.pais) || 0) + 1);
+    }
+
+    const topResources: GuideResourceSummary[] = Array.from(resourceCounts.entries())
+      .map(([recurso, entry]) => {
+        const topPais =
+          Array.from(entry.paisCounts.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] || "cl";
+        return { recurso, pais: topPais, count: entry.count };
+      })
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 8);
+
+    const byCountry = Array.from(countryCounts.entries())
+      .map(([pais, count]) => ({ pais, count }))
+      .sort((a, b) => b.count - a.count);
+
+    const formBreakdown = { contacto: 0, empresas: 0, webinar: 0, carritos: 0 };
+    for (const cl of keyedCourseLeads) {
+      if (!validDates.has(cl.date)) continue;
+      formBreakdown[cl.category] += 1;
+    }
+
+    return {
+      uniqueGuideEmails: uniqueEmails.size,
+      topResources,
+      byCountry,
+      formBreakdown,
+    };
+  };
+
+  const recentGuideLeads: RecentGuideLead[] = params.guideRows.slice(0, 8).map((row) => ({
+    id: row.id,
+    email: row.email || "Sin correo",
+    pais: (row.pais || "cl").trim().toLowerCase(),
+    recurso: (row.recurso || "sin-recurso").trim().toLowerCase(),
+    createdAt: row.created_at || "",
+  }));
+
+  return {
+    totals: params.totals,
+    daily: orderedKeys.map((key) => buckets.get(key)!),
+    byRange: {
+      14: computeRange(14),
+      30: computeRange(30),
+      90: computeRange(90),
+    },
+    recentGuideLeads,
+  };
+}
+
+/**
+ * Exportar todos los emails captados por guías/plantillas (leads_magnet).
+ */
+export async function adminExportGuideEmails(): Promise<
+  Array<{ email: string; pais: string; recurso: string; created_at: string }>
+> {
+  const adminDb = createAdminClient();
+  const admin = await isCurrentUserAdmin();
+  if (!admin) throw new Error("Solo administradores");
+
+  return fetchPagedRows(
+    (from, to) =>
+      adminDb
+        .from("leads_magnet")
+        .select("email, pais, recurso, created_at")
+        .order("created_at", { ascending: false })
+        .range(from, to),
+    1000,
+    20000,
+    "adminExportGuideEmails"
+  );
+}
+
 /**
  * Obtener estadísticas detalladas del dashboard para la administración.
  */
@@ -3096,6 +3353,7 @@ export async function adminGetDetailedDashboardStats() {
 
   const ninetyFiveDaysAgo = new Date();
   ninetyFiveDaysAgo.setDate(ninetyFiveDaysAgo.getDate() - 95);
+  const ninetyFiveIso = ninetyFiveDaysAgo.toISOString();
 
   const [
     basicStats,
@@ -3104,6 +3362,13 @@ export async function adminGetDetailedDashboardStats() {
     { count: completedClassesCount },
     { count: watchedLastMonthCount },
     { data: recentPaidPayments, error: recentPaidError },
+    { count: totalGuideEmails, error: guideCountError },
+    { count: totalCourseLeads, error: courseLeadCountError },
+    { count: totalAbandonedCarts, error: cartCountError },
+    { count: totalNewsletterActive, error: newsletterCountError },
+    guideRows90d,
+    courseLeadRows90d,
+    signupRows90d,
   ] = await Promise.all([
     adminGetDashboardStats(),
     adminDb
@@ -3121,13 +3386,82 @@ export async function adminGetDetailedDashboardStats() {
       .from("payments")
       .select("id, amount, paid_at, created_at, user_id, payment_method, course:courses(title)")
       .eq("status", "paid")
-      .gte("created_at", ninetyFiveDaysAgo.toISOString())
+      .gte("created_at", ninetyFiveIso)
       .order("created_at", { ascending: false })
       .limit(2000),
+    adminDb.from("leads_magnet").select("id", { count: "exact", head: true }),
+    adminDb.from("course_leads").select("id", { count: "exact", head: true }),
+    adminDb
+      .from("course_leads")
+      .select("id", { count: "exact", head: true })
+      .eq("lead_type", "abandoned_cart"),
+    adminDb
+      .from("newsletter_subscriptions")
+      .select("id", { count: "exact", head: true })
+      .eq("is_active", true),
+    fetchPagedRows<{
+      id: string;
+      email: string | null;
+      pais: string | null;
+      recurso: string | null;
+      created_at: string | null;
+    }>(
+      (from, to) =>
+        adminDb
+          .from("leads_magnet")
+          .select("id, email, pais, recurso, created_at")
+          .gte("created_at", ninetyFiveIso)
+          .order("created_at", { ascending: false })
+          .range(from, to),
+      1000,
+      5000,
+      "leads_magnet_90d"
+    ),
+    fetchPagedRows<{
+      lead_type: string | null;
+      created_at: string | null;
+    }>(
+      (from, to) =>
+        adminDb
+          .from("course_leads")
+          .select("lead_type, created_at")
+          .gte("created_at", ninetyFiveIso)
+          .order("created_at", { ascending: false })
+          .range(from, to),
+      1000,
+      5000,
+      "course_leads_90d"
+    ),
+    fetchPagedRows<{
+      created_at: string | null;
+    }>(
+      (from, to) =>
+        adminDb
+          .from("profiles")
+          .select("created_at")
+          .gte("created_at", ninetyFiveIso)
+          .order("created_at", { ascending: false })
+          .range(from, to),
+      1000,
+      5000,
+      "profiles_90d"
+    ),
   ]);
 
   if (recentPaidError) {
     console.error("adminGetDetailedDashboardStats payments:", recentPaidError);
+  }
+  if (guideCountError) {
+    console.error("adminGetDetailedDashboardStats leads_magnet count:", guideCountError);
+  }
+  if (courseLeadCountError) {
+    console.error("adminGetDetailedDashboardStats course_leads count:", courseLeadCountError);
+  }
+  if (cartCountError) {
+    console.error("adminGetDetailedDashboardStats abandoned_carts count:", cartCountError);
+  }
+  if (newsletterCountError) {
+    console.error("adminGetDetailedDashboardStats newsletter count:", newsletterCountError);
   }
 
   const paidUserIds = Array.from(
@@ -3153,10 +3487,25 @@ export async function adminGetDetailedDashboardStats() {
   const total = totalProgressRecords || 0;
   const completed = completedClassesCount || 0;
 
+  const abandonedTotal = totalAbandonedCarts || 0;
+  const formLeadsTotal = Math.max(0, (totalCourseLeads || 0) - abandonedTotal);
+
   return {
     ...basicStats,
     subscribers: activeSubscribers,
     dailySales: buildDailySalesSeries(recentPaidPayments || [], 90, profileEmailById),
+    leadAcquisition: buildLeadAcquisitionStats({
+      totals: {
+        guideEmails: totalGuideEmails || 0,
+        formLeads: formLeadsTotal,
+        abandonedCarts: abandonedTotal,
+        signups: basicStats.users?.total || 0,
+        newsletterActive: totalNewsletterActive || 0,
+      },
+      guideRows: guideRows90d,
+      courseLeadRows: courseLeadRows90d,
+      signupRows: signupRows90d,
+    }),
     activity: {
       avgProgressPercent: total > 0 ? Math.round((completed / total) * 100) : 0,
       completedClassesCount: completed,

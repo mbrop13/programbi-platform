@@ -7,6 +7,7 @@ import {
   adminGetProgressLeaderboard,
 } from "@/lib/supabase/comunidad-ai";
 import DailySalesChart from "./DailySalesChart";
+import LeadAcquisitionSection from "./LeadAcquisitionSection";
 import { AdminPageHeader, AdminStat, AdminTableWrap } from "@/components/admin/ui";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -135,7 +136,7 @@ export default function AdminOverview() {
     <div className="space-y-6">
       <AdminPageHeader
         title="Estadísticas"
-        description="Ingresos, suscriptores y avance de alumnos"
+        description="Ingresos, leads, suscriptores y avance de alumnos"
         actions={
           <div className="flex rounded-lg border border-border p-0.5 bg-surface">
             {(
@@ -178,6 +179,8 @@ export default function AdminOverview() {
           </div>
 
           <DailySalesChart dailySales={stats?.dailySales || []} />
+
+          <LeadAcquisitionSection data={stats?.leadAcquisition} />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <AdminStat label="Ingresos acumulados" value={formatCLP(stats?.revenue?.total || 0)} />
