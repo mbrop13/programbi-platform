@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "@/components/datos/EnlaceNavegacionDatos";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Calculator, Compass, Columns2, GraduationCap } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { CollageCampus } from "@/components/datos/CollageCampus";
 import { ComparadorCarrerasLeadBox } from "@/components/datos/ComparadorCarrerasLeadBox";
 import { getFotoInstitucion } from "@/lib/datos/instituciones-fotos";
-import { cn } from "@/lib/utils";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   areasUnicas,
@@ -86,25 +85,25 @@ const HERRAMIENTAS = [
     href: "/datos/carreras/comparar",
     titulo: "Comparar carreras",
     desc: "Hasta 3 carreras lado a lado.",
-    clase: "bg-carreras text-white",
+    icono: Columns2,
   },
   {
     href: "/datos/carreras/test",
     titulo: "Test por prioridades",
     desc: "Ordena opciones según tus intereses y presupuesto.",
-    clase: "bg-foreground text-white",
+    icono: Compass,
   },
   {
     href: "/datos/carreras/retorno",
     titulo: "Calculadora de retorno",
     desc: "Lo que cuesta estudiar vs. meses de sueldo.",
-    clase: "border border-line-strong bg-white text-foreground hover:border-foreground",
+    icono: Calculator,
   },
   {
     href: "/datos/carreras/puntaje-ponderado",
     titulo: "Puntaje ponderado PAES",
     desc: "Simula tu ponderación oficial PAES.",
-    clase: "border border-line-strong bg-white text-foreground hover:border-foreground",
+    icono: GraduationCap,
   },
 ] as const;
 
@@ -274,16 +273,12 @@ export default function CarrerasHubPage() {
         <header className="grid min-w-0 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div className="min-w-0 space-y-6">
             <div className="space-y-4">
-              <p className="text-sm font-semibold text-blue-700">
-                Edición {meta.edicion} · pesos de septiembre de 2026 · fuente mifuturo.cl (SIES, Mineduc) ·
-                revisado el {fechaCorta(meta.fetched_at)}
-              </p>
+              <p className="text-sm font-semibold text-muted-foreground">Carreras en Chile · Edición {meta.edicion}</p>
               <h1 className="h1-datos text-foreground">
-                ¿Qué estudiar? Mira cuánto ganan y{" "}
-                <span className="marcador">qué tan rápido encuentran pega</span>
+                ¿Qué estudiar? Compara sueldos y empleabilidad
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-                Sueldos al 4.º año, empleabilidad al 1.er año y aranceles de{" "}
+                Explora sueldos al 4.º año, empleabilidad al 1.er año y aranceles de{" "}
                 {meta.conteos.genericas_unicas} carreras en universidades, IP y CFT.
               </p>
             </div>
@@ -311,23 +306,23 @@ export default function CarrerasHubPage() {
             programas={meta.conteos.filas_C}
           />
         </header>
+        <p className="text-xs text-muted-foreground">
+          Fuente mifuturo.cl (SIES, Mineduc) · Pesos de septiembre de 2026 · Revisado el {fechaCorta(meta.fetched_at)}
+        </p>
       </div>
 
-      {/* Herramientas: cuatro verbos claros, cada una con su color de tema */}
       <section aria-labelledby="herramientas-titulo">
         <h2 id="herramientas-titulo" className="sr-only">
           Herramientas interactivas
         </h2>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="datos-herramientas grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {HERRAMIENTAS.map((tool) => (
             <li key={tool.href}>
               <Link
                 href={tool.href}
-                className={cn(
-                  "group flex h-full min-h-[120px] flex-col justify-between gap-4 rounded-2xl p-5 transition-transform hover:-translate-y-0.5",
-                  tool.clase
-                )}
+                className="group"
               >
+                <tool.icono size={23} aria-hidden />
                 <span className="font-display text-xl leading-tight font-bold">{tool.titulo}</span>
                 <span className="flex items-end justify-between gap-3 text-[15px] leading-snug">
                   {tool.desc}

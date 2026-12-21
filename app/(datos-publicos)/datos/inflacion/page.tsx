@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/datos/EnlaceNavegacionDatos";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Calculator, ArrowDownToLine } from "lucide-react";
 import { CtaDatos } from "@/components/datos/CtaDatos";
 import { EnResumen } from "@/components/datos/EnResumen";
 import { FaqDatos } from "@/components/datos/FaqDatos";
@@ -167,8 +167,7 @@ export default function InflacionPage() {
                 </>
               ) : null}
               Mira cuánto rinde hoy un sueldo, arriendo o ahorro de antes si no se reajustó, y cuánto
-              necesitarías para comprar lo mismo. Más abajo puedes descargar la plantilla en Excel
-              para reajustar un arriendo por IPC o estimar tu declaración anual en{" "}
+              necesitarías para comprar lo mismo. También puedes estimar tu declaración anual en{" "}
               <Link
                 href="/guias/operacion-renta-2027-excel"
                 className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
@@ -177,6 +176,10 @@ export default function InflacionPage() {
               </Link>
               .
             </p>
+            <div className="datos-acciones">
+              <a href="#calculadora-ipc"><Calculator size={17} aria-hidden /> Calcular reajuste</a>
+              <a href="#plantilla-reajuste-ipc"><ArrowDownToLine size={17} aria-hidden /> Plantilla Excel</a>
+            </div>
           </div>
 
           {var12Meses !== null ? (

@@ -2,7 +2,7 @@
   /* Tokens alineados con components/datos/datos.css (fondo neutro + tinta). */
   --primary: #111214;
   --primary-foreground: #fff;
-  --background: #f7f7f8;
+  --background: #fff;
   --foreground: #111214;
   --muted: #eff0f2;
   --muted-foreground: #4b5058;
@@ -26,7 +26,7 @@
   --dato-azul-oscuro: #111214;
   --dato-empleo: #0e7a55;
   --dato-empleo-suave: #e2f5ec;
-  --dato-papel: #f7f7f8;
+  --dato-papel: #fff;
   --dato-linea: #e4e5e8;
   --dato-texto: #4b5058;
   --dato-radio: 1rem;
@@ -68,9 +68,9 @@
   margin: .6rem 0 .35rem;
   font-family: var(--dato-display);
   font-size: clamp(2.2rem, 5.2vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -.035em;
+  font-weight: 630;
+  line-height: 1.06;
+  letter-spacing: -.052em;
   text-wrap: balance;
 }
 .encabezado > p:last-child, .hubEncabezado > p:last-child {
@@ -94,8 +94,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.2rem .8rem;
-  background: var(--dato-empleo);
-  border-color: var(--dato-empleo);
+  background: radial-gradient(ellipse at 98% 0%, #167d69, transparent 68%), #083d38;
+  border-color: transparent;
   color: #fff;
   padding: clamp(1.4rem, 3.6vw, 2.5rem);
 }
@@ -107,11 +107,11 @@
   color: #fff;
   font-family: var(--dato-display);
   font-size: clamp(4rem, 10vw, 6.5rem);
-  font-weight: 800;
+  font-weight: 620;
   line-height: .95;
   letter-spacing: -.05em;
 }
-.valorHero span, .valorHub span { font-size: .5em; font-weight: 800; color: #69b1ff; letter-spacing: -.03em; vertical-align: .12em; }
+.valorHero span, .valorHub span { font-size: .5em; font-weight: 590; color: #90f1d0; letter-spacing: -.03em; vertical-align: .12em; }
 .valorHero sup { font-size: .27em; vertical-align: super; letter-spacing: 0; }
 .etiquetaHero { margin: .6rem 0 0; font-weight: 700; font-size: 1.1rem; }
 .recuento { margin: .2rem 0 0; font-size: 1rem; color: #fff; }
@@ -125,13 +125,20 @@
 .miniSerie svg { display: block; width: 100%; height: auto; overflow: visible; }
 .miniGuia { stroke: currentColor; opacity: .3; stroke-dasharray: 3 5; fill: none; }
 .miniLinea { stroke: currentColor; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.miniPunto { fill: #1890ff; stroke: currentColor; stroke-width: 2.75; }
+.miniPunto { fill: #068065; stroke: currentColor; stroke-width: 2.75; }
+@media (prefers-reduced-motion: no-preference) {
+  .miniLinea { animation: serie 1s .18s ease-out backwards; }
+  .miniPunto { animation: ultimo .25s 1.05s backwards; }
+}
+@keyframes serie { from { clip-path: inset(-5px 100% -5px -5px); } to { clip-path: inset(-5px); } }
+@keyframes ultimo { from { opacity: 0; } }
 .miniFechas { display: flex; justify-content: space-between; gap: .5rem; color: inherit; font-size: .8rem; line-height: 1.4; }
 .heroComparacion {
   display: flex;
   flex-direction: column;
   padding: clamp(1.15rem, 2.6vw, 1.65rem);
-  background: #fff;
+  background: #f6f6f7;
+  border-color: transparent;
 }
 .heroComparacion h2 { display: flex; align-items: center; gap: .55rem; font-size: 1rem; letter-spacing: -.015em; }
 .heroComparacion h2 svg { color: var(--dato-empleo); flex: none; }

@@ -62,18 +62,15 @@ export default function GuiaCTA({
 
   if (variant === "top") {
     return (
-      <aside className="my-8 flex flex-col justify-between gap-3 rounded-2xl border border-[var(--g-border)] bg-[var(--g-surface)] px-5 py-4 shadow-[var(--g-card-shadow)] sm:flex-row sm:items-center">
+      <aside className="my-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[var(--g-wash)] p-5">
         <div className="flex items-center gap-3">
-          <GuiaToolVisual tool={course} course={course} size="sm" />
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--g-muted)]">
-            <CalendarDays size={15} className="shrink-0 text-[var(--g-accent)]" aria-hidden />
-            <span>
-              <strong className="font-semibold text-[var(--g-ink)]">{inicioTexto}</strong> ·{" "}
-              <span className="tabular-nums">{horaLocal}</span>
-            </span>
+          <CalendarDays size={38} className="shrink-0 rounded-xl bg-[var(--g-surface)] p-2.5 text-[var(--g-ink)]" aria-hidden />
+          <p className="text-sm text-[var(--g-muted)]">
+            <strong className="block font-semibold text-[var(--g-ink)]">{inicioTexto}</strong>
+            <span className="tabular-nums">{horaLocal}</span>
           </p>
         </div>
-        <div className="flex shrink-0 flex-wrap gap-2">
+        <div className="flex grow flex-wrap gap-2 [&>a]:grow">
           <Link
             href={rutaTemario}
             className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[var(--g-border-strong)] bg-[var(--g-bg)] px-4 text-xs font-semibold text-[var(--g-ink)] no-underline transition-colors hover:bg-[var(--g-wash)] sm:min-h-[38px]"

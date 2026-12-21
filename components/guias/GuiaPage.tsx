@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { InicioLectura } from "./InicioLectura";
+import s from "./GuiaPractica.module.css";
+import { ArrowUpRight, ArrowDownRight, ChevronDown, List } from "lucide-react";
 import Bloque30Segundos from "@/components/guias/Bloque30Segundos";
 import CursoShowcaseGuia from "@/components/guias/CursoShowcaseGuia";
 import ElementoVisual, { elegirVariante } from "@/components/guias/ElementoVisual";
@@ -14,7 +16,6 @@ import {
   GuiaReadingProgress,
   GuiaScope,
   GuiaToolVisual,
-  GuiaVisualBadge,
 } from "@/components/guias/GuiaEditorialPrimitives";
 import GuiaMarkdown from "@/components/guias/GuiaMarkdown";
 import GuiaStickyCta from "@/components/guias/GuiaStickyCta";
@@ -47,7 +48,7 @@ type Props = {
 };
 
 /**
- * Render de una guía: barra de progreso, Hero Card editorial con ilustración,
+ * Render de una guía: barra de progreso, portada con índice,
  * bloque «Resumen en 30 segundos» renderizado en servidor, cuerpo Markdown con
  * CTA en sus marcadores, ruta de aprendizaje, FAQ visible (la misma del
  * JSON-LD), fuentes y tarjetas de enlazado interno.
@@ -71,7 +72,26 @@ export default async function GuiaPage({ guia, rutaIndice, nombreMercado, relaci
   const esCursoConocido = ficha.horas != null;
   const variante = elegirVariante(guia);
   const ilustracion = ilustracionDeGuia(guia);
-  const tieneIlustracion = Boolean(ilustracion?.src);
+  const capitulos = encabezados.filter((item) => item.nivel === 2);
+  const enlaces = capitulos.map(({ id, texto }, index) => (
+    <a key={id} href={`#${id}`}>
+      <span>{String(index + 1).padStart(2, "0")}</span>
+      {texto}
+      <ArrowDownRight size={17} aria-hidden />
+    </a>
+  ));
+  const diagrama = ilustracion?.src ? (
+    <figure className={s.diagram}>
+      <Image
+        src={ilustracion.src}
+        alt={ilustracion.alt}
+        width={ilustracion.width}
+        height={ilustracion.height}
+        sizes="(max-width: 760px) 94vw, 720px"
+      />
+      <figcaption>{ilustracion.caption}</figcaption>
+    </figure>
+  ) : null;
   const lecturaMin = tiempoLecturaMinutos(body);
   const instructor = miembroPorCurso(guia.course === "general" ? "power-bi" : guia.course);
   const cursoEtiqueta = guia.course === "general" ? "Guía práctica" : nombreCurso(guia.course);
@@ -82,108 +102,57 @@ export default async function GuiaPage({ guia, rutaIndice, nombreMercado, relaci
   const inicioHref = guia.country === "cl" || guia.country === "transversal" ? "/" : `/${guia.country}`;
 
   return (
-    <GuiaScope>
+    <GuiaScope className={s.guide}>
       <GuiaReadingProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
-      <article className="pb-28 pt-8 lg:pb-20 lg:pt-10">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div
-            className={`lg:grid lg:items-start lg:gap-10 xl:gap-14 ${
-              conLateral
-                ? "lg:grid-cols-[336px_minmax(0,1fr)] xl:grid-cols-[376px_minmax(0,1fr)]"
-                : "lg:grid-cols-[240px_minmax(0,1fr)]"
-            }`}
-          >
-            <div className="min-w-0 max-w-[900px] lg:col-start-2 lg:row-start-1">
-              <header
-                className={`overflow-hidden rounded-2xl border border-[var(--g-border)] bg-[var(--g-surface)] shadow-[var(--g-card-shadow)] ${
-                  tieneIlustracion ? "lg:grid lg:grid-cols-12" : ""
-                }`}
+      <article className="pb-28 lg:pb-20">
+        <header className={s.hero}>
+          <div className="mx-auto max-w-[1320px]">
+            <GuiaBreadcrumbs
+              items={[
+                { label: "Inicio", href: inicioHref },
+                { label: "Guías", href: rutaIndice },
+                { label: guia.h1 },
+              ]}
+            />
+            <div className={s.grid}>
+              <InicioLectura
+                curso={guia.course}
+                tema={cursoEtiqueta}
+                detalle={nombreMercado}
+                minutos={lecturaMin}
+                titulo={guia.h1}
+                descripcion={guia.description}
+                destino="#lectura"
               >
-                <div
-                  className={`flex flex-col justify-between p-6 sm:p-8 ${
-                    tieneIlustracion ? "lg:col-span-7" : ""
-                  }`}
-                >
-                  <div>
-                    <GuiaBreadcrumbs
-                      items={[
-                        { label: "Inicio", href: inicioHref },
-                        { label: "Guías", href: rutaIndice },
-                        { label: guia.h1 },
-                      ]}
-                    />
-
-                    <h1 className="mt-4 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--g-ink)]">
-                      {guia.h1}
-                    </h1>
-
-                    {guia.description ? (
-                      <p className="mt-3 text-sm leading-relaxed text-[var(--g-muted)] sm:text-base">
-                        {guia.description}
-                      </p>
-                    ) : null}
+                <Link href={rutaPerfil(instructor.slug)} title={instructor.cargo}>
+                  {instructor.imageUrl && (
+                    <Image src={instructor.imageUrl} alt="" width={28} height={28} />
+                  )}
+                  Revisado por {instructor.nombre}
+                </Link>
+                <time dateTime={guia.updated}>Actualizado el {actualizado}</time>
+              </InicioLectura>
+              {capitulos.length ? (
+                <aside aria-labelledby="capitulos-guia" className={s.panel}>
+                  <h2 id="capitulos-guia"><List size={21} aria-hidden /> En esta guía</h2>
+                  <div className={s.chapters}>
+                    {enlaces.slice(0, 5)}
+                    {capitulos.length > 5 && (
+                      <details>
+                        <summary>Ver más secciones <ChevronDown size={16} aria-hidden /></summary>
+                        {enlaces.slice(5)}
+                      </details>
+                    )}
                   </div>
-
-                  <div className="mt-6 space-y-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <GuiaToolVisual tool={guia.course} course={guia.course} size="sm" />
-                      <GuiaVisualBadge tone="accent">{cursoEtiqueta}</GuiaVisualBadge>
-                      <GuiaVisualBadge tone="neutral">{nombreMercado}</GuiaVisualBadge>
-                      <GuiaVisualBadge tone="neutral" className="tabular-nums">
-                        {lecturaMin} min de lectura
-                      </GuiaVisualBadge>
-                      <GuiaVisualBadge tone="neutral" className="tabular-nums">
-                        Actualizado el {actualizado}
-                      </GuiaVisualBadge>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-3 border-t border-[var(--g-border)] pt-4 text-xs text-[var(--g-muted)]">
-                      {instructor.imageUrl ? (
-                        <Image
-                          src={instructor.imageUrl}
-                          alt={instructor.nombre}
-                          width={32}
-                          height={32}
-                          className="h-8 w-8 rounded-full border border-[var(--g-border)] object-cover object-[center_18%]"
-                        />
-                      ) : null}
-                      <span>
-                        Revisado por{" "}
-                        <Link
-                          href={rutaPerfil(instructor.slug)}
-                          className="font-semibold text-[var(--g-accent)] underline decoration-[var(--g-border-strong)] underline-offset-4 hover:decoration-[var(--g-accent)]"
-                        >
-                          {instructor.nombre}
-                        </Link>{" "}
-                        · {instructor.cargo}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {tieneIlustracion ? (
-                  <figure className="flex flex-col justify-between border-t border-[var(--g-border)] bg-[var(--g-wash)] lg:col-span-5 lg:border-l lg:border-t-0">
-                    <div className="flex flex-1 items-center justify-center p-4 sm:p-5">
-                      <div className="w-full overflow-hidden rounded-xl border border-[var(--g-border)] bg-[var(--g-surface)] shadow-[var(--g-card-shadow)]">
-                        <Image
-                          src={ilustracion.src}
-                          alt={ilustracion.alt}
-                          width={ilustracion.width}
-                          height={ilustracion.height}
-                          preload={true}
-                          sizes="(max-width: 1024px) calc(100vw - 64px), 360px"
-                          className="aspect-video h-auto w-full object-cover"
-                        />
-                      </div>
-                    </div>
-                    <figcaption className="border-t border-[var(--g-border)] bg-[var(--g-wash)] px-4 py-2.5 text-xs leading-relaxed text-[var(--g-muted)]">
-                      {ilustracion.caption}
-                    </figcaption>
-                  </figure>
-                ) : null}
-              </header>
-
+                </aside>
+              ) : diagrama}
+            </div>
+          </div>
+        </header>
+        <div className={s.layout}>
+          <div className={s.columns}>
+            <div className="min-w-0">
               {guia.slug === "curso-claude-chile" ? (
                 <div
                   data-testid="guia-claude-cta-oficial"
@@ -209,13 +178,8 @@ export default async function GuiaPage({ guia, rutaIndice, nombreMercado, relaci
                 </div>
               ) : null}
 
-              <Bloque30Segundos guia={guia} inicio={inicio} promotions={promotions} />
-
-              <IndiceGuiaMobile items={encabezados} />
-
-              <ElementoVisual guia={guia} />
-
-              <div className="mt-8">
+              {encabezados.length > capitulos.length && <IndiceGuiaMobile items={encabezados} />}
+              <div id="lectura" className={s.article} tabIndex={-1}>
                 {partes.map((parte, index) => {
                   if (parte === "TOP" || parte === "MID" || parte === "END") {
                     return (
@@ -235,6 +199,9 @@ export default async function GuiaPage({ guia, rutaIndice, nombreMercado, relaci
                 })}
               </div>
 
+              {capitulos.length ? diagrama : null}
+              <Bloque30Segundos guia={guia} inicio={inicio} promotions={promotions} />
+              <ElementoVisual guia={guia} />
               <CursoShowcaseGuia courseSlug={guia.course} iso={iso} guiaSlug={guia.slug} inicio={inicio} />
 
               {variante !== "ruta" ? <RutaAprendizaje iso={iso} cursoActual={guia.course} /> : null}
@@ -304,7 +271,7 @@ export default async function GuiaPage({ guia, rutaIndice, nombreMercado, relaci
               ) : null}
             </div>
 
-            <div className="hidden lg:sticky lg:top-24 lg:col-start-1 lg:row-start-1 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:gap-6 lg:overflow-y-auto lg:pr-1">
+            <div className="hidden lg:sticky lg:top-24 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:gap-6 lg:overflow-y-auto lg:pr-1">
               {conLateral ? (
                 <GuiaCursoLateral
                   iso={iso}

@@ -1,3 +1,4 @@
+import { ExplorarDatos } from "@/components/datos/ExplorarDatos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -77,7 +78,7 @@ export async function PageArHub({
         dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
       />
 
-      <header className="space-y-4">
+      <header data-hub className="space-y-4">
         <nav aria-label="Ruta de navegación" className="text-xs text-muted-foreground sm:text-sm">
           <ol className="flex flex-wrap items-center gap-1.5">
             <li>
@@ -105,6 +106,11 @@ export async function PageArHub({
             complementario y salida laboral por disciplina.
           </p>
         </div>
+        <ExplorarDatos accesos={[
+          { tema: "ipc", titulo: "Inflación", href: "/ar/datos/inflacion" },
+          { tema: "empleo", titulo: "Desempleo", href: "/ar/datos/desempleo" },
+          { tema: "carreras", titulo: "Carreras y sueldos", href: "/ar/datos/carreras" },
+        ]} />
       </header>
 
       {/* Tarjetas principales */}

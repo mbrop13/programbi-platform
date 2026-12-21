@@ -52,7 +52,7 @@ function etiquetaLenguaje(clase?: string): string {
  */
 export default function GuiaMarkdown({ content }: { content: string }) {
   return (
-    <div className="my-6 rounded-2xl border border-[var(--g-border)] bg-[var(--g-surface)] p-6 shadow-[var(--g-card-shadow)] sm:p-9">
+    <div className="my-6">
       <div className="guias-prose">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}

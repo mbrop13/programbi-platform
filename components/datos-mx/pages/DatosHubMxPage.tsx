@@ -1,3 +1,4 @@
+import { ExplorarDatos } from "@/components/datos/ExplorarDatos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -93,7 +94,7 @@ export async function PageMxHub({
         </ol>
       </nav>
 
-      <header className="max-w-3xl space-y-4">
+      <header data-hub className="space-y-4">
         <p className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted-foreground">
           México · Parámetros 2026 y guías prácticas en Excel
         </p>
@@ -106,6 +107,11 @@ export async function PageMxHub({
           {metaCarreras.totalPublicables} carreras en México según IMCO 2026 e
           INEGI.
         </p>
+        <ExplorarDatos accesos={[
+          { tema: "guias", titulo: "Plantillas Excel", href: "#guias-mx-heading" },
+          { tema: "carreras", titulo: "Carreras y sueldos", href: "#carreras-mx-heading" },
+          { tema: "fuentes", titulo: "Parámetros 2026", href: "#parametros-2026-heading" },
+        ]} />
       </header>
 
       <section aria-labelledby="guias-mx-heading" className="space-y-5">

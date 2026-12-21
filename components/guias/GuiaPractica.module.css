@@ -247,3 +247,80 @@
 @keyframes rise { from { opacity: 0; translate: 0 10px; } }
 @keyframes unfold { from { opacity: 0; scale: .7; rotate: -14deg; translate: 0 8px; } }
 @keyframes highlight { from { box-shadow: 0 0 0 4px var(--g-border-strong); } }
+
+/* Artículos y tutoriales sin portada especial. */
+.emblem { position: relative; width: 104px; height: 86px; margin: 0 auto 18px; }
+.emblem span {
+  position: absolute; display: grid; place-items: center;
+  border-radius: 22px; border: 1px solid #10121b14;
+  box-shadow: 0 9px 16px -7px #15182633, inset 0 2px 2px #fff, inset 0 -3px 6px #23242b0a;
+  background: white; transition: transform .36s var(--lift);
+}
+.emblem span:first-child {
+  right: 0; top: 6px; width: 62px; height: 62px; transform: rotate(15deg);
+  background: linear-gradient(140deg,#fff,#f1f1f4); color: #888990; padding-left: 22px;
+}
+.emblem span:last-child { width: 72px; height: 72px; bottom: 0; left: 2px; transform: rotate(-10deg); color: #5650b7; }
+.emblem span:last-child svg { width: 47px; height: 47px; }
+.reading .meta { flex-wrap: wrap; }
+.guide .reading h1 { max-width: 24ch; overflow-wrap: anywhere; font-size: clamp(31px,8.65vw,50px); line-height: 1.07; }
+.credit, .credit a { display: flex; align-items: center; gap: 8px; }
+.credit { justify-content: center; flex-wrap: wrap; margin-top: 22px; font-size: 13px; color: var(--g-muted); }
+.credit a { font-weight: 540; color: var(--g-ink); text-decoration: none; }
+.credit a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.credit img { border-radius: 50%; object-fit: cover; object-position: center 18%; width: 28px; height: 28px; }
+.panel {
+  background: var(--g-wash); padding: clamp(18px,2.5vw,32px);
+  border-radius: 28px; min-width: 0;
+}
+.guide .panel h2 { display: flex; gap: 10px; align-items: center; font-size: 21px; margin: 0 0 20px; }
+.panel ul { display: grid; gap: 10px; }
+.panel ul li {
+  padding: 15px; color: var(--g-ink); line-height: 1.5; margin: 0;
+  background: var(--g-surface); border-radius: 16px;
+}
+.panel ul svg { width: 22px; height: 22px; margin: 0; padding: 4px; background: var(--g-ok-soft); border-radius: 50%; }
+.chapters { border-radius: 18px; overflow: hidden; background: var(--g-surface); }
+.chapters a, .chapters summary {
+  display: flex; align-items: center; gap: 12px; padding: 16px;
+  color: var(--g-ink); text-decoration: none; font-size: 15px; line-height: 1.4; font-weight: 530;
+  transition: background-color .2s; cursor: pointer; text-wrap: pretty;
+}
+.chapters a + a, .chapters details, .chapters summary + a { border-top: 1px solid var(--g-border); }
+.chapters a span, .chapters svg { flex-shrink: 0; color: var(--g-muted); }
+.chapters a span { font-variant-numeric: tabular-nums; font-size: 13px; }
+.chapters a svg { margin-left: auto; transition: transform .25s var(--lift); }
+.chapters summary { justify-content: center; font-size: 14px; list-style: none; }
+.chapters summary::-webkit-details-marker { display: none; }
+.chapters details[open] svg:first-child { transform: rotate(180deg); }
+.chapters :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.layout { margin: auto; max-width: 1250px; padding: 0 clamp(18px,4.8vw,44px); }
+.columns { max-width: 750px; margin: auto; padding-top: clamp(28px,4vw,58px); }
+.article { scroll-margin-top: 100px; }
+.guide .article :global(.guias-prose) { font-size: clamp(16px,1.4vw,18px); line-height: 1.74; letter-spacing: -.009em; }
+.guide .article :global(.guias-prose) p { color: color-mix(in srgb, var(--g-ink) 84%, var(--g-surface)); }
+.guide .article :global(.guias-prose) h2 { border: none; font-size: clamp(24px,2.3vw,32px); padding: 0; }
+.guide .article :global(.guias-prose) h3 { font-size: clamp(20px,1.75vw,24px); }
+.article > div:first-child, .article > div:first-child :global(.guias-prose) > h2:first-child { margin-top: 0; }
+.article > aside a, .guide [data-testid="guia-sticky-cta"] a { border-radius: 999px; }
+.article :global(.guias-prose) :is(h2,h3,h4) { scroll-margin-top: 100px; }
+.article :global(.guias-prose) :is(h2,h3,h4):target { text-decoration: underline .1em var(--g-border-strong); text-underline-offset: .12em; }
+.diagram { text-align: center; align-self: center; margin: 32px 0; }
+.diagram img { width: 100%; height: auto; border-radius: 22px; }
+.diagram figcaption { padding-top: 10px; font-size: 14px; color: var(--g-muted); }
+@media (width >= 1024px) {
+  .columns { display: grid; grid-template-columns: minmax(0,1fr) minmax(320px,30%); gap: 7%; align-items: start; max-width: none; }
+  .reading .emblem { margin: 0 0 24px; }
+  .guide .reading h1 { font-size: clamp(43px,4.1vw,60px); margin-inline: 0; }
+  .credit { justify-content: flex-start; column-gap: 16px; }
+  .reading { align-self: center; position: static; padding: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .emblem span { animation: unfold .62s var(--lift) backwards; }
+  .emblem span:last-child { animation-delay: .08s; }
+  .panel, .credit { animation: rise .55s .12s var(--lift) backwards; }
+  .emblem:hover span:first-child { transform: translateX(6px) rotate(21deg); }
+  .emblem:hover span:last-child { transform: translateY(-5px) rotate(-4deg); }
+  .chapters a:hover svg { transform: translate(2px,2px); }
+}
+.chapters :is(a,summary):hover { background: var(--g-wash); }

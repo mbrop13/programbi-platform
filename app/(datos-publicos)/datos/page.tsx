@@ -1,5 +1,6 @@
 import Link from "@/components/datos/EnlaceNavegacionDatos";
 import { ArrowRight } from "lucide-react";
+import { ExplorarDatos } from "@/components/datos/ExplorarDatos";
 import { notFound } from "next/navigation";
 import { CtaDatosPortada } from "@/components/datos/CtaDatosPortada";
 import { DatosEstructurados, Fuente } from "@/components/datos/ElementosDatos";
@@ -148,14 +149,22 @@ export default function DatosPage() {
       <MigasDatos migas={MIGAS_DATOS} />
 
       {/* Portada: titular breve; los observatorios vienen justo debajo */}
-      <header className="mt-6 max-w-4xl sm:mt-10">
+      <header className="datos-portada">
         <h1 className="h1-datos text-foreground">
-          Datos de Chile, <span className="marcador">explicados en simple</span>
+          Datos de Chile, <span>explicados en simple</span>
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
           Sueldos de carreras, inflación, desempleo y capacitación con cifras oficiales del INE,
           Mineduc y SENCE. Gratis y sin registro.
         </p>
+        <ExplorarDatos accesos={[
+          { tema: "carreras", titulo: "Carreras", href: "/datos/carreras",
+            valor: entero(carrerasMeta.conteos.genericas_unicas), periodo: `Mineduc · ${carrerasMeta.edicion}` },
+          { tema: "ipc", titulo: "Inflación anual", href: "/datos/inflacion",
+            valor: var12 !== null ? variacionPorcentual(var12) : "s/d", periodo: `INE · ${mesLargo(ultimoIpc.m)}` },
+          { tema: "empleo", titulo: "Desempleo", href: RUTA_DESEMPLEO,
+            valor: `${cifra(actual.tasa)} %`, periodo: `INE · ${periodo(actual.p)}` },
+        ]} />
       </header>
 
       {/* Observatorio 1: Carreras. Foto real de campus + cifra de ejemplo */}

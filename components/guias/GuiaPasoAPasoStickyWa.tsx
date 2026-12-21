@@ -13,12 +13,14 @@ export default function GuiaPasoAPasoStickyWa({
   cursoSlug,
   cursoNombre,
   modo,
+  descarga,
   pais = "cl",
 }: {
   slug: string;
   h1: string;
   cursoSlug: string;
   cursoNombre: string;
+  descarga: string;
   modo?: "plantilla" | "lectura";
   pais?: PaisGuiaPasoAPaso;
 }) {
@@ -80,7 +82,7 @@ export default function GuiaPasoAPasoStickyWa({
             href="#descarga-plantilla"
             className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--g-ink)] px-2 text-sm font-semibold text-[var(--g-surface)] no-underline"
           >
-            <ArrowDownToLine size={17} aria-hidden /> Descargar plantilla
+            <ArrowDownToLine size={17} aria-hidden /> {descarga}
           </a>
         )}
         <WhatsAppCta

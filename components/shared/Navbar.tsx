@@ -115,7 +115,7 @@ export default function Navbar() {
   const userMenuTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
   const path = quitarPais(pathname);
-  const useHomeHeader = path === "/" || /^\/(cursos|guias|empresas)(?:\/|$)/.test(path);
+  const useHomeHeader = path === "/" || /^\/(cursos|guias|empresas|datos)(?:\/|$)/.test(path);
   const paisNav = paisDesdeRuta(pathname) ?? ISO_CHILE;
   const recursosLinks = RECURSOS_LINKS.flatMap((item) => {
     if (item.href === "/sueldos-analista-datos-chile") {

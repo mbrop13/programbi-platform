@@ -1,21 +1,13 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- La navegación estática conserva el consumo inicial del encabezado. */
 import type { ReactNode } from "react";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { Geist } from "next/font/google";
 import { DatosNavLinks } from "./DatosNavLinks";
 import { DatosMobileSheet } from "./DatosMobileSheet";
 import { DatosToaster } from "./DatosToaster";
 import styles from "./DatosRootShell.module.css";
 
-// Figtree: texto y UI. Redondeada y muy legible en tamaños chicos (tablas, filtros).
-const figtree = Figtree({
+const geist = Geist({
   variable: "--font-datos-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-// Bricolage Grotesque: titulares y cifras grandes. Tono cercano, menos institucional.
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-datos-display",
   subsets: ["latin"],
   display: "swap",
 });
@@ -47,7 +39,7 @@ export function DatosRootShell({
   analytics?: ReactNode;
 }) {
   return (
-    <html lang="es-CL" className={`${figtree.variable} ${bricolage.variable}`}>
+    <html lang="es-CL" className={geist.variable}>
       <body className={styles.body}>
         <a className={styles.skip} href="#contenido-principal">
           Saltar al contenido

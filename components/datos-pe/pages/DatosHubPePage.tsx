@@ -1,3 +1,4 @@
+import { ExplorarDatos } from "@/components/datos/ExplorarDatos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -64,16 +65,20 @@ export async function PagePeHub({
         <span className="font-medium text-foreground">Datos de Perú</span>
       </nav>
 
-      <header className="max-w-3xl space-y-3">
+      <header data-hub className="space-y-3">
         <Badge variant="outline">Perú · Corte {meta.fechaCorte}</Badge>
         <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Datos de Perú para decidir qué estudiar y calcular tu sueldo
         </h1>
         <p className="text-base leading-relaxed text-muted-foreground">
-          Cifras oficiales de sueldos reales por carrera (INEI ENAHO {meta.periodoEnaho}), planilla
-          formal joven (MTPE {meta.periodoMtpe}) y oferta universitaria licenciada (SUNEDU), junto
-          con guías prácticas de Excel laboral peruano listas para descargar.
+          Compara sueldos por carrera, empleo formal joven y universidades licenciadas.
+          Descarga las plantillas de Excel para calcular tus beneficios laborales.
         </p>
+        <ExplorarDatos accesos={[
+          { tema: "carreras", titulo: "Carreras y sueldos", href: "#observatorio-carreras-pe" },
+          { tema: "guias", titulo: "Plantillas Excel", href: "#guias-excel-pe" },
+          { tema: "fuentes", titulo: "Fuentes", href: "#fuentes-resumen-pe" },
+        ]} />
       </header>
 
       <section aria-labelledby="observatorio-carreras-pe" className="mt-10 space-y-4">

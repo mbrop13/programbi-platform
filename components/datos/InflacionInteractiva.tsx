@@ -263,30 +263,33 @@ export function InflacionInteractiva({
       <TradingViewIpcChart serie={serie} />
 
       {/* Herramienta principal con 3 modos */}
-      <Card className="gap-0 overflow-hidden rounded-[1.5rem] border border-line bg-card py-0 shadow-none ring-0">
+      <Card id="calculadora-ipc" className="gap-0 overflow-hidden rounded-[1.5rem] border border-line bg-card py-0 shadow-none ring-0">
         <Tabs value={tabActiva} onValueChange={setTabActiva} className="gap-0">
           <div className="border-b border-border bg-muted/35 px-4 pt-4 pb-3 sm:px-6">
-            <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-xl bg-wash p-1 sm:w-fit">
+            <TabsList className="ipc-modos h-auto w-full flex-wrap justify-start gap-1 rounded-xl bg-wash p-1 md:w-fit">
               <TabsTrigger
                 value="ajustar"
                 className="h-10 gap-1.5 rounded-lg px-3.5 text-sm font-semibold"
               >
                 <Calculator className="size-3.5" aria-hidden="true" />
-                Poder de compra
+                <span className="hidden md:inline">Poder de compra</span>
+                <span className="md:hidden">Reajustar</span>
               </TabsTrigger>
               <TabsTrigger
                 value="sueldo"
                 className="h-10 gap-1.5 rounded-lg px-3.5 text-sm font-semibold"
               >
                 <Scale className="size-3.5" aria-hidden="true" />
-                ¿Mi sueldo le ganó al IPC?
+                <span className="hidden md:inline">¿Mi sueldo le ganó al IPC?</span>
+                <span className="md:hidden">Mi sueldo</span>
               </TabsTrigger>
               <TabsTrigger
                 value="referencias"
                 className="h-10 gap-1.5 rounded-lg px-3.5 text-sm font-semibold"
               >
                 <Table2 className="size-3.5" aria-hidden="true" />
-                Ejemplos cotidianos
+                <span className="hidden md:inline">Ejemplos cotidianos</span>
+                <span className="md:hidden">Ejemplos</span>
               </TabsTrigger>
             </TabsList>
           </div>

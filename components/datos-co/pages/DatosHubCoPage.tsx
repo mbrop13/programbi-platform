@@ -1,3 +1,4 @@
+import { ExplorarDatos } from "@/components/datos/ExplorarDatos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -160,7 +161,7 @@ export async function PageCoHub({
       <div className="space-y-4">
         <MigasDatos migas={MIGAS_BASE_CO} />
 
-        <header className="space-y-3">
+        <header data-hub className="space-y-3">
           <p className="text-sm font-semibold text-emerald-700">
             Observatorio abierto de Colombia · DANE, OLE, SNIES y MinTrabajo
           </p>
@@ -172,6 +173,11 @@ export async function PageCoHub({
             salarios de {enteroCo(totalFichas)} carreras en Colombia. Sin registro, con fuentes
             verificadas y series descargables.
           </p>
+          <ExplorarDatos accesos={[
+            { tema: "ipc", titulo: "Indicadores", href: "#macro-titulo" },
+            { tema: "carreras", titulo: "Carreras y sueldos", href: "#carreras-titulo" },
+            { tema: "guias", titulo: "Plantillas Excel", href: "#guias-co-titulo" },
+          ]} />
         </header>
       </div>
 
