@@ -28,6 +28,7 @@ interface GiftCheckoutClientProps {
   priceOverrides: CheckoutPriceOverride[];
   initialCourseSlug?: string;
   initialLevelName?: string;
+  initialMessage?: string;
   pais: string;
   isAuthenticated: boolean;
   userEmail: string;
@@ -136,7 +137,7 @@ type OrderProps = Omit<GiftCheckoutClientProps, "courses" | "initialLevelName" |
 };
 
 function GiftOrder({
-  selectedCourse, level, promotions, priceOverrides, pais: rawPais, isAuthenticated, userEmail, userName, campaignActive,
+  selectedCourse, level, promotions, priceOverrides, pais: rawPais, isAuthenticated, userEmail, userName, campaignActive, initialMessage,
 }: OrderProps) {
   const levelName = level.name;
   const pais = normalizarPais(rawPais);
@@ -154,7 +155,7 @@ function GiftOrder({
   const [recipientName, setRecipientName] = useState("");
   const [recipientEmail, setRecipientEmail] = useState("");
   const [recipientEmailConfirm, setRecipientEmailConfirm] = useState("");
-  const [personalMessage, setPersonalMessage] = useState("");
+  const [personalMessage, setPersonalMessage] = useState(initialMessage ?? "");
 
   // Entrega
   const deliveryOptions = useMemo(() => availableDeliveryOptions(), []);

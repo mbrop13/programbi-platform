@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { courses as masterCourses } from "@/lib/data/courses";
-import { getActivePromotions } from "@/lib/supabase/comunidad-ai";
-import type { PromocionAplicable } from "@/lib/paises/precios";
+import { getCheckoutCatalog } from "@/lib/pago/catalogo";
+import { resolverPrecioClp } from "@/lib/pago/precio-clp";
+import { giftCatalog } from "@/lib/regalos/catalogo";
+import { calcularPrecioRegalo } from "@/lib/regalos/pricing";
 import {
   CAMPANA_REGALOS_CONFIG,
   campanaRegalosActiva,
-  mensajeUltimoMinutoActivo,
-  textoTemporadaActiva,
 } from "@/lib/campanas/regalos-navidad";
 import { SITE_URL, tituloSeo } from "@/lib/seo";
 import { ogImageUrl } from "@/lib/og/url";
@@ -28,13 +27,13 @@ const OG_IMAGE = ogImageUrl({
 export const metadata: Metadata = {
   title: { absolute: tituloSeo("Regala un curso en vivo") },
   description:
-    "Regala un curso online en vivo de Excel, Power BI, SQL, Python o IA. Entrega inmediata o programada, certificado PDF imprimible y 12 meses para activarlo.",
+    "Regala un curso en vivo de datos o IA con una dedicatoria personal. Envíalo por correo cuando quieras. La persona tiene 12 meses para activarlo.",
   alternates: { canonical: `${SITE_URL}/regalo` },
   robots: { index: true, follow: true },
   openGraph: {
     title: "Regala un curso en vivo de ProgramBI",
     description:
-      "El regalo ideal de Navidad para profesionales y equipos: cursos en vivo con certificado PDF y vigencia de 12 meses.",
+      "Celebra un cumpleaños, un logro o un día cualquiera con un curso en vivo y una dedicatoria personal.",
     url: `${SITE_URL}/regalo`,
     type: "website",
     images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Regala un curso en vivo en ProgramBI" }],
@@ -54,16 +53,16 @@ function buildFaqs(): GiftFaqItem[] {
     {
       question: "¿Qué curso recibe la persona?",
       answer:
-        "El regalo es exclusivamente el curso comprado; no se puede cambiar por otro curso. Quien lo recibe puede elegir libremente la cohorte o fecha de inicio de ese mismo curso.",
+        "Recibe el curso que elijas y puede escoger entre sus fechas de inicio disponibles. El regalo no se puede cambiar por otro curso.",
     },
     {
       question: "¿Cuánto tiempo tiene para activarlo?",
       answer: `Tiene ${CAMPANA_REGALOS_CONFIG.vigenciaRegaloMeses} meses desde la fecha de compra para abrir su regalo y seleccionar la fecha de inicio.`,
     },
     {
-      question: "¿Puedo programar el envío para Navidad u otra fecha?",
+      question: "¿Puedo elegir el día y la hora de entrega?",
       answer:
-        "Sí. Al comprar puedes enviarlo de inmediato, elegir el 24 de diciembre a las 20:00, el 25 de diciembre a las 09:00 o definir la fecha y hora exacta en horario de Chile (America/Santiago).",
+        "Sí. Puedes enviarlo apenas se confirme el pago o programar el correo para el día y la hora que prefieras, en horario de Chile continental.",
     },
     {
       question: "¿Qué pasa si me equivoco en el correo del destinatario?",
@@ -90,25 +89,27 @@ function buildFaqs(): GiftFaqItem[] {
 }
 
 export default async function RegaloHubPage() {
-  let promotions: PromocionAplicable[] = [];
-  try {
-    promotions = (await getActivePromotions()) as PromocionAplicable[];
-  } catch {
-    promotions = [];
-  }
-
-  const courses: GiftHubCourseItem[] = masterCourses.map((c) => ({
-    slug: c.slug,
-    title: c.title,
-    shortDescription: c.shortDescription,
-    durationHours: c.durationHours,
-    basePriceClp: c.levels?.[0]?.price ?? 0,
-  }));
-
   const faqs = buildFaqs();
   const campaignActive = campanaRegalosActiva();
-  const lastMinuteActive = mensajeUltimoMinutoActivo();
-  const seasonText = textoTemporadaActiva();
+  const { schedules, promotions, priceOverrides } = await getCheckoutCatalog();
+  const courses: GiftHubCourseItem[] = giftCatalog(schedules, "America/Santiago").map(({ slug, title, levels }) => {
+    const level = levels[0];
+    const price = resolverPrecioClp(slug, level.price, level.name, priceOverrides, promotions);
+    const gift = calcularPrecioRegalo({
+      basePrice: price.originalPrice || level.price,
+      promoPrice: price.finalPrice,
+      campanaActiva: campaignActive,
+      descuentoRegaloPct: CAMPANA_REGALOS_CONFIG.descuentoRegaloPct,
+      permitirAcumular: CAMPANA_REGALOS_CONFIG.permitirAcumular,
+    });
+    return {
+      slug, title, hours: level.hours, level: level.name,
+      start: new Date(level.start + "T12:00:00Z").toLocaleDateString("es-CL", {
+        day: "numeric", month: "short", timeZone: "UTC",
+      }),
+      price: gift.finalPrice, originalPrice: gift.basePrice,
+    };
+  });
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -144,10 +145,7 @@ export default async function RegaloHubPage() {
       />
       <GiftHubClient
         courses={courses}
-        promotions={promotions}
         campaignActive={campaignActive}
-        lastMinuteActive={lastMinuteActive}
-        seasonText={seasonText}
         faqs={faqs}
       />
     </>

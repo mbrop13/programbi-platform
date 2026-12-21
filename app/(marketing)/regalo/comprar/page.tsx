@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { giftCatalog } from "@/lib/regalos/catalogo";
+import { dedicatorias } from "@/lib/regalos/dedicatorias";
 import { zonaDe } from "@/lib/paises/horarios";
 import { getCheckoutCatalog } from "@/lib/pago/catalogo";
 import { normalizarPais } from "@/config/paises";
@@ -22,7 +23,7 @@ function firstParam(val: string | string[] | undefined): string {
 export default async function RegaloComprarPage({
   searchParams,
 }: {
-  searchParams: Promise<{ curso?: string | string[]; nivel?: string | string[]; pais?: string | string[] }>;
+  searchParams: Promise<{ curso?: string | string[]; nivel?: string | string[]; pais?: string | string[]; motivo?: string | string[] }>;
 }) {
   const query = await searchParams;
   const supabase = await createClient();
@@ -38,10 +39,12 @@ export default async function RegaloComprarPage({
 
   const pais = normalizarPais(firstParam(query.pais) || "cl");
   const courses = giftCatalog(catalog.schedules, zonaDe(pais));
+  const note = dedicatorias.find((item) => item.id === firstParam(query.motivo));
 
   return (
     <GiftCheckoutClient
-      key={JSON.stringify([query.curso, query.nivel, pais])}
+      key={JSON.stringify([query.curso, query.nivel, pais, note?.id])}
+      initialMessage={note?.message}
       courses={courses}
       promotions={catalog.promotions}
       priceOverrides={catalog.priceOverrides}

@@ -18,6 +18,7 @@ export function publicCoursePaths(slug: string): string[] {
 export function publicSchedulePaths(slug: string): string[] {
   if (!courses.some((course) => course.slug === slug)) return [];
   const paths = new Set(publicCoursePaths(slug));
+  paths.add("/regalo");
   if (analisisDeDatosSlugs.includes(slug)) {
     publicCoursePaths("analisis-de-datos").forEach((path) => paths.add(path));
   }
