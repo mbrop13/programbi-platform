@@ -167,10 +167,6 @@
   .course :global(#temario) > div > div { display: flex; flex-direction: column; gap: 30px; margin-top: 22px; }
   .course :global(#temario) > div > div > div { margin: 0; }
   .course :global(#temario) > div > div > div:has(details) { order: -1; }
-  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) { background: #f6f6f6; border: 0; border-radius: 20px; color: #222; }
-  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) :is(p, svg) { color: inherit; }
-  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) > a { border-radius: 99px; background: white; color: #171717; }
-  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) > div > span { background: #222; }
   .course :global(#temario) details { border: none; border-radius: 20px; background: #f6f6f6; scroll-margin-top: 156px; }
   .course :global(#temario) details[open] { background: white; box-shadow: inset 0 0 0 1px #e4e4e4; }
   .course :global(#temario) summary > div:first-child > div { background: white; border-radius: 14px; }
@@ -323,17 +319,7 @@
   .course :global(#inscripcion) button[aria-pressed=true] { background: #181818; color: white; }
   .course :global(#inscripcion) button:has(svg + span > span) { padding: 15px; border-radius: 18px; border: 0; background: var(--wash); }
   .course :global(#inscripcion) button:has(svg + span > span):hover { background: #ededed; }
-  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) {
-    padding: 14px;
-    border-radius: 18px;
-    border: none;
-    background: var(--wash);
-  }
-  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) :is(p,svg) { color: #333; }
-  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) > div > span { background: var(--ink); }
-  .course :global(#inscripcion) div:has(> a[href*="/regalo/comprar"]) > a { background: white; color: #222; font-size: 14px; }
-  .course :global(#inscripcion) div:has(> :global(#solicitar-temario)) { display: flex; flex-direction: column; margin-bottom: 0; padding-top: 18px; }
-  .course :global(#inscripcion) div:has(> :global(#solicitar-temario)) > div:has(> a[href*="/regalo/comprar"]) { order: 2; margin: 20px 0 0; }
+  .course :global(#inscripcion) div:has(> :global(#solicitar-temario)) { margin-bottom: 0; padding-top: 18px; }
   .course :global(#solicitar-temario) form { border: none; padding: 6px 0; box-shadow: none; }
   .course :global(#solicitar-temario) h3 { font-size: 23px; font-weight: 600; letter-spacing: -.035em; }
   .course :global(#solicitar-temario) form label { font-size: 14px; text-transform: none; letter-spacing: -.01em; font-weight: 510; }

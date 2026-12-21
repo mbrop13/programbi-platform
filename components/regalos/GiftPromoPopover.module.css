@@ -1,0 +1,178 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgb(12 14 20 / 38%);
+  backdrop-filter: blur(7px);
+}
+.popup {
+  --pad: clamp(18px, 5vw, 32px);
+  position: fixed;
+  z-index: 100001;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(448px, 100% - 24px);
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 30px;
+  background: white;
+  color: #171717;
+  text-align: center;
+  box-shadow: 0 24px 88px #0003, 0 2px 10px #0001;
+  outline: none;
+  overflow: hidden;
+}
+.close {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #444;
+  background: #f4f4f4;
+}
+.close:hover { background: #e8e8e8; }
+.body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--pad) 4px;
+  scrollbar-width: thin;
+}
+.art {
+  display: grid;
+  place-items: center;
+  height: clamp(132px, 22dvh, 174px);
+  background: radial-gradient(ellipse closest-side, #d6e5ff80, transparent);
+}
+.card {
+  position: relative;
+  width: min(49%, 172px);
+  min-width: 134px;
+  aspect-ratio: 1.68;
+  rotate: -8deg;
+  border-radius: 13px;
+  background: linear-gradient(132deg, #484950, #191a1d 46%, #09090b 75%, #323236);
+  box-shadow: inset 0 1px 1px #fff4, 0 12px 20px -6px #17234352, 0 3px 6px #141a3121;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+  color: white;
+  font-size: 12px;
+  letter-spacing: -.04em;
+  font-weight: 590;
+}
+.card span { display: flex; align-items: center; gap: 4px; }
+.card img { filter: brightness(0) invert(1); }
+.card span + span { font-size: 10px; letter-spacing: -.015em; color: #eee; font-weight: 480; }
+/* Cinta cruzada y lazo de satén sobre la tarjeta. */
+.card::before, .card::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(var(--angle, 90deg), #1c49bc, #408bff 34%, #97d3ff 55%, #3879ef 80%, #123b9e);
+  box-shadow: 1px 2px 4px #0005;
+}
+.card::before { --angle: 180deg; inset: 43% 0; }
+.card::after { inset: 0 19% 0 72%; }
+.card i {
+  position: absolute;
+  z-index: 1;
+  left: 76.5%;
+  top: 50%;
+  translate: -50% -50%;
+  rotate: -14deg;
+  width: 19px;
+  height: 17px;
+  border-radius: 35%;
+  background: linear-gradient(110deg, #2657d8, #99ddff 42%, #307af9 65%, #102d89);
+  filter: drop-shadow(1px 4px 3px #0005);
+}
+.card i::before, .card i::after {
+  content: "";
+  position: absolute;
+  right: 88%;
+  bottom: 18%;
+  width: 31px;
+  height: 25px;
+  rotate: 22deg;
+  border-radius: 45% 82% 24% 54%;
+  background: radial-gradient(ellipse 85% 45% at 56% 80%, #123a96, #2164ec 44%, transparent 52%),
+    linear-gradient(110deg, #205add, #8ad6ff 28%, #367aff 60%, #12339a);
+}
+.card i::after { left: 88%; scale: -1 1; rotate: -22deg; }
+.season { color: #656565; font-size: 13px; font-weight: 510; letter-spacing: -.015em; }
+.title {
+  margin: 8px 0 10px;
+  font-size: clamp(26px, 7vw, 32px);
+  font-weight: 620;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.description, .certificate {
+  color: #616161;
+  line-height: 1.45;
+  letter-spacing: -.012em;
+  text-wrap: pretty;
+}
+.description { font-size: 15px; }
+.certificate { font-size: 13px; }
+.benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f5f5f6;
+  border-radius: 20px;
+  padding: 17px 0;
+  margin: 20px 0 14px;
+}
+.benefits p { color: #535353; font-size: 13px; line-height: 1.35; padding: 0 10px; text-wrap: balance; }
+.benefits p + p { border-left: 1px dashed #c6c6ca; }
+.benefits strong { display: block; color: #151515; font-size: 30px; font-weight: 610; letter-spacing: -.05em; }
+.actions { padding: 16px var(--pad) 22px; }
+.actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+  text-decoration: none;
+  font-weight: 550;
+  letter-spacing: -.015em;
+}
+.buy { color: white; background: #171717; min-height: 52px; gap: 9px; font-size: 16px; }
+.buy:hover { background: #333; }
+.more { margin: 6px 0 -8px; min-height: 44px; color: #535353; font-size: 14px; }
+.more:hover { background: #f5f5f5; color: #151515; }
+@media (max-height: 620px) {
+  .art { height: 112px; }
+  .card { width: 134px; padding: 9px; }
+  .title { margin-block: 5px; font-size: 24px; }
+  .description { font-size: 14px; }
+  .benefits { margin: 10px 0; padding: 8px 0; }
+  .benefits p { font-size: 12px; padding: 0 6px; }
+  .actions { padding-block: 10px 14px; }
+}
+@media (max-height: 460px) {
+  .art { display: none; }
+  .body { padding-top: 22px; }
+  .season { padding-inline: 34px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop { transition: opacity .2s; }
+  .popup { transition: opacity .2s, transform .32s cubic-bezier(.2,.8,.2,1); }
+  .backdrop:is([data-starting-style], [data-ending-style]),
+  .popup:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+  .popup[data-starting-style] { transform: translateY(22px) scale(.96); }
+  .popup[data-ending-style] { transform: translateY(10px) scale(.98); transition-duration: .16s; }
+  .card { animation: unwrap .66s cubic-bezier(.2,.8,.25,1.2) both; }
+  .buy svg { transition: transform .22s; }
+  .buy:hover svg { transform: translateX(4px); }
+}
+@keyframes unwrap {
+  from { transform: translateY(20px) rotate(18deg) scale(.72); opacity: 0; }
+}

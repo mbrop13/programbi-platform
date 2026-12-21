@@ -95,13 +95,16 @@ export default async function HomeContent({
     getActivePromotions(),
   ]);
   const schedules = schedulesData as CourseSchedule[];
-  // Cohorte más cercana con fecha futura, para la pastilla del hero.
-  // Se prefiere el nivel básico: es la fecha que muestra la ficha al abrirla.
-  const activas = schedules.map((s) => ({ ...s, is_active: s.is_active !== false }));
-  const cohorte =
-    getNearestSchedule(activas.filter((s) => s.level_name === "Básico")) ??
-    getNearestSchedule(activas);
-  const cursoCohorte = cohorte ? courses.find((c) => c.slug === cohorte.course_slug) : undefined;
+  // Comparamos el primer nivel de cada ficha, incluido «Completo» en cursos como Claude.
+  const catalogo = new Map(courses.map((curso) => [curso.slug, curso]));
+  const activas = schedules
+    .filter((s) => catalogo.has(s.course_slug))
+    .map((s) => ({ ...s, is_active: s.is_active !== false }));
+  const deEntrada = activas.filter(
+    (s) => s.level_name === catalogo.get(s.course_slug)?.levels?.[0]?.name,
+  );
+  const cohorte = getNearestSchedule(deEntrada) ?? getNearestSchedule(activas);
+  const cursoCohorte = cohorte ? catalogo.get(cohorte.course_slug) : undefined;
   const proximo =
     cohorte && cursoCohorte
       ? {

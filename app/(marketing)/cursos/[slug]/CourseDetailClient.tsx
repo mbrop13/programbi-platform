@@ -319,6 +319,7 @@ export default function CourseDetailClient({
   const brochureUrl = courseBrochureUrl(course.slug, pais);
   const numCuotas = cuotasSinInteres(pais);
   const giftCampaignActive = campanaRegalosActiva();
+  const [giftDetailsOpen, setGiftDetailsOpen] = useState(false);
   const totalGiftDiscountPct = calcularDescuentoTotalRegalo({
     existingDiscountPct: descuentoLocalCliente,
     giftDiscountPct: CAMPANA_REGALOS_CONFIG.descuentoRegaloPct,
@@ -880,7 +881,7 @@ export default function CourseDetailClient({
                 ) : (
                   <>
                     {esInicioLejano ? (
-                      <div className="mb-4">
+                      <div className="mb-4 lg:hidden">
                         <WhatsAppCta
                           page={rutaLocal(pais, `/cursos/${course.slug}`)}
                           intent="curso"
@@ -896,24 +897,8 @@ export default function CourseDetailClient({
                         </WhatsAppCta>
                       </div>
                     ) : null}
-                    {!isEmpresa && precioLocalCliente != null && giftCampaignActive ? (
-                      <div className="mb-4 rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-3.5">
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <p className="flex items-center gap-1.5 text-xs font-bold text-[#0B63C5]">
-                              <Gift size={14} className="shrink-0" aria-hidden />
-                              <span>Comprar como regalo</span>
-                            </p>
-                            <p className="mt-1 text-[11px] leading-snug text-[#1E3A5F]">
-                              {descuentoLocalCliente > 0
-                                ? `+${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra (${totalGiftDiscountPct}% total) + cupón ${CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para ti · ${CAMPANA_REGALOS_CONFIG.finTextoCorto}`
-                                : `${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% off + cupón ${CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para tus compras · ${CAMPANA_REGALOS_CONFIG.finTextoCorto}`}
-                            </p>
-                          </div>
-                          <span className="shrink-0 rounded-full bg-[#0B63C5] px-2.5 py-0.5 text-[11px] font-bold text-white">
-                            -{totalGiftDiscountPct}%
-                          </span>
-                        </div>
+                    {precioLocalCliente != null ? (
+                      <div className="mb-4 text-center">
                         <Link
                           href={giftCourseHref}
                           onClick={() =>
@@ -922,12 +907,34 @@ export default function CourseDetailClient({
                               location: "course_detail_sidebar_top",
                             })
                           }
-                          className="mt-2.5 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[#0B63C5] px-4 text-xs font-semibold text-white no-underline transition-colors hover:bg-[#084B96]"
+                          className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-2 text-[15px] font-semibold tracking-tight text-white no-underline transition hover:bg-neutral-800 active:scale-[0.98] motion-reduce:transition-none"
                         >
-                          <Gift size={14} aria-hidden />
-                          Regalar este curso
-                          <ArrowRight size={14} aria-hidden />
+                          <Gift size={18} aria-hidden />
+                          Comprar como regalo
+                          <ArrowRight size={16} aria-hidden className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
                         </Link>
+                        {giftCampaignActive ? (
+                          <>
+                            <button
+                              type="button"
+                              aria-haspopup="dialog"
+                              onClick={() => setGiftDetailsOpen(true)}
+                              className="inline-flex min-h-9 flex-wrap items-center justify-center gap-x-2 text-[13px] tracking-tight text-mute hover:text-ink"
+                            >
+                              <span>{totalGiftDiscountPct}% de descuento{descuentoLocalCliente > 0 ? " total" : ""}</span>
+                              <span className="font-medium text-ink underline decoration-neutral-300 underline-offset-4">Ver beneficios</span>
+                            </button>
+                            <GiftPromoPopover
+                              open={giftDetailsOpen}
+                              onClose={() => setGiftDetailsOpen(false)}
+                              courseSlug={course.slug}
+                              courseTitle={course.title}
+                              existingDiscountPct={descuentoLocalCliente}
+                              giftHref={giftCourseHref}
+                              location="course_detail_sidebar_top"
+                            />
+                          </>
+                        ) : null}
                       </div>
                     ) : null}
                     {precioLocalCliente == null ? (
@@ -985,21 +992,6 @@ export default function CourseDetailClient({
                             Inscribirme ahora
                             <ArrowRight size={16} />
                           </button>
-                          {!giftCampaignActive ? (
-                            <Link
-                              href={giftCourseHref}
-                              onClick={() =>
-                                trackGiftStart({
-                                  course_slug: course.slug,
-                                  location: "course_detail_sidebar",
-                                })
-                              }
-                              className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-line bg-paper text-sm font-semibold text-ink no-underline hover:bg-wash"
-                            >
-                              <Gift size={15} aria-hidden />
-                              Comprar como regalo
-                            </Link>
-                          ) : null}
                         </div>
                       </div>
                     )}
