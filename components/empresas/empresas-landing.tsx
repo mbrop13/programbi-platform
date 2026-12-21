@@ -2,21 +2,33 @@ import Link from "next/link";
 import {
   ArrowRight,
   Bot,
+  BrainCircuit,
+  ChartNoAxesCombined,
+  Pickaxe,
+  Sparkles,
+  TrendingUp,
+  Workflow,
+  ArrowUpRight,
+  BadgeCheck,
+  BriefcaseBusiness,
+  Calculator,
   Check,
+  ChevronDown,
+  ClipboardList,
   Database,
-  FileSpreadsheet,
-  GraduationCap,
-  LineChart,
+  Linkedin,
   MessageCircle,
   Receipt,
-  Target,
+  ShieldCheck,
+  SlidersHorizontal,
   Video,
-  Workflow,
   type LucideIcon,
 } from "lucide-react";
+import Image from "next/image";
+import { SymbolMark } from "@/components/marketing/public/SymbolMark";
+import s from "./Empresas.module.css";
 import LogoSlider from "@/components/marketing/LogoSlider";
 import AnalyticsPageEvent from "@/components/shared/AnalyticsPageEvent";
-import CourseImage from "@/components/shared/CourseImage";
 import { courses } from "@/lib/data/courses";
 import { mentors } from "@/lib/data/mentors";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -53,23 +65,23 @@ const WA = whatsappHref({
 const INCLUDES = [
   {
     title: "En vivo, para el equipo",
-    text: "Sesiones con mentor en tiempo real. No es un video suelto ni un curso masivo.",
+    text: "El profesor guía a tu equipo en directo y resuelve dudas durante la práctica.",
   },
   {
     title: "Con sus datos reales",
-    text: "Ejercicios sobre las planillas, sistemas y KPIs que el área ya usa cada semana.",
+    text: "Los ejercicios parten de las planillas, sistemas e indicadores que el área usa cada semana.",
   },
   {
     title: "Factura a la empresa",
     text: "Propuesta formal, orden de compra y reporte de asistencia por participante.",
   },
   {
-    title: "Autonomía operativa",
-    text: "El equipo sale armando tableros y consultas sin depender de un consultor externo.",
+    title: "Confidencialidad",
+    text: "Podemos usar muestras anonimizadas o firmar un acuerdo de confidencialidad antes de empezar.",
   },
 ];
 
-const ICONOS_INCLUDES: LucideIcon[] = [Video, Database, Receipt, Target];
+const ICONOS_INCLUDES: LucideIcon[] = [Video, Database, Receipt, ShieldCheck];
 
 const COMPARISON_ROWS = [
   {
@@ -103,7 +115,7 @@ const STEPS = [
   {
     n: "01",
     title: "Nos cuentas el caso",
-    text: "Conversamos 20 a 30 minutos sobre el área, tamaño del grupo y qué necesitan resolver.",
+    text: "Conversamos de 20 a 30 minutos sobre el área, tamaño del grupo y qué necesitan resolver.",
   },
   {
     n: "02",
@@ -117,77 +129,15 @@ const STEPS = [
   },
 ];
 
-const NECESIDADES: {
-  icono: LucideIcon;
-  problema: string;
-  resultado: string;
-  cursos: { slug: string; label: string }[];
-}[] = [
-  {
-    icono: FileSpreadsheet,
-    problema: "Los reportes se arman a mano en Excel cada semana",
-    resultado: "Tableros que se actualizan solos y una sola versión de los números.",
-    cursos: [
-      { slug: "excel", label: "Excel" },
-      { slug: "power-bi", label: "Power BI" },
-    ],
-  },
-  {
-    icono: Database,
-    problema: "Los datos están en el ERP o en bases SQL y casi nadie los consulta",
-    resultado: "El equipo saca sus propias consultas sin esperar a TI.",
-    cursos: [
-      { slug: "sql-server", label: "SQL Server" },
-      { slug: "power-bi", label: "Power BI" },
-    ],
-  },
-  {
-    icono: Bot,
-    problema: "Quieren usar IA en el trabajo, pero con criterio y cuidando los datos",
-    resultado: "Uso diario de IA en correos, documentos, planillas y análisis.",
-    cursos: [
-      { slug: "ia-productividad", label: "IA en Productividad" },
-      { slug: "copilot", label: "Copilot" },
-      { slug: "claude", label: "Claude" },
-    ],
-  },
-  {
-    icono: Workflow,
-    problema: "Tareas repetitivas consumen horas clave del equipo",
-    resultado: "Flujos automáticos para aprobaciones, correos, archivos y cargas de datos.",
-    cursos: [
-      { slug: "power-automate", label: "Power Automate" },
-      { slug: "python", label: "Python" },
-    ],
-  },
-  {
-    icono: LineChart,
-    problema: "Necesitan análisis más profundo: tendencias, segmentos y proyecciones",
-    resultado: "Análisis reproducibles en Python y modelos que el área entiende.",
-    cursos: [
-      { slug: "python", label: "Python" },
-      { slug: "machine-learning", label: "Machine Learning" },
-    ],
-  },
-  {
-    icono: GraduationCap,
-    problema: "Formar a un área completa en datos, desde cero",
-    resultado: "Una ruta integrada con SQL, Power BI y Python para el mismo grupo.",
-    cursos: [{ slug: "analisis-de-datos", label: "Análisis de Datos" }],
-  },
-];
-
 const TOOLS = [
   {
     href: "/empresas/diagnostico",
-    eyebrow: "Gratis · 2 minutos",
     title: "Diagnóstico de madurez de datos",
     text: "Diez preguntas sobre fuentes, reportes y calidad de datos. Al final ves el nivel de madurez del equipo y qué conviene reforzar.",
     cta: "Hacer el diagnóstico",
   },
   {
     href: "/empresas/calculadora-capacitacion",
-    eyebrow: "Gratis · Cálculo en vivo",
     title: "Calculadora de ahorro por capacitación",
     text: "Estima cuántas horas al mes puede recuperar el equipo al automatizar reportes. Ajustas los supuestos y el cálculo se actualiza solo.",
     cta: "Calcular el ahorro",
@@ -227,311 +177,164 @@ const VERTICALS = [
 const EMPRESA_COURSES = [...courses].sort((a, b) => a.sortOrder - b.sortOrder);
 const CORPORATE_MENTORS = [...mentors].sort((a, b) => a.sortOrder - b.sortOrder).slice(0, 3);
 
-function cleanCopy(text: string): string {
-  return text.replace(/\s*—\s*/g, " · ");
-}
-
-/** Encabezado de sección limpio: numeración + kicker azul + título + bajada. */
-function Encabezado({
-  numero,
-  eyebrow,
-  titulo,
-  bajada,
-}: {
-  numero: string;
-  eyebrow: string;
-  titulo: string;
-  bajada?: string;
-}) {
-  return (
-    <div className="max-w-2xl">
-      <div className="flex items-center gap-2.5">
-        <span className="font-mono text-[11px] font-bold text-[#0B63C5]">{numero}</span>
-        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B63C5]">
-          {eyebrow}
-        </span>
-      </div>
-      <h2 className="mt-2.5 text-2xl font-bold leading-tight tracking-tight text-[#111214] sm:text-4xl">
-        {titulo}
-      </h2>
-      {bajada ? (
-        <p className="mt-3.5 text-base leading-relaxed text-[#3F3F46]">{bajada}</p>
-      ) : null}
-    </div>
-  );
-}
+type Market = { esUs: boolean; esEs: boolean };
+type LocalLinks = { href: (path: string) => string };
 
 export function EmpresasLanding({ paisNombre = "Chile", iso }: EmpresasLandingProps) {
   const esUs = iso === ISO_EMPRESAS_US;
   const esEs = iso === ISO_EMPRESAS_ES;
   const href = (destino: string) => ((esUs || esEs) && iso ? rutaLocal(iso, destino) : destino);
+  const faqs = esUs ? FAQS_EMPRESAS_US : esEs ? FAQS_EMPRESAS_ES : undefined;
 
   return (
-    <div className="overflow-x-clip bg-[#F8FAFC] text-[#111214]">
+    <div className={s.page}>
       <AnalyticsPageEvent event="view_empresas" />
-      <Hero paisNombre={paisNombre} esUs={esUs} esEs={esEs} href={href} />
-      <div className="border-b border-[#E4E4E7] bg-[#FFFFFF]">
-        <LogoSlider className="border-0 bg-transparent" />
-      </div>
-      <Necesidades href={href} />
-      <Includes esUs={esUs} esEs={esEs} />
-      <How />
-      {!esUs && <Verticals esEs={esEs} />}
-      <ClaustroDocente />
+      <Hero paisNombre={paisNombre} esUs={esUs} esEs={esEs} />
+      <LogoSlider className={s.clients} />
+      <section id="armar-programa" className={s.wash}>
+        <div className={s.section}>
+          <ArmaPrograma />
+        </div>
+      </section>
       <Topics esUs={esUs} esEs={esEs} href={href} />
-      <Tools />
-      <Faq esUs={esUs} esEs={esEs} />
-      <Contact />
+      {!esUs && <Verticals esEs={esEs} />}
+      <How esEs={esEs} esUs={esUs} />
+      <Mentors />
+      <Tools href={href} />
+      <section className={s.section}>
+        <div className={s.split}>
+          <div>
+            <p className={s.label}>Preguntas frecuentes</p>
+            <h2>Antes de empezar</h2>
+            <a href={WA} className={s.textLink} target="_blank" rel="noopener noreferrer">
+              Consulta por WhatsApp <ArrowUpRight size={16} />
+            </a>
+          </div>
+          <EmpresasFaq faqs={faqs} />
+        </div>
+      </section>
+      <Contact esUs={esUs} esEs={esEs} />
     </div>
   );
 }
 
-function Hero({
-  paisNombre,
-  esUs,
-  esEs,
-  href,
-}: {
-  paisNombre: string;
-  esUs: boolean;
-  esEs: boolean;
-  href: (destino: string) => string;
-}) {
+function Hero({ paisNombre, esUs, esEs }: Market & { paisNombre: string }) {
   const hero = esUs ? HERO_EMPRESAS_US : esEs ? HERO_EMPRESAS_ES : null;
-  const garantias = [
-    "En vivo con mentor",
-    "Con los datos de la empresa",
-    "Factura electrónica y OC",
-    "Certificado y asistencia",
-  ];
-
   return (
-    <section data-business-hero="" className="border-b border-[#E4E4E7] bg-[#FFFFFF]">
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14 lg:px-8 lg:py-18">
-        <div className="min-w-0">
-          <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#0B63C5]">
-            {hero ? hero.kicker : `Capacitación in-company · ${paisNombre}`}
-          </p>
-
-          <h1 className="mt-3 max-w-[22ch] break-words text-[clamp(1.9rem,5.4vw,3.25rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#111214]">
-            {hero ? hero.titulo : "Capacita a tus equipos con profesionales en cursos aplicados al mundo laboral"}
-          </h1>
-
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#3F3F46] sm:text-lg">
-            {hero
-              ? hero.descripcion
-              : `Programas cerrados para empresas en ${paisNombre}: Power BI, Excel, SQL, Python, automatización e IA generativa. En vivo, con los datos de tu organización y factura corporativa.`}
-          </p>
-
-          <ul className="mt-6 grid max-w-xl grid-cols-1 border-t border-[#E4E4E7] sm:grid-cols-2">
-            {garantias.map((g) => (
-              <li
-                key={g}
-                className="flex items-center gap-2.5 border-b border-[#E4E4E7] py-2.5 pr-3 text-sm font-medium text-[#111214]"
-              >
-                <Check size={15} strokeWidth={2.6} className="shrink-0 text-[#0B63C5]" aria-hidden="true" />
-                <span>{g}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a
-              href="#contacto"
-              data-analytics-event="click_cotizar_empresas"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#111214] px-7 text-[15px] font-semibold text-[#FFFFFF] no-underline transition-colors hover:bg-[#27272A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111214]"
-            >
-              Pedir una propuesta
-              <ArrowRight size={16} strokeWidth={2.4} aria-hidden="true" />
-            </a>
-            <a className="hidden" href="#armar-programa">Armar programa</a>
-            <a
-              href={WA}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#D4D4D8] bg-[#FFFFFF] px-6 text-[15px] font-semibold text-[#111214] no-underline transition-colors hover:border-[#111214] hover:bg-[#F4F4F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111214]"
-            >
-              <MessageCircle size={16} aria-hidden="true" /> Hablar por WhatsApp
-            </a>
-          </div>
-
-          <p className="mt-5 text-[13px] text-[#52525B]">
-            No es un curso abierto individual. Es un programa cerrado adaptado a tu equipo.
-            {hero ? ` ${hero.nota}` : ""}
-          </p>
-        </div>
-
-        <div id="armar-programa" className="min-w-0 w-full">
-          <ArmaPrograma />
-        </div>
-      </div>
-
-      {/* Enlaces de profundidad SEO */}
-      <nav
-        aria-label="Más sobre programas para empresas"
-        className="border-t border-[#E4E4E7] bg-[#F8FAFC]"
-      >
-        <ul className="scrollbar-hide mx-auto flex max-w-[1400px] gap-x-6 gap-y-1 overflow-x-auto px-4 py-2 text-[13px] sm:flex-wrap sm:px-6 lg:px-8">
-          {[
-            { href: "/implementacion-power-bi", label: "Implementación Power BI" },
-            { href: "/migrar-excel-a-power-bi", label: "Migrar de Excel a Power BI" },
-            { href: "/casos", label: "Testimonios de alumnos" },
-            { href: "/capacitacion-empresas", label: "Programas in-company" },
-            { href: "/curso-power-bi-vs-pack-adopcion", label: "Curso vs. pack de adopción" },
-            { href: "/por-que-fallan-proyectos-power-bi", label: "Por qué fallan proyectos Power BI" },
-          ].map((e) => (
-            <li key={e.href} className="shrink-0">
-              <Link
-                href={href(e.href)}
-                className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-[#111214] no-underline underline-offset-4 hover:text-[#0B63C5] hover:underline"
-              >
-                {e.label} <ArrowRight size={12} aria-hidden="true" className="text-[#52525B]" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </section>
-  );
-}
-
-function Necesidades({ href }: { href: (destino: string) => string }) {
-  return (
-    <section className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-      <Encabezado
-        numero="01"
-        eyebrow="Por dónde empezar"
-        titulo="¿Qué problema quiere resolver tu equipo?"
-        bajada="Elige el escenario que más se parece al tuyo. Cada caso lleva al programa que lo resuelve; en la propuesta lo ajustamos al área y nivel del grupo."
-      />
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {NECESIDADES.map((n, idx) => {
-          const Icono = n.icono;
-          return (
-            <article
-              key={n.problema}
-              className="flex min-w-0 flex-col rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-6"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[12px] font-bold text-[#0B63C5]">
-                  0{idx + 1}
-                </span>
-                <Icono size={18} className="text-[#52525B]" aria-hidden="true" />
-              </div>
-              <h3 className="mt-3 text-[17.5px] font-bold leading-snug tracking-tight text-[#111214]">
-                {n.problema}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#3F3F46]">
-                {n.resultado}
-              </p>
-              <div className="mt-auto flex flex-wrap gap-2 pt-5">
-                {n.cursos.map((c) => (
-                  <Link
-                    key={c.slug}
-                    href={href(`/cursos/${c.slug}?para=empresas`)}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#D4D4D8] bg-[#F8FAFC] px-3.5 py-2 text-[13px] font-semibold text-[#111214] no-underline transition-colors hover:border-[#111214] hover:bg-[#F4F4F5]"
-                  >
-                    {c.label} <ArrowRight size={13} aria-hidden="true" />
-                  </Link>
-                ))}
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-function Includes({ esUs, esEs }: { esUs: boolean; esEs: boolean }) {
-  const items = esUs ? INCLUDES_EMPRESAS_US : esEs ? INCLUDES_EMPRESAS_ES : INCLUDES;
-  return (
-    <section className="border-y border-[#E4E4E7] bg-[#FFFFFF]">
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-start lg:gap-12 lg:px-8 lg:py-20">
-        <div className="min-w-0">
-          <Encabezado
-            numero="02"
-            eyebrow="Formato in-company"
-            titulo="Capacitación corporativa, clara y directa"
-            bajada="Formamos al equipo para que arme y mantenga sus propios reportes. Si también necesitan construir un tablero puntual, lo conversamos aparte."
-          />
-
-          <div className="mt-8 grid gap-x-6 gap-y-6 sm:grid-cols-2">
-            {items.map((item, i) => {
-              const Icono = ICONOS_INCLUDES[i % ICONOS_INCLUDES.length];
-              return (
-                <div key={item.title} className="min-w-0 border-t border-[#E4E4E7] pt-4">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#F4F4F5] text-[#111214]">
-                      <Icono size={16} aria-hidden="true" />
-                    </span>
-                    <h3 className="text-[15.5px] font-bold tracking-tight text-[#111214]">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#3F3F46]">{item.text}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Cuadro comparativo SEO (reflow completo en móvil) */}
-        <div className="min-w-0 rounded-xl border border-[#E4E4E7] bg-[#F8FAFC] p-5 sm:p-6">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#0B63C5]">
-            Comparativa rápida
-          </p>
-          <h3 className="mt-1.5 text-lg font-bold tracking-tight text-[#111214]">
-            Curso abierto vs. programa in-company
-          </h3>
-          <div className="mt-4 divide-y divide-[#E4E4E7] border-t border-[#E4E4E7]">
-            {COMPARISON_ROWS.map((row) => (
-              <div key={row.criterio} className="py-3.5">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#52525B]">
-                  {row.criterio}
-                </p>
-                <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                  <div className="rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-2 text-[13px] text-[#3F3F46]">
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#52525B]">
-                      Curso abierto
-                    </span>
-                    {row.abierto}
-                  </div>
-                  <div className="rounded-md border border-[#D4D4D8] bg-[#FFFFFF] px-3 py-2 text-[13px] font-medium text-[#111214]">
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0B63C5]">
-                      In-company
-                    </span>
-                    {row.inCompany}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function How() {
-  return (
-    <section className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-      <Encabezado
-        numero="03"
-        eyebrow="Cómo funciona"
-        titulo="Tres pasos: diagnóstico, propuesta y clases en vivo"
-      />
-      <ol className="mt-10 grid gap-5 lg:grid-cols-3 lg:gap-6">
-        {STEPS.map((step) => (
-          <li key={step.n} className="min-w-0 rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-6">
-            <span className="font-mono text-[28px] font-bold leading-none text-[#0B63C5]">
-              {step.n}
+    <section data-business-hero="" className={s.hero}>
+      <div className={s.copy}>
+        <p className={s.kicker}>
+          <BriefcaseBusiness size={17} aria-hidden />
+          {hero?.kicker ?? `Para empresas · ${paisNombre}`}
+        </p>
+        {hero ? (
+          <h1 className={s.localTitle}>{hero.titulo}</h1>
+        ) : (
+          <h1>
+            Capacita a tu equipo <br />
+            en{" "}
+            <span>
+              datos e IA
+              <svg viewBox="0 0 280 16" preserveAspectRatio="none" aria-hidden>
+                <path d="M4 13Q112 -3 276 8" pathLength="1" />
+              </svg>
             </span>
-            <h3 className="mt-3 text-lg font-bold tracking-tight text-[#111214]">{step.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#3F3F46]">{step.text}</p>
-          </li>
+            .
+          </h1>
+        )}
+        <p className={s.description}>
+          {hero?.descripcion ??
+            "Clases en vivo de Power BI, Excel, SQL, Python e IA. Tu equipo aprende a automatizar reportes y analizar tendencias con los datos de tu empresa."}
+        </p>
+        <div className={s.actions}>
+          <a href="#contacto" className={s.primary} data-analytics-event="click_cotizar_empresas">
+            Pedir propuesta <ArrowRight size={18} aria-hidden />
+          </a>
+          <a href="#armar-programa" className={s.secondary}>
+            <SlidersHorizontal size={16} aria-hidden /> Armar programa
+          </a>
+        </div>
+        {hero ? (
+          <p className={s.note}>{hero.nota}</p>
+        ) : (
+          <div className={s.assurance}>
+            <span>
+              <BadgeCheck size={17} aria-hidden /> Certificado individual
+            </span>
+            <span>
+              <Receipt size={16} aria-hidden /> Factura a la empresa
+            </span>
+          </div>
+        )}
+      </div>
+      <div className={s.visual}>
+        <Image
+          src="/images/equipo-empresas.webp"
+          alt=""
+          fill
+          sizes="(max-width: 850px) 96vw, (max-width: 1360px) 46vw, 600px"
+          loading="eager"
+          fetchPriority="high"
+        />
+        <a href="#programas" className={s.explore}>
+          <span className={s.marks} aria-hidden>
+            {["power-bi", "excel", "claude", "python"].map((slug) => (
+              <span key={slug}>
+                <SymbolMark slug={slug} id={"business-" + slug} />
+              </span>
+            ))}
+          </span>
+          Ver cursos <ArrowUpRight size={17} aria-hidden />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+const COURSE_ICONS: Record<string, [LucideIcon, string]> = {
+  "analisis-de-datos": [ChartNoAxesCombined, "#2264ce"],
+  copilot: [Bot, "#6946d0"],
+  "power-automate": [Workflow, "#2a65d3"],
+  "analitica-mineria": [Pickaxe, "#a35526"],
+  "ia-productividad": [Sparkles, "#7c3fba"],
+  access: [Database, "#b33149"],
+  "machine-learning": [BrainCircuit, "#00807d"],
+  "mercado-financiero": [TrendingUp, "#087653"],
+};
+
+function CourseMark({ slug }: { slug: string }) {
+  if (["power-bi", "excel", "python", "claude", "sql-server"].includes(slug)) {
+    return <SymbolMark slug={slug} id={`business-course-${slug}`} />;
+  }
+  const [Icon, color] = COURSE_ICONS[slug] ?? [ChartNoAxesCombined, "#2264ce"];
+  return <Icon color={color} strokeWidth={1.8} aria-hidden />;
+}
+
+function Topics({ esUs, esEs, href }: Market & LocalLinks) {
+  const list =
+    esUs || esEs ? EMPRESA_COURSES.filter((c) => c.slug !== "analitica-mineria") : EMPRESA_COURSES;
+  return (
+    <section className={s.section} id="programas">
+      <div className={s.row}>
+        <div>
+          <p className={s.label}>Cursos para empresas</p>
+          <h2>Elige qué aprender</h2>
+        </div>
+        <Link className={s.textLink} href={href("/cursos")}>
+          Ver cursos individuales <ArrowUpRight size={16} />
+        </Link>
+      </div>
+      <div className={s.catalog}>
+        {list.map((course) => (
+          <Link key={course.slug} href={href(`/cursos/${course.slug}?para=empresas`)}>
+            <span>
+              <CourseMark slug={course.slug} />
+            </span>
+            <h3>{course.title}</h3>
+            <ArrowUpRight size={18} aria-hidden />
+          </Link>
         ))}
-      </ol>
+      </div>
     </section>
   );
 }
@@ -539,42 +342,145 @@ function How() {
 function Verticals({ esEs }: { esEs: boolean }) {
   const verticals = esEs ? VERTICALS_EMPRESAS_ES : VERTICALS;
   return (
-    <section className="border-y border-[#27272A] bg-[#09090B] text-[#FFFFFF]">
-      <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="max-w-2xl">
-          <div className="flex items-center gap-2.5">
-            <span className="font-mono text-[11px] font-bold text-[#60A5FA]">04</span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#60A5FA]">
-              Aplicado a tu industria
-            </span>
-          </div>
-          <h2 className="mt-2.5 text-2xl font-bold leading-tight tracking-tight text-[#FFFFFF] sm:text-4xl">
-            Qué construyen los equipos según industria
-          </h2>
-          <p className="mt-3.5 text-base leading-relaxed text-[#D4D4D8]">
-            Entregables concretos que tu equipo arma durante la capacitación sobre sus propias fuentes y reglas de negocio.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          {verticals.map((v) => (
-            <div
-              key={v.sector}
-              className="min-w-0 rounded-xl border border-white/15 bg-white/[0.04] p-6"
-            >
-              <p className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#60A5FA]">
-                {v.sector}
-              </p>
-              <h3 className="mt-2.5 text-lg font-bold tracking-tight text-[#FFFFFF]">{v.title}</h3>
-              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#E4E4E7]">
+    <section className={s.industry}>
+      <div className={s.section}>
+        <p className={s.label}>Ejemplos por industria</p>
+        <h2>Proyectos para llevar al trabajo</h2>
+        <div className={s.three}>
+          {verticals.map((v, i) => (
+            <article key={v.sector}>
+              <div className={s.art} aria-hidden>
+                <svg viewBox="0 0 360 122" preserveAspectRatio="none">
+                  {Array.from({ length: 24 }, (_, k) => (
+                    <path
+                      key={k}
+                      d={
+                        [
+                          `M-5 ${92 + k * 2} L${94 + k * 2} ${14 + k * 3} l70 53 L${250 + k} ${23 + k * 3} L370 ${88 + k}`,
+                          `M-5 ${65 + k * 3} C80 ${-78 + k * 6} 152 ${215 - k * 3} 240 ${64 + k} S340 ${26 + k * 5} 380 ${8 + k * 4}`,
+                          `M-5 ${115 - k * 2} H${82 - k} V${90 - k * 2} H${155 - k} V${67 - k * 2} H${228 - k} V${43 - k * 1.65} H${301 - k} V${23 - k} H370`,
+                        ][i]
+                      }
+                    />
+                  ))}
+                </svg>
+              </div>
+              <p>{v.sector}</p>
+              <h3>{v.title}</h3>
+              <ul>
                 {v.deliverables.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 size-4 shrink-0 text-[#60A5FA]" strokeWidth={2.4} aria-hidden="true" />
-                    <span>{item}</span>
+                  <li key={item}>
+                    <Check size={16} aria-hidden />
+                    {item}
                   </li>
                 ))}
               </ul>
-            </div>
+            </article>
+          ))}
+        </div>
+        <a href="#contacto" className={s.secondary} data-analytics-event="click_cotizar_empresas">
+          Cuéntanos tu caso <ArrowRight size={16} />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function How({ esUs, esEs }: Market) {
+  const items = esUs ? INCLUDES_EMPRESAS_US : esEs ? INCLUDES_EMPRESAS_ES : INCLUDES;
+  return (
+    <section className={s.section}>
+      <div className={s.split}>
+        <div>
+          <p className={s.label}>Cómo funciona</p>
+          <h2>Un programa a la medida de tu equipo</h2>
+          <ol className={s.steps}>
+            {STEPS.map((step) => (
+              <li key={step.n}>
+                <span>{step.n}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className={s.includes}>
+          {items.map(({ title, text }, i) => {
+            const Icon = ICONOS_INCLUDES[i];
+            return (
+              <div key={title}>
+                <Icon size={22} aria-hidden />
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <details className={s.comparison}>
+        <summary>
+          Comparar curso abierto y capacitación in-company <ChevronDown size={20} />
+        </summary>
+        {COMPARISON_ROWS.map((row) => (
+          <div key={row.criterio}>
+            <h3>{row.criterio}</h3>
+            <p>
+              <strong>Curso abierto</strong>
+              {row.abierto}
+            </p>
+            <p>
+              <strong>In-company</strong>
+              {row.inCompany}
+            </p>
+          </div>
+        ))}
+      </details>
+    </section>
+  );
+}
+
+function Mentors() {
+  return (
+    <section className={s.wash}>
+      <div className={s.section}>
+        <div className={s.row}>
+          <div>
+            <p className={s.label}>Profesores</p>
+            <h2>Quiénes acompañan a tu equipo</h2>
+          </div>
+          <Link className={s.textLink} href="/profesores">
+            Conoce al equipo docente <ArrowUpRight size={16} />
+          </Link>
+        </div>
+        <div className={s.three}>
+          {CORPORATE_MENTORS.map((m) => (
+            <article key={m.name} className={s.mentor}>
+              <div>
+                {m.imageUrl && <Image src={m.imageUrl} alt="" width={80} height={80} />}
+                <div>
+                  <h3>{m.name}</h3>
+                  <p>{m.role}</p>
+                </div>
+                {m.linkedinUrl && (
+                  <a
+                    href={m.linkedinUrl}
+                    aria-label={`LinkedIn de ${m.name}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Linkedin size={18} />
+                  </a>
+                )}
+              </div>
+              <p>{m.credentials.slice(0, 3).join(" ")}</p>
+              <footer>
+                {m.yearsExperience} años de experiencia · {m.studentCount.toLocaleString("es-CL")} alumnos
+              </footer>
+            </article>
           ))}
         </div>
       </div>
@@ -582,256 +488,73 @@ function Verticals({ esEs }: { esEs: boolean }) {
   );
 }
 
-function ClaustroDocente() {
-  const lead = CORPORATE_MENTORS[0];
-  const coMentors = CORPORATE_MENTORS.slice(1);
-
+function Tools({ href }: LocalLinks) {
   return (
-    <section className="border-b border-[#E4E4E7] bg-[#FFFFFF]">
-      <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <Encabezado
-          numero="05"
-          eyebrow="Claustro docente"
-          titulo="Aprende con quienes lideran proyectos reales de datos"
-          bajada="Profesores en ejercicio activo en banca, minería, retail, finanzas y consultoría analítica."
-        />
-
-        {lead ? (
-          <article className="mt-8 grid min-w-0 gap-6 rounded-xl border border-[#E4E4E7] bg-[#F8FAFC] p-5 sm:grid-cols-[120px_minmax(0,1fr)] sm:p-6">
-            <div className="h-[144px] w-[120px] shrink-0 overflow-hidden rounded-lg border border-[#E4E4E7] bg-[#FFFFFF]">
-              <img
-                src={lead.imageUrl || "/images/mentors/manuel-oliva.webp"}
-                alt={lead.name}
-                width={120}
-                height={144}
-                loading="lazy"
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <div className="flex flex-wrap items-baseline gap-2.5">
-                  <h3 className="text-xl font-bold tracking-tight text-[#111214]">{lead.name}</h3>
-                  <span className="text-xs font-semibold text-[#0B63C5]">{lead.role}</span>
-                </div>
-                <span className="font-mono text-xs font-semibold text-[#52525B]">
-                  +{lead.yearsExperience} años · +{lead.studentCount.toLocaleString("es-CL")} alumnos
-                </span>
-              </div>
-              <p className="mt-1 text-sm font-semibold text-[#111214]">{lead.title}</p>
-              {lead.founderBio ? (
-                <p className="mt-2.5 text-sm leading-relaxed text-[#3F3F46]">
-                  {cleanCopy(lead.founderBio)}
-                </p>
-              ) : null}
-            </div>
-          </article>
-        ) : null}
-
-        {coMentors.length > 0 ? (
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            {coMentors.map((mentor) => (
-              <article
-                key={mentor.name}
-                className="flex min-w-0 flex-col gap-3 rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-5"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="h-[88px] w-[72px] shrink-0 overflow-hidden rounded-lg border border-[#E4E4E7] bg-[#F4F4F5]">
-                    <img
-                      src={mentor.imageUrl || "/images/logo.png"}
-                      alt={mentor.name}
-                      width={72}
-                      height={88}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-base font-bold text-[#111214]">{mentor.name}</h3>
-                    <p className="text-xs font-semibold text-[#0B63C5]">{mentor.role}</p>
-                    <p className="mt-1 font-mono text-xs text-[#52525B]">
-                      +{mentor.yearsExperience} años · +{mentor.studentCount.toLocaleString("es-CL")} alumnos
-                    </p>
-                    <p className="mt-1 text-xs font-semibold text-[#3F3F46]">{mentor.title}</p>
-                  </div>
-                </div>
-                {mentor.founderBio ? (
-                  <p className="text-sm leading-relaxed text-[#3F3F46]">
-                    {cleanCopy(mentor.founderBio)}
-                  </p>
-                ) : null}
-              </article>
-            ))}
-          </div>
-        ) : null}
-      </div>
-    </section>
-  );
-}
-
-function Topics({
-  esUs,
-  esEs,
-  href,
-}: {
-  esUs: boolean;
-  esEs: boolean;
-  href: (destino: string) => string;
-}) {
-  const list =
-    esUs || esEs
-      ? EMPRESA_COURSES.filter((course) => course.slug !== "analitica-mineria")
-      : EMPRESA_COURSES;
-
-  return (
-    <section className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <Encabezado
-          numero="06"
-          eyebrow="Cursos para empresas"
-          titulo="Los mismos cursos, en formato equipo"
-          bajada="En vivo, con los datos de tu empresa y factura corporativa. Selecciona un programa para ver su ficha orientada a empresas."
-        />
-        <Link
-          href={href("/cursos")}
-          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#111214] no-underline underline-offset-4 hover:text-[#0B63C5] hover:underline"
-        >
-          ¿Buscas un cupo individual? Ir a /cursos <ArrowRight size={14} aria-hidden="true" />
-        </Link>
-      </div>
-
-      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((course) => (
-          <Link
-            key={course.slug}
-            href={href(`/cursos/${course.slug}?para=empresas`)}
-            className="group flex min-w-0 items-center gap-3.5 rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-3 pr-4 no-underline transition-colors hover:border-[#111214]"
-          >
-            <div className="relative aspect-video w-20 shrink-0 overflow-hidden rounded-lg bg-[#F4F4F5] sm:w-28">
-              <CourseImage
-                src={course.imageUrl}
-                alt={course.title}
-                fill
-                loading="lazy"
-                sizes="(max-width: 640px) 80px, 112px"
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-              />
-            </div>
-            <div className="min-w-0 flex-1">
-              <h3 className="truncate text-[15px] font-bold tracking-tight text-[#111214]">
-                {course.title}
-              </h3>
-              <p className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-[#3F3F46]">
-                {course.shortDescription}
-              </p>
-            </div>
-            <ArrowRight
-              size={16}
-              aria-hidden="true"
-              className="shrink-0 text-[#52525B] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0B63C5]"
-            />
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Tools() {
-  return (
-    <section className="mx-auto max-w-[1400px] px-4 pb-14 sm:px-6 lg:px-8 lg:pb-20">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <Encabezado
-          numero="07"
-          eyebrow="Autoservicio"
-          titulo="Herramientas gratuitas para justificar el proyecto"
-        />
-        <p className="max-w-sm text-sm leading-relaxed text-[#3F3F46]">
-          Sin costo. Sirven para llegar a la conversación interna con números concretos, no con intuiciones.
-        </p>
-      </div>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {TOOLS.map((tool) => (
-          <Link
-            key={tool.href}
-            href={tool.href}
-            className="group flex min-w-0 flex-col justify-between rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-6 no-underline transition-colors hover:border-[#111214]"
-          >
-            <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#0B63C5]">
-                {tool.eyebrow}
-              </p>
-              <h3 className="mt-2.5 text-lg font-bold tracking-tight text-[#111214]">{tool.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#3F3F46]">{tool.text}</p>
-            </div>
-            <span className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#111214]">
-              {tool.cta}{" "}
-              <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+    <section className={s.section}>
+      <p className={s.label}>Recursos gratuitos</p>
+      <h2>Prepara tu propuesta interna</h2>
+      <div className={s.resources}>
+        {TOOLS.map((tool, i) => (
+          <Link key={tool.href} href={tool.href}>
+            {i === 0 ? <ClipboardList size={26} /> : <Calculator size={26} />}
+            <h3>{tool.title}</h3>
+            <p>{tool.text}</p>
+            <span>
+              {tool.cta} <ArrowRight size={16} />
             </span>
           </Link>
         ))}
       </div>
+      <nav className={s.links} aria-label="Más sobre programas para empresas">
+        {[
+          { href: "/implementacion-power-bi", label: "Implementación Power BI" },
+          { href: "/migrar-excel-a-power-bi", label: "Migrar de Excel a Power BI" },
+          { href: "/casos", label: "Testimonios de alumnos" },
+          { href: "/capacitacion-empresas", label: "Programas in-company" },
+          { href: "/curso-power-bi-vs-pack-adopcion", label: "Curso vs. pack de adopción" },
+          { href: "/por-que-fallan-proyectos-power-bi", label: "Por qué fallan proyectos Power BI" },
+        ].map((e) => (
+          <Link href={href(e.href)} key={e.href}>
+            {e.label} <ArrowUpRight size={14} />
+          </Link>
+        ))}
+      </nav>
     </section>
   );
 }
 
-function Faq({ esUs, esEs }: { esUs: boolean; esEs: boolean }) {
-  const faqs = esUs ? FAQS_EMPRESAS_US : esEs ? FAQS_EMPRESAS_ES : undefined;
+function Contact({ esUs, esEs }: Market) {
   return (
-    <section className="border-y border-[#E4E4E7] bg-[#FFFFFF]">
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:px-8 lg:py-20">
-        <div className="min-w-0">
-          <Encabezado
-            numero="08"
-            eyebrow="Preguntas frecuentes"
-            titulo="Dudas habituales sobre capacitación in-company"
-          />
-          <a
-            href="#contacto"
-            className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#0B63C5] no-underline underline-offset-4 hover:underline"
-          >
-            ¿Otra duda? Escríbenos <ArrowRight size={14} aria-hidden="true" />
-          </a>
-        </div>
-        <div className="min-w-0">
-          <EmpresasFaq faqs={faqs} />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  return (
-    <section id="contacto" className="scroll-mt-24 bg-[#F8FAFC]">
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12 lg:px-8 lg:py-20">
-        <div className="min-w-0 lg:sticky lg:top-28">
-          <div className="flex items-center gap-2.5">
-            <span className="font-mono text-[11px] font-bold text-[#0B63C5]">09</span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B63C5]">
-              Solicitud de propuesta
-            </span>
-          </div>
-          <h2 className="mt-2.5 max-w-[18ch] text-2xl font-bold leading-tight tracking-tight text-[#111214] sm:text-4xl">
-            Cuéntanos del equipo. Te armamos una propuesta.
-          </h2>
-          <p className="mt-3.5 max-w-md text-base leading-relaxed text-[#3F3F46]">
-            Respondemos con temas ajustados, formato, fechas sugeridas y valor. Sin un proceso largo.
-          </p>
-          <ul className="mt-6 space-y-2.5 text-sm font-medium text-[#111214]">
-            {[
-              "Propuesta formal para capacitación in-company",
-              "Factura electrónica y orden de compra",
-              "WhatsApp directo +56 9 3540 9699",
-            ].map((item) => (
-              <li key={item} className="flex items-start gap-2.5">
-                <Check size={16} strokeWidth={2.6} className="mt-0.5 shrink-0 text-[#0B63C5]" aria-hidden="true" />
-                <span>{item}</span>
+    <section id="contacto" className={s.wash}>
+      <div className={s.section}>
+        <div className={s.split}>
+          <div className={s.contact}>
+            <p className={s.label}>Solicita una propuesta</p>
+            <h2>Hablemos de tu equipo</h2>
+            <p>
+              Cuéntanos qué necesitan aprender y cuántas personas participarán. Te enviaremos una
+              propuesta con el temario, las fechas y el valor.
+            </p>
+            <ul>
+              <li>
+                <Check size={17} /> Calendario adaptado a tu equipo
               </li>
-            ))}
-          </ul>
-        </div>
-        <div className="min-w-0 w-full">
+              <li>
+                <Check size={17} />{" "}
+                {esUs
+                  ? "Factura o recibo en USD"
+                  : esEs
+                    ? "Factura internacional en USD"
+                    : "Factura electrónica y orden de compra"}
+              </li>
+              <li>
+                <Check size={17} /> Reporte de asistencia por participante
+              </li>
+            </ul>
+            <a href={WA} className={s.secondary} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={18} /> Hablar por WhatsApp
+            </a>
+          </div>
           <EmpresasContactForm />
         </div>
       </div>

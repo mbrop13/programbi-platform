@@ -1,5 +1,4 @@
 .catalog, .business, .guide, .data, .resources { display: contents; }
-.tools { display: none; }
 
 @media screen and (width < 768px) {
   body:has(.catalog, .business, .guide, .data, .resources) main {
@@ -29,7 +28,7 @@
   :is(.catalog, .business, .guide, .resources) input:is([type=search],[type=text],[type=tel],[type=email]),
   :is(.business, .resources) :is(textarea, select) { font-size: 16px; scroll-margin-top: 98px; }
   :is(.business, .catalog, .resources, .guide) :is(button, a):active { transition-duration: .1s; }
-  :is(.catalog, .guide, .data) h1 + p, .business [data-business-hero] h1 + p {
+  :is(.catalog, .guide, .data) h1 + p {
     color: #666;
     font-size: 16px;
     line-height: 1.4;
@@ -127,90 +126,6 @@
   }
   .catalog article > div:has(h2) > div > a[href*="/cursos/"]:not([target]) { background: #171717; color: white; }
 
-  /* Empresas */
-  .tools { display: flex; justify-content: center; padding: 34px 0 22px; isolation: isolate; }
-  .tools > span {
-    display: grid;
-    place-items: center;
-    background: linear-gradient(145deg,#fff,#f7f7f7);
-    width: 58px;
-    height: 58px;
-    margin-inline: -4px;
-    border-radius: 18px;
-    box-shadow: 0 5px 15px #11244a12, inset 0 -1px 3px #06173813, 0 0 0 1px #13243b0a;
-  }
-  .tools > span svg { width: 72%; }
-  .tools > span:first-child { rotate: -12deg; }
-  .tools > span:last-child { rotate: 12deg; }
-  .tools > span:nth-child(2) { scale: 1.14; translate: 0 -5px; z-index: 1; }
-  .business [data-business-hero] > div { padding: 0 18px 52px; gap: 48px; }
-  .business [data-business-hero] > div > div:first-child {
-    max-width: 490px;
-    margin: auto;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-  }
-  .business [data-business-hero] > div > div:first-child > p:first-child {
-    text-transform: none;
-    font-size: 14px;
-    color: #656565;
-    font-weight: 510;
-    letter-spacing: -.017em;
-  }
-  .business [data-business-hero] h1 { margin: 16px auto 0; max-width: 19ch; font-size: clamp(29px,8vw,42px); }
-  .business [data-business-hero] h1 + p { margin: 18px auto 0; max-width: 39ch; text-wrap: balance; }
-  .business [data-business-hero] > div > div:first-child > ul {
-    order: 3;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 18px;
-    margin-top: 34px;
-    border: none;
-    text-align: left;
-  }
-  .business [data-business-hero] > div > div:first-child > ul li { border: none; padding: 0; font-size: 13px; font-weight: 480; gap: 7px; }
-  .business [data-business-hero] > div > div:first-child > ul svg { color: #131313; width: 16px; flex-shrink: 0; }
-  .business [data-business-hero] > div > div:first-child > p:last-child { color: #747474; text-wrap: balance; order: 4; }
-  .business [data-business-hero] div:has(> a[href="#armar-programa"]) { display: flex; flex-flow: row wrap; gap: 8px; justify-content: center; margin-top: 24px; }
-  .business [data-business-hero] div:has(> a[href="#armar-programa"]) > a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 46px;
-    border-radius: 99px;
-    border: none;
-    padding: 0 14px;
-    font-size: 14px;
-    letter-spacing: -.021em;
-    font-weight: 570;
-    text-decoration: none;
-  }
-  .business [data-business-hero] a[href="#armar-programa"] { background: #f0f0f0; color: #181818; }
-  .business [data-business-hero] a[href="#armar-programa"] + a { display: none !important; }
-  .business :global(#armar-programa), .business :global(#contacto) { scroll-margin-top: 92px; }
-  .business :global(#armar-programa) > div { background: #f6f6f6; border: 0; border-radius: 26px; padding: 20px 15px; box-shadow: none; }
-  .business :global(#armar-programa) > div > div:first-child > :first-child { font-size: 21px; letter-spacing: -.04em; }
-  .business :global(#armar-programa) button { border-radius: 99px; min-height: 44px; font-weight: 530; }
-  .business :global(#armar-programa) button[aria-pressed=false] { background: white; border-color: transparent; }
-  .business :global(#armar-programa) button[aria-pressed=true] { background: #171717; color: #fff; box-shadow: none; border-color: #171717; }
-  .business :global(#armar-programa) button[aria-pressed=true] svg { color: white; }
-  .business :global(#armar-programa) div:has(> button[aria-pressed]) { display: grid; }
-  .business :global(#armar-programa) div:has(> button[aria-pressed]):has(> button:nth-child(4)) { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .business :global(#armar-programa) div:has(> button[aria-pressed]):not(:has(> button:nth-child(4))) { border: 0; padding: 0; }
-  .business :global(#armar-programa) > div > div:first-child > span { color: #646464; }
-  .business :global(#armar-programa) div:has(> button + a) > :is(a,button) { border-radius: 99px; }
-  .business :global(#armar-programa) div:has(> button + a) > button { background: #171717; }
-  .business :global(#contacto) form { border-radius: 24px; box-shadow: none; }
-  .business :global(#contacto) form :is(input:not([type=checkbox]), textarea,select) { border-radius: 16px; min-height: 48px; }
-  .business :global(#contacto) form button[type=submit] { border-radius: 99px; background: #171717; }
-  .business nav[aria-label^="Más sobre"] { border: none; background: white; }
-  .business section:has(:global(#empresas-logos)), .business :global(#empresas-logos) { background: white; border: 0; }
-  .business :global(#empresas-logos) > p { text-transform: none; font-size: 14px; letter-spacing: -.015em; font-weight: 450; }
-  .business :global(#empresas-logos) img { filter: grayscale(1); opacity: .7; }
-  .business section:not([data-business-hero]) h2 { font-size: 29px; }
-  .business section:not([data-business-hero]) article { border-radius: 22px; box-shadow: none; }
-
   /* Biblioteca, datos y recursos. */
   .guide :global(.guias-scope) { --g-bg: white; --g-wash: #f4f4f4; --g-accent: #1c1c1c; --g-card-shadow: none; }
   .guide section:has(> div > div > form[role=search]) { border: 0; padding: 0 2px; box-shadow: none; }
@@ -241,23 +156,14 @@
   .resources :global(#ver-precios) button[type=submit] { background: #171717; border-radius: 99px; }
   .resources summary { min-height: 48px; }
   .resources a:is([href^="#"], [href*="wa.me"]) { border-radius: 99px; }
-  @media (width < 360px) {
-    .business [data-business-hero] div:has(> a[href="#armar-programa"]) > a { font-size: 13px; padding-inline: 10px; }
-    .business [data-business-hero] a[href="#contacto"] svg { display: none; }
-  }
 }
 @media screen and (width < 768px) and (prefers-reduced-motion: no-preference) {
-  :is(.business, .catalog, .guide, .resources, .data) h1 { animation: lift .52s cubic-bezier(.22,.8,.25,1) both; }
+  :is(.catalog, .guide, .resources, .data) h1 { animation: lift .52s cubic-bezier(.22,.8,.25,1) both; }
   .catalog article { animation: lift .38s ease-out backwards; }
-  .tools > span { animation: rise .6s cubic-bezier(.25,.95,.3,1.18) backwards; }
-  .tools > span:nth-child(2) { animation-delay: 70ms; }
-  .tools > span:last-child { animation-delay: 140ms; }
-  .business :global(#armar-programa) button, .catalog [data-course-filters] button { transition: transform .22s ease, color .2s, background .2s; }
-  .business :global(#armar-programa) button:active, .catalog [data-course-filters] button:active { transform: scale(.94); }
-  .business :global(#armar-programa) button[aria-pressed=true] svg { animation: rise .35s ease-out; }
+  .catalog [data-course-filters] button { transition: transform .22s ease, color .2s, background .2s; }
+  .catalog [data-course-filters] button:active { transform: scale(.94); }
 }
 @keyframes lift { from { opacity: 0; transform: translateY(9px); } }
-@keyframes rise { from { opacity: 0; transform: translateY(13px) scale(.88); } }
 
 @media screen and (min-width: 768px) {
   .catalog section:has(:global(#course-search)) { padding: clamp(38px,6vh,80px) 4% 0; }

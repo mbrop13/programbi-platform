@@ -1,26 +1,28 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Search, SlidersHorizontal, X } from "lucide-react";
-import GuiaCard from "@/components/guias/GuiaCard";
 import {
-  GuiaBreadcrumbs,
-  GuiaToolVisual,
-  type GuiaBreadcrumbItem,
-} from "@/components/guias/GuiaEditorialPrimitives";
+  ArrowUpRight,
+  Bookmark,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
+import GuiaCard, { MarcaCurso, nombreCorto, PORTADAS } from "./GuiaCard";
+import { GuiaBreadcrumbs, type GuiaBreadcrumbItem } from "./GuiaEditorialPrimitives";
+import s from "./GuiasHub.module.css";
 import { ISO_CHILE } from "@/config/paises";
-import {
-  agruparPorCurso,
-  filtrarGuias,
-  type Opcion,
-  type TarjetaGuia,
-} from "@/lib/guias/hub";
+import { agruparPorCurso, filtrarGuias, type Opcion, type TarjetaGuia } from "@/lib/guias/hub";
 import { rutaLocal } from "@/lib/paises/rutas";
 
 const TODOS = "todos";
 
 const HERRAMIENTAS_ORDEN = [
+  "Datos",
   "IA",
   "Excel",
   "Power BI",
@@ -30,7 +32,7 @@ const HERRAMIENTAS_ORDEN = [
   "Google Sheets",
   "Carrera",
 ];
-const NIVELES_ORDEN = ["Básico", "Intermedio", "Avanzado"];
+const NIVELES_ORDEN = ["Básico", "Intermedio", "Avanzado", "Decisión"];
 
 /** Lee los filtros de la URL. Solo se llama en efectos, nunca en SSR. */
 function leerFiltros(
@@ -38,7 +40,7 @@ function leerFiltros(
   paises: Opcion[],
   cursos: Opcion[],
   herramientas: string[],
-  niveles: string[]
+  niveles: string[],
 ) {
   const params = new URLSearchParams(window.location.search);
   const paisUrl = params.get("pais");
@@ -47,9 +49,7 @@ function leerFiltros(
   const nivelUrl = params.get("nivel");
   return {
     pais:
-      mostrarPais &&
-      paisUrl &&
-      (paisUrl === TODOS || paises.some((opcion) => opcion.valor === paisUrl))
+      mostrarPais && paisUrl && (paisUrl === TODOS || paises.some((opcion) => opcion.valor === paisUrl))
         ? paisUrl
         : TODOS,
     curso:
@@ -60,10 +60,7 @@ function leerFiltros(
       herramientaUrl && (herramientaUrl === TODOS || herramientas.includes(herramientaUrl))
         ? herramientaUrl
         : TODOS,
-    nivel:
-      nivelUrl && (nivelUrl === TODOS || niveles.includes(nivelUrl))
-        ? nivelUrl
-        : TODOS,
+    nivel: nivelUrl && (nivelUrl === TODOS || niveles.includes(nivelUrl)) ? nivelUrl : TODOS,
     texto: params.get("q") ?? "",
   };
 }
@@ -84,882 +81,491 @@ export interface GuiasHubProps {
   breadcrumbs?: GuiaBreadcrumbItem[];
 }
 
-/**
- * Hub visual y táctil de guías con Hero de Biblioteca, tarjetas por herramienta,
- * bloque de recomendadas, buscador protagonista y directorio por curso.
- */
+const INICIO = { pais: TODOS, curso: TODOS, herramienta: TODOS, nivel: TODOS, texto: "" };
+const GUARDADAS = "programbi.guias.guardadas.v1";
+
+function leerGuardadas() {
+  const data: unknown = JSON.parse(localStorage.getItem(GUARDADAS) ?? "[]");
+  return new Set<string>(Array.isArray(data) ? data.filter((v) => typeof v === "string") : []);
+}
+
+function useGuardadas() {
+  const [guardadas, setGuardadas] = useState(new Set<string>());
+  const [aviso, setAviso] = useState("");
+  const [temporal, setTemporal] = useState(false);
+  useEffect(() => {
+    function leer() {
+      try {
+        setGuardadas(leerGuardadas());
+      } catch {
+        setTemporal(true);
+      }
+    }
+    function sync(e: StorageEvent) {
+      if (e.key === GUARDADAS || e.key === null) leer();
+    }
+    leer();
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
+  function guardar(path: string) {
+    const nuevas = new Set(guardadas);
+    if (nuevas.has(path)) nuevas.delete(path);
+    else nuevas.add(path);
+    setGuardadas(nuevas);
+    setAviso(nuevas.has(path) ? "Guía guardada" : "Guía eliminada de guardadas");
+    try {
+      localStorage.setItem(GUARDADAS, JSON.stringify([...nuevas]));
+    } catch {
+      setTemporal(true);
+    }
+  }
+  return { guardadas, guardar, temporal, aviso };
+}
+
+function recomendar(guias: TarjetaGuia[]) {
+  const elegidas: TarjetaGuia[] = [];
+  const vistos = new Set<string>();
+  function agregar(g?: TarjetaGuia) {
+    if (!g || vistos.has(g.path) || elegidas.length >= PORTADAS.length) return;
+    vistos.add(g.path);
+    elegidas.push(g);
+  }
+  for (const { slug } of PORTADAS) agregar(guias.find((g) => g.path.endsWith("/" + slug)));
+  for (const g of guias) if (!elegidas.some((e) => e.course === g.course)) agregar(g);
+  for (const g of guias) agregar(g);
+  return elegidas;
+}
+
+function Estante({
+  guias,
+  guardadas,
+  guardar,
+}: {
+  guias: TarjetaGuia[];
+  guardadas: Set<string>;
+  guardar: (path: string) => void;
+}) {
+  const rail = useRef<HTMLUListElement>(null);
+  const [bordes, setBordes] = useState({ inicio: true, fin: false });
+  useEffect(() => {
+    const el = rail.current!;
+    function medir() {
+      const inicio = el.scrollLeft < 2;
+      const fin = el.scrollWidth - el.clientWidth - el.scrollLeft < 2;
+      setBordes((prev) => (prev.inicio === inicio && prev.fin === fin ? prev : { inicio, fin }));
+    }
+    const observer = new ResizeObserver(medir);
+    observer.observe(el);
+    el.addEventListener("scroll", medir, { passive: true });
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("scroll", medir);
+    };
+  }, []);
+  function mover(dir: number) {
+    const el = rail.current!;
+    if (el.children.length < 2) return;
+    const paso = el.children[1].getBoundingClientRect().left - el.children[0].getBoundingClientRect().left;
+    el.scrollBy({
+      left: paso * dir,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
+  return (
+    <section aria-labelledby="guias-destacadas">
+      <div className={s.row}>
+        <h2 id="guias-destacadas">Guías destacadas</h2>
+        {!(bordes.inicio && bordes.fin) && guias.length > 1 && (
+          <div className={s.arrows}>
+            <button aria-label="Guía anterior" disabled={bordes.inicio} onClick={() => mover(-1)}>
+              <ChevronLeft size={20} />
+            </button>
+            <button aria-label="Guía siguiente" disabled={bordes.fin} onClick={() => mover(1)}>
+              <ChevronRight size={20} />
+            </button>
+          </div>
+        )}
+      </div>
+      <ul className={s.rail} ref={rail}>
+        {guias.map((guia, i) => (
+          <li key={guia.path}>
+            <GuiaCard guia={guia} numero={i} guardada={guardadas.has(guia.path)} guardar={guardar} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function GuiasHub({
   guias,
   paises,
   cursos,
   mostrarPais = true,
   iso = ISO_CHILE,
-  titulo = "Guías prácticas de datos, IA y Power BI",
-  subtitulo = "Aprende con rutas claras, ejemplos aplicados, prompts listos y referencias locales para Latinoamérica.",
+  titulo = "Guías prácticas de datos e IA",
+  subtitulo,
   breadcrumbs,
 }: GuiasHubProps) {
-  const [texto, setTexto] = useState("");
-  const [pais, setPais] = useState(TODOS);
-  const [curso, setCurso] = useState(TODOS);
-  const [herramienta, setHerramienta] = useState(TODOS);
-  const [nivel, setNivel] = useState(TODOS);
+  const [filtros, setFiltros] = useState(INICIO);
+  const { pais, curso, herramienta, nivel, texto } = filtros;
   const [listo, setListo] = useState(false);
-  const [filtrosMovilAbiertos, setFiltrosMovilAbiertos] = useState(false);
-  const [gruposExpandidos, setGruposExpandidos] = useState<Record<string, boolean>>({});
-  const [mostrarTodosGrupos, setMostrarTodosGrupos] = useState(false);
+  const [panel, setPanel] = useState(false);
+  const [soloGuardadas, setSoloGuardadas] = useState(false);
+  const { guardadas, guardar, temporal, aviso } = useGuardadas();
+  const [expandir, setExpandir] = useState<string[]>([]);
+  const [todosGrupos, setTodosGrupos] = useState(false);
+  const [limite, setLimite] = useState(12);
+  const resultados = useRef<HTMLDivElement>(null);
+  const buscador = useRef<HTMLInputElement>(null);
+  const filtrosBtn = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
 
-  const filtrosBtnRef = useRef<HTMLButtonElement | null>(null);
-  const resultadosRef = useRef<HTMLDivElement | null>(null);
-  const panelFiltrosId = useId();
-  const ayudaBusquedaId = useId();
-  const buscarInputId = useId();
-
-  const herramientasConConteo = useMemo(() => {
-    const conteo = new Map<string, number>();
-    for (const g of guias) {
-      if (!g.herramienta) continue;
-      conteo.set(g.herramienta, (conteo.get(g.herramienta) ?? 0) + 1);
-    }
-    return HERRAMIENTAS_ORDEN.filter((h) => (conteo.get(h) ?? 0) > 0).map((h) => ({
-      nombre: h,
-      cantidad: conteo.get(h) ?? 0,
-    }));
-  }, [guias]);
-
-  const herramientasDisponibles = useMemo(
-    () => herramientasConConteo.map((h) => h.nombre),
-    [herramientasConConteo]
+  const herramientas = useMemo(
+    () => HERRAMIENTAS_ORDEN.filter((h) => guias.some((g) => g.herramienta === h)),
+    [guias],
   );
-
-  const nivelesDisponibles = useMemo(() => {
-    const presentes = new Set(guias.map((g) => g.nivel).filter((n): n is string => Boolean(n)));
-    return NIVELES_ORDEN.filter((n) => presentes.has(n));
-  }, [guias]);
-
-  const cursosConConteo = useMemo(() => {
-    const conteo = new Map<string, number>();
-    for (const g of guias) {
-      conteo.set(g.course, (conteo.get(g.course) ?? 0) + 1);
-    }
-    return cursos
-      .map((c) => ({
-        valor: c.valor,
-        etiqueta: c.etiqueta,
-        cantidad: conteo.get(c.valor) ?? c.cantidad ?? 0,
-      }))
-      .filter((c) => c.cantidad > 0);
-  }, [guias, cursos]);
-
-  useEffect(() => {
-    let cancelado = false;
-    queueMicrotask(() => {
-      if (cancelado) return;
-      const iniciales = leerFiltros(
-        mostrarPais,
-        paises,
-        cursos,
-        herramientasDisponibles,
-        nivelesDisponibles
-      );
-      setPais(iniciales.pais);
-      setCurso(iniciales.curso);
-      setHerramienta(iniciales.herramienta);
-      setNivel(iniciales.nivel);
-      setTexto(iniciales.texto);
-      setListo(true);
-    });
-    return () => {
-      cancelado = true;
-    };
-  }, [mostrarPais, paises, cursos, herramientasDisponibles, nivelesDisponibles]);
-
-  useEffect(() => {
-    if (!listo) return;
-    const url = new URL(window.location.href);
-    url.searchParams.delete("pais");
-    url.searchParams.delete("curso");
-    url.searchParams.delete("herramienta");
-    url.searchParams.delete("nivel");
-    url.searchParams.delete("q");
-
-    if (mostrarPais && pais !== TODOS) url.searchParams.set("pais", pais);
-    if (curso !== TODOS) url.searchParams.set("curso", curso);
-    if (herramienta !== TODOS) url.searchParams.set("herramienta", herramienta);
-    if (nivel !== TODOS) url.searchParams.set("nivel", nivel);
-    if (texto.trim()) url.searchParams.set("q", texto.trim());
-
-    window.history.replaceState(
-      window.history.state,
-      "",
-      `${url.pathname}${url.search}${url.hash}`
-    );
-  }, [listo, mostrarPais, pais, curso, herramienta, nivel, texto]);
-
-  useEffect(() => {
-    if (!listo) return;
-    function alVolver() {
-      const filtros = leerFiltros(
-        mostrarPais,
-        paises,
-        cursos,
-        herramientasDisponibles,
-        nivelesDisponibles
-      );
-      setPais(filtros.pais);
-      setCurso(filtros.curso);
-      setHerramienta(filtros.herramienta);
-      setNivel(filtros.nivel);
-      setTexto(filtros.texto);
-    }
-    window.addEventListener("popstate", alVolver);
-    return () => window.removeEventListener("popstate", alVolver);
-  }, [listo, mostrarPais, paises, cursos, herramientasDisponibles, nivelesDisponibles]);
-
-  useEffect(() => {
-    if (!filtrosMovilAbiertos) return;
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setFiltrosMovilAbiertos(false);
-        filtrosBtnRef.current?.focus();
-      }
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [filtrosMovilAbiertos]);
-
+  const niveles = useMemo(() => NIVELES_ORDEN.filter((n) => guias.some((g) => g.nivel === n)), [guias]);
+  const destacadas = useMemo(() => recomendar(guias), [guias]);
+  const grupos = useMemo(() => agruparPorCurso(guias, cursos), [guias, cursos]);
+  const biblioteca = useMemo(() => guias.filter((g) => guardadas.has(g.path)), [guardadas, guias]);
   const visibles = useMemo(
-    () => filtrarGuias(guias, { pais, curso, herramienta, nivel, q: texto }),
-    [guias, pais, curso, herramienta, nivel, texto]
-  );
-  const grupos = useMemo(() => agruparPorCurso(visibles, cursos), [visibles, cursos]);
-
-  const indiceCompletoGuias = useMemo(() => {
-    const base =
-      iso === ISO_CHILE
-        ? guias.filter((g) => g.path.startsWith("/guias/"))
-        : guias.filter((g) => g.path.startsWith(`/${iso}/guias/`));
-    return base.length > 0 ? base : guias;
-  }, [guias, iso]);
-
-  const indiceCompletoGrupos = useMemo(
-    () => agruparPorCurso(indiceCompletoGuias, cursos),
-    [indiceCompletoGuias, cursos]
+    () => filtrarGuias(soloGuardadas ? biblioteca : guias, { pais, curso, herramienta, nivel, q: texto }),
+    [soloGuardadas, biblioteca, guias, pais, curso, herramienta, nivel, texto],
   );
 
-  const conteoSelectsActivos =
-    (mostrarPais && pais !== TODOS ? 1 : 0) +
-    (curso !== TODOS ? 1 : 0) +
-    (herramienta !== TODOS ? 1 : 0) +
-    (nivel !== TODOS ? 1 : 0);
-
-  const hayFiltros = texto.trim() !== "" || conteoSelectsActivos > 0;
-
-  const destacadas = useMemo(() => {
-    const prioridades = [
-      "/guias/como-usar-claude-para-analisis-de-datos",
-      "/mx/guias/como-usar-claude-para-analisis-de-datos",
-      "/guias/como-aprender-power-bi-en-chile",
-      "/guias/curso-claude-chile",
-      "/guias/power-bi-vs-excel",
-      "/guias/funciones-dax-mas-importantes",
-      "/guias/curso-mercado-financiero-chile",
-    ];
-    const elegidas: TarjetaGuia[] = [];
-    const vistos = new Set<string>();
-    const usadasImg = new Set<string>();
-
-    const agregar = (item: TarjetaGuia, exigirImagenUnica: boolean) => {
-      if (vistos.has(item.path)) return;
-      if (exigirImagenUnica && item.guideImage && usadasImg.has(item.guideImage)) return;
-      vistos.add(item.path);
-      if (item.guideImage) usadasImg.add(item.guideImage);
-      elegidas.push(item);
-    };
-
-    for (const p of prioridades) {
-      const hit = guias.find((g) => g.path === p);
-      if (hit) agregar(hit, true);
-      if (elegidas.length >= 4) break;
+  useEffect(() => {
+    function leer() {
+      setFiltros(leerFiltros(mostrarPais, paises, cursos, herramientas, niveles));
+      setListo(true);
     }
-    if (elegidas.length < 4) {
-      for (const candidato of guias) {
-        if (
-          candidato.course === "claude" ||
-          candidato.course === "power-bi" ||
-          candidato.course === "analisis-de-datos" ||
-          candidato.course === "python"
-        ) {
-          agregar(candidato, true);
-        }
-        if (elegidas.length >= 4) break;
-      }
-    }
-    if (elegidas.length < 4) {
-      for (const candidato of guias) {
-        agregar(candidato, true);
-        if (elegidas.length >= 4) break;
-      }
-    }
-    if (elegidas.length < 4) {
-      for (const candidato of guias) {
-        agregar(candidato, false);
-        if (elegidas.length >= 4) break;
-      }
-    }
-    return elegidas;
-  }, [guias]);
+    leer();
+    window.addEventListener("popstate", leer);
+    return () => window.removeEventListener("popstate", leer);
+  }, [mostrarPais, paises, cursos, herramientas, niveles]);
 
-  const desplazarAResultados = useCallback(() => {
-    const nodo = resultadosRef.current;
-    if (!nodo) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    nodo.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-  }, []);
+  useEffect(() => {
+    if (!listo) return;
+    const url = new URL(location.href);
+    for (const [nombre, valor] of Object.entries({ pais, curso, herramienta, nivel, q: texto.trim() })) {
+      if (!valor || (nombre !== "q" && valor === TODOS)) url.searchParams.delete(nombre);
+      else url.searchParams.set(nombre, valor);
+    }
+    if (url.href !== location.href) history.replaceState(history.state, "", url.href);
+  }, [listo, pais, curso, herramienta, nivel, texto]);
 
-  const seleccionarHerramientaRapida = useCallback(
-    (nombre: string) => {
-      const siguiente = herramienta === nombre ? TODOS : nombre;
-      setHerramienta(siguiente);
-      if (siguiente !== TODOS) {
-        requestAnimationFrame(desplazarAResultados);
-      }
+  const opciones = [
+    { key: "pais", label: "País", todos: "Todos", items: mostrarPais ? paises : [] },
+    { key: "curso", label: "Curso", todos: "Todos", items: cursos },
+    {
+      key: "herramienta",
+      label: "Herramienta",
+      todos: "Todas",
+      items: herramientas.map((h) => ({ valor: h, etiqueta: h })),
     },
-    [herramienta, desplazarAResultados]
-  );
-
-  const seleccionarCursoRapido = useCallback(
-    (valor: string) => {
-      const siguiente = curso === valor ? TODOS : valor;
-      setCurso(siguiente);
-      if (siguiente !== TODOS) {
-        requestAnimationFrame(desplazarAResultados);
-      }
+    {
+      key: "nivel",
+      label: "Nivel",
+      todos: "Todos",
+      items: niveles.map((n) => ({ valor: n, etiqueta: n })),
     },
-    [curso, desplazarAResultados]
-  );
-
-  function limpiar() {
-    setTexto("");
-    setPais(TODOS);
-    setCurso(TODOS);
-    setHerramienta(TODOS);
-    setNivel(TODOS);
+  ] as const;
+  const activos = opciones.filter((op) => filtros[op.key] !== TODOS);
+  const filtrando = !!texto.trim() || activos.length > 0 || soloGuardadas;
+  function cambiar(cambio: Partial<typeof INICIO>) {
+    setFiltros((prev) => ({ ...prev, ...cambio }));
+    setLimite(12);
   }
-
-  const chipsFiltrosActivos = useMemo(() => {
-    const chips: Array<{ id: string; etiqueta: string; quitar: () => void }> = [];
-    if (texto.trim()) {
-      chips.push({
-        id: "q",
-        etiqueta: `Búsqueda: "${texto.trim()}"`,
-        quitar: () => setTexto(""),
+  function limpiar() {
+    cambiar(INICIO);
+    setSoloGuardadas(false);
+    setPanel(false);
+  }
+  function irAResultados() {
+    setPanel(false);
+    requestAnimationFrame(() => {
+      resultados.current?.focus({ preventScroll: true });
+      resultados.current?.scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
       });
-    }
-    if (mostrarPais && pais !== TODOS) {
-      const etiqueta = paises.find((p) => p.valor === pais)?.etiqueta ?? pais;
-      chips.push({
-        id: "pais",
-        etiqueta: `País: ${etiqueta}`,
-        quitar: () => setPais(TODOS),
-      });
-    }
-    if (curso !== TODOS) {
-      const etiqueta = cursos.find((c) => c.valor === curso)?.etiqueta ?? curso;
-      chips.push({
-        id: "curso",
-        etiqueta: `Curso: ${etiqueta}`,
-        quitar: () => setCurso(TODOS),
-      });
-    }
-    if (herramienta !== TODOS) {
-      chips.push({
-        id: "herramienta",
-        etiqueta: `Herramienta: ${herramienta}`,
-        quitar: () => setHerramienta(TODOS),
-      });
-    }
-    if (nivel !== TODOS) {
-      chips.push({
-        id: "nivel",
-        etiqueta: `Nivel: ${nivel}`,
-        quitar: () => setNivel(TODOS),
-      });
-    }
-    return chips;
-  }, [texto, mostrarPais, pais, paises, curso, cursos, herramienta, nivel]);
-
-  const descripcionFiltrosActivos = chipsFiltrosActivos.map((c) => c.etiqueta).join(", ");
-
-  const tieneSelects =
-    cursos.length > 0 ||
-    herramientasDisponibles.length > 0 ||
-    nivelesDisponibles.length > 0 ||
-    (mostrarPais && paises.length > 0);
-
-  const tarjetasHerramienta = useMemo(() => {
-    if (herramientasConConteo.length > 0) {
-      return herramientasConConteo.slice(0, 6).map((item) => ({
-        tipo: "herramienta" as const,
-        valor: item.nombre,
-        etiqueta: item.nombre,
-        cantidad: item.cantidad,
-        activo: herramienta === item.nombre,
-        onClick: () => seleccionarHerramientaRapida(item.nombre),
-      }));
-    }
-    return cursosConConteo.slice(0, 6).map((item) => ({
-      tipo: "curso" as const,
-      valor: item.valor,
-      etiqueta: item.etiqueta,
-      cantidad: item.cantidad,
-      activo: curso === item.valor,
-      onClick: () => seleccionarCursoRapido(item.valor),
-    }));
-  }, [
-    herramientasConConteo,
-    cursosConConteo,
-    herramienta,
-    curso,
-    seleccionarHerramientaRapida,
-    seleccionarCursoRapido,
-  ]);
-
+    });
+  }
+  const tabs = ["excel", "claude", "power-bi", "python", "sql-server", "ia-productividad"].flatMap(
+    (valor) => cursos.filter((c) => c.valor === valor),
+  );
+  const tarjeta = (guia: TarjetaGuia) => (
+    <li key={guia.path}>
+      <GuiaCard guia={guia} guardada={guardadas.has(guia.path)} guardar={guardar} />
+    </li>
+  );
   return (
-    <div>
-      {/* Hero de Biblioteca Interactivo */}
-      <section
-        aria-label="Buscador y acceso rápido a la biblioteca de guías"
-        className="rounded-2xl border border-[var(--g-border)] bg-[var(--g-surface)] p-6 shadow-[var(--g-card-shadow)] sm:p-8 lg:p-10"
+    <div className={s.hub}>
+      {breadcrumbs && <GuiaBreadcrumbs className={s.crumbs} items={breadcrumbs} />}
+      <div
+        className={s.hero}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && panel) {
+            e.preventDefault();
+            setPanel(false);
+            filtrosBtn.current?.focus();
+          }
+        }}
       >
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="min-w-0 lg:col-span-7">
-            {breadcrumbs && breadcrumbs.length > 0 ? (
-              <GuiaBreadcrumbs items={breadcrumbs} className="mb-4" />
-            ) : null}
-
-            <h1 className="max-w-[22ch] text-pretty text-[clamp(1.85rem,3.4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--g-ink)]">
-              {titulo}
-            </h1>
-            <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-[var(--g-muted)]">
-              {subtitulo}
-            </p>
-
-            {/* Buscador protagonista */}
-            <form
-              role="search"
-              aria-label="Buscar en las guías"
-              onSubmit={(event) => event.preventDefault()}
-              className="mt-6"
+        <h1>{titulo}</h1>
+        <p>{subtitulo}</p>
+        <form
+          role="search"
+          aria-label="Buscar en las guías"
+          className={s.search}
+          onSubmit={(e) => {
+            e.preventDefault();
+            irAResultados();
+          }}
+        >
+          <Search size={22} strokeWidth={1.85} aria-hidden />
+          <input
+            ref={buscador}
+            type="search"
+            aria-label="Buscar en las guías"
+            value={texto}
+            onChange={(e) => cambiar({ texto: e.target.value })}
+            placeholder="Buscar guías o temas"
+            aria-controls="resultados-guias"
+            autoComplete="off"
+            enterKeyHint="search"
+          />
+          {texto && (
+            <button
+              type="button"
+              aria-label="Limpiar búsqueda"
+              onClick={() => {
+                cambiar({ texto: "" });
+                buscador.current?.focus();
+              }}
             >
-              <label htmlFor={buscarInputId} className="sr-only">
-                Buscar en las guías
+              <X size={18} />
+            </button>
+          )}
+          <button
+            type="button"
+            className={s.filterButton}
+            aria-label="Filtros"
+            ref={filtrosBtn}
+            aria-expanded={panel}
+            aria-controls={panelId}
+            onClick={() => setPanel(!panel)}
+          >
+            <SlidersHorizontal size={17} />
+            <span>Filtros</span>
+            {activos.length > 0 && <b>{activos.length}</b>}
+          </button>
+        </form>
+        <div id={panelId} className={s.panel} hidden={!panel}>
+          {opciones
+            .filter((op) => op.items.length)
+            .map((op) => (
+              <label key={op.key}>
+                {op.label}
+                <select
+                  id={"filtro-" + op.key}
+                  value={filtros[op.key]}
+                  onChange={(e) => cambiar({ [op.key]: e.target.value })}
+                >
+                  <option value={TODOS}>{op.todos}</option>
+                  {op.items.map((item) => (
+                    <option key={item.valor} value={item.valor}>
+                      {item.etiqueta}
+                    </option>
+                  ))}
+                </select>
               </label>
-              <p id={ayudaBusquedaId} className="sr-only">
-                Busca por título, descripción, curso, herramienta o país.
-              </p>
-              <div className="relative flex items-center">
-                <Search
-                  size={18}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-4 text-[var(--g-subtle)]"
-                />
-                <input
-                  id={buscarInputId}
-                  type="search"
-                  value={texto}
-                  onChange={(event) => setTexto(event.target.value)}
-                  placeholder="Busca Power BI, DAX, SQL, Python, sueldos o prompts..."
-                  aria-controls="resultados-guias"
-                  aria-describedby={ayudaBusquedaId}
-                  autoComplete="off"
-                  enterKeyHint="search"
-                  className="min-h-[48px] w-full rounded-xl border border-[var(--g-border-strong)] bg-[var(--g-bg)] pl-11 pr-32 text-[15px] text-[var(--g-ink)] placeholder:text-[var(--g-subtle)] focus-visible:border-[var(--g-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--g-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--g-surface)]"
-                />
-                <div className="absolute right-2 flex items-center gap-1.5">
-                  {texto ? (
-                    <button
-                      type="button"
-                      onClick={() => setTexto("")}
-                      aria-label="Limpiar búsqueda"
-                      className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[var(--g-muted)] transition-colors hover:bg-[var(--g-wash)] hover:text-[var(--g-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--g-accent)]"
-                    >
-                      <X size={16} aria-hidden="true" />
-                    </button>
-                  ) : null}
-                  <span className="hidden rounded-lg bg-[var(--g-wash)] px-2.5 py-1 text-xs font-medium tabular-nums text-[var(--g-muted)] sm:inline-flex">
-                    {visibles.length} {visibles.length === 1 ? "guía" : "guías"}
-                  </span>
-                </div>
-              </div>
-            </form>
-
-            {/* Accesos rápidos clicables por tema / curso */}
-            {cursosConConteo.length > 0 ? (
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-medium text-[var(--g-subtle)]">
-                  Temas rápidos:
-                </span>
-                {cursosConConteo.slice(0, 6).map((item) => {
-                  const activo = curso === item.valor;
-                  return (
-                    <button
-                      key={item.valor}
-                      type="button"
-                      aria-pressed={activo}
-                      onClick={() => seleccionarCursoRapido(item.valor)}
-                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--g-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--g-surface)] sm:min-h-[34px] ${
-                        activo
-                          ? "border-[var(--g-accent)] bg-[var(--g-accent)] text-[var(--g-accent-ink)]"
-                          : "border-[var(--g-border-strong)] bg-[var(--g-bg)] text-[var(--g-ink)] hover:border-[var(--g-accent)] hover:text-[var(--g-accent)]"
-                      }`}
-                    >
-                      <span>{item.etiqueta}</span>
-                      <span
-                        className={`tabular-nums ${
-                          activo ? "text-[var(--g-accent-ink)]/85" : "text-[var(--g-subtle)]"
-                        }`}
-                      >
-                        {item.cantidad}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            ) : null}
+            ))}
+          <div>
+            <button onClick={limpiar}>Limpiar filtros</button>
+            <button onClick={irAResultados}>
+              Ver {visibles.length} {visibles.length === 1 ? "guía" : "guías"}
+            </button>
           </div>
-
-          {/* Panel derecho: Empieza por tu herramienta */}
-          {tarjetasHerramienta.length > 0 ? (
-            <div className="min-w-0 rounded-xl border border-[var(--g-border)] bg-[var(--g-wash)]/55 p-4 sm:p-5 lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--g-subtle)]">
-                Empieza por tu herramienta
-              </p>
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2">
-                {tarjetasHerramienta.map((item) => (
-                  <button
-                    key={`${item.tipo}-${item.valor}`}
-                    type="button"
-                    aria-pressed={item.activo}
-                    onClick={item.onClick}
-                    className={`group flex min-h-[56px] min-w-0 items-center gap-3 rounded-xl border p-3 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--g-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--g-surface)] ${
-                      item.activo
-                        ? "border-[var(--g-accent)] bg-[var(--g-accent-soft)] shadow-[var(--g-card-shadow)]"
-                        : "border-[var(--g-border)] bg-[var(--g-surface)] shadow-[var(--g-card-shadow)] hover:-translate-y-0.5 hover:border-[var(--g-border-strong)] hover:shadow-[var(--g-card-shadow-hover)]"
-                    }`}
-                  >
-                    <GuiaToolVisual
-                      tool={item.tipo === "herramienta" ? item.valor : undefined}
-                      course={item.tipo === "curso" ? item.valor : undefined}
-                      size="sm"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-[var(--g-ink)]">
-                        {item.etiqueta}
-                      </p>
-                      <p className="text-xs tabular-nums text-[var(--g-subtle)]">
-                        {item.cantidad} {item.cantidad === 1 ? "guía" : "guías"}
-                      </p>
-                    </div>
+        </div>
+      </div>
+      <div className={s.bar}>
+        <div role="group" aria-label="Temas" className={s.tabs}>
+          <button aria-pressed={curso === TODOS && !soloGuardadas} onClick={limpiar}>
+            Todas
+          </button>
+          {tabs.map((c) => (
+            <button
+              key={c.valor}
+              aria-pressed={curso === c.valor}
+              onClick={() => cambiar({ curso: curso === c.valor ? TODOS : c.valor })}
+            >
+              <MarcaCurso curso={c.valor} id={"guia-tab-" + c.valor} />
+              {nombreCorto(c.valor, c.etiqueta)}
+            </button>
+          ))}
+        </div>
+        <button
+          aria-label="Guardadas"
+          className={s.saved}
+          aria-pressed={soloGuardadas}
+          onClick={() => {
+            setSoloGuardadas(!soloGuardadas);
+            setLimite(12);
+          }}
+        >
+          <Bookmark size={18} fill={soloGuardadas ? "currentColor" : "none"} />
+          <span>Guardadas</span>
+          {biblioteca.length > 0 && <b>{biblioteca.length}</b>}
+        </button>
+      </div>
+      <span role="status" className="sr-only">
+        {aviso}
+      </span>
+      {temporal && <p role="status">El navegador no permite guardar la selección al cerrar esta página.</p>}
+      <div
+        ref={resultados}
+        className={s.results}
+        id="resultados-guias"
+        role="region"
+        aria-label="Resultados de guías"
+        tabIndex={-1}
+      >
+        <span className="sr-only" role="status">
+          {visibles.length} guías
+        </span>
+        {filtrando ? (
+          <>
+            <div className={s.row}>
+              <h2>
+                {soloGuardadas ? "Guardadas" : "Resultados"} <small>{visibles.length}</small>
+              </h2>
+              <button className={s.clear} onClick={limpiar}>
+                Limpiar filtros
+              </button>
+            </div>
+            {(activos.length > 0 || texto.trim()) && (
+              <div className={s.chips}>
+                {texto.trim() && (
+                  <button onClick={() => cambiar({ texto: "" })}>
+                    <span className="sr-only">Quitar búsqueda</span>
+                    <span>«{texto.trim()}»</span>
+                    <X size={14} />
+                  </button>
+                )}
+                {activos.map((op) => (
+                  <button key={op.key} onClick={() => cambiar({ [op.key]: TODOS })}>
+                    <span className="sr-only">Quitar filtro</span>
+                    <span className={s.filterName}>{op.label}</span>
+                    {op.items.find((item) => item.valor === filtros[op.key])?.etiqueta}
+                    <X size={14} />
                   </button>
                 ))}
               </div>
-            </div>
-          ) : null}
-        </div>
-      </section>
-
-      {/* Barra de filtros secundarios compacta */}
-      {tieneSelects ? (
-        <div className="mt-6 rounded-2xl border border-[var(--g-border)] bg-[var(--g-surface)] p-4 shadow-[var(--g-card-shadow)]">
-          <div className="flex flex-wrap items-center justify-between gap-3 md:hidden">
-            <button
-              ref={filtrosBtnRef}
-              type="button"
-              aria-expanded={filtrosMovilAbiertos}
-              aria-controls={panelFiltrosId}
-              onClick={() => setFiltrosMovilAbiertos((prev) => !prev)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--g-border-strong)] bg-[var(--g-bg)] px-4 text-sm font-medium text-[var(--g-ink)] transition-colors hover:bg-[var(--g-wash)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--g-accent)]"
-            >
-              <SlidersHorizontal size={15} aria-hidden="true" />
-              <span>Filtros</span>
-              {conteoSelectsActivos > 0 ? (
-                <span className="tabular-nums text-xs font-semibold text-[var(--g-accent)]">
-                  ({conteoSelectsActivos})
-                </span>
-              ) : null}
-            </button>
-            <span className="text-xs font-medium tabular-nums text-[var(--g-subtle)]">
-              {visibles.length} de {guias.length}
-            </span>
-          </div>
-
-          <div
-            id={panelFiltrosId}
-            className={`${
-              filtrosMovilAbiertos ? "mt-4 grid" : "hidden"
-            } grid-cols-1 gap-3 sm:grid-cols-2 md:mt-0 md:grid md:grid-cols-4`}
-          >
-            {mostrarPais && paises.length > 0 ? (
-              <div className="min-w-0">
-                <label
-                  htmlFor="filtro-pais"
-                  className="block text-xs font-medium text-[var(--g-muted)]"
-                >
-                  País
-                </label>
-                <select
-                  id="filtro-pais"
-                  value={pais}
-                  onChange={(event) => setPais(event.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--g-border-strong)] bg-[var(--g-bg)] px-3 text-sm text-[var(--g-ink)] focus-visible:border-[var(--g-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--g-accent)]"
-                >
-                  <option value={TODOS}>Todos los países</option>
-                  {paises.map((opcion) => (
-                    <option key={opcion.valor} value={opcion.valor}>
-                      {opcion.etiqueta}
-                    </option>
-                  ))}
-                </select>
+            )}
+            {visibles.length === 0 ? (
+              <div className={s.empty}>
+                {soloGuardadas && !biblioteca.length ? (
+                  <>
+                    <Bookmark />
+                    <h3>Aún no has guardado guías</h3>
+                    <p>Usa el marcador de cada guía para volver a encontrarla en este navegador.</p>
+                  </>
+                ) : (
+                  <>
+                    <Search />
+                    <h3>No encontramos guías para esta búsqueda</h3>
+                    <p>Prueba con otra palabra o quita algún filtro.</p>
+                  </>
+                )}
+                <button onClick={limpiar}>Explorar todas las guías</button>
               </div>
-            ) : null}
-
-            {cursos.length > 0 ? (
-              <div className="min-w-0">
-                <label
-                  htmlFor="filtro-curso"
-                  className="block text-xs font-medium text-[var(--g-muted)]"
-                >
-                  Curso
-                </label>
-                <select
-                  id="filtro-curso"
-                  value={curso}
-                  onChange={(event) => setCurso(event.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--g-border-strong)] bg-[var(--g-bg)] px-3 text-sm text-[var(--g-ink)] focus-visible:border-[var(--g-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--g-accent)]"
-                >
-                  <option value={TODOS}>Todos los cursos</option>
-                  {cursos.map((opcion) => (
-                    <option key={opcion.valor} value={opcion.valor}>
-                      {opcion.etiqueta}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            ) : null}
-
-            {herramientasDisponibles.length > 0 ? (
-              <div className="min-w-0">
-                <label
-                  htmlFor="filtro-herramienta"
-                  className="block text-xs font-medium text-[var(--g-muted)]"
-                >
-                  Herramienta
-                </label>
-                <select
-                  id="filtro-herramienta"
-                  value={herramienta}
-                  onChange={(event) => setHerramienta(event.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--g-border-strong)] bg-[var(--g-bg)] px-3 text-sm text-[var(--g-ink)] focus-visible:border-[var(--g-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--g-accent)]"
-                >
-                  <option value={TODOS}>Todas las herramientas</option>
-                  {herramientasDisponibles.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            ) : null}
-
-            {nivelesDisponibles.length > 0 ? (
-              <div className="min-w-0">
-                <label
-                  htmlFor="filtro-nivel"
-                  className="block text-xs font-medium text-[var(--g-muted)]"
-                >
-                  Nivel
-                </label>
-                <select
-                  id="filtro-nivel"
-                  value={nivel}
-                  onChange={(event) => setNivel(event.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--g-border-strong)] bg-[var(--g-bg)] px-3 text-sm text-[var(--g-ink)] focus-visible:border-[var(--g-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--g-accent)]"
-                >
-                  <option value={TODOS}>Todos los niveles</option>
-                  {nivelesDisponibles.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            ) : null}
-          </div>
-        </div>
-      ) : null}
-
-      {/* Chips de filtros activos eliminables + conteo */}
-      {hayFiltros ? (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--g-border)] pb-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <p
-              role="status"
-              aria-live="polite"
-              aria-atomic="true"
-              className="mr-1 text-sm font-medium tabular-nums text-[var(--g-muted)]"
-            >
-              {visibles.length} de {guias.length} {guias.length === 1 ? "guía" : "guías"}
-            </p>
-            {chipsFiltrosActivos.map((chip) => (
-              <button
-                key={chip.id}
-                type="button"
-                onClick={chip.quitar}
-                aria-label={`Quitar filtro ${chip.etiqueta}`}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--g-accent)]/30 bg-[var(--g-accent-soft)] px-3 text-xs font-medium text-[var(--g-accent)] transition-colors hover:bg-[var(--g-accent)] hover:text-[var(--g-accent-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--g-accent)] sm:min-h-[32px]"
-              >
-                <span>{chip.etiqueta}</span>
-                <X size={13} aria-hidden="true" />
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={limpiar}
-            className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--g-accent)] underline underline-offset-4 transition-colors hover:text-[var(--g-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--g-accent)] sm:min-h-[36px]"
-          >
-            Limpiar filtros
-          </button>
-        </div>
-      ) : null}
-
-      {/* Resultados / Biblioteca */}
-      <div
-        id="resultados-guias"
-        ref={resultadosRef}
-        role="region"
-        aria-label="Resultados de guías"
-        className="mt-8 scroll-mt-24"
-      >
-        {visibles.length === 0 ? (
-          <div className="rounded-2xl border border-[var(--g-border)] bg-[var(--g-surface)] px-6 py-8 shadow-[var(--g-card-shadow)]">
-            <p className="text-base font-semibold text-[var(--g-ink)]">
-              No hay guías que coincidan con {descripcionFiltrosActivos || "tu selección"}.
-            </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--g-muted)]">
-              Quita uno o más filtros para volver al directorio completo, o revisa el catálogo de cursos y precios vigentes.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
-              <button
-                type="button"
-                onClick={limpiar}
-                className="inline-flex min-h-[44px] items-center rounded-xl bg-[var(--g-accent)] px-5 font-semibold text-[var(--g-accent-ink)] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--g-accent)] focus-visible:ring-offset-2"
-              >
-                Limpiar filtros
-              </button>
-              <Link
-                href={rutaLocal(iso, "/cursos")}
-                className="inline-flex min-h-[44px] items-center font-medium text-[var(--g-ink)] underline underline-offset-4 hover:text-[var(--g-accent)]"
-              >
-                Catálogo de cursos
-              </Link>
-              <Link
-                href={rutaLocal(iso, "/precios")}
-                className="inline-flex min-h-[44px] items-center font-medium text-[var(--g-ink)] underline underline-offset-4 hover:text-[var(--g-accent)]"
-              >
-                Precios por país
-              </Link>
-            </div>
-          </div>
-        ) : hayFiltros ? (
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {visibles.map((guia) => (
-              <li key={guia.path} className="min-w-0">
-                <GuiaCard guia={guia} variant="visual" preferEditorialImage />
-              </li>
-            ))}
-          </ul>
+            ) : (
+              <>
+                <ul className={s.grid}>{visibles.slice(0, limite).map(tarjeta)}</ul>
+                {visibles.length > limite && (
+                  <button className={s.more} onClick={() => setLimite((l) => l + 12)}>
+                    Ver más guías <ChevronDown size={16} />
+                  </button>
+                )}
+              </>
+            )}
+          </>
         ) : (
-          <div className="space-y-14">
-            {/* Bloque Destacado Visual */}
-            {destacadas.length >= 2 ? (
-              <section aria-labelledby="guias-destacadas">
-                <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
-                  <h2
-                    id="guias-destacadas"
-                    className="text-xl font-bold tracking-tight text-[var(--g-ink)] sm:text-2xl"
-                  >
-                    Guías recomendadas para empezar
-                  </h2>
-                  <p className="text-xs text-[var(--g-subtle)]">
-                    Rutas iniciales, prompts copiables y comparativas clave
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-                  <div className="min-w-0 lg:col-span-7">
-                    <GuiaCard
-                      guia={destacadas[0]}
-                      variant="featured"
-                      preferEditorialImage
-                      isHero
-                    />
-                  </div>
-                  <ol className="flex min-w-0 flex-col justify-between gap-4 lg:col-span-5">
-                    {destacadas.slice(1, 4).map((guia, idx) => (
-                      <li key={`top-${guia.path}`} className="min-w-0 flex-1">
-                        <GuiaCard
-                          guia={guia}
-                          variant="compact"
-                          preferEditorialImage
-                          indexLabel={`0${idx + 1}`}
-                        />
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              </section>
-            ) : null}
-
-            {/* Directorio por Curso con Tarjetas Visuales Táctiles */}
-            {(() => {
-              const LIMITE_GRUPOS_INICIAL = 6;
-              const LIMITE_TARJETAS_POR_GRUPO = 3;
-              const gruposVisibles = mostrarTodosGrupos
-                ? grupos
-                : grupos.slice(0, LIMITE_GRUPOS_INICIAL);
-
+          <>
+            {destacadas.length > 0 && (
+              <Estante guias={destacadas} guardadas={guardadas} guardar={guardar} />
+            )}
+            {(todosGrupos ? grupos : grupos.slice(0, 6)).map((grupo) => {
+              const abierto = expandir.includes(grupo.curso);
               return (
-                <>
-                  {gruposVisibles.map((grupo) => {
-                    const rutaCurso =
-                      grupo.curso === "general" ? null : rutaLocal(iso, `/cursos/${grupo.curso}`);
-                    const expandido = Boolean(gruposExpandidos[grupo.curso]);
-                    const guiasDelGrupo = expandido
-                      ? grupo.guias
-                      : grupo.guias.slice(0, LIMITE_TARJETAS_POR_GRUPO);
-                    const hayMasEnGrupo = grupo.guias.length > LIMITE_TARJETAS_POR_GRUPO && !expandido;
-
-                    return (
-                      <section key={grupo.curso} aria-labelledby={`curso-${grupo.curso}`}>
-                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--g-border)] pb-3">
-                          <div className="flex min-w-0 items-center gap-3">
-                            <GuiaToolVisual course={grupo.curso} size="sm" />
-                            <h2
-                              id={`curso-${grupo.curso}`}
-                              className="text-pretty break-words text-xl font-bold tracking-tight text-[var(--g-ink)]"
-                            >
-                              {grupo.nombre}
-                            </h2>
-                            <span className="rounded-full bg-[var(--g-wash)] px-2.5 py-0.5 text-xs font-medium tabular-nums text-[var(--g-muted)]">
-                              {grupo.guias.length} {grupo.guias.length === 1 ? "guía" : "guías"}
-                            </span>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
-                            {rutaCurso ? (
-                              <Link
-                                href={rutaCurso}
-                                className="inline-flex min-h-[44px] items-center font-medium text-[var(--g-ink)] underline underline-offset-4 hover:text-[var(--g-accent)] sm:min-h-0"
-                              >
-                                Ficha del curso
-                              </Link>
-                            ) : null}
-                            <Link
-                              href={rutaLocal(iso, "/precios")}
-                              className="inline-flex min-h-[44px] items-center font-medium text-[var(--g-muted)] underline underline-offset-4 hover:text-[var(--g-ink)] sm:min-h-0"
-                            >
-                              Precios
-                            </Link>
-                          </div>
-                        </div>
-
-                        <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-                          {guiasDelGrupo.map((guia) => (
-                            <li key={guia.path} className="min-w-0">
-                              <GuiaCard guia={guia} variant="visual" preferEditorialImage />
-                            </li>
-                          ))}
-                        </ul>
-
-                        {hayMasEnGrupo ? (
-                          <div className="mt-5">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setGruposExpandidos((prev) => ({
-                                  ...prev,
-                                  [grupo.curso]: true,
-                                }))
-                              }
-                              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[var(--g-border-strong)] bg-[var(--g-surface)] px-5 text-sm font-semibold text-[var(--g-ink)] transition-colors hover:border-[var(--g-ink)] hover:bg-[var(--g-wash)]"
-                            >
-                              Ver todas las guías del grupo ({grupo.guias.length})
-                            </button>
-                          </div>
-                        ) : null}
-                      </section>
-                    );
-                  })}
-
-                  {!mostrarTodosGrupos && grupos.length > LIMITE_GRUPOS_INICIAL ? (
-                    <div className="pt-2 text-center">
-                      <button
-                        type="button"
-                        onClick={() => setMostrarTodosGrupos(true)}
-                        className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[var(--g-border-strong)] bg-[var(--g-surface)] px-6 text-sm font-semibold text-[var(--g-ink)] transition-colors hover:border-[var(--g-ink)] hover:bg-[var(--g-wash)]"
-                      >
-                        Ver más guías ({grupos.length - LIMITE_GRUPOS_INICIAL} categorías más)
-                      </button>
-                    </div>
-                  ) : null}
-                </>
+                <section className={s.group} key={grupo.curso} aria-labelledby={"curso-" + grupo.curso}>
+                  <div className={s.row}>
+                    <h2 id={"curso-" + grupo.curso}>
+                      <MarcaCurso curso={grupo.curso} id={"guia-grupo-" + grupo.curso} />
+                      {nombreCorto(grupo.curso, grupo.nombre)} <small>{grupo.guias.length}</small>
+                    </h2>
+                    {grupo.curso !== "general" && (
+                      <Link href={rutaLocal(iso, "/cursos/" + grupo.curso)}>
+                        Ver curso <ArrowUpRight size={16} />
+                      </Link>
+                    )}
+                  </div>
+                  <ul className={s.grid}>
+                    {(abierto ? grupo.guias : grupo.guias.slice(0, 3)).map(tarjeta)}
+                  </ul>
+                  {grupo.guias.length > 3 && (
+                    <button
+                      className={s.more}
+                      aria-expanded={abierto}
+                      onClick={() => {
+                        setExpandir((prev) =>
+                          abierto ? prev.filter((c) => c !== grupo.curso) : [...prev, grupo.curso],
+                        );
+                        if (abierto) document.getElementById("curso-" + grupo.curso)?.scrollIntoView();
+                      }}
+                    >
+                      {abierto ? "Ver menos" : `Ver las ${grupo.guias.length} guías`}{" "}
+                      <ChevronDown size={16} />
+                    </button>
+                  )}
+                </section>
               );
-            })()}
-          </div>
+            })}
+            {grupos.length > 6 && !todosGrupos && (
+              <button className={s.all} onClick={() => setTodosGrupos(true)}>
+                Ver {grupos.length - 6} temas más <ChevronDown size={18} />
+              </button>
+            )}
+          </>
         )}
       </div>
-
-      {indiceCompletoGrupos.length > 0 ? (
-        <section
-          aria-labelledby="indice-completo-guias"
-          className="mt-16 border-t border-[var(--g-border)] pt-10"
-        >
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2
-              id="indice-completo-guias"
-              className="text-xl font-bold tracking-tight text-[var(--g-ink)]"
-            >
-              Índice completo de guías
-            </h2>
-            <p className="text-xs text-[var(--g-subtle)]">
-              Acceso directo por tema a las {indiceCompletoGuias.length} guías publicadas
-            </p>
-          </div>
-          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {indiceCompletoGrupos.map((grupo) => (
-              <div key={`indice-${grupo.curso}`} className="space-y-2.5">
-                <h3 className="border-b border-[var(--g-border)] pb-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--g-muted)]">
-                  {grupo.nombre} ({grupo.guias.length})
-                </h3>
-                <ul className="space-y-1.5 text-sm">
-                  {grupo.guias.map((guia) => (
-                    <li key={`indice-${guia.path}`}>
-                      <Link
-                        href={guia.path}
-                        prefetch={false}
-                        className="inline-block py-0.5 text-[var(--g-ink)] underline-offset-4 hover:text-[var(--g-accent)] hover:underline"
-                      >
-                        {guia.h1}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
+      <section className={s.directory} aria-labelledby="indice-completo-guias">
+        <div className={s.row}>
+          <h2 id="indice-completo-guias">Índice completo de guías</h2>
+          <Link href={rutaLocal(iso, "/precios")}>
+            Precios <ArrowUpRight size={15} />
+          </Link>
+        </div>
+        {grupos.map((grupo) => (
+          <details key={grupo.curso}>
+            <summary>
+              {nombreCorto(grupo.curso, grupo.nombre)} <small>{grupo.guias.length}</small>
+              <ChevronDown size={18} />
+            </summary>
+            <ul>
+              {grupo.guias.map((g) => (
+                <li key={g.path}>
+                  <Link href={g.path} prefetch={false}>
+                    {mostrarPais && <span>{g.countryName}</span>}
+                    {g.h1}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </section>
     </div>
   );
 }

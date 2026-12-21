@@ -39,6 +39,11 @@
     transition: opacity .3s ease;
   }
   .dock[data-compact]::before { opacity: 0; }
+  main:has([data-business-hero]):has(:global(#contacto) form:focus-within) .dock:not(:focus-within) {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 18px;
+  }
   .glass, .whatsapp {
     position: absolute;
     bottom: 0;

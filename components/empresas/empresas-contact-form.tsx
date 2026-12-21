@@ -37,7 +37,7 @@ const TOPIC_SLUG_MAP: Record<string, string> = {
 };
 
 /**
- * Evento que dispara el configurador del hero («Arma el programa») para
+ * Evento que dispara el configurador («Arma el programa») para
  * precargar temas y mensaje en este formulario sin recargar la página.
  */
 export const EVENTO_PRESELECCION = "empresas:preseleccion";
@@ -79,6 +79,7 @@ export function EmpresasContactForm({
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sending, setSending] = useState(false);
+  const previousPlan = useRef<DetallePreseleccion>({ temas: [] });
   const formLoadedAt = useRef(Date.now());
   const pais = usePaisRuta();
   const telefonoOpcional = muestraPrecioDirecto(pais);
@@ -109,10 +110,20 @@ export function EmpresasContactForm({
     const alPreseleccionar = (e: Event) => {
       const detalle = (e as CustomEvent<DetallePreseleccion>).detail;
       if (!detalle) return;
-      setSelected((prev) => Array.from(new Set([...prev, ...detalle.temas])));
+      const previous = previousPlan.current;
+      previousPlan.current = detalle;
+      setSelected((prev) => Array.from(new Set([
+        ...prev.filter(topic => !previous.temas.includes(topic)),
+        ...detalle.temas,
+      ])));
       if (detalle.mensaje) {
         const mensaje = detalle.mensaje;
-        setMessage((prev) => (prev.trim() ? prev : mensaje));
+        setMessage((prev) => {
+          if (previous.mensaje && prev.includes(previous.mensaje)) {
+            return prev.replace(previous.mensaje, mensaje);
+          }
+          return [prev, mensaje].filter(Boolean).join("\n");
+        });
       }
     };
     window.addEventListener(EVENTO_PRESELECCION, alPreseleccionar);

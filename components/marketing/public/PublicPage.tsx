@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { quitarPais } from "@/lib/paises/rutas";
 import { Dock, type Course } from "./Dock";
-import { SymbolMark } from "./SymbolMark";
 import header from "./Header.module.css";
 import desktop from "./Desktop.module.css";
 import detail from "./Detail.module.css";
@@ -52,13 +51,6 @@ export function PublicPage({ children, pais, courses }: {
     <>
       {kind === "home" ? children : (
         <div className={pageClass + surface}>
-          {kind === "business" && (
-            <div className={s.tools} aria-hidden>
-              {["excel", "power-bi", "python"].map(slug => (
-                <span key={slug}><SymbolMark slug={slug} id={"business-" + slug} /></span>
-              ))}
-            </div>
-          )}
           {children}
         </div>
       )}
