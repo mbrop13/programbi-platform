@@ -25,7 +25,8 @@ import { NAV_COURSE_GROUPS } from "@/lib/data/course-nav";
 import { trackNavRegistro } from "@/lib/analytics/marketing";
 import { ISO_CHILE } from "@/config/paises";
 import { etiquetaBoton } from "@/config/textos";
-import { esRutaLocalizable, paisDesdeRuta, rutaLocal } from "@/lib/paises/rutas";
+import { esRutaLocalizable, paisDesdeRuta, quitarPais, rutaLocal } from "@/lib/paises/rutas";
+import header from "@/components/marketing/public/Header.module.css";
 import { esRutaIndexablePais } from "@/lib/seo/indexabilidad";
 import { COMUNIDAD_PUBLICA } from "@/lib/comunidad/visibilidad";
 import { paisesConHubCalculadoras } from "@/config/recursos";
@@ -113,6 +114,8 @@ export default function Navbar() {
   const recursosTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const userMenuTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
+  const path = quitarPais(pathname);
+  const useHomeHeader = path === "/" || /^\/(cursos|guias|empresas)(?:\/|$)/.test(path);
   const paisNav = paisDesdeRuta(pathname) ?? ISO_CHILE;
   const recursosLinks = RECURSOS_LINKS.flatMap((item) => {
     if (item.href === "/sueldos-analista-datos-chile") {
@@ -418,7 +421,8 @@ export default function Navbar() {
       ) : null}
 
       <header
-        className={`fixed inset-x-0 top-0 z-50 h-[72px] transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out motion-reduce:transition-none ${
+        data-scrolled={isScrolled || undefined}
+        className={`${useHomeHeader ? header.navigation : ""} fixed inset-x-0 top-0 z-50 h-[72px] transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out motion-reduce:transition-none ${
           isHidden ? "-translate-y-full" : "translate-y-0"
         } ${
           isScrolled || isMobileOpen
