@@ -19,23 +19,6 @@
     backdrop-filter: blur(20px) saturate(150%);
     box-shadow: none;
   }
-  body:has(.surface) header a[aria-label="ProgramBI"] {
-    width: 148px;
-    height: 46px;
-    display: flex;
-    align-items: center;
-    padding-left: 45px;
-    background: url("/images/programbi-symbol.webp") left center / 40px auto no-repeat;
-    text-decoration: none;
-  }
-  body:has(.surface) header a[aria-label="ProgramBI"] img { display: none; }
-  body:has(.surface) header a[aria-label="ProgramBI"]::after {
-    content: "ProgramBI";
-    font-size: 21px;
-    letter-spacing: -.055em;
-    font-weight: 660;
-    color: var(--ink);
-  }
   body:has(.surface) header button[aria-label^="Regalar"] { background: var(--wash); color: #383838; }
   body:has(.surface) header nav[aria-label=Principal] { color: #343434; font-weight: 525; }
   body:has(.surface) header nav[aria-label=Principal] > a:hover { color: #000; }
