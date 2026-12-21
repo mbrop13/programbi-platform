@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
-import { courses as masterCourses } from "@/lib/data/courses";
+import { giftCatalog } from "@/lib/regalos/catalogo";
+import { zonaDe } from "@/lib/paises/horarios";
 import { getCheckoutCatalog } from "@/lib/pago/catalogo";
 import { normalizarPais } from "@/config/paises";
 import { campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
 import { tituloSeo } from "@/lib/seo";
-import { GiftCheckoutClient, type GiftCheckoutCourse } from "@/components/regalos/GiftCheckoutClient";
+import { GiftCheckoutClient } from "@/components/regalos/GiftCheckoutClient";
 
 export const metadata: Metadata = {
   title: { absolute: tituloSeo("Comprar curso como regalo") },
@@ -35,21 +36,18 @@ export default async function RegaloComprarPage({
   const userName =
     typeof user?.user_metadata?.full_name === "string" ? user.user_metadata.full_name : "";
 
-  const courses: GiftCheckoutCourse[] = masterCourses.map((c) => ({
-    slug: c.slug,
-    title: c.title,
-    durationHours: c.durationHours,
-    levels: (c.levels || []).map((l) => ({ name: l.name, price: l.price || 0 })),
-  }));
+  const pais = normalizarPais(firstParam(query.pais) || "cl");
+  const courses = giftCatalog(catalog.schedules, zonaDe(pais));
 
   return (
     <GiftCheckoutClient
+      key={JSON.stringify([query.curso, query.nivel, pais])}
       courses={courses}
       promotions={catalog.promotions}
       priceOverrides={catalog.priceOverrides}
       initialCourseSlug={firstParam(query.curso) || undefined}
       initialLevelName={firstParam(query.nivel) || undefined}
-      pais={normalizarPais(firstParam(query.pais) || "cl")}
+      pais={pais}
       isAuthenticated={Boolean(user)}
       userEmail={userEmail}
       userName={userName}

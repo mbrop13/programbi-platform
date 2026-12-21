@@ -1,9 +1,15 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Gift, Lock, Loader2, ShieldCheck } from "lucide-react";
-import styles from "./regalos.module.css";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, CalendarDays, Check, ChevronDown, Clock3, Gift, Loader2, ShieldCheck } from "lucide-react";
+import { SymbolMark } from "@/components/marketing/public/SymbolMark";
+import WhatsAppCta from "@/components/marketing/WhatsAppCta";
+import header from "@/components/marketing/public/Header.module.css";
+import desktop from "@/components/marketing/public/Desktop.module.css";
+import type { GiftCheckoutCourse } from "@/lib/regalos/catalogo";
+import s from "./GiftCheckout.module.css";
 import { usePriceUnlock } from "@/hooks/usePriceUnlock";
 import { getAntiBotFields, honeypotStyle } from "@/lib/antibot";
 import { getPais, muestraPrecioDirecto, normalizarPais, TIPO_CAMBIO_USD } from "@/config/paises";
@@ -15,13 +21,6 @@ import { calcularPrecioRegalo } from "@/lib/regalos/pricing";
 import { availableDeliveryOptions, type GiftDeliveryMode } from "@/lib/regalos/validation";
 import { CAMPANA_REGALOS_CONFIG } from "@/lib/campanas/regalos-navidad";
 import { trackGiftLead, trackLeadSubmit } from "@/lib/analytics/marketing";
-
-export interface GiftCheckoutCourse {
-  slug: string;
-  title: string;
-  durationHours: number;
-  levels: Array<{ name: string; price: number }>;
-}
 
 interface GiftCheckoutClientProps {
   courses: GiftCheckoutCourse[];
@@ -36,49 +35,120 @@ interface GiftCheckoutClientProps {
   campaignActive: boolean;
 }
 
-export function GiftCheckoutClient({
-  courses,
-  promotions,
-  priceOverrides,
-  initialCourseSlug,
-  initialLevelName,
-  pais: rawPais,
-  isAuthenticated,
-  userEmail,
-  userName,
-  campaignActive,
-}: GiftCheckoutClientProps) {
+type GiftLevel = GiftCheckoutCourse["levels"][number];
+
+function dateLabel(date: string, short = false) {
+  return new Date(date + "T12:00:00Z").toLocaleDateString("es-CL", {
+    day: "numeric", month: short ? "short" : "long", year: short ? undefined : "numeric", timeZone: "UTC",
+  });
+}
+
+export function GiftCheckoutClient({ courses, initialCourseSlug, initialLevelName, ...order }: GiftCheckoutClientProps) {
+  const [slug, setSlug] = useState(initialCourseSlug ?? courses[0]?.slug ?? "");
+  const [levelName, setLevelName] = useState(initialLevelName);
+  const course = courses.find((c) => c.slug === slug);
+  const level = levelName
+    ? course?.levels.find((l) => l.name.toLowerCase() === levelName.toLowerCase())
+    : course?.levels[0];
+
+  return (
+    <div className={`${s.page} ${desktop.surface}`}>
+      <span hidden className={header.brand} />
+      <div className={s.layout}>
+        <div className={s.intro}>
+          <Link href="/regalo"><ArrowLeft size={16} aria-hidden /> Volver a regalos</Link>
+          <h1>Prepara tu regalo</h1>
+          <p>Elige el curso y personaliza la tarjeta. Quien la reciba tendrá {CAMPANA_REGALOS_CONFIG.vigenciaRegaloMeses} meses para elegir cuándo empezar.</p>
+        </div>
+
+        {courses.length ? (
+          <section className={s.selection} aria-label="Curso y nivel">
+            <div className={s.selectors}>
+              <label htmlFor="gift-course">
+                Curso
+                <span className={s.select}>
+                  <span className={s.icon}>
+                    {course && ["python", "power-bi", "sql-server", "claude", "excel"].includes(course.slug)
+                      ? <SymbolMark slug={course.slug} id="gift-course-icon" />
+                      : <Gift size={20} aria-hidden />}
+                  </span>
+                  <select id="gift-course" value={course?.slug ?? ""} onChange={(e) => {
+                    setSlug(e.target.value);
+                    setLevelName(undefined);
+                  }}>
+                    {!course && <option value="" disabled>Elige otro curso</option>}
+                    {courses.map((c) => {
+                      const start = c === course ? level?.start : c.levels[0].start;
+                      return <option value={c.slug} key={c.slug}>{c.title}{start && ` · ${dateLabel(start, true)}`}</option>;
+                    })}
+                  </select>
+                  <ChevronDown size={18} aria-hidden />
+                </span>
+              </label>
+              {course && (
+                <label htmlFor="gift-level">
+                  Nivel
+                  <span className={s.select}>
+                    <select id="gift-level" value={level?.name ?? ""} disabled={course.levels.length === 1 && !!level}
+                      onChange={(e) => setLevelName(e.target.value)}>
+                      {!level && <option value="" disabled>Elige el nivel</option>}
+                      {course.levels.map((l) => <option key={l.name} value={l.name}>{l.name}</option>)}
+                    </select>
+                    {course.levels.length > 1 || !level ? <ChevronDown size={18} aria-hidden /> : <Check size={17} aria-hidden />}
+                  </span>
+                </label>
+              )}
+            </div>
+            {level ? (
+              <div className={s.schedule} aria-live="polite">
+                <span><CalendarDays size={16} aria-hidden />Próximo inicio · {dateLabel(level.start)}</span>
+                <span><Clock3 size={16} aria-hidden />{level.hours} h en vivo</span>
+              </div>
+            ) : (
+              <p className={s.notice} role="status">
+                {course ? "El nivel del enlace no tiene fechas disponibles. Elige otro nivel para continuar."
+                  : "El curso del enlace no tiene fechas disponibles. Elige otro curso para continuar."}
+              </p>
+            )}
+          </section>
+        ) : (
+          <div className={s.empty}>
+            <CalendarDays size={26} aria-hidden />
+            <h2>Por ahora no hay fechas disponibles</h2>
+            <p>Cuando se publique un nuevo inicio, podrás elegir el curso aquí.</p>
+            <Link href="/cursos">Explorar cursos <ArrowRight size={16} aria-hidden /></Link>
+          </div>
+        )}
+        {course && level && <GiftOrder {...order} selectedCourse={course} level={level} />}
+        <WhatsAppCta page="/regalo/comprar" country={order.pais} intent="general" courseSlug={course?.slug}
+          customText="Hola, necesito ayuda para comprar un curso como regalo." ctaPosition="gift_checkout_help"
+          className={s.help}>
+          Consultar por WhatsApp
+        </WhatsAppCta>
+      </div>
+    </div>
+  );
+}
+
+type OrderProps = Omit<GiftCheckoutClientProps, "courses" | "initialLevelName" | "initialCourseSlug"> & {
+  selectedCourse: GiftCheckoutCourse;
+  level: GiftLevel;
+};
+
+function GiftOrder({
+  selectedCourse, level, promotions, priceOverrides, pais: rawPais, isAuthenticated, userEmail, userName, campaignActive,
+}: OrderProps) {
+  const levelName = level.name;
   const pais = normalizarPais(rawPais);
-  const { unlocked: priceUnlocked, unlock, savedLead } = usePriceUnlock();
+  const { unlocked: priceUnlocked, unlock, savedLead, hydrated } = usePriceUnlock();
   const canSeePrice = isAuthenticated || priceUnlocked || muestraPrecioDirecto(pais);
 
-  const defaultCourse = useMemo(() => {
-    const found = courses.find((c) => c.slug === initialCourseSlug);
-    return found || courses[0];
-  }, [courses, initialCourseSlug]);
-
-  const [courseSlug, setCourseSlug] = useState(defaultCourse.slug);
-  const selectedCourse = useMemo(
-    () => courses.find((c) => c.slug === courseSlug) || courses[0],
-    [courses, courseSlug]
-  );
-
-  const defaultLevel = useMemo(() => {
-    if (initialLevelName) {
-      const match = selectedCourse.levels.find((l) =>
-        l.name.toLowerCase().includes(initialLevelName.toLowerCase())
-      );
-      if (match) return match.name;
-    }
-    return selectedCourse.levels[0]?.name || "Básico";
-  }, [initialLevelName, selectedCourse]);
-
-  const [levelName, setLevelName] = useState(defaultLevel);
-
-  // Datos de quien regala
-  const [buyerName, setBuyerName] = useState(userName || savedLead?.name || "");
-  const [buyerEmail, setBuyerEmail] = useState(userEmail || savedLead?.email || "");
-  const [buyerWhatsapp, setBuyerWhatsapp] = useState(savedLead?.whatsapp || "");
+  const [name, setBuyerName] = useState<string>();
+  const [email, setBuyerEmail] = useState<string>();
+  const [whatsapp, setBuyerWhatsapp] = useState<string>();
+  const buyerName = name ?? (userName || savedLead?.name || "");
+  const buyerEmail = email ?? (userEmail || savedLead?.email || "");
+  const buyerWhatsapp = whatsapp ?? savedLead?.whatsapp ?? "";
 
   // Datos de quien recibe
   const [recipientName, setRecipientName] = useState("");
@@ -98,24 +168,27 @@ export function GiftCheckoutClient({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
   const formLoadedAt = useRef<number>(Date.now());
+  const orderForm = useRef<HTMLFormElement>(null);
+  const showTotal = useRef(false);
 
-  const handleCourseChange = (nextSlug: string) => {
-    setCourseSlug(nextSlug);
-    const nextCourse = courses.find((c) => c.slug === nextSlug);
-    if (nextCourse) {
-      setLevelName(nextCourse.levels[0]?.name || "Básico");
-    }
-  };
+  useEffect(() => {
+    if (!canSeePrice || !showTotal.current) return;
+    showTotal.current = false;
+    const frame = requestAnimationFrame(() => {
+      const form = orderForm.current;
+      if (!form) return;
+      form.focus({ preventScroll: true });
+      if (form.getBoundingClientRect().top < 95) form.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [canSeePrice]);
 
-  // Cálculo de vista previa del precio (el servidor vuelve a calcular y manda)
   const priceSummary = useMemo(() => {
-    const level =
-      selectedCourse.levels.find((l) => l.name === levelName) || selectedCourse.levels[0];
-    const baseClp = level?.price || 0;
+    const baseClp = level.price;
     const clpRes = resolverPrecioClp(
       selectedCourse.slug,
       baseClp,
-      level?.name || "Básico",
+      level.name,
       priceOverrides,
       promotions
     );
@@ -162,7 +235,7 @@ export function GiftCheckoutClient({
       isUsdConverted: false,
       clpConverted: giftClp.finalPrice,
     };
-  }, [selectedCourse, levelName, priceOverrides, promotions, campaignActive, pais]);
+  }, [selectedCourse, level, priceOverrides, promotions, campaignActive, pais]);
 
   const isSelfGift =
     buyerEmail.trim().length > 0 &&
@@ -203,6 +276,7 @@ export function GiftCheckoutClient({
         setGateError(data.error || "No pudimos validar tus datos.");
         return;
       }
+      showTotal.current = true;
       unlock({
         name: buyerName.trim(),
         email: buyerEmail.trim(),
@@ -291,449 +365,153 @@ export function GiftCheckoutClient({
 
   const cuotasText = textoCuotas(pais);
 
+  const total = (
+    <div className={s.total} aria-live="polite">
+      <div>
+        <span>Total a pagar</span>
+        {priceSummary.baseAmount > priceSummary.displayAmount && (
+          <del>{formatMoneda(priceSummary.displayPais, priceSummary.baseAmount)}</del>
+        )}
+        <strong>{formatMoneda(priceSummary.displayPais, priceSummary.displayAmount)}</strong>
+      </div>
+      {priceSummary.isUsdConverted && <p>Se procesa en CLP ({formatMoneda("cl", priceSummary.clpConverted)}).</p>}
+      {cuotasText && <p>Puedes pagar en {cuotasText}.</p>}
+    </div>
+  );
+
+  const buyer = (
+    <section className={s.group}>
+      <h2>Tus datos</h2>
+      <p>{canSeePrice ? "Te enviaremos el comprobante y una copia de la tarjeta." : "Ingresa tu nombre y correo para ver el precio del regalo."}</p>
+      <div className={s.pair}>
+        <Field id={canSeePrice ? "buyer-name" : "gate-buyer-name"} label="Nombre completo" autoComplete="name"
+          value={buyerName} change={setBuyerName} placeholder="Camila Rojas" />
+        <Field id={canSeePrice ? "buyer-email" : "gate-buyer-email"} label="Correo electrónico" autoComplete="email"
+          type="email" value={buyerEmail} change={setBuyerEmail} placeholder="tu@correo.com" />
+      </div>
+      <Field id={canSeePrice ? "buyer-whatsapp" : "gate-buyer-wa"} label="WhatsApp" type="tel" optional autoComplete="tel"
+        value={buyerWhatsapp} change={setBuyerWhatsapp} placeholder={pais === "cl" ? "+56 9 1234 5678" : "Incluye el código de país"} />
+    </section>
+  );
+
+  const loading = gateLoading || submitLoading;
+  const error = canSeePrice ? submitError : gateError;
+
   return (
-    <div className={`${styles.giftScope} bg-canvas px-4 py-10 sm:px-6 lg:px-8 lg:py-14`}>
-      <div className="mx-auto max-w-[1120px]">
-        <Link
-          href="/regalo"
-          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-mute no-underline hover:text-ink"
-        >
-          <ArrowLeft size={16} aria-hidden />
-          Volver a Regalos
-        </Link>
-
-        <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Columna izquierda: formulario */}
-          <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-line bg-paper p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B63C5]">
-                <Gift size={15} aria-hidden />
-                Comprar curso como regalo
-              </div>
-              <h1 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                Configura tu regalo
-              </h1>
-              <p className="mt-1.5 text-sm text-mute">
-                El regalo corresponde exclusivamente al curso seleccionado. Quien lo recibe podrá elegir su fecha de inicio durante 12 meses.
-              </p>
-
-              {/* Paso 1 siempre visible: curso y nivel */}
-              <div className="mt-6 space-y-4 border-t border-line pt-6">
-                <div>
-                  <label htmlFor="gift-course" className="block text-sm font-semibold text-ink">
-                    Curso a regalar
-                  </label>
-                  <select
-                    id="gift-course"
-                    value={courseSlug}
-                    onChange={(e) => handleCourseChange(e.target.value)}
-                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
-                  >
-                    {courses.map((c) => (
-                      <option key={c.slug} value={c.slug}>
-                        {c.title} ({c.durationHours} h en vivo)
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {selectedCourse.levels.length > 1 ? (
-                  <div>
-                    <label htmlFor="gift-level" className="block text-sm font-semibold text-ink">
-                      Nivel del curso
-                    </label>
-                    <select
-                      id="gift-level"
-                      value={levelName}
-                      onChange={(e) => setLevelName(e.target.value)}
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
-                    >
-                      {selectedCourse.levels.map((lvl) => (
-                        <option key={lvl.name} value={lvl.name}>
-                          {lvl.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                ) : null}
-              </div>
-
-              {/* Gate de precio si no tiene sesión ni desbloqueo */}
-              {!canSeePrice ? (
-                <form onSubmit={handleGateUnlock} className="mt-6 space-y-4 border-t border-line pt-6" noValidate>
-                  <div style={honeypotStyle} aria-hidden="true">
-                    <label htmlFor="gift-gate-website">Sitio web</label>
-                    <input
-                      id="gift-gate-website"
-                      type="text"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={honeypot}
-                      onChange={(e) => setHoneypot(e.target.value)}
-                    />
-                  </div>
-
-                  <div className="rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-4">
-                    <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                      <Lock size={15} className="text-[#0284C7]" aria-hidden />
-                      Ingresa tus datos para ver el valor del regalo y continuar
-                    </p>
-                    <p className="mt-1 text-xs text-mute">
-                      Te enviaremos allí el comprobante, el certificado PDF y el enlace único del regalo.
-                    </p>
-                  </div>
-
-                  <div>
-                    <label htmlFor="gate-buyer-name" className="block text-sm font-semibold text-ink">
-                      Tu nombre completo
-                    </label>
-                    <input
-                      id="gate-buyer-name"
-                      type="text"
-                      required
-                      value={buyerName}
-                      onChange={(e) => setBuyerName(e.target.value)}
-                      placeholder="Ej. Camila Rojas"
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="gate-buyer-email" className="block text-sm font-semibold text-ink">
-                      Tu correo electrónico
-                    </label>
-                    <input
-                      id="gate-buyer-email"
-                      type="email"
-                      required
-                      value={buyerEmail}
-                      onChange={(e) => setBuyerEmail(e.target.value)}
-                      placeholder="tu@correo.com"
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="gate-buyer-wa" className="block text-sm font-semibold text-ink">
-                      Tu WhatsApp (opcional)
-                    </label>
-                    <input
-                      id="gate-buyer-wa"
-                      type="tel"
-                      value={buyerWhatsapp}
-                      onChange={(e) => setBuyerWhatsapp(e.target.value)}
-                      placeholder="+56 9 1234 5678"
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
-                    />
-                  </div>
-
-                  {gateError ? (
-                    <p role="alert" className="rounded-xl bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
-                      {gateError}
-                    </p>
-                  ) : null}
-
-                  <button
-                    type="submit"
-                    disabled={gateLoading}
-                    className={`${styles.primaryGiftBtn} inline-flex w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold disabled:opacity-60`}
-                  >
-                    {gateLoading ? <Loader2 size={16} className="animate-spin" aria-hidden /> : null}
-                    Ver valor y completar datos del regalo
-                    <ArrowRight size={16} aria-hidden />
-                  </button>
-                </form>
-              ) : (
-                /* Formulario completo de regalo */
-                <form onSubmit={handleGiftCheckout} className="mt-6 space-y-6 border-t border-line pt-6" noValidate>
-                  <div style={honeypotStyle} aria-hidden="true">
-                    <label htmlFor="gift-website">Sitio web</label>
-                    <input
-                      id="gift-website"
-                      type="text"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={honeypot}
-                      onChange={(e) => setHoneypot(e.target.value)}
-                    />
-                  </div>
-
-                  {/* Destinatario */}
-                  <div className="space-y-4">
-                    <h2 className="text-base font-bold text-ink">1. ¿Para quién es el regalo?</h2>
-                    <div>
-                      <label htmlFor="recipient-name" className="block text-sm font-semibold text-ink">
-                        Nombre de quien recibe
-                      </label>
-                      <input
-                        id="recipient-name"
-                        type="text"
-                        required
-                        value={recipientName}
-                        onChange={(e) => setRecipientName(e.target.value)}
-                        placeholder="Ej. Matías Soto"
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label htmlFor="recipient-email" className="block text-sm font-semibold text-ink">
-                          Correo de quien recibe
-                        </label>
-                        <input
-                          id="recipient-email"
-                          type="email"
-                          required
-                          value={recipientEmail}
-                          onChange={(e) => setRecipientEmail(e.target.value)}
-                          placeholder="destinatario@correo.com"
-                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="recipient-email-confirm" className="block text-sm font-semibold text-ink">
-                          Repite el correo
-                        </label>
-                        <input
-                          id="recipient-email-confirm"
-                          type="email"
-                          required
-                          value={recipientEmailConfirm}
-                          onChange={(e) => setRecipientEmailConfirm(e.target.value)}
-                          placeholder="destinatario@correo.com"
-                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    {isSelfGift ? (
-                      <p className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-2.5 text-xs font-medium text-ink">
-                        Te lo estás regalando a ti. Podrás abrirlo y activarlo con este mismo correo.
-                      </p>
-                    ) : null}
-
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <label htmlFor="personal-message" className="block text-sm font-semibold text-ink">
-                          Mensaje personal (opcional)
-                        </label>
-                        <span className="text-xs text-mute">
-                          {personalMessage.length}/300
-                        </span>
-                      </div>
-                      <textarea
-                        id="personal-message"
-                        rows={3}
-                        maxLength={300}
-                        value={personalMessage}
-                        onChange={(e) => setPersonalMessage(e.target.value)}
-                        placeholder="Escribe una dedicatoria para que aparezca al abrir el regalo y en el certificado PDF."
-                        className="mt-1.5 w-full rounded-xl border border-line bg-canvas p-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Entrega */}
-                  <div className="space-y-3 border-t border-line pt-6">
-                    <h2 className="text-base font-bold text-ink">2. ¿Cuándo enviamos el correo de regalo?</h2>
-                    <div className="space-y-2.5">
-                      {deliveryOptions.map((opt) => (
-                        <label
-                          key={opt.mode}
-                          className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors ${
-                            deliveryMode === opt.mode
-                              ? "border-[#0B63C5] bg-[#F0F9FF]"
-                              : "border-line bg-canvas hover:border-ink/25"
-                          }`}
-                        >
-                          <input
-                            type="radio"
-                            name="deliveryMode"
-                            value={opt.mode}
-                            checked={deliveryMode === opt.mode}
-                            onChange={() => setDeliveryMode(opt.mode)}
-                            className="mt-1 h-4 w-4 accent-[#0B63C5]"
-                          />
-                          <span>
-                            <span className="block text-sm font-semibold text-ink">{opt.label}</span>
-                            <span className="block text-xs text-mute">{opt.description}</span>
-                          </span>
-                        </label>
-                      ))}
-                    </div>
-
-                    {deliveryMode === "custom" ? (
-                      <div className="pt-2">
-                        <label htmlFor="custom-delivery" className="block text-sm font-semibold text-ink">
-                          Fecha y hora (hora de Chile)
-                        </label>
-                        <input
-                          id="custom-delivery"
-                          type="datetime-local"
-                          required
-                          value={customDeliveryLocal}
-                          onChange={(e) => setCustomDeliveryLocal(e.target.value)}
-                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
-                        />
-                      </div>
-                    ) : null}
-                  </div>
-
-                  {/* Comprador */}
-                  <div className="space-y-4 border-t border-line pt-6">
-                    <h2 className="text-base font-bold text-ink">3. Tus datos (quien regala)</h2>
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label htmlFor="buyer-name" className="block text-sm font-semibold text-ink">
-                          Tu nombre
-                        </label>
-                        <input
-                          id="buyer-name"
-                          type="text"
-                          required
-                          value={buyerName}
-                          onChange={(e) => setBuyerName(e.target.value)}
-                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="buyer-email" className="block text-sm font-semibold text-ink">
-                          Tu correo
-                        </label>
-                        <input
-                          id="buyer-email"
-                          type="email"
-                          required
-                          value={buyerEmail}
-                          onChange={(e) => setBuyerEmail(e.target.value)}
-                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <label htmlFor="buyer-whatsapp" className="block text-sm font-semibold text-ink">
-                        Tu WhatsApp (opcional)
-                      </label>
-                      <input
-                        id="buyer-whatsapp"
-                        type="tel"
-                        value={buyerWhatsapp}
-                        onChange={(e) => setBuyerWhatsapp(e.target.value)}
-                        placeholder="+56 9 1234 5678"
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-canvas px-3.5 text-sm text-ink focus:border-[#0B63C5] focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  {submitError ? (
-                    <p role="alert" className="rounded-xl bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
-                      {submitError}
-                    </p>
-                  ) : null}
-
-                  <button
-                    type="submit"
-                    disabled={submitLoading}
-                    className={`${styles.primaryGiftBtn} inline-flex w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold disabled:opacity-60`}
-                  >
-                    {submitLoading ? (
-                      <>
-                        <Loader2 size={16} className="animate-spin" aria-hidden />
-                        Preparando pago...
-                      </>
-                    ) : (
-                      <>
-                        Ir a pagar regalo con Mercado Pago
-                        <ArrowRight size={16} aria-hidden />
-                      </>
-                    )}
-                  </button>
-
-                  <p className="flex items-center justify-center gap-1.5 text-center text-xs text-mute">
-                    <ShieldCheck size={14} className="text-[#0B63C5]" aria-hidden />
-                    Pago procesado por Mercado Pago. No se te inscribirá a ti en el curso.
-                  </p>
-                </form>
-              )}
+    <>
+      <aside className={s.side} aria-label="Resumen del regalo">
+        <div className={s.preview}>
+          <div className={s.card} key={selectedCourse.slug} aria-hidden>
+            <span className={s.brand}><Image src="/images/programbi-symbol.webp" width={26} height={26} alt="" unoptimized />ProgramBI</span>
+            <span className={s.ribbon}><i /></span>
+            <div>
+              <span>{recipientName.trim() ? `Para ${recipientName.trim()}` : "Tarjeta regalo"}</span>
+              <strong>{selectedCourse.title}</strong>
+              <span>{levelName} · {level.hours} h en vivo</span>
             </div>
           </div>
-
-          {/* Columna derecha: resumen */}
-          <aside className="lg:col-span-5">
-            <div className="rounded-3xl border border-line bg-paper p-6 sm:p-7 lg:sticky lg:top-24">
-              <p className="text-xs font-bold uppercase tracking-wider text-mute">Resumen del regalo</p>
-              <h2 className="mt-2 text-xl font-bold text-ink">{selectedCourse.title}</h2>
-              <p className="mt-1 text-sm text-mute">
-                {selectedCourse.levels.length > 1 ? `Nivel ${levelName} · ` : ""}
-                {selectedCourse.durationHours} horas en vivo por Zoom
-              </p>
-
-              {canSeePrice ? (
-                <div className="mt-5 border-t border-line pt-5">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-sm font-medium text-mute">Total a pagar</span>
-                    <div className="text-right">
-                      {priceSummary.baseAmount > priceSummary.displayAmount ? (
-                        <span className="mr-2 text-sm text-mute line-through">
-                          {formatMoneda(priceSummary.displayPais, priceSummary.baseAmount)}
-                        </span>
-                      ) : null}
-                      <span className="text-2xl font-bold text-ink">
-                        {formatMoneda(priceSummary.displayPais, priceSummary.displayAmount)}
-                      </span>
-                    </div>
-                  </div>
-                  {priceSummary.isUsdConverted ? (
-                    <p className="mt-1 text-right text-xs text-mute">
-                      Se procesa en CLP ({formatMoneda("cl", priceSummary.clpConverted)}).
-                    </p>
-                  ) : null}
-                  {campaignActive ? (
-                    <p className="mt-3 rounded-xl bg-[#F0F9FF] px-3 py-2 text-xs text-[#0284C7]">
-                      Campaña Navidad {CAMPANA_REGALOS_CONFIG.finTextoCorto}:{" "}
-                      {priceSummary.usedGiftDiscount
-                        ? `+${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% de descuento extra aplicado sobre el valor vigente.`
-                        : "descuento navideño aplicado."}
-                      {" "}Además recibirás un cupón del {CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para tus futuras compras.
-                    </p>
-                  ) : null}
-                </div>
-              ) : (
-                <div className="mt-5 rounded-2xl border border-line bg-canvas p-4 text-xs leading-relaxed text-mute">
-                  Completa tu nombre y correo para ver el valor exacto en tu moneda y continuar al pago.
-                </div>
-              )}
-
-              <ul className="mt-5 space-y-2.5 border-t border-line pt-5 text-xs text-mute">
-                {cuotasText ? (
-                  <li className="flex items-start gap-2">
-                    <Check size={14} className="mt-0.5 shrink-0 text-[#0B63C5]" aria-hidden />
-                    <span>Puedes pagar en {cuotasText}.</span>
-                  </li>
-                ) : null}
-                <li className="flex items-start gap-2">
-                  <Check size={14} className="mt-0.5 shrink-0 text-[#0B63C5]" aria-hidden />
-                  <span>Incluye certificado PDF descargable con código QR y sin precio impreso.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check size={14} className="mt-0.5 shrink-0 text-[#0B63C5]" aria-hidden />
-                  <span>
-                    <Link href="/clase-gratis" className="font-semibold text-ink underline underline-offset-2">
-                      Clase gratis
-                    </Link>{" "}
-                    disponible para conocer la metodología en vivo.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check size={14} className="mt-0.5 shrink-0 text-[#0B63C5]" aria-hidden />
-                  <span>Vigencia de 12 meses para que quien lo reciba elija su cohorte.</span>
-                </li>
-              </ul>
-            </div>
-          </aside>
         </div>
-      </div>
-    </div>
+        <div className={s.summary}>
+          {canSeePrice && total}
+          {campaignActive && (
+            <div className={s.promo}>
+              <Gift size={21} aria-hidden />
+              <div>
+                <strong>{priceSummary.usedGiftDiscount
+                  ? `${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra ${canSeePrice ? "aplicado" : "al regalar"}`
+                  : "Beneficio para ti"}</strong>
+                <p>Además, recibirás un cupón del {CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para tu próxima compra. Promoción {CAMPANA_REGALOS_CONFIG.finTextoCorto}.</p>
+              </div>
+            </div>
+          )}
+          <ul>
+            <li><Check size={16} aria-hidden />Envío por correo inmediato o programado.</li>
+            <li><Check size={16} aria-hidden />Certificado en PDF con QR y sin precio.</li>
+            <li><Check size={16} aria-hidden /><span>Clases por Zoom. <Link href="/clase-gratis">Conoce una clase gratis</Link></span></li>
+          </ul>
+        </div>
+      </aside>
+
+      <form ref={orderForm} tabIndex={-1} aria-label={canSeePrice ? "Personaliza tu regalo" : "Consulta el precio"}
+        className={s.form} method="post" onSubmit={canSeePrice ? handleGiftCheckout : handleGateUnlock} noValidate>
+        <div style={honeypotStyle} aria-hidden="true">
+          <label>Sitio web
+            <input id={canSeePrice ? "gift-website" : "gift-gate-website"} type="text" tabIndex={-1}
+              autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+          </label>
+        </div>
+        {canSeePrice && (
+          <>
+            <div className={s.mobileTotal}>{total}</div>
+            <section className={s.group}>
+              <h2>¿Para quién es?</h2>
+              <Field id="recipient-name" label="Nombre de quien recibe" placeholder="Matías Soto"
+                value={recipientName} change={setRecipientName} />
+              <div className={s.pair}>
+                <Field id="recipient-email" type="email" label="Correo de quien recibe" placeholder="matias@correo.com"
+                  value={recipientEmail} change={setRecipientEmail} />
+                <Field id="recipient-email-confirm" type="email" label="Repite el correo" placeholder="matias@correo.com"
+                  value={recipientEmailConfirm} change={setRecipientEmailConfirm} />
+              </div>
+              {isSelfGift && <p role="status">Es un regalo para ti. Podrás activarlo con este mismo correo.</p>}
+              <label htmlFor="personal-message">
+                Dedicatoria <span>(opcional)</span>
+                <span className={s.counter}>{personalMessage.length}/300</span>
+                <textarea id="personal-message" rows={3} maxLength={300} value={personalMessage}
+                  onChange={(e) => setPersonalMessage(e.target.value)}
+                  placeholder="Escribe un mensaje para acompañar la tarjeta y el certificado." />
+              </label>
+            </section>
+
+            <fieldset className={s.delivery}>
+              <legend>¿Cuándo lo enviamos?</legend>
+              <div>
+                {deliveryOptions.map((opt) => (
+                  <label key={opt.mode}>
+                    <input type="radio" name="deliveryMode" value={opt.mode} checked={deliveryMode === opt.mode}
+                      onChange={() => setDeliveryMode(opt.mode)} />
+                    <span>{opt.label}<small>{opt.description}</small></span>
+                  </label>
+                ))}
+              </div>
+              {deliveryMode === "custom" && (
+                <Field id="custom-delivery" type="datetime-local" label="Fecha y hora en Chile" value={customDeliveryLocal}
+                  change={setCustomDeliveryLocal} />
+              )}
+            </fieldset>
+          </>
+        )}
+        {buyer}
+        {error && <p role="alert" className={s.error}>{error}</p>}
+        {canSeePrice && <div className={s.payTotal}>{total}</div>}
+        <button className={s.submit} type="submit" disabled={!hydrated || loading}>
+          {loading && <Loader2 className="motion-safe:animate-spin" size={18} aria-hidden />}
+          {canSeePrice ? (loading ? "Preparando pago…" : "Pagar con Mercado Pago") : "Ver precio y continuar"}
+          {!loading && <ArrowRight size={18} aria-hidden />}
+        </button>
+        <p className={s.hint}><ShieldCheck size={16} aria-hidden />{canSeePrice
+          ? "La inscripción es para quien recibe el regalo."
+          : "Podrás revisar el total antes de pagar."}</p>
+      </form>
+    </>
+  );
+}
+
+function Field({ id, label, change, optional, type = "text", autoComplete = "off", ...props }: {
+  id: string;
+  label: string;
+  change: (value: string) => void;
+  optional?: boolean;
+  type?: string;
+  autoComplete?: string;
+  value: string;
+  placeholder?: string;
+}) {
+  return (
+    <label htmlFor={id}>
+      {label}{optional && <span> (opcional)</span>}
+      <input {...props} id={id} type={type} autoComplete={autoComplete} required={!optional}
+        onChange={(e) => change(e.target.value)} />
+    </label>
   );
 }

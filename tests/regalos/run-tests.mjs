@@ -8,6 +8,7 @@ const jiti = createJiti(import.meta.url, {
 });
 
 async function main() {
+  await jiti.import("./catalogo.test.ts");
   await jiti.import("./tokens.test.ts");
   await jiti.import("./validation.test.ts");
   await jiti.import("./pricing.test.ts");
