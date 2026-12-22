@@ -49,15 +49,10 @@ def read_courses():
 
 
 COURSES = read_courses()
+CATALOG = json.loads((ROOT / "lib/data/empresas-catalogo.json").read_text(encoding="utf-8"))
 GROUPS = [
-    ("Reportes y gestión", "Reportes y", "gestión",
-     ["excel", "power-bi", "access"]),
-    ("Programación y análisis", "Programación", "y análisis",
-     ["sql-server", "python", "machine-learning"]),
-    ("IA y automatización", "IA y", "automatización",
-     ["claude", "copilot", "ia-productividad", "power-automate"]),
-    ("Especializaciones", "Programas de", "especialización",
-     ["analisis-de-datos", "analitica-mineria", "mercado-financiero"]),
+    (area["title"], *area["heading"], [course["slug"] for course in area["courses"]])
+    for area in CATALOG
 ]
 TOTAL = len(GROUPS) + 5
 slugs = [slug for *_, group in GROUPS for slug in group]
@@ -281,19 +276,8 @@ pdf.showPage()
 
 # Ejemplos de trabajo basados en el temario de cada curso.
 PRACTICE = {
-    "excel": "Consolida las planillas de cada sucursal con Power Query, revisa las ventas en tablas dinámicas y automatiza el cierre con macros.",
-    "power-bi": "Conecta ventas e inventario, calcula el margen con DAX y publica un tablero que cada jefatura pueda filtrar por tienda.",
-    "access": "Organiza pedidos y clientes en tablas relacionadas. Crea formularios para registrar cada pedido e informes para seguir las entregas.",
-    "sql-server": "Cruza pedidos, facturas y pagos con consultas SQL. Detecta saldos pendientes y guarda el procedimiento para el próximo cierre.",
-    "python": "Limpia archivos con Pandas, combina datos de distintas fuentes y genera gráficos para el informe semanal de operaciones.",
-    "machine-learning": "Entrena modelos para estimar la demanda, compara sus errores y agrupa clientes según sus hábitos de compra.",
-    "claude": "Clasifica documentos, analiza planillas y crea un asistente en Claude que siga las instrucciones de tu área.",
-    "copilot": "Prepara informes en Microsoft 365 y publica en Teams un agente que responda consultas internas.",
-    "ia-productividad": "Convierte correos y datos de Excel en un resumen semanal. Verifica las cifras antes de compartirlo.",
-    "power-automate": "Crea un flujo que guarde adjuntos, solicite una aprobación y avise al equipo en Teams sin escribir código.",
-    "analisis-de-datos": "Extrae pedidos con SQL Server, depura los registros en Python y presenta las tendencias en Power BI como proyecto final.",
-    "analitica-mineria": "Combina datos de turnos, flota y combustible. Mide la eficiencia de los equipos y analiza señales de falla con Python.",
-    "mercado-financiero": "Analiza una cartera con Python, Power BI y SQL. Compara el riesgo y el retorno por moneda y sector. Requiere Excel intermedio.",
+    course["slug"]: course["example"]
+    for area in CATALOG for course in area["courses"]
 }
 
 

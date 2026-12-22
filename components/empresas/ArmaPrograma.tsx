@@ -109,7 +109,7 @@ export function ArmaPrograma({ pagina = "/empresas" }: { pagina?: string }) {
     <div className={s.split}>
       <div>
         <p className={s.label}>Arma tu programa</p>
-        <h2>¿Qué quiere lograr tu equipo?</h2>
+        <h2>¿Qué quiere lograr <span>tu equipo?</span></h2>
         <p className={s.helper}>
           Elige un objetivo y te sugerimos los temas. Puedes cambiarlos antes de pedir la propuesta.
         </p>

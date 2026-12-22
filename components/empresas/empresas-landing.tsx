@@ -1,16 +1,9 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Bot,
-  BrainCircuit,
-  ChartNoAxesCombined,
-  Pickaxe,
-  Sparkles,
-  TrendingUp,
-  Workflow,
+  ArrowDown,
+  Plus,
   ArrowUpRight,
-  BadgeCheck,
-  BriefcaseBusiness,
   Calculator,
   Check,
   ChevronDown,
@@ -21,12 +14,12 @@ import {
   MessageCircle,
   Receipt,
   ShieldCheck,
-  SlidersHorizontal,
   Video,
   type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
-import { SymbolMark } from "@/components/marketing/public/SymbolMark";
+import catalog from "@/lib/data/empresas-catalogo.json";
+import { levelsForView, offerHours } from "@/lib/data/course-views";
 import s from "./Empresas.module.css";
 import LogoSlider from "@/components/marketing/LogoSlider";
 import AnalyticsPageEvent from "@/components/shared/AnalyticsPageEvent";
@@ -181,7 +174,6 @@ const VERTICALS = [
   },
 ];
 
-const EMPRESA_COURSES = [...courses].sort((a, b) => a.sortOrder - b.sortOrder);
 const CORPORATE_MENTORS = [...mentors].sort((a, b) => a.sortOrder - b.sortOrder).slice(0, 3);
 
 type Market = { esUs: boolean; esEs: boolean };
@@ -198,12 +190,12 @@ export function EmpresasLanding({ paisNombre = "Chile", iso }: EmpresasLandingPr
       <AnalyticsPageEvent event="view_empresas" />
       <Hero paisNombre={paisNombre} esUs={esUs} esEs={esEs} />
       <LogoSlider className={s.clients} />
+      <Topics esUs={esUs} esEs={esEs} href={href} />
       <section id="armar-programa" className={s.wash}>
         <div className={s.section}>
           <ArmaPrograma />
         </div>
       </section>
-      <Topics esUs={esUs} esEs={esEs} href={href} />
       {!esUs && <Verticals esEs={esEs} />}
       <How esEs={esEs} esUs={esUs} />
       <Mentors />
@@ -212,7 +204,9 @@ export function EmpresasLanding({ paisNombre = "Chile", iso }: EmpresasLandingPr
         <div className={s.split}>
           <div>
             <p className={s.label}>Preguntas frecuentes</p>
-            <h2>Antes de empezar</h2>
+            <h2>
+              Antes de <span>empezar.</span>
+            </h2>
             <a href={WA} className={s.textLink} target="_blank" rel="noopener noreferrer">
               Consulta por WhatsApp <ArrowUpRight size={16} />
             </a>
@@ -230,122 +224,139 @@ function Hero({ paisNombre, esUs, esEs }: Market & { paisNombre: string }) {
   return (
     <section data-business-hero="" className={s.hero}>
       <div className={s.copy}>
-        <p className={s.kicker}>
-          <BriefcaseBusiness size={17} aria-hidden />
-          {hero?.kicker ?? `Para empresas · ${paisNombre}`}
-        </p>
+        <p className={s.label}>{hero?.kicker ?? `Capacitación corporativa · ${paisNombre}`}</p>
         {hero ? (
-          <h1 className={s.localTitle}>{hero.titulo}</h1>
+          <h1 className={s.localTitle}>{hero.titulo.replace("Power BI", "Power\u00a0BI")}</h1>
         ) : (
           <h1>
-            Capacita a tu equipo <br />
-            en{" "}
-            <span>
-              datos e IA
-              <svg viewBox="0 0 280 16" preserveAspectRatio="none" aria-hidden>
-                <path d="M4 13Q112 -3 276 8" pathLength="1" />
-              </svg>
-            </span>
-            .
+            Datos e IA <span>para empresas.</span>
           </h1>
         )}
         <p className={s.description}>
           {hero?.descripcion ??
-            "Clases en vivo de Power BI, Excel, SQL, Python e IA. Tu equipo aprende a automatizar reportes y analizar tendencias con los datos de tu empresa."}
+            `${courses.length} cursos en vivo para que tu equipo analice datos, automatice tareas y aplique la IA en su trabajo diario.`}
         </p>
         <div className={s.actions}>
           <a href="#contacto" className={s.primary} data-analytics-event="click_cotizar_empresas">
             Pedir propuesta <ArrowRight size={18} aria-hidden />
           </a>
-          <a href="#armar-programa" className={s.secondary}>
-            <SlidersHorizontal size={16} aria-hidden /> Armar programa
+          <a {...FOLLETO} data-cta-id="empresas_hero" className={s.secondary}>
+            <Download size={17} aria-hidden /> Descargar catálogo
           </a>
         </div>
-        {hero ? (
-          <p className={s.note}>{hero.nota}</p>
-        ) : (
-          <div className={s.assurance}>
-            <span>
-              <BadgeCheck size={17} aria-hidden /> Certificado individual
-            </span>
-            <span>
-              <Receipt size={16} aria-hidden /> Factura a la empresa
-            </span>
-          </div>
-        )}
-        <a {...FOLLETO} data-cta-id="empresas_hero" className={s.download}>
-          <Download size={17} aria-hidden />
-          Descargar catálogo de cursos
-          <span>PDF</span>
-        </a>
+        <div className={s.shortcuts}>
+          <a href="#programas" className={s.textLink}>
+            Explorar cursos <ArrowDown size={16} aria-hidden />
+          </a>
+          <a href="#armar-programa" className={s.textLink}>
+            Armar programa <ArrowDown size={16} aria-hidden />
+          </a>
+        </div>
+        {hero && <p className={s.note}>{hero.nota}</p>}
       </div>
-      <div className={s.visual}>
+      <picture className={s.waves}>
+        <source media="(max-width: 760px)" srcSet="/images/empresas/movil.webp" />
         <Image
-          src="/images/equipo-empresas.webp"
+          src="/images/empresas/ondas.webp"
           alt=""
-          fill
-          sizes="(max-width: 850px) 96vw, (max-width: 1360px) 46vw, 600px"
+          width={2880}
+          height={1280}
           loading="eager"
           fetchPriority="high"
+          unoptimized
         />
-        <a href="#programas" className={s.explore}>
-          <span className={s.marks} aria-hidden>
-            {["power-bi", "excel", "claude", "python"].map((slug) => (
-              <span key={slug}>
-                <SymbolMark slug={slug} id={"business-" + slug} />
-              </span>
-            ))}
-          </span>
-          Ver cursos <ArrowUpRight size={17} aria-hidden />
-        </a>
-      </div>
+      </picture>
     </section>
   );
 }
 
-const COURSE_ICONS: Record<string, [LucideIcon, string]> = {
-  "analisis-de-datos": [ChartNoAxesCombined, "#2264ce"],
-  copilot: [Bot, "#6946d0"],
-  "power-automate": [Workflow, "#2a65d3"],
-  "analitica-mineria": [Pickaxe, "#a35526"],
-  "ia-productividad": [Sparkles, "#7c3fba"],
-  access: [Database, "#b33149"],
-  "machine-learning": [BrainCircuit, "#00807d"],
-  "mercado-financiero": [TrendingUp, "#087653"],
+const INDEX_NAMES: Record<string, string> = {
+  "mercado-financiero": "Mercado financiero",
+  python: "Python",
 };
 
-function CourseMark({ slug }: { slug: string }) {
-  if (["power-bi", "excel", "python", "claude", "sql-server"].includes(slug)) {
-    return <SymbolMark slug={slug} id={`business-course-${slug}`} />;
-  }
-  const [Icon, color] = COURSE_ICONS[slug] ?? [ChartNoAxesCombined, "#2264ce"];
-  return <Icon color={color} strokeWidth={1.8} aria-hidden />;
-}
-
 function Topics({ esUs, esEs, href }: Market & LocalLinks) {
-  const list =
-    esUs || esEs ? EMPRESA_COURSES.filter((c) => c.slug !== "analitica-mineria") : EMPRESA_COURSES;
+  const areas = catalog.map((area) => ({
+    ...area,
+    rows: area.courses.flatMap(({ slug, example }) => {
+      if ((esUs || esEs) && slug === "analitica-mineria") return [];
+      const course = courses.find((c) => c.slug === slug);
+      return course ? [{ course, example }] : [];
+    }),
+  }));
+  const count = areas.reduce((sum, area) => sum + area.rows.length, 0);
+
   return (
     <section className={s.section} id="programas">
-      <div className={s.row}>
-        <div>
-          <p className={s.label}>Cursos para empresas</p>
-          <h2>Elige qué aprender</h2>
+      <div className={s.split}>
+        <div className={s.index}>
+          <p className={s.label}>Índice de cursos</p>
+          <h2>
+            {count} cursos para <span>tu equipo.</span>
+          </h2>
+          <p className={s.helper}>
+            Elige un área para comparar niveles, duración y ejemplos de trabajo.
+          </p>
+          <a href="#armar-programa" className={s.primary}>
+            Armar programa <ArrowDown size={17} aria-hidden />
+          </a>
         </div>
-        <Link className={s.textLink} href={href("/cursos")}>
-          Ver cursos individuales <ArrowUpRight size={16} />
-        </Link>
-      </div>
-      <div className={s.catalog}>
-        {list.map((course) => (
-          <Link key={course.slug} href={href(`/cursos/${course.slug}?para=empresas`)}>
-            <span>
-              <CourseMark slug={course.slug} />
-            </span>
-            <h3>{course.title}</h3>
-            <ArrowUpRight size={18} aria-hidden />
+        <div className={s.catalog}>
+          {areas.map(({ emblem, title, rows }) => (
+            <details key={emblem}>
+              <summary>
+                <Image
+                  src={`/images/empresas/${emblem}.webp`}
+                  width={88}
+                  height={88}
+                  unoptimized
+                  alt=""
+                />
+                <span>
+                  <strong>{title}</strong>
+                  <span>
+                    {rows.map(({ course }) => INDEX_NAMES[course.slug] ?? course.title).join(" · ")}
+                  </span>
+                </span>
+                <Plus size={22} aria-hidden />
+              </summary>
+              {rows.map(({ course, example }) => {
+                const levels = levelsForView(course, "empresas");
+                const names = levels.map(({ name }) =>
+                  name === "Completo" ? "Curso completo" : name
+                );
+                return (
+                  <Link
+                    key={course.slug}
+                    href={href(`/cursos/${course.slug}?para=empresas`)}
+                    className={s.course}
+                  >
+                    <Image
+                      src={course.imageUrl}
+                      width={352}
+                      height={198}
+                      sizes="(max-width: 600px) 100px, 180px"
+                      alt=""
+                    />
+                    <div>
+                      <h3>
+                        {course.title} <ArrowUpRight size={17} aria-hidden />
+                      </h3>
+                      <p>
+                        {offerHours(course, "empresas")} h
+                        {names.length > 0 && ` · ${names.join(" · ")}`}
+                      </p>
+                    </div>
+                    <p>{example}</p>
+                  </Link>
+                );
+              })}
+            </details>
+          ))}
+          <Link className={s.textLink} href={href("/cursos")}>
+            Ver cursos individuales <ArrowUpRight size={16} aria-hidden />
           </Link>
-        ))}
+        </div>
       </div>
     </section>
   );
@@ -356,8 +367,10 @@ function Verticals({ esEs }: { esEs: boolean }) {
   return (
     <section className={s.industry}>
       <div className={s.section}>
-        <p className={s.label}>Ejemplos por industria</p>
-        <h2>Proyectos para llevar al trabajo</h2>
+        <p className={s.label}>Casos prácticos</p>
+        <h2>
+          Proyectos para <span>tu industria.</span>
+        </h2>
         <div className={s.three}>
           {verticals.map((v, i) => (
             <article key={v.sector}>
@@ -405,7 +418,9 @@ function How({ esUs, esEs }: Market) {
       <div className={s.split}>
         <div>
           <p className={s.label}>Cómo funciona</p>
-          <h2>Un programa a la medida de tu equipo</h2>
+          <h2>
+            Un programa <span>a tu medida.</span>
+          </h2>
           <ol className={s.steps}>
             {STEPS.map((step) => (
               <li key={step.n}>
@@ -418,20 +433,30 @@ function How({ esUs, esEs }: Market) {
             ))}
           </ol>
         </div>
-        <div className={s.includes}>
-          {items.map(({ title, text }, i) => {
-            const Icon = ICONOS_INCLUDES[i];
-            return (
-              <div key={title}>
-                <Icon size={22} aria-hidden />
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </div>
-            );
-          })}
+        <div>
+          <Image
+            className={s.team}
+            src="/images/equipo-empresas.webp"
+            alt=""
+            width={740}
+            height={380}
+            sizes="(max-width:850px) 94vw, 46vw"
+          />
         </div>
+      </div>
+      <div className={s.includes}>
+        {items.map(({ title, text }, i) => {
+          const Icon = ICONOS_INCLUDES[i];
+          return (
+            <div key={title}>
+              <Icon size={22} aria-hidden />
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </div>
+          );
+        })}
       </div>
       <details className={s.comparison}>
         <summary>
@@ -459,23 +484,23 @@ function Mentors() {
   return (
     <section className={s.wash}>
       <div className={s.section}>
-        <div className={s.row}>
-          <div>
-            <p className={s.label}>Profesores</p>
-            <h2>Quiénes acompañan a tu equipo</h2>
+        <div className={s.split}>
+          <div className={s.index}>
+            <p className={s.label}>Equipo docente</p>
+            <h2>
+              Aprende con quienes <span>trabajan con datos.</span>
+            </h2>
+            <Link className={s.textLink} href="/profesores">
+              Conoce al equipo docente <ArrowUpRight size={16} />
+            </Link>
           </div>
-          <Link className={s.textLink} href="/profesores">
-            Conoce al equipo docente <ArrowUpRight size={16} />
-          </Link>
-        </div>
-        <div className={s.three}>
-          {CORPORATE_MENTORS.map((m) => (
-            <article key={m.name} className={s.mentor}>
-              <div>
-                {m.imageUrl && <Image src={m.imageUrl} alt="" width={80} height={80} />}
+          <div>
+            {CORPORATE_MENTORS.map((m) => (
+              <article key={m.name} className={s.mentor}>
+                {m.imageUrl && <Image src={m.imageUrl} alt="" width={150} height={150} />}
                 <div>
                   <h3>{m.name}</h3>
-                  <p>{m.role}</p>
+                  <strong>{m.role}</strong>
                 </div>
                 {m.linkedinUrl && (
                   <a
@@ -487,13 +512,14 @@ function Mentors() {
                     <Linkedin size={18} />
                   </a>
                 )}
-              </div>
-              <p>{m.credentials.slice(0, 3).join(" ")}</p>
-              <footer>
-                {m.yearsExperience} años de experiencia · {m.studentCount.toLocaleString("es-CL")} alumnos
-              </footer>
-            </article>
-          ))}
+                <p>{m.credentials.slice(0, 3).join(" ")}</p>
+                <footer>
+                  {m.yearsExperience} años de experiencia · {m.studentCount.toLocaleString("es-CL")}{" "}
+                  alumnos
+                </footer>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -504,17 +530,21 @@ function Tools({ href }: LocalLinks) {
   return (
     <section className={s.section}>
       <p className={s.label}>Recursos gratuitos</p>
-      <h2>Prepara tu propuesta interna</h2>
+      <h2>
+        Prepara tu <span>propuesta interna.</span>
+      </h2>
       <div className={s.resources}>
         <a {...FOLLETO} data-cta-id="empresas_recursos" className={s.brochure}>
           <div>
             <small>PDF · 9 páginas</small>
             <h3>Catálogo de cursos para empresas</h3>
             <p>
-              Compara los {EMPRESA_COURSES.length} cursos por nivel, duración y aplicación en el
-              trabajo. Incluye ejemplos de clase y perfiles de los profesores.
+              Compara los {courses.length} cursos por nivel, duración y aplicación en el trabajo.
+              Incluye ejemplos de clase y perfiles de los profesores.
             </p>
-            <span>Descargar catálogo <Download size={17} aria-hidden /></span>
+            <span>
+              Descargar catálogo <Download size={17} aria-hidden />
+            </span>
           </div>
           <Image
             src="/folletos/programbi-empresas.webp"
@@ -537,12 +567,24 @@ function Tools({ href }: LocalLinks) {
       </div>
       <nav className={s.links} aria-label="Más sobre programas para empresas">
         {[
-          { href: "/implementacion-power-bi", label: "Implementación Power BI" },
-          { href: "/migrar-excel-a-power-bi", label: "Migrar de Excel a Power BI" },
+          {
+            href: "/implementacion-power-bi",
+            label: "Implementación Power BI",
+          },
+          {
+            href: "/migrar-excel-a-power-bi",
+            label: "Migrar de Excel a Power BI",
+          },
           { href: "/casos", label: "Testimonios de alumnos" },
           { href: "/capacitacion-empresas", label: "Programas in-company" },
-          { href: "/curso-power-bi-vs-pack-adopcion", label: "Curso vs. pack de adopción" },
-          { href: "/por-que-fallan-proyectos-power-bi", label: "Por qué fallan proyectos Power BI" },
+          {
+            href: "/curso-power-bi-vs-pack-adopcion",
+            label: "Curso vs. pack de adopción",
+          },
+          {
+            href: "/por-que-fallan-proyectos-power-bi",
+            label: "Por qué fallan proyectos Power BI",
+          },
         ].map((e) => (
           <Link href={href(e.href)} key={e.href}>
             {e.label} <ArrowUpRight size={14} />
@@ -560,7 +602,9 @@ function Contact({ esUs, esEs }: Market) {
         <div className={s.split}>
           <div className={s.contact}>
             <p className={s.label}>Solicita una propuesta</p>
-            <h2>Hablemos de tu equipo</h2>
+            <h2>
+              Hablemos de <span>tu equipo.</span>
+            </h2>
             <p>
               Cuéntanos qué necesitan aprender y cuántas personas participarán. Te enviaremos una
               propuesta con el temario, las fechas y el valor.

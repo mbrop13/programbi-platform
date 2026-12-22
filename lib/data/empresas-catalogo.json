@@ -1,0 +1,94 @@
+[
+  {
+    "title": "Reportes y gestión",
+    "heading": [
+      "Reportes y",
+      "gestión"
+    ],
+    "emblem": "gestion",
+    "courses": [
+      {
+        "slug": "excel",
+        "example": "Consolida las planillas de cada sucursal con Power Query, revisa las ventas en tablas dinámicas y automatiza el cierre con macros."
+      },
+      {
+        "slug": "power-bi",
+        "example": "Conecta ventas e inventario, calcula el margen con DAX y publica un tablero que cada jefatura pueda filtrar por tienda."
+      },
+      {
+        "slug": "access",
+        "example": "Organiza pedidos y clientes en tablas relacionadas. Crea formularios para registrar cada pedido e informes para seguir las entregas."
+      }
+    ]
+  },
+  {
+    "title": "Programación y análisis",
+    "heading": [
+      "Programación",
+      "y análisis"
+    ],
+    "emblem": "analisis",
+    "courses": [
+      {
+        "slug": "sql-server",
+        "example": "Cruza pedidos, facturas y pagos con consultas SQL. Detecta saldos pendientes y guarda el procedimiento para el próximo cierre."
+      },
+      {
+        "slug": "python",
+        "example": "Limpia archivos con Pandas, combina datos de distintas fuentes y genera gráficos para el informe semanal de operaciones."
+      },
+      {
+        "slug": "machine-learning",
+        "example": "Entrena modelos para estimar la demanda, compara sus errores y agrupa clientes según sus hábitos de compra."
+      }
+    ]
+  },
+  {
+    "title": "IA y automatización",
+    "heading": [
+      "IA y",
+      "automatización"
+    ],
+    "emblem": "ia",
+    "courses": [
+      {
+        "slug": "claude",
+        "example": "Clasifica documentos, analiza planillas y crea un asistente en Claude que siga las instrucciones de tu área."
+      },
+      {
+        "slug": "copilot",
+        "example": "Prepara informes en Microsoft 365 y publica en Teams un agente que responda consultas internas."
+      },
+      {
+        "slug": "ia-productividad",
+        "example": "Convierte correos y datos de Excel en un resumen semanal. Verifica las cifras antes de compartirlo."
+      },
+      {
+        "slug": "power-automate",
+        "example": "Crea un flujo que guarde adjuntos, solicite una aprobación y avise al equipo en Teams sin escribir código."
+      }
+    ]
+  },
+  {
+    "title": "Especializaciones",
+    "heading": [
+      "Programas de",
+      "especialización"
+    ],
+    "emblem": "especializaciones",
+    "courses": [
+      {
+        "slug": "analisis-de-datos",
+        "example": "Extrae pedidos con SQL Server, depura los registros en Python y presenta las tendencias en Power BI como proyecto final."
+      },
+      {
+        "slug": "analitica-mineria",
+        "example": "Combina datos de turnos, flota y combustible. Mide la eficiencia de los equipos y analiza señales de falla con Python."
+      },
+      {
+        "slug": "mercado-financiero",
+        "example": "Analiza una cartera con Python, Power BI y SQL. Compara el riesgo y el retorno por moneda y sector. Requiere Excel intermedio."
+      }
+    ]
+  }
+]
