@@ -31,7 +31,7 @@ interface HistogramaArancelesProps {
 }
 
 const CHART_CONFIG: ChartConfig = {
-  count: { label: "Programas", color: "#2563eb" },
+  count: { label: "Programas", color: "#3442de" },
 };
 
 function calcularMediana(vals: number[]): number | null {
@@ -210,7 +210,7 @@ export function HistogramaAranceles({ programas, oferta }: HistogramaArancelesPr
               />
               <Bar
                 dataKey="count"
-                fill="#2563eb"
+                fill="#3442de"
                 radius={[6, 6, 0, 0]}
                 isAnimationActive={false}
               />

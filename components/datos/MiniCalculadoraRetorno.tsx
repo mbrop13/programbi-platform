@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "@/components/datos/EnlaceNavegacionDatos";
-import { useState } from "react";
-import { ArrowRight, Calculator } from "lucide-react";
+import { useState, type CSSProperties } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import type { TipoIesKey } from "@/lib/datos/carreras";
 import { pesos } from "@/lib/datos/formato";
+import s from "@/components/datos/vivo/Ficha.module.css";
 
 interface MiniCalculadoraRetornoProps {
   slug: string;
@@ -45,21 +45,20 @@ export function MiniCalculadoraRetorno({
       ? Math.round((costoTotal / ing4Ajustado) * 10) / 10
       : 0;
 
-  return (
-    <Card className="gap-0 rounded-xl border border-border bg-card py-0 shadow-xs ring-0">
-      <CardContent className="p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <Calculator className="size-3.5 text-blue-600" aria-hidden="true" />
-              Estimador rápido de inversión vs. sueldo
-            </span>
-            <h3 className="mt-1 text-base font-semibold text-foreground">
-              ¿A cuántos meses de sueldo equivale el arancel total?
-            </h3>
-          </div>
+  const sueldos = [
+    { titulo: "En sueldos del 1.er año", hay: ing1Ajustado, meses: mesesIng1 },
+    { titulo: "En sueldos del 4.º año", hay: ing4Ajustado, meses: mesesIng4 },
+  ];
 
-          <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-muted/50 px-3 py-1.5 text-xs font-medium text-foreground">
+  return (
+    <Card className={s.panel}>
+      <CardContent className={s.calc}>
+        <div className={s.calcCabeza}>
+          <div>
+            <h3 className={s.tituloPanel}>¿A cuántos meses de sueldo equivale el arancel total?</h3>
+            <p className={s.cifraNota}>Estimador rápido de inversión vs. sueldo</p>
+          </div>
+          <label className={s.interruptor}>
             <Switch
               checked={conGratuidad}
               onCheckedChange={setConGratuidad}
@@ -69,53 +68,41 @@ export function MiniCalculadoraRetorno({
           </label>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-3 tabular-nums">
-          <div className="rounded-lg border border-border bg-muted/35 p-4">
-            <span className="block text-xs text-muted-foreground">
-              Arancel total ({anosReales.toFixed(1).replace(".", ",")} años reales)
-            </span>
-            <span className="mt-1 block text-xl font-bold text-foreground">
-              {pesos(costoTotal)}
-            </span>
-          </div>
+        <p className={s.calcTotal}>
+          Arancel total ({anosReales.toFixed(1).replace(".", ",")} años reales)
+          <strong>{pesos(costoTotal)}</strong>
+        </p>
 
-          <div className="rounded-lg border border-border bg-muted/35 p-4">
-            <span className="block text-xs text-muted-foreground">
-              En sueldos del 1.er año
-            </span>
-            <span className="mt-1 block text-xl font-bold text-blue-700">
-              {conGratuidad
-                ? "0 meses"
-                : ing1Ajustado
-                  ? `${mesesIng1.toFixed(1).replace(".", ",")} meses`
-                  : "Sin dato"}
-            </span>
-          </div>
-
-          <div className="rounded-lg border border-border bg-muted/35 p-4">
-            <span className="block text-xs text-muted-foreground">
-              En sueldos del 4.º año
-            </span>
-            <span className="mt-1 block text-xl font-bold text-foreground">
-              {conGratuidad
-                ? "0 meses"
-                : ing4Ajustado
-                  ? `${mesesIng4.toFixed(1).replace(".", ",")} meses`
-                  : "Sin dato"}
-            </span>
-          </div>
+        <div className={s.meses}>
+          {sueldos.map((m) => (
+            <div key={m.titulo} className={s.mes}>
+              <h4>{m.titulo}</h4>
+              <p>
+                {conGratuidad
+                  ? "0 meses"
+                  : m.hay
+                    ? `${m.meses.toFixed(1).replace(".", ",")} meses`
+                    : "Sin dato"}
+              </p>
+              <div className={s.fichas} aria-hidden="true">
+                {Array.from({ length: Math.min(144, Math.ceil(m.meses)) }, (_, i) => (
+                  <i key={i} style={{ "--lleno": Math.min(1, m.meses - i) } as CSSProperties} />
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3.5">
-          <p className="text-xs text-muted-foreground">
-            Estimación referencial con arancel mediano 2026; no incluye impuestos ni costo de vida.
+        <div className={s.calcPie}>
+          <p>
+            Cada cuadro es un mes de sueldo. Estimación referencial con arancel mediano 2026; no
+            incluye impuestos ni costo de vida.
           </p>
           <Link
             href={`/datos/carreras/retorno?c=${encodeURIComponent(slug)}&t=${tipo}`}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:underline"
+            className={s.enlacePildora}
           >
             Personalizar en la calculadora completa
-            <ArrowRight className="size-3.5" aria-hidden="true" />
           </Link>
         </div>
       </CardContent>

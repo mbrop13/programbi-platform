@@ -1,121 +1,64 @@
 import data from "@/data/datos-fase3/seguro.json";
+import { CifraViva, TitularDoble } from "./vivo/Vivo";
+import s from "./vivo/Seguro.module.css";
 
 const fmt = new Intl.NumberFormat("es-CL");
+const pct = new Intl.NumberFormat("es-CL", { style: "percent", maximumFractionDigits: 1 });
+
+const REPARTOS = [
+  { titulo: "Origen del pago", partes: [["Solo cuenta individual (CIC)", data.cic], ["Fondo solidario (FCS)", data.fcs]] },
+  { titulo: "Beneficiarios por sexo", partes: [["Hombres", data.sexo.hombres], ["Mujeres", data.sexo.mujeres]] },
+  {
+    titulo: "Beneficiarios por tipo de contrato",
+    partes: [
+      ["Indefinido", data.contrato.indefinido],
+      ["Plazo fijo", data.contrato.plazo_fijo],
+      ["Trabajo de casa particular", data.contrato.casa_particular],
+    ],
+  },
+] as const;
 
 export function SeguroCesantia() {
   return (
-    <section
-      id="seguro-cesantia"
-      className="mb-10 mt-14 rounded-xl border border-neutral-200 bg-white p-6 sm:p-8"
-      aria-labelledby="seguro-title"
-    >
-      <p className="text-sm font-semibold uppercase tracking-wider text-[#006abf]">
-        Seguro de cesantía · SP
-      </p>
-      <h2 id="seguro-title" className="mt-3 text-2xl font-bold">
+    <section id="seguro-cesantia" className={s.seguro} aria-labelledby="seguro-title">
+      <TitularDoble id="seguro-title" gris={`En ${data.periodo_label}.`}>
         Personas que recibieron el seguro de cesantía
-      </h2>
-      <p className="mt-4 max-w-3xl leading-relaxed">
-        En {data.periodo_label}, {fmt.format(data.total)} personas recibieron
-        prestaciones del seguro de cesantía, según la Superintendencia de
-        Pensiones. Esta cifra es un registro administrativo y no equivale al
-        número de personas desocupadas medido por la encuesta del INE.
-      </p>
-      <dl className="mt-6 grid gap-4 sm:grid-cols-3">
+      </TitularDoble>
+      <div className={s.panel}>
         <div>
-          <dt className="text-sm text-neutral-600">Total beneficiarios</dt>
-          <dd className="mt-1 text-3xl font-bold tabular-nums">
-            {fmt.format(data.total)}
-          </dd>
+          <p className={s.numero}><CifraViva texto={fmt.format(data.total)} alVer /></p>
+          <p>Total de beneficiarios en {data.periodo_label}, según la Superintendencia de Pensiones.</p>
+          <p className={s.aviso}>
+            Esta cifra es un registro administrativo y no equivale al número de personas desocupadas
+            medido por la encuesta del INE.
+          </p>
         </div>
-        <div>
-          <dt className="text-sm text-neutral-600">
-            Solo cuenta individual (CIC)
-          </dt>
-          <dd className="mt-1 text-2xl font-semibold tabular-nums">
-            {fmt.format(data.cic)}
-          </dd>
-        </div>
-        <div>
-          <dt className="text-sm text-neutral-600">Fondo solidario (FCS)</dt>
-          <dd className="mt-1 text-2xl font-semibold tabular-nums">
-            {fmt.format(data.fcs)}
-          </dd>
-        </div>
-      </dl>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
-        <div>
-          <h3 className="font-semibold">Beneficiarios por sexo</h3>
-          <table className="mt-3 w-full text-sm tabular-nums">
-            <caption className="sr-only">
-              Beneficiarios por sexo en {data.periodo_label}
-            </caption>
-            <tbody>
-              <tr className="border-t border-neutral-200">
-                <th scope="row" className="py-2 text-left font-normal">
-                  Hombres
-                </th>
-                <td className="py-2 text-right">
-                  {fmt.format(data.sexo.hombres)}
-                </td>
-              </tr>
-              <tr className="border-t border-neutral-200">
-                <th scope="row" className="py-2 text-left font-normal">
-                  Mujeres
-                </th>
-                <td className="py-2 text-right">
-                  {fmt.format(data.sexo.mujeres)}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div>
-          <h3 className="font-semibold">Beneficiarios por tipo de contrato</h3>
-          <table className="mt-3 w-full text-sm tabular-nums">
-            <caption className="sr-only">
-              Beneficiarios por contrato en {data.periodo_label}
-            </caption>
-            <tbody>
-              <tr className="border-t border-neutral-200">
-                <th scope="row" className="py-2 text-left font-normal">
-                  Indefinido
-                </th>
-                <td className="py-2 text-right">
-                  {fmt.format(data.contrato.indefinido)}
-                </td>
-              </tr>
-              <tr className="border-t border-neutral-200">
-                <th scope="row" className="py-2 text-left font-normal">
-                  Plazo fijo
-                </th>
-                <td className="py-2 text-right">
-                  {fmt.format(data.contrato.plazo_fijo)}
-                </td>
-              </tr>
-              <tr className="border-t border-neutral-200">
-                <th scope="row" className="py-2 text-left font-normal">
-                  Trabajo de casa particular
-                </th>
-                <td className="py-2 text-right">
-                  {fmt.format(data.contrato.casa_particular)}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <div className={s.repartos}>
+          {REPARTOS.map(({ titulo, partes }) => (
+            <div key={titulo}>
+              <h3>{titulo}</h3>
+              <div className={s.barra} aria-hidden="true">
+                {partes.map(([nombre, valor]) => <span key={nombre} style={{ flexGrow: valor }} />)}
+              </div>
+              <dl>
+                {partes.map(([nombre, valor]) => (
+                  <div key={nombre}>
+                    <dt>{nombre}</dt>
+                    <dd><strong>{fmt.format(valor)}</strong> {pct.format(valor / data.total)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
         </div>
       </div>
-      <p className="mt-6 max-w-3xl text-sm leading-relaxed text-neutral-600">
+      <p className={s.nota}>
         La ficha de {data.ficha} presenta beneficiarios de {data.periodo_label}.
         La Ley 21.628 modificó requisitos y prestaciones desde diciembre de
         2023, lo que afecta la comparación con períodos anteriores. Fuente:
         Superintendencia de Pensiones, ficha estadística, tabla 9. ProgramBI
-        transformó los datos.
-      </p>
-      <p className="mt-3 text-sm">
-        <a className="text-[#006abf] underline" href={data.source}>
-          Ver ficha oficial de la Superintendencia de Pensiones
-        </a>
+        transformó los datos.{" "}
+        <a href={data.source}>Ver ficha oficial de la Superintendencia de Pensiones</a>
       </p>
     </section>
   );

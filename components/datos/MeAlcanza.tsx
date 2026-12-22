@@ -23,13 +23,14 @@ import { ChartContainer, type ChartConfig } from "@/components/ui/chart";
 import { Slider } from "@/components/ui/slider";
 import type { ProgramaCarrera } from "@/lib/datos/carreras";
 import { entero, pesos } from "@/lib/datos/formato";
+import s from "@/components/datos/vivo/Ficha.module.css";
 
 interface MeAlcanzaProps {
   programas: ProgramaCarrera[];
 }
 
 const CHART_CONFIG: ChartConfig = {
-  alcanza: { label: "Tu puntaje ≥ promedio 2025", color: "#2563eb" },
+  alcanza: { label: "Tu puntaje ≥ promedio 2025", color: "#3442de" },
   arriba: { label: "Sobre tu puntaje", color: "#94a3b8" },
 };
 
@@ -113,9 +114,9 @@ export function MeAlcanza({ programas }: MeAlcanzaProps) {
 
   if (conPaes.length === 0) {
     return (
-      <Card className="gap-2 rounded-xl border border-border bg-card py-6 shadow-xs ring-0">
+      <Card className={s.panel}>
         <CardHeader className="px-6">
-          <CardTitle className="text-base font-semibold text-foreground">
+          <CardTitle className={s.tituloPanel}>
             ¿Me alcanza el puntaje? (PAES 2025)
           </CardTitle>
         </CardHeader>
@@ -128,10 +129,10 @@ export function MeAlcanza({ programas }: MeAlcanzaProps) {
   }
 
   return (
-    <Card className="gap-4 rounded-xl border border-border bg-card py-6 shadow-xs ring-0">
+    <Card className={s.panel}>
       <CardHeader className="flex flex-col gap-3 px-6 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <CardTitle className="text-base font-semibold text-foreground">
+          <CardTitle className={s.tituloPanel}>
             ¿Me alcanza el puntaje? (Referencia PAES)
           </CardTitle>
           <CardDescription className="mt-0.5 text-xs">
@@ -147,7 +148,7 @@ export function MeAlcanza({ programas }: MeAlcanzaProps) {
       </CardHeader>
 
       <CardContent className="px-6">
-        <div className="mb-4 rounded-lg border border-border bg-muted/40 p-4">
+        <div className="mb-4 rounded-2xl bg-card p-4">
           <div className="mb-2 flex items-center justify-between gap-2">
             <label htmlFor="slider-paes" className="text-xs font-medium text-foreground">
               Tu puntaje aproximado
@@ -185,7 +186,7 @@ export function MeAlcanza({ programas }: MeAlcanzaProps) {
             <YAxis type="number" dataKey="y" hide domain={[0, 85]} />
             <ReferenceLine
               x={puntaje}
-              stroke="#2563eb"
+              stroke="#3442de"
               strokeWidth={2}
               strokeDasharray="4 3"
             />
@@ -194,7 +195,7 @@ export function MeAlcanza({ programas }: MeAlcanzaProps) {
               {puntos.map((entry) => (
                 <Cell
                   key={entry.codigo}
-                  fill={entry.alcanza ? "#2563eb" : "#94a3b8"}
+                  fill={entry.alcanza ? "#3442de" : "#94a3b8"}
                   fillOpacity={entry.alcanza ? 0.9 : 0.55}
                 />
               ))}

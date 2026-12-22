@@ -37,12 +37,27 @@ const pp = (n: number | null | undefined) =>
   n == null
     ? "Sin datos"
     : `${n > 0 ? "+" : ""}${n.toLocaleString("es-CL", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} pp.`;
+const VERDE = "#0e7a55";
 const evento = (tipo: string, valor: string) =>
   trackEvent("datos_filter", { tipo, valor });
 function urlState(key: string, value: string) {
   const url = new URL(window.location.href);
   url.searchParams.set(key, value);
   window.history.replaceState(null, "", url);
+}
+type Serie = { key: string; color: string; guion?: string };
+const ALTO_TRAZADO = 286;
+/** Separa las etiquetas finales para que no se pisen cuando las líneas terminan juntas. */
+function desplazamientos(data: Record<string, string | number | null>[], series: Serie[], tope: number) {
+  const finales = series.flatMap((s) => {
+    const fila = [...data].reverse().find((d) => d[s.key] != null);
+    return fila ? [{ key: s.key, y: ALTO_TRAZADO * (1 - Number(fila[s.key]) / tope) }] : [];
+  }).sort((a, b) => a.y - b.y);
+  let previa = -Infinity;
+  return new Map(finales.map(({ key, y }) => {
+    previa = Math.max(y, previa + 15);
+    return [key, previa - y];
+  }));
 }
 function Grafico({
   data,
@@ -51,14 +66,33 @@ function Grafico({
   pandemia = false,
 }: {
   data: Record<string, string | number | null>[];
-  series: { key: string; color: string }[];
+  series: Serie[];
   label: string;
   pandemia?: boolean;
 }) {
   const compacto = useCompacto();
+  // Solo la parte de la pandemia (2020-03 a 2021-12) que cae dentro del período visible.
+  const tramo = pandemia
+    ? data.filter((d) => String(d.codigo) >= "2020-03" && String(d.codigo) <= "2021-12")
+    : [];
+  const marco = useRef<HTMLDivElement>(null);
+  const [visto, setVisto] = useState<boolean>();
+  useEffect(() => {
+    const nodo = marco.current;
+    if (!nodo) return;
+    const observador = new IntersectionObserver(([entrada]) => {
+      setVisto(entrada.isIntersecting);
+      if (entrada.isIntersecting) observador.disconnect();
+    }, { threshold: 0.35 });
+    observador.observe(nodo);
+    return () => observador.disconnect();
+  }, []);
+  const maximo = Math.max(1, ...data.flatMap((d) => series.map((s) => Number(d[s.key] ?? 0))));
+  const tope = Math.ceil(maximo / 4) * 4;
+  const separar = desplazamientos(data, series, tope);
   return (
     <>
-    <div className={styles.chart} role="img" aria-label={label}>
+    <div ref={marco} className={styles.chart} role="img" aria-label={label} data-visto={visto}>
       <div className={styles.chartInner}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
@@ -66,23 +100,23 @@ function Grafico({
             // En celular las etiquetas al final de cada línea se reemplazan por una leyenda debajo.
             margin={{ top: 12, right: compacto ? 8 : 170, left: compacto ? -12 : 0, bottom: 12 }}
           >
-            <CartesianGrid stroke="#e8e8e4" vertical={false} />
-            <XAxis dataKey="label" minTickGap={compacto ? 50 : 35} tick={{ fontSize: 11 }} />
-            <YAxis tick={{ fontSize: 11 }} width={compacto ? 44 : 40} unit="%" />
+            <CartesianGrid stroke="#ececef" vertical={false} />
+            <XAxis dataKey="label" minTickGap={compacto ? 50 : 35} tick={{ fontSize: 12, fill: "#5f6067" }} tickLine={false} axisLine={{ stroke: "#d8dadf" }} />
+            <YAxis domain={[0, tope]} tickCount={5} tick={{ fontSize: 12, fill: "#5f6067" }} width={compacto ? 44 : 40} unit="%" tickLine={false} axisLine={false} />
             <Tooltip
               formatter={(value) =>
                 typeof value === "number" ? fmt(value) : "Sin datos"
               }
             />
-            {pandemia && (
+            {tramo.length > 1 && (
               <ReferenceArea
-                x1={data.find((d) => d.codigo === "2020-03")?.label ?? ""}
-                x2={data.find((d) => d.codigo === "2021-12")?.label ?? ""}
-                fill="#d4d4d0"
-                fillOpacity={0.5}
+                x1={tramo[0].label ?? undefined}
+                x2={tramo[tramo.length - 1].label ?? undefined}
+                fill="#e4e5e8"
+                fillOpacity={0.55}
                 label={{
                   value: "Pandemia",
-                  position: "insideTop",
+                  position: "insideTopLeft",
                   fontSize: 11,
                 }}
               />
@@ -97,21 +131,21 @@ function Grafico({
                   dataKey={s.key}
                   name={s.key}
                   stroke={s.color}
-                  strokeWidth={s.color === "#1890ff" ? 2.5 : 1.5}
+                  strokeDasharray={s.guion}
+                  strokeWidth={s.color === VERDE ? 2.75 : 1.6}
                   dot={false}
                   isAnimationActive={false}
                   connectNulls={false}
                 >
                   {!compacto && (
                     <LabelList
-                      position="right"
-                      fill={
-                        s.color === "#aaa" || s.color === "#a3a3a0"
-                          ? "#555"
-                          : s.color
-                      }
-                      fontSize={11}
                       valueAccessor={(_, index) => (index === last ? s.key : "")}
+                      content={({ x, y, value }) => !value ? null : (
+                        <g transform={`translate(${Number(x) + 8} ${Number(y) + (separar.get(s.key) ?? 0)})`}>
+                          <circle r="4" fill={s.color} />
+                          <text x="9" dy=".35em" fontSize="12.5" fontWeight={s.color === VERDE ? 650 : 450} fill="#131313">{value}</text>
+                        </g>
+                      )}
                     />
                   )}
                 </Line>
@@ -124,7 +158,7 @@ function Grafico({
     <ul className={styles.leyendaSeries} aria-hidden="true">
       {series.map((s) => (
         <li key={s.key}>
-          <span style={{ backgroundColor: s.color }} />
+          <span style={{ borderTopStyle: s.guion ? "dashed" : "solid", borderTopColor: s.color }} />
           {s.key}
         </li>
       ))}
@@ -381,7 +415,8 @@ export default function ExploradorGraficos({
           Tasa de desocupación en trimestres móviles. Fuente: INE · Gráfico:
           ProgramBI.
         </p>
-        <div className={styles.controls} aria-label="Vista histórica">
+        <div className={styles.barraControles}>
+        <div className={styles.segmentos} role="group" aria-label="Vista histórica">
           <button
             aria-pressed={vista === "historico"}
             onClick={() => {
@@ -401,9 +436,8 @@ export default function ExploradorGraficos({
             Tendencias multi-año
           </button>
         </div>
-        {vista === "historico" ? (
-          <>
-            <div className={styles.controls} aria-label="Rango histórico">
+        {vista === "historico" && <>
+            <div className={styles.segmentos} role="group" aria-label="Rango histórico">
               {[
                 ["1", "1 año"],
                 ["5", "5 años"],
@@ -423,11 +457,15 @@ export default function ExploradorGraficos({
               ))}
             </div>
             {territorio === "nacional" && (
-              <div className={styles.controls} role="group" aria-label="Tipo de serie">
+              <div className={styles.segmentos} role="group" aria-label="Tipo de serie">
                 <button type="button" aria-pressed={!ajustada} onClick={() => seleccionarSerie("original")}>Original</button>
                 <button type="button" aria-pressed={ajustada} onClick={() => seleccionarSerie("ajustada")}>Desestacionalizada</button>
               </div>
             )}
+        </>}
+        </div>
+        {vista === "historico" ? (
+          <>
             {ajustada && !archivoAjuste ? (
               <div className={styles.chart} role="status">
                 {ajuste?.estado === "error"
@@ -435,13 +473,13 @@ export default function ExploradorGraficos({
                   : "Cargando la serie desestacionalizada…"}
               </div>
             ) : (
-              <div ref={historicoCaptureRef}>
+              <div ref={historicoCaptureRef} className={styles.lienzo}>
                 <Grafico
                   data={history}
                   series={[
-                    { key: nombre, color: "#1890ff" },
+                    { key: nombre, color: VERDE },
                     ...(territorio !== "nacional"
-                      ? [{ key: "Chile", color: "#888" }]
+                      ? [{ key: "Chile", color: "#7b7c82", guion: "6 4" }]
                       : []),
                   ]}
                   label={`Evolución de la tasa de desocupación ${ajustada ? "desestacionalizada " : ""}de ${nombre}`}
@@ -511,7 +549,7 @@ export default function ExploradorGraficos({
             <h3>Estacionalidad por año</h3>
             <p className={styles.subtle}>
               Compara el mismo trimestre móvil entre años. El año más reciente
-              se destaca en azul y el anterior en naranja.
+              se destaca en verde y el anterior en negro.
             </p>
             <fieldset className={styles.checks}>
               <legend>Selecciona los años</legend>
@@ -532,17 +570,17 @@ export default function ExploradorGraficos({
                 </label>
               ))}
             </fieldset>
-            <div ref={historicoCaptureRef}>
+            <div ref={historicoCaptureRef} className={styles.lienzo}>
               <Grafico
                 data={estacional}
                 series={anos.map((y) => ({
                   key: String(y),
                   color:
                     y === years.at(-1)
-                      ? "#1890ff"
+                      ? VERDE
                       : y === (years.at(-1) ?? 0) - 1
-                        ? "#e38700"
-                        : "#aaa",
+                        ? "#131313"
+                        : "#a7a9b0",
                 }))}
                 label={`Tendencias estacionales de ${nombre} por año`}
               />
@@ -653,7 +691,7 @@ export default function ExploradorGraficos({
                               backgroundColor:
                                 val == null
                                   ? "transparent"
-                                  : `rgba(24,144,255,${Math.min(0.7, Math.max(0.08, val / 25))})`,
+                                  : `rgba(14,122,85,${Math.min(0.5, Math.max(0.06, val / 30))})`,
                             }}
                           >
                             {fmt(val)}
@@ -686,14 +724,15 @@ export default function ExploradorGraficos({
             </label>
           ))}
         </fieldset>
-        <div ref={compararCaptureRef}>
+        <div ref={compararCaptureRef} className={styles.lienzo}>
           <Grafico
             data={compare}
             series={[
-              { key: "Chile", color: "#1890ff" },
+              { key: "Chile", color: VERDE },
               ...selected.map((t, i) => ({
                 key: t.nombre,
-                color: ["#e38700", "#686868", "#a3a3a0"][i],
+                color: ["#131313", "#66686f", "#9a9ca3"][i],
+                guion: [undefined, "7 4", "2 3"][i],
               })),
             ]}
             label="Comparación de tasas regionales con Chile"
@@ -827,20 +866,19 @@ export default function ExploradorGraficos({
                 style={{
                   backgroundColor:
                     (diff ?? 0) === 0
-                      ? "#f3f3f0"
+                      ? "#e9e9eb"
                       : (diff ?? 0) > 0
-                        ? `rgba(227,135,0,${0.12 + (0.45 * Math.abs(diff ?? 0)) / maxMagnitud})`
-                        : `rgba(24,105,173,${0.12 + (0.35 * Math.abs(diff ?? 0)) / maxMagnitud})`,
+                        ? `rgba(224,122,31,${0.12 + (0.45 * Math.abs(diff ?? 0)) / maxMagnitud})`
+                        : `rgba(14,122,85,${0.12 + (0.35 * Math.abs(diff ?? 0)) / maxMagnitud})`,
                 }}
               >
                 <strong>{t.nombre}</strong>
-                <br />
-                {pp(diff)}
+                <span>{pp(diff)}</span>
               </div>
             ))}
           </div>
           <p className={styles.subtle}>
-            Naranja: aumento · Azul: disminución · Gris: sin cambio
+            Naranja: aumento · Verde: disminución · Gris: sin cambio
           </p>
         </div>
         <ChartExportBar

@@ -1,33 +1,16 @@
 "use client";
 
-import { useRef } from "react";
-import { TrendingUp } from "lucide-react";
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  LabelList,
-  XAxis,
-  YAxis,
-} from "recharts";
-import { Badge } from "@/components/ui/badge";
+import { useRef, useState } from "react";
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/components/ui/chart";
 import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import { pesos, pesosEje, variacionPorcentual } from "@/lib/datos/formato";
-import { cn } from "@/lib/utils";
+import s from "@/components/datos/vivo/Ficha.module.css";
 
 interface CurvaIngresosProps {
   ing: (number | null)[];
@@ -41,13 +24,6 @@ interface CurvaIngresosProps {
 
 const ETIQUETAS_ANOS = ["1.er año", "2.º año", "3.er año", "4.º año", "5.º año"] as const;
 
-const CHART_CONFIG: ChartConfig = {
-  ingreso: {
-    label: "Sueldo bruto promedio",
-    color: "#2563eb",
-  },
-};
-
 export function CurvaIngresos({
   ing,
   factorIpc = 1,
@@ -58,6 +34,7 @@ export function CurvaIngresos({
   edicion = "2026-2027",
 }: CurvaIngresosProps) {
   const captureRef = useRef<HTMLDivElement>(null);
+  const [elegido, setElegido] = useState<number | null>(null);
   const puntos = ETIQUETAS_ANOS.map((ano, idx) => {
     const raw = ing[idx] ?? null;
     const valor = raw !== null ? Math.round(raw * factorIpc) : null;
@@ -70,7 +47,6 @@ export function CurvaIngresos({
   );
   const primerDato = conDatos.length > 0 ? conDatos[0] : null;
   const ultimoDato = conDatos.length > 0 ? conDatos[conDatos.length - 1] : null;
-  const ultimoIdx = ultimoDato ? ultimoDato.idx : -1;
 
   const crecimientoRatio =
     primerDato &&
@@ -89,9 +65,9 @@ export function CurvaIngresos({
 
   if (conDatos.length === 0) {
     return (
-      <Card className="gap-2 rounded-xl border border-border bg-card py-6 shadow-xs ring-0">
+      <Card className={s.panel}>
         <CardHeader className="px-6">
-          <CardTitle className="text-base font-semibold text-foreground">
+          <CardTitle className={s.tituloPanel}>
             Evolución del sueldo (1.er a 5.º año)
           </CardTitle>
         </CardHeader>
@@ -108,127 +84,90 @@ export function CurvaIngresos({
     );
   }
 
-  return (
-    <Card className="gap-4 rounded-xl border border-border bg-card py-6 shadow-xs ring-0">
-      <div ref={captureRef} className="space-y-4">
-      <CardHeader className="px-6">
-        <CardTitle className="text-base font-semibold text-foreground">
-          Sueldo bruto mensual del 1.er al 5.º año
-        </CardTitle>
-        <CardDescription className="text-xs">
-          Expresado en {etiquetaPesos} · Titulados con empleo formal
-        </CardDescription>
-        {crecimientoRatio !== null ? (
-          <CardAction>
-            <Badge
-              variant="secondary"
-              className={cn(
-                "h-auto gap-1 rounded-md border px-2.5 py-1 text-xs font-medium tabular-nums",
-                crecimientoRatio >= 0
-                  ? "border-emerald-200/80 bg-emerald-50 text-emerald-800"
-                  : "border-rose-200/80 bg-rose-50 text-rose-800"
-              )}
-            >
-              <TrendingUp className="size-3.5" aria-hidden="true" />
-              {variacionPorcentual(crecimientoRatio)} {etiquetaCrecimiento}
-            </Badge>
-          </CardAction>
-        ) : null}
-      </CardHeader>
+  const activo = elegido !== null && puntos[elegido].valor !== null ? elegido : ultimoDato!.idx;
+  const mayor = Math.max(...conDatos.map((p) => p.valor));
+  const salto = mayor > 2_500_000 ? 1_000_000 : 500_000;
+  const tope = Math.ceil((mayor * 1.04) / salto) * salto;
+  const x = (i: number) => 6 + i * 22;
+  const y = (valor: number) => 100 - (valor / tope) * 100;
+  const linea = `M${conDatos.map((p) => `${x(p.idx)} ${y(p.valor).toFixed(2)}`).join(" L")}`;
+  const marcas = Array.from({ length: Math.round(tope / salto) + 1 }, (_, i) => i * salto);
+  const seleccion = puntos[activo];
 
-      <CardContent className="px-6">
-        {primerDato && ultimoDato && primerDato.idx !== ultimoDato.idx ? (
-          <div className="mb-3 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border border-border/70 bg-slate-50/70 px-3.5 py-2 text-xs tabular-nums">
-            <div className="flex items-baseline gap-2">
-              <span className="text-muted-foreground">{primerDato.ano}:</span>
-              <span className="font-semibold text-foreground">{pesos(primerDato.valor)}</span>
-            </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-muted-foreground">{ultimoDato.ano}:</span>
-              <span className="font-semibold text-blue-700">{pesos(ultimoDato.valor)}</span>
+  return (
+    <Card className={s.panel}>
+      <div ref={captureRef} className="space-y-4">
+        <CardHeader className="px-6">
+          <CardTitle className={s.tituloPanel}>Sueldo bruto mensual del 1.er al 5.º año</CardTitle>
+          <CardDescription className="text-sm">
+            Expresado en {etiquetaPesos} · Titulados con empleo formal
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent className={s.curva}>
+          <p className={s.curvaLectura} aria-live="polite">
+            <strong>{pesos(seleccion.valor)}</strong>
+            <span>
+              al {seleccion.ano}
+              {crecimientoRatio !== null ? ` · ${variacionPorcentual(crecimientoRatio)} ${etiquetaCrecimiento}` : ""}
+            </span>
+          </p>
+
+          <div className={s.plano}>
+            {marcas.map((m) => (
+              <i key={m} className={s.rejilla} style={{ top: `${y(m)}%` }} aria-hidden="true">
+                <span>{pesosEje(m)}</span>
+              </i>
+            ))}
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path fill="#3442de" fillOpacity={0.1} d={`${linea} L${x(ultimoDato!.idx)} 100 L${x(primerDato!.idx)} 100 Z`} />
+              <path
+                d={linea}
+                fill="none"
+                stroke="#3442de"
+                strokeWidth={3.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+            {conDatos.map((p) => (
+              <span
+                key={p.idx}
+                className={s.nodo}
+                data-activo={p.idx === activo || undefined}
+                style={{ left: `${x(p.idx)}%`, top: `${y(p.valor)}%` }}
+                aria-hidden="true"
+              >
+                <b>
+                  <span>{pesos(p.valor)}</span>
+                  <span>{pesosEje(Math.round(p.valor / 100_000) * 100_000)}</span>
+                </b>
+              </span>
+            ))}
+            <div className={s.columnas} role="group" aria-label="Elegir año desde la titulación">
+              {puntos.map((p) => (
+                <button
+                  key={p.ano}
+                  type="button"
+                  aria-pressed={p.idx === activo}
+                  aria-label={`${p.ano}: ${p.valor === null ? "sin dato" : pesos(p.valor)}`}
+                  onClick={() => setElegido(p.idx)}
+                  onPointerEnter={() => setElegido(p.idx)}
+                  onFocus={() => setElegido(p.idx)}
+                  disabled={p.valor === null}
+                >
+                  {p.ano}
+                </button>
+              ))}
             </div>
           </div>
-        ) : null}
 
-        <ChartContainer config={CHART_CONFIG} className="h-[270px] w-full tabular-nums">
-          <AreaChart data={puntos} margin={{ top: 32, right: 20, left: 6, bottom: 8 }}>
-            <defs>
-              <linearGradient id="curvaIngGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#2563eb" stopOpacity={0.18} />
-                <stop offset="95%" stopColor="#2563eb" stopOpacity={0.01} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-            <XAxis
-              dataKey="ano"
-              tickLine={false}
-              axisLine={{ stroke: "#e2e8f0" }}
-              tick={{ fill: "#64748b", fontSize: 12 }}
-            />
-            <YAxis
-              tickLine={false}
-              axisLine={false}
-              width={58}
-              domain={[0, "auto"]}
-              tickFormatter={(v: number) => pesosEje(v)}
-              tick={{ fill: "#64748b", fontSize: 12 }}
-            />
-            <ChartTooltip
-              content={
-                <ChartTooltipContent
-                  formatter={(val) => pesos(val)}
-                  labelFormatter={(lbl) => `${String(lbl)} desde la titulación`}
-                />
-              }
-            />
-            <Area
-              type="monotone"
-              dataKey="valor"
-              name="ingreso"
-              stroke="#2563eb"
-              strokeWidth={2.25}
-              fill="url(#curvaIngGrad)"
-              connectNulls={false}
-              dot={{ r: 4, fill: "#2563eb", stroke: "#ffffff", strokeWidth: 2 }}
-              activeDot={{ r: 6, fill: "#1d4ed8", stroke: "#ffffff", strokeWidth: 2 }}
-              isAnimationActive={false}
-            >
-              <LabelList
-                dataKey="valor"
-                content={(props) => {
-                  const { x, y, value, index } = props;
-                  if (
-                    index !== ultimoIdx ||
-                    typeof value !== "number" ||
-                    typeof x !== "number" ||
-                    typeof y !== "number"
-                  ) {
-                    return null;
-                  }
-                  return (
-                    <text
-                      x={x}
-                      y={y - 12}
-                      textAnchor="end"
-                      fill="#1d4ed8"
-                      fontSize={12}
-                      fontWeight={600}
-                      className="tabular-nums"
-                    >
-                      {pesos(value)}
-                    </text>
-                  );
-                }}
-              />
-            </Area>
-          </AreaChart>
-        </ChartContainer>
-
-        <p className="mt-3 border-t border-border/70 pt-3 text-xs text-muted-foreground">
-          Cada punto refleja una generación distinta de egresados; sirve como referencia de
-          progresión salarial, no como aumento garantizado.
-        </p>
-      </CardContent>
+          <p className={s.pie}>
+            Cada punto refleja una generación distinta de egresados; sirve como referencia de
+            progresión salarial, no como aumento garantizado.
+          </p>
+        </CardContent>
       </div>
       <div className="px-6">
         <ChartExportBar

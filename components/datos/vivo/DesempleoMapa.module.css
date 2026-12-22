@@ -1,0 +1,24 @@
+.lienzo { width: 100%; view-timeline: --mapa-desempleo block; }
+.horizontal, .vertical { display: block; width: 100%; height: auto; overflow: visible; }
+.vertical { display: none; }
+.lienzo path { stroke: #f5f5f6; stroke-width: 3; transition: fill .2s, opacity .2s; }
+.lienzo path[data-trama] { pointer-events: none; }
+.lienzo a { cursor: pointer; outline: none; }
+.lienzo a:hover path:first-of-type, .lienzo a[data-activa] path:first-of-type { fill: #131313; }
+.lienzo a:hover path[data-trama], .lienzo a[data-activa] path[data-trama] { opacity: 0; }
+.lienzo a:focus-visible path:first-of-type { fill: #131313; stroke: #3442de; stroke-width: 9; }
+.rumbo { display: flex; justify-content: space-between; max-width: none !important; margin: 0 0 6px; font-size: 13px; color: #5f6067; }
+@media (max-width: 700px) {
+  .horizontal, .rumbo { display: none; }
+  .vertical { display: block; width: auto; height: 600px; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .horizontal a {
+      animation: aparecer linear both;
+      animation-timeline: --mapa-desempleo;
+      animation-range: entry calc(20% + var(--i) * 4%) entry calc(60% + var(--i) * 4%);
+    }
+  }
+}
+@keyframes aparecer { from { opacity: 0; } }

@@ -86,8 +86,8 @@ interface Seleccion {
   tipo: TipoIesKey;
 }
 
-const COLORES = ["#2563eb", "#d97706", "#0f172a"] as const;
-const COLORES_TEXTO = ["#1d4ed8", "#b45309", "#0f172a"] as const;
+const COLORES = ["#3442de", "#d97706", "#0f172a"] as const;
+const COLORES_TEXTO = ["#2a35c2", "#b45309", "#0f172a"] as const;
 
 function primerTipoDisponible(
   c: ComparadorCarreraItem,

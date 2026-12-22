@@ -20,13 +20,13 @@ export function FuenteLinea({
   return (
     <footer
       className={cn(
-        "space-y-1.5 border-t border-border/80 pt-5 text-xs leading-relaxed text-muted-foreground",
+        "space-y-1.5 border-t border-border/80 pt-5 text-[13px] leading-relaxed text-muted-foreground",
         className
       )}
     >
       <p>{textoFuente}</p>
       {conAviso ? (
-        <p className="text-[11px] text-muted-foreground/90">
+        <p>
           Cifras referenciales con datos oficiales. No son una oferta de sueldo ni una garantía de
           empleo. Antes de postular, revisa la información en mifuturo.cl y en cada institución.
         </p>

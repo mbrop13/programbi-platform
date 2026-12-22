@@ -3,10 +3,9 @@
 import * as React from "react";
 import { Check, Copy, Download } from "lucide-react";
 import { toast } from "sonner";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { trackDatosCsvDownload, trackEventOnce } from "@/lib/analytics/marketing";
 import { cn } from "@/lib/utils";
+import b from "./vivo/Bloques.module.css";
 
 export function DatosViewTracker({
   evento = "datos_view",
@@ -34,24 +33,18 @@ export function CsvDownloadButtons() {
         href="/datos/carreras/csv/ranking-carreras.csv"
         download
         onClick={() => handleDownload("ranking-carreras")}
-        className={cn(
-          buttonVariants({ variant: "outline", size: "sm" }),
-          "h-9 gap-2 rounded-lg bg-card px-3.5 text-xs font-medium"
-        )}
+        className={b.chip}
       >
-        <Download className="size-3.5 text-blue-600" aria-hidden="true" />
+        <Download className="mr-2 size-4" aria-hidden="true" />
         ranking-carreras.csv
       </a>
       <a
         href="/datos/carreras/csv/carreras-instituciones.csv"
         download
         onClick={() => handleDownload("carreras-instituciones")}
-        className={cn(
-          buttonVariants({ variant: "outline", size: "sm" }),
-          "h-9 gap-2 rounded-lg bg-card px-3.5 text-xs font-medium"
-        )}
+        className={b.chip}
       >
-        <Download className="size-3.5 text-blue-600" aria-hidden="true" />
+        <Download className="mr-2 size-4" aria-hidden="true" />
         carreras-instituciones.csv
       </a>
     </div>
@@ -73,34 +66,15 @@ export function ComoCitarBox({ cita }: { cita: string }) {
   };
 
   return (
-    <Card className="gap-0 rounded-xl border border-border bg-card py-0 shadow-xs ring-0">
-      <CardContent className="p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold text-foreground">Cómo citar este observatorio</h3>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={copiar}
-            className="h-8 gap-1.5 bg-card text-xs"
-          >
-            {copiado ? (
-              <>
-                <Check className="size-3.5 text-emerald-600" aria-hidden="true" />
-                Copiada
-              </>
-            ) : (
-              <>
-                <Copy className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                Copiar cita
-              </>
-            )}
-          </Button>
-        </div>
-        <p className="mt-3 rounded-lg border border-border bg-muted/50 p-3 font-mono text-xs leading-relaxed text-muted-foreground">
-          {cita}
-        </p>
-      </CardContent>
-    </Card>
+    <div className={cn(b.panel, b.citaCabeza)}>
+      <div>
+        <h3 className={b.tituloBloque}>Cómo citar este observatorio</h3>
+        <p className={cn(b.textoCita, "mt-3")}>{cita}</p>
+      </div>
+      <button type="button" onClick={copiar} className={cn(b.copiar, b.claro)}>
+        {copiado ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
+        {copiado ? "Copiada" : "Copiar cita"}
+      </button>
+    </div>
   );
 }

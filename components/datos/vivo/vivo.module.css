@@ -1,0 +1,107 @@
+/*
+ * "Datos vivos": lenguaje visual de /datos, alineado con la portada del sitio.
+ * Blanco, bloques grises de 28 px, titulares grandes en dos tonos y datos que se mueven.
+ * Los contenedores usan overflow: clip (hidden crea un scroller y detiene las animaciones view()).
+ */
+.tema { --tono: #3442de; --tono-tinta: #2a35c2; --tono-suave: #eceeff; --suave-curva: cubic-bezier(.2,.75,.22,1); }
+.tema[data-tema="ipc"] { --tono: #e8590c; --tono-tinta: #a93c08; --tono-suave: #ffeee3; }
+.tema[data-tema="empleo"] { --tono: #0e7a55; --tono-tinta: #0b6446; --tono-suave: #e2f5ec; }
+
+/* Portada */
+.portada { text-align: center; padding: clamp(24px,4svh,56px) 0 0; }
+.titular {
+  font-size: clamp(2.35rem,5.6vw,5.1rem); font-weight: 610; line-height: 1.06;
+  letter-spacing: -.055em; color: #131313; text-wrap: balance; margin: 0 auto; max-width: 17em;
+}
+.titular2 {
+  font-size: clamp(1.95rem,4vw,3.6rem) !important; font-weight: 600 !important; line-height: 1.07 !important;
+  letter-spacing: -.048em !important; color: #161616; text-wrap: balance; margin: 0;
+}
+.gris { color: #7b7c82; }
+.titular2 .gris { display: block; }
+.bajada {
+  margin: clamp(16px,2.6svh,28px) auto 0; max-width: 34em; color: #5f6067;
+  font-size: clamp(1.03rem,1.5vw,1.32rem); line-height: 1.42; letter-spacing: -.02em; text-wrap: balance;
+}
+.fuente { margin: 14px auto 0; text-align: center; text-wrap: balance; font-size: 13px; color: #63656c; letter-spacing: -.005em; }
+.acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: clamp(22px,3.6svh,38px); }
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 24px;
+  border-radius: 99px; background: #171717; color: #fff !important; font-size: 16px; font-weight: 570;
+  letter-spacing: -.02em; text-decoration: none; transition: background .25s, transform .25s var(--suave-curva);
+}
+.boton:hover { background: #363636; }
+.boton:active { transform: scale(.96); }
+.boton[data-suave] { background: #f0f0f1; color: #151515 !important; }
+.boton[data-suave]:hover { background: #e4e4e6; }
+
+/* Bloques */
+.bloque { position: relative; background: #f5f5f6; border-radius: 28px; padding: clamp(20px,3vw,40px); overflow: clip; min-width: 0; }
+.seccion { padding-top: clamp(72px,9vw,132px); }
+
+/* Símbolos vivos dentro del titular */
+.reel {
+  position: relative; display: inline-block; width: .84em; height: .84em; vertical-align: -.08em;
+  margin: 0 .06em; border-radius: 26%; isolation: isolate;
+}
+.reel > span {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; opacity: 0;
+  background: linear-gradient(155deg,#fff 12%,#f6f6f6 75%,#eee);
+  box-shadow: inset 0 0 0 1px #0000000a, 0 2px 2px #0001, 0 6px 16px -6px #0002;
+}
+.reel > span:first-child { opacity: 1; }
+.reel svg { width: 66%; height: 66%; }
+
+/* Cifra que rueda hasta su valor */
+.cifra { display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.12; }
+.digito { display: inline-block; overflow-x: visible; overflow-y: clip; vertical-align: bottom; }
+.digito > span { display: block; position: relative; }
+.digito > span::before { content: attr(data-antes); position: absolute; left: 0; bottom: 100%; white-space: pre; }
+
+/* Mapa */
+.mapa { display: block; width: 100%; height: auto; overflow: visible; }
+.mapa a { outline-offset: 2px; }
+.mapa path { transition: fill .25s, opacity .25s; }
+.mapa a:hover path, .mapa a:focus-visible path { fill: #131313; }
+
+/* Movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  .portada > * { animation: llegar .6s var(--suave-curva) backwards; }
+  .portada > :nth-child(2) { animation-delay: .07s; }
+  .portada > :nth-child(3) { animation-delay: .13s; }
+  .portada > :nth-child(n+4) { animation-delay: .19s; }
+  /* Una vuelta corta (menos de 5 s) y queda fijo en el primer símbolo. */
+  .reel > span { animation: turno 3.3s calc(var(--fila,0) * .24s + var(--k) * 1.1s) backwards; }
+  .reel > span:first-child { animation-name: turnoPrimero; }
+  .digito > span { animation: rodar 1.15s cubic-bezier(.16,1,.3,1) calc(.15s + var(--i) * 55ms) backwards; }
+  .trazo { stroke-dasharray: 1; animation: trazar 1.7s cubic-bezier(.45,.05,.2,1) .25s backwards; }
+  .crecer { transform-origin: left; animation: crecer .9s var(--suave-curva) calc(var(--i,0) * 45ms) backwards; }
+  .mapa a { animation: asomar .5s var(--suave-curva) calc(.2s + var(--i) * 45ms) backwards; }
+  @supports (animation-timeline: view()) {
+    .revelar { animation: exponer linear backwards; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .alVer.trazo, .alVer .trazo { animation: trazar linear both; animation-timeline: view(); animation-range: entry 30% cover 48%; }
+    .alVer.crecer, .alVer .crecer { animation: crecer linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+    .alVer.cifra .digito > span, .alVer .cifra .digito > span {
+      animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 100%;
+    }
+    /* Atada al scroll no rueda: a medio camino mostraría una cifra falsa. */
+    .alVer.cifra .digito > span::before, .alVer .cifra .digito > span::before { content: none; }
+  }
+}
+@keyframes llegar { from { opacity: 0; transform: translateY(14px); filter: blur(8px); } }
+@keyframes exponer { from { opacity: .35; transform: translateY(34px) scale(.965); } }
+@keyframes turno {
+  0% { opacity: 0; transform: scale(.78); filter: blur(6px); }
+  5%, 29% { opacity: 1; transform: none; filter: blur(0); }
+  34%, 100% { opacity: 0; transform: scale(.78); filter: blur(6px); }
+}
+@keyframes turnoPrimero {
+  0% { opacity: 0; transform: scale(.78); filter: blur(6px); }
+  5%, 29% { opacity: 1; transform: none; filter: blur(0); }
+  34%, 95% { opacity: 0; transform: scale(.78); filter: blur(6px); }
+}
+@keyframes rodar { from { transform: translateY(calc(var(--n) * 100%)); } }
+@keyframes subir { from { transform: translateY(100%); } }
+@keyframes trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes crecer { from { transform: scaleX(0); } }
+@keyframes asomar { from { opacity: 0; transform: translateY(26px); } }

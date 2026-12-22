@@ -8,6 +8,16 @@ export const TIPO_ETIQUETAS: Record<TipoIesKey, { corto: string; plural: string;
   cft: { corto: "CFT", plural: "Centros de Formación Técnica", singular: "Centro de Formación Técnica" },
 };
 
+/**
+ * Años de cálculo de la serie histórica en la edición vigente del SIES (2026-2027). Al cargar una edición
+ * nueva, cambiar sólo aquí: los campos yoy_23_24 y crec_20_24 conservan su nombre original, pero comparan
+ * siempre el último año con el anterior y con el primero.
+ */
+export const ANOS_SERIE = ["2021", "2022", "2023", "2024", "2025"] as const;
+export const ANO_INICIAL = ANOS_SERIE[0];
+export const ANO_PREVIO = ANOS_SERIE[ANOS_SERIE.length - 2];
+export const ANO_FINAL = ANOS_SERIE[ANOS_SERIE.length - 1];
+
 export const TIPO_ORDEN: readonly TipoIesKey[] = ["u", "ip", "cft"];
 
 export interface OfertaResumen {

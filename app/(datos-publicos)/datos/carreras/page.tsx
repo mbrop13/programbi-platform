@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "@/components/datos/EnlaceNavegacionDatos";
-import { ArrowRight, Calculator, Compass, Columns2, GraduationCap } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { CollageCampus } from "@/components/datos/CollageCampus";
+import { EnjambreCarreras } from "@/components/datos/vivo/EnjambreCarreras";
+import { datosEnjambre } from "@/components/datos/vivo/enjambre";
+import { ConTema, Reel, TitularDoble } from "@/components/datos/vivo/Vivo";
+import { CarrerasHerramientas } from "@/components/datos/vivo/CarrerasHerramientas";
+import { CarrerasListas } from "@/components/datos/vivo/CarrerasListas";
+import bloques from "@/components/datos/vivo/Bloques.module.css";
+import enlaces from "@/components/datos/vivo/CarrerasEnlaces.module.css";
+import vivo from "@/components/datos/vivo/vivo.module.css";
 import { ComparadorCarrerasLeadBox } from "@/components/datos/ComparadorCarrerasLeadBox";
-import { getFotoInstitucion } from "@/lib/datos/instituciones-fotos";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   areasUnicas,
@@ -24,9 +28,7 @@ import {
   porcentaje,
   variacionPorcentual,
 } from "@/lib/datos/formato";
-import { getInstitucionVisual } from "@/lib/datos/instituciones-visual";
 import { getIpcSeries } from "@/lib/datos/ipc";
-import { PRESETS_MAP, PRESET_SLUGS } from "@/lib/datos/presets";
 import {
   breadcrumbsSchema,
   datasetCarrerasSchema,
@@ -89,46 +91,11 @@ const CARRERAS_POPULARES = [
   { slug: "enfermeria", label: "Enfermería" },
 ] as const;
 
-// Jerarquía: el comparador es la herramienta más usada (sólida cobalto); el test, sólida tinta;
-// las calculadoras quedan en blanco para no competir.
-const HERRAMIENTAS = [
-  {
-    href: "/datos/carreras/comparar",
-    titulo: "Comparar carreras",
-    desc: "Hasta 3 carreras lado a lado.",
-    icono: Columns2,
-  },
-  {
-    href: "/datos/carreras/test",
-    titulo: "Test por prioridades",
-    desc: "Ordena opciones según tus intereses y presupuesto.",
-    icono: Compass,
-  },
-  {
-    href: "/datos/carreras/retorno",
-    titulo: "Calculadora de retorno",
-    desc: "Lo que cuesta estudiar vs. meses de sueldo.",
-    icono: Calculator,
-  },
-  {
-    href: "/datos/carreras/puntaje-ponderado",
-    titulo: "Puntaje ponderado PAES",
-    desc: "Simula tu ponderación oficial PAES.",
-    icono: GraduationCap,
-  },
-] as const;
-
-// Fotos de campus para el collage de portada (sólo se muestran las que tienen foto con licencia libre).
-const CLAVES_COLLAGE = [
-  "PONTIFICIA UNIVERSIDAD CATOLICA DE CHILE",
-  "UNIVERSIDAD DE CONCEPCION",
-  "UNIVERSIDAD TECNICA FEDERICO SANTA MARIA",
-  "UNIVERSIDAD DE CHILE",
-  "UNIVERSIDAD AUSTRAL DE CHILE",
-  "PONTIFICIA UNIVERSIDAD CATOLICA DE VALPARAISO",
-];
-
-function toMiniFilas(filas: RankingItem[], metrica: (r: RankingItem) => string) {
+function toMiniFilas(
+  filas: RankingItem[],
+  metrica: (r: RankingItem) => string,
+  valor: (r: RankingItem) => number | null,
+) {
   return filas.map((r) => ({
     slug: r.slug,
     tipo: r.tipo,
@@ -136,6 +103,7 @@ function toMiniFilas(filas: RankingItem[], metrica: (r: RankingItem) => string) 
     nombre: r.nombre,
     area: r.area,
     metricaTexto: metrica(r),
+    valor: valor(r),
   }));
 }
 
@@ -148,10 +116,6 @@ export default function CarrerasHubPage() {
   const resumen = resumenHubCarreras();
   const faqs = faqsHubCarreras();
   const tarjetasInstituciones = getTarjetasInstituciones();
-  const fotosCollage = CLAVES_COLLAGE.flatMap((key) => {
-    const foto = getFotoInstitucion(key);
-    return foto ? [{ key, nombre: getInstitucionVisual(key).nombreCorto, foto }] : [];
-  }).slice(0, 3);
 
   const arancelesOrdenados = ranking
     .map((r) => r.arancel_med)
@@ -188,6 +152,20 @@ export default function CarrerasHubPage() {
     .sort((a, b) => (b.ing4 ?? 0) - (a.ing4 ?? 0))
     .slice(0, 10);
 
+  // Ejemplos reales para las miniaturas de las herramientas.
+  const duelo = ["medicina", "enfermeria"].flatMap((slug) => {
+    const r = ranking.find((x) => x.slug === slug && x.tipo === "u");
+    return r?.ing4 ? [{ nombre: r.nombre, sueldo: r.ing4 }] : [];
+  });
+  const medicina = ranking.find((x) => x.slug === "medicina" && x.tipo === "u");
+  const retornoEjemplo =
+    medicina?.arancel_med && medicina.dur_real && medicina.ing4
+      ? {
+          nombre: medicina.nombre,
+          meses: Math.max(1, Math.round((medicina.arancel_med * (medicina.dur_real / 2)) / medicina.ing4)),
+        }
+      : null;
+
   const gruposMiniRanking: GrupoMiniRanking[] = [
     {
       id: "top-u",
@@ -195,7 +173,7 @@ export default function CarrerasHubPage() {
       titulo: "Top 10 en Universidades",
       subtitulo: "Ingreso bruto mensual promedio al 4.º año (pesos de sep-2026)",
       hrefVerMas: "/datos/carreras/mejor-pagadas",
-      filas: toMiniFilas(top10U, (r) => pesos(r.ing4)),
+      filas: toMiniFilas(top10U, (r) => pesos(r.ing4), (r) => r.ing4),
     },
     {
       id: "top-ip",
@@ -203,7 +181,7 @@ export default function CarrerasHubPage() {
       titulo: "Top 10 en Institutos Profesionales",
       subtitulo: "Ingreso bruto mensual promedio al 4.º año (pesos de sep-2026)",
       hrefVerMas: "/datos/carreras/mejor-pagadas",
-      filas: toMiniFilas(top10Ip, (r) => pesos(r.ing4)),
+      filas: toMiniFilas(top10Ip, (r) => pesos(r.ing4), (r) => r.ing4),
     },
     {
       id: "top-cft",
@@ -211,7 +189,7 @@ export default function CarrerasHubPage() {
       titulo: "Top 10 en Centros de Formación Técnica",
       subtitulo: "Ingreso bruto mensual promedio al 4.º año (pesos de sep-2026)",
       hrefVerMas: "/datos/carreras/mejor-pagadas",
-      filas: toMiniFilas(top10Cft, (r) => pesos(r.ing4)),
+      filas: toMiniFilas(top10Cft, (r) => pesos(r.ing4), (r) => r.ing4),
     },
     {
       id: "top-emp",
@@ -219,7 +197,7 @@ export default function CarrerasHubPage() {
       titulo: "Mayor empleabilidad al 1.er año",
       subtitulo: "Carreras con al menos 100 titulados (edición 2026-2027)",
       hrefVerMas: "/datos/carreras/mas-empleabilidad",
-      filas: toMiniFilas(top10Emp, (r) => porcentaje(r.emp1)),
+      filas: toMiniFilas(top10Emp, (r) => porcentaje(r.emp1), (r) => r.emp1),
     },
     {
       id: "top-crec",
@@ -227,7 +205,7 @@ export default function CarrerasHubPage() {
       titulo: "Las que más crecieron en sueldo real (2021–2025)",
       subtitulo: "Variación real al 4.º año con al menos 100 titulados",
       hrefVerMas: "/datos/carreras/crecieron-en-sueldo-real",
-      filas: toMiniFilas(top10Crec, (r) => variacionPorcentual(r.yoy_real_4)),
+      filas: toMiniFilas(top10Crec, (r) => variacionPorcentual(r.yoy_real_4), (r) => r.yoy_real_4),
     },
     {
       id: "top-cortas",
@@ -235,7 +213,7 @@ export default function CarrerasHubPage() {
       titulo: "Carreras cortas mejor pagadas (≤ 4 años reales)",
       subtitulo: "Duración real promedio hasta 8 semestres, ordenadas por ingreso 4.º año",
       hrefVerMas: "/datos/carreras/tecnicas-mejor-pagadas",
-      filas: toMiniFilas(top10Cortas, (r) => `${pesos(r.ing4)} · ${anosDesdeSemestres(r.dur_real)}`),
+      filas: toMiniFilas(top10Cortas, (r) => `${pesos(r.ing4)} · ${anosDesdeSemestres(r.dur_real)}`, (r) => r.ing4),
     },
   ];
 
@@ -276,83 +254,55 @@ export default function CarrerasHubPage() {
   };
 
   return (
-    <div className="mx-auto min-w-0 max-w-6xl space-y-10 overflow-x-clip px-4 py-8 sm:px-6 lg:py-10">
+    <ConTema tema="carreras" className="mx-auto min-w-0 max-w-[1240px] space-y-10 overflow-x-clip px-4 py-6 sm:px-6">
       <DatosViewTracker params={{ pagina: "hub" }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      {/* Portada: pregunta + buscador a la izquierda, collage de campus reales a la derecha */}
-      <div className="min-w-0 space-y-6">
+      {/* Portada: la pregunta, el buscador y las carreras mismas como imagen */}
+      <div className="min-w-0">
         <MigasDatos migas={MIGAS_BASE} />
 
-        <header className="grid min-w-0 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          <div className="min-w-0 space-y-6">
-            <div className="space-y-4">
-              <p className="text-sm font-semibold text-muted-foreground">Carreras en Chile · Edición {meta.edicion}</p>
-              <h1 className="h1-datos text-foreground">
-                ¿Qué estudiar? Compara sueldos y empleabilidad
-              </h1>
-              <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-                Explora sueldos al 4.º año, empleabilidad al 1.er año y aranceles de{" "}
-                {meta.conteos.genericas_unicas} carreras en universidades, IP y CFT.
-              </p>
-            </div>
-
-            <div className="max-w-xl space-y-3">
-              <BuscadorCarreras />
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm text-muted-foreground">Lo más buscado:</span>
-                {CARRERAS_POPULARES.map((c) => (
-                  <Link
-                    key={c.slug}
-                    href={`/datos/carreras/${c.slug}`}
-                    className="inline-flex min-h-10 items-center rounded-full border border-line-strong bg-white px-3.5 text-sm font-medium text-foreground transition-colors hover:border-[#1890ff] hover:bg-[#e6f4ff] hover:text-[#0958d9]"
-                  >
-                    {c.label}
-                  </Link>
-                ))}
-              </div>
+        <header className={vivo.portada}>
+          <h1 className={vivo.titular}>
+            ¿Qué estudiar? <Reel simbolos={["puntos", "peso", "anillo"]} /> Compara sueldos{" "}
+            <Reel simbolos={["barras", "curva", "puntos"]} fila={1} /> y empleabilidad
+          </h1>
+          <p className={vivo.bajada}>
+            Explora sueldos al 4.º año, empleabilidad al 1.er año y aranceles de{" "}
+            {meta.conteos.genericas_unicas} carreras en universidades, IP y CFT.
+          </p>
+          <div className="mx-auto mt-8 max-w-xl space-y-4 text-left">
+            <BuscadorCarreras />
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {CARRERAS_POPULARES.map((c) => (
+                <Link
+                  key={c.slug}
+                  href={`/datos/carreras/${c.slug}`}
+                  className="inline-flex min-h-11 items-center rounded-full bg-wash px-4 text-[15px] font-medium text-foreground transition-colors hover:bg-slate-200"
+                >
+                  {c.label}
+                </Link>
+              ))}
             </div>
           </div>
-
-          <CollageCampus
-            fotos={fotosCollage}
-            carreras={meta.conteos.genericas_unicas}
-            programas={meta.conteos.filas_C}
-          />
         </header>
-        <p className="text-xs text-muted-foreground">
-          Fuente mifuturo.cl (SIES, Mineduc) · Pesos de septiembre de 2026 · Revisado el {fechaCorta(meta.fetched_at)}
-        </p>
+
+        <section aria-labelledby="enjambre-titulo" className="mt-10 lg:mt-14">
+          <h2 id="enjambre-titulo" className="sr-only">
+            Las carreras de Chile según sueldo, empleabilidad y área
+          </h2>
+          <EnjambreCarreras datos={datosEnjambre()} />
+          <p className={vivo.fuente}>
+            Cada punto es una carrera y su tamaño, la cantidad de titulados. Fuente mifuturo.cl (SIES, Mineduc),
+            edición {meta.edicion} · Pesos de septiembre de 2026 · Revisado el {fechaCorta(meta.fetched_at)}
+          </p>
+        </section>
       </div>
 
-      <section aria-labelledby="herramientas-titulo">
-        <h2 id="herramientas-titulo" className="sr-only">
-          Herramientas interactivas
-        </h2>
-        <ul className="datos-herramientas grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {HERRAMIENTAS.map((tool) => (
-            <li key={tool.href}>
-              <Link
-                href={tool.href}
-                className="group"
-              >
-                <tool.icono size={23} aria-hidden />
-                <span className="font-display text-xl leading-tight font-bold">{tool.titulo}</span>
-                <span className="flex items-end justify-between gap-3 text-[15px] leading-snug">
-                  {tool.desc}
-                  <ArrowRight
-                    className="size-5 shrink-0 transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <CarrerasHerramientas duelo={duelo} retorno={retornoEjemplo} />
 
       {/* Top 10 directo arriba de los filtros + CTA contextual */}
       <Top10Directo
@@ -365,52 +315,28 @@ export default function CarrerasHubPage() {
       <CtaContextualRanking areaContexto="datos" rankingSlug="hub-carreras" />
 
       {/* Explorador interactivo principal (Áreas visuales + TanStack DataTable / Tarjetas + Scatter) */}
-      <section id="explorar-carreras" aria-label="Ranking interactivo de carreras" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+      <section id="explorar-carreras" aria-label="Ranking interactivo de carreras" className={`${vivo.seccion} space-y-4`}>
+        <div className="space-y-5">
           <div>
-            <h2 className="h2-datos text-foreground">Explora y compara las carreras</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <TitularDoble gris="las carreras">Explora y compara</TitularDoble>
+            <p className="mt-3 max-w-xl text-base text-muted-foreground">
               Filtra por área, tipo de institución, región, arancel o duración. Haz clic en cualquier
               carrera para ver su ficha completa.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 text-xs font-semibold">
-            <Link
-              href="/datos/carreras/areas"
-              className="rounded-full border border-line bg-white px-3 py-1.5 text-foreground hover:border-blue-600 hover:text-blue-700"
-            >
-              Ver por área
-            </Link>
-            <Link
-              href="/datos/carreras/regiones"
-              className="rounded-full border border-line bg-white px-3 py-1.5 text-foreground hover:border-blue-600 hover:text-blue-700"
-            >
-              Ver por región
-            </Link>
-            <Link
-              href="/datos/carreras/instituciones"
-              className="rounded-full border border-line bg-white px-3 py-1.5 text-foreground hover:border-blue-600 hover:text-blue-700"
-            >
-              Ver por institución
-            </Link>
-            <Link
-              href="/datos/carreras/tecnologia-y-datos"
-              className="rounded-full border border-line bg-white px-3 py-1.5 text-foreground hover:border-blue-600 hover:text-blue-700"
-            >
-              Carreras de tecnología y datos en Chile
-            </Link>
+          <div className={enlaces.vistas}>
+            <Link href="/datos/carreras/areas">Ver por área</Link>
+            <Link href="/datos/carreras/regiones">Ver por región</Link>
+            <Link href="/datos/carreras/instituciones">Ver por institución</Link>
+            <Link href="/datos/carreras/tecnologia-y-datos">Carreras de tecnología y datos en Chile</Link>
           </div>
         </div>
 
         {regionesDestacadas.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-medium text-muted-foreground">Regiones principales:</span>
+          <div className={enlaces.regiones}>
+            <span>Regiones principales:</span>
             {regionesDestacadas.map((reg) => (
-              <Link
-                key={reg.slug}
-                href={`/datos/carreras/regiones/${reg.slug}`}
-                className="rounded-full border border-line bg-white px-2.5 py-1 font-medium text-muted-foreground transition-colors hover:border-blue-600 hover:text-blue-700"
-              >
+              <Link key={reg.slug} href={`/datos/carreras/regiones/${reg.slug}`}>
                 {reg.nombre}
               </Link>
             ))}
@@ -427,19 +353,19 @@ export default function CarrerasHubPage() {
           ipcSeries={ipcSeries}
         >
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-white px-4 py-1.5 text-sm text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-wash px-4 py-1.5 text-sm text-muted-foreground">
               <span>
                 Universidades · Mejor sueldo (4.º año) · Pesos de {mesCorto(meta.pesos_de)}
               </span>
               <div className="flex gap-3">
                 <Link
-                  className="inline-flex min-h-10 items-center font-semibold text-blue-700 hover:underline"
+                  className="inline-flex min-h-11 items-center font-semibold text-blue-700 hover:underline"
                   href="/datos/carreras/mejor-pagadas"
                 >
                   Mejor pagadas
                 </Link>
                 <Link
-                  className="inline-flex min-h-10 items-center font-semibold text-blue-700 hover:underline"
+                  className="inline-flex min-h-11 items-center font-semibold text-blue-700 hover:underline"
                   href="/datos/carreras/mas-empleabilidad"
                 >
                   Más empleabilidad
@@ -448,11 +374,11 @@ export default function CarrerasHubPage() {
             </div>
             <TablaRankingCarreras rows={initialTop25U} />
           </div>
-          <section aria-labelledby="heading-scatter-inicial" className="mt-8 space-y-3">
+          <section aria-labelledby="heading-scatter-inicial" className={`${vivo.seccion} space-y-3`}>
             <div>
-              <h2 id="heading-scatter-inicial" className="h2-datos text-foreground">
-                Mapa sueldo vs. empleabilidad
-              </h2>
+              <TitularDoble id="heading-scatter-inicial" gris="vs. empleabilidad">
+                Mapa sueldo
+              </TitularDoble>
               <p className="mt-1 text-sm text-muted-foreground">
                 Cada punto es una carrera en universidades según los filtros activos.
               </p>
@@ -466,59 +392,25 @@ export default function CarrerasHubPage() {
       </section>
 
       {/* Instituciones destacadas U / IP / CFT */}
-      <InstitucionesDestacadas instituciones={tarjetasInstituciones} />
+      <section aria-labelledby="instituciones-destacadas-titulo" className={vivo.seccion}>
+        <InstitucionesDestacadas instituciones={tarjetasInstituciones} />
+      </section>
 
       {/* Carreras destacadas con alta afinidad a datos, Power BI y SQL */}
       <CarrerasAltaAfinidad />
 
       {/* Rankings rápidos consolidados con Tabs (SSR keepMounted) */}
-      <section aria-label="Rankings rápidos destacados">
+      <section aria-label="Rankings rápidos destacados" className={vivo.seccion}>
         <HubRankingsRapidos grupos={gruposMiniRanking} />
       </section>
 
       {/* Búsquedas curadas (Presets SEO) */}
-      <section aria-labelledby="vistas-curadas-titulo" className="space-y-3">
-        <div>
-          <h2 id="vistas-curadas-titulo" className="h2-datos text-foreground">
-            Listas para revisar en un minuto
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Cruces preparados con las preguntas más comunes de postulantes y familias.
-          </p>
-        </div>
-
-        <ol className="grid border-t border-line-strong sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
-          {PRESET_SLUGS.map((slug, i) => {
-            const p = PRESETS_MAP[slug];
-            return (
-              <li key={slug} className="border-b border-line">
-                <Link
-                  href={`/datos/carreras/${slug}`}
-                  className="group flex h-full gap-4 py-5"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="font-display text-3xl leading-none font-extrabold text-blue-200 transition-colors group-hover:text-carreras"
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-lg font-bold text-foreground group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
-                      {p.tituloCorto}
-                    </h3>
-                    <span className="mt-1 block text-[15px] leading-snug text-muted-foreground">
-                      {p.descriptionSeo}
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
+      <section aria-labelledby="vistas-curadas-titulo" className={vivo.seccion}>
+        <CarrerasListas />
       </section>
 
       {/* Directorio completo visible en SSR por área del conocimiento */}
-      <section aria-label="Directorio completo de carreras">
+      <section aria-label="Directorio completo de carreras" className={vivo.seccion}>
         <HubDirectorioAreas
           grupos={gruposDirectorio}
           totalCarreras={meta.conteos.genericas_unicas}
@@ -527,14 +419,14 @@ export default function CarrerasHubPage() {
       </section>
 
       {/* Bloque de conocimiento agrupado */}
-      <section aria-label="Información y metodología">
+      <section aria-label="Información y metodología" className={vivo.seccion}>
         <Tabs defaultValue="resumen" className="flex flex-col gap-4">
           <div className="-mx-1 overflow-x-auto px-1 pb-1">
-            <TabsList className="inline-flex h-10 w-max flex-nowrap gap-1 bg-muted p-1">
-              <TabsTrigger value="resumen" className="px-3.5 text-xs font-medium sm:text-sm">
+            <TabsList className={bloques.pestanas}>
+              <TabsTrigger value="resumen" className={bloques.pestana}>
                 Resumen ejecutivo
               </TabsTrigger>
-              <TabsTrigger value="metodologia" className="px-3.5 text-xs font-medium sm:text-sm">
+              <TabsTrigger value="metodologia" className={bloques.pestana}>
                 Metodología y cita
               </TabsTrigger>
             </TabsList>
@@ -548,53 +440,48 @@ export default function CarrerasHubPage() {
           </TabsContent>
 
           <TabsContent value="metodologia" keepMounted className="mt-0 space-y-4 data-[hidden]:hidden">
-            <Card className="gap-0 rounded-xl border border-border bg-card py-0 shadow-xs ring-0">
-              <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <h2 className="text-base font-semibold text-foreground">
-                    Descarga los datos abiertos (CSV)
-                  </h2>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Bases limpias listas para analizar en Excel, Power BI, SQL o Python.
-                  </p>
-                </div>
-                <CsvDownloadButtons />
-              </CardContent>
-            </Card>
+            <div className={`${bloques.panel} ${bloques.descarga}`}>
+              <div>
+                <h2 className={bloques.tituloBloque}>Descarga los datos abiertos (CSV)</h2>
+                <p>Bases limpias listas para analizar en Excel, Power BI, SQL o Python.</p>
+              </div>
+              <CsvDownloadButtons />
+            </div>
 
             <ComoCitarBox cita={cita} />
 
-            <Card
-              aria-labelledby="metodologia-breve-titulo"
-              className="prose-datos gap-0 rounded-xl border border-border bg-card py-0 shadow-xs ring-0"
-            >
-              <CardContent className="p-6 text-sm leading-relaxed text-muted-foreground">
-                <h2 id="metodologia-breve-titulo" className="text-lg font-semibold text-foreground">
+            <section aria-labelledby="metodologia-breve-titulo" className={`${bloques.panel} ${bloques.resumen}`}>
+                <h2 id="metodologia-breve-titulo" className={bloques.tituloBloque}>
                   Nota metodológica
                 </h2>
-                <p className="mt-3">
+                <div className={bloques.lectura}>
+                <p>
                   Los ingresos y tasas de empleabilidad provienen de{" "}
                   <strong className="font-medium text-foreground">Estadísticas por Carrera</strong>{" "}
                   del Servicio de Información de Educación Superior (SIES, www.mifuturo.cl), edición{" "}
                   {meta.edicion}, elaborados mediante cruces con el Servicio de Impuestos Internos
                   (SII) en pesos constantes de septiembre de 2026.
                 </p>
-                <p className="mt-2">
+                <p>
                   La oferta académica, aranceles, vacantes, acreditación y puntajes PAES
                   promedio de matriculados corresponden al{" "}
                   <strong className="font-medium text-foreground">Buscador de Carreras</strong> del
                   SIES (edición {meta.aranceles_edicion}). Los datos oficiales no desagregan sueldos por región ni por jornada debido al
                   secreto tributario del SII.
                 </p>
-              </CardContent>
-            </Card>
+                </div>
+            </section>
           </TabsContent>
         </Tabs>
       </section>
 
-      <PorQueCambianRankings comparativa={comparativaEdicionCarreras()} />
-
-      <MetodologiaRanking meta={meta} />
+      <details className={enlaces.plegable}>
+        <summary>Por qué cambian los rankings y cómo se calculan</summary>
+        <div>
+          <PorQueCambianRankings comparativa={comparativaEdicionCarreras()} />
+          <MetodologiaRanking meta={meta} />
+        </div>
+      </details>
 
       <RecursoCitableRanking
         rankingSlug="mejor-pagadas"
@@ -615,6 +502,6 @@ export default function CarrerasHubPage() {
       <CtaDatos pagina="/datos/carreras" />
 
       <FuenteLinea edicion={meta.edicion} conAviso />
-    </div>
+    </ConTema>
   );
 }

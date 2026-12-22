@@ -1,0 +1,71 @@
+.tabla { container-type: inline-size; }
+.marco { min-width: 0; overflow: clip; border-radius: 24px; background: #f5f5f6; padding: 6px; }
+.marco table { background: #fff; border-radius: 18px; border-collapse: separate; border-spacing: 0; }
+.marco th, .marco td { border-bottom: 1px solid #ececef; }
+.marco tr:last-child td { border-bottom: 0; }
+.cabecera:hover { background: transparent; }
+.fila { transition: background .2s; }
+.fila:hover { background: #f7f7f9; }
+.puesto { display: block; text-align: center; font-size: 15px; font-weight: 600; letter-spacing: -.03em; color: #63656c; font-variant-numeric: tabular-nums; }
+.carrera { min-width: 165px; max-width: 240px; white-space: normal; }
+.nombre { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15.5px; font-weight: 610; letter-spacing: -.022em; line-height: 1.25; color: #161616; }
+.nombre:hover, .fila:hover .nombre { color: var(--tono-tinta, #2a35c2); }
+.nombre:hover { text-decoration: underline; }
+
+.sueldo { display: grid; gap: 6px; justify-items: end; min-width: 118px; font-variant-numeric: tabular-nums; }
+.sueldo b { font-size: 16px; font-weight: 610; letter-spacing: -.028em; color: #161616; }
+.sueldo span { display: block; }
+.sueldo > span[aria-hidden] { width: 100%; height: 4px; border-radius: 99px; background: #ececef; }
+.sueldo i { display: block; height: 100%; border-radius: inherit; background: var(--tono, #3442de); transform-origin: left; transition: filter .2s; }
+.fila:hover .sueldo i { filter: brightness(.72); }
+
+.comparar { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: 99px; background: #f0f0f1; color: #161616; font-size: 12.5px; font-weight: 570; transition: background .2s, color .2s; }
+.comparar:hover { background: #e4e4e7; }
+.comparar[aria-pressed="true"] { background: #171717; color: #fff; }
+.comparar:disabled { opacity: .55; }
+
+.paginas { padding: 4px 6px; }
+.paginas button { min-height: 44px; border-radius: 99px; }
+.tabla > div:first-child button { min-height: 44px; border-radius: 99px; }
+
+/* En pantallas angostas cada fila es una ficha compacta y la cabecera, una tira para ordenar. */
+@container (max-width: 640px) {
+  .marco { padding: 4px; border-radius: 20px; }
+  .marco table, .marco thead, .marco tbody { display: block; width: 100%; }
+  .marco thead tr { display: flex; gap: 6px; overflow-x: auto; padding: 8px; border-bottom: 1px solid #ececef; scrollbar-width: thin; }
+  .marco th { display: flex; flex: none; align-items: center; height: 44px; border: 0; border-radius: 99px; background: #f5f5f6; padding: 0 6px 0 14px; }
+  .marco th > div { gap: 0; }
+  .marco th button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 32px; }
+  .marco th[data-col="rank"], .marco th[data-col="rango"], .marco th[data-col="comparar"] { display: none; }
+  .fila {
+    display: grid; grid-template-columns: 22px minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr) 44px;
+    grid-template-areas: "r n n s s c" "r e a d t t"; column-gap: 6px; row-gap: 6px; align-items: center;
+    padding: 10px 6px 10px 2px; border-bottom: 1px solid #ececef;
+  }
+  .fila:last-child { border-bottom: 0; }
+  .marco .fila td { display: block; min-width: 0; padding: 0; border: 0; white-space: normal; }
+  .fila [data-col="rank"] { grid-area: r; align-self: start; }
+  .fila [data-col="nombre"] { grid-area: n; }
+  .fila [data-col="ing4"] { grid-area: s; }
+  .fila [data-col="emp1"] { grid-area: e; }
+  .fila [data-col="arancel_med"] { grid-area: a; }
+  .fila [data-col="dur_real"] { grid-area: d; }
+  .fila [data-col="retorno"] { grid-area: t; }
+  .fila [data-col="comparar"] { grid-area: c; }
+  .marco .fila td[data-col="rango"] { display: none; }
+  .carrera { min-width: 0; max-width: none; }
+  .sueldo { min-width: 0; }
+  .fila td[data-col="emp1"] > div, .fila td[data-col="arancel_med"] > div, .fila td[data-col="dur_real"] > div, .fila td[data-col="retorno"] > div { text-align: left; font-size: 12px; }
+  .fila td[data-col="emp1"]::before, .fila td[data-col="arancel_med"]::before, .fila td[data-col="dur_real"]::before, .fila td[data-col="retorno"]::before { display: block; font-size: 11px; color: #63656c; line-height: 1.6; }
+  .fila td[data-col="emp1"]::before { content: "Empleo"; }
+  .fila td[data-col="arancel_med"]::before { content: "Arancel"; }
+  .fila td[data-col="dur_real"]::before { content: "Duración"; }
+  .fila td[data-col="retorno"]::before { content: "Retorno"; }
+  .comparar { width: 44px; height: 44px; padding: 0; }
+  .comparar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sueldo i { animation: llenar .7s cubic-bezier(.2,.75,.22,1) backwards; }
+}
+@keyframes llenar { from { transform: scaleX(0); } }

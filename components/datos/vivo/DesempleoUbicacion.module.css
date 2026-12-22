@@ -1,0 +1,25 @@
+.escena { margin-top: 32px; }
+.cabeza { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 56px; align-items: center; margin-bottom: 36px; }
+.puesto { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; max-width: none !important; margin: 0; font-size: 1.15rem; color: #55565c; }
+.puesto strong { font-size: clamp(5rem, 11vw, 8.5rem); font-weight: 610; line-height: 1; letter-spacing: -.065em; color: var(--tono); }
+.duelo { display: grid; gap: 14px; min-width: 0; }
+.duelo p { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; max-width: none !important; margin: 0 0 6px; }
+.duelo p strong { font-size: 1.5rem; font-weight: 620; letter-spacing: -.035em; white-space: nowrap; }
+.duelo .brecha { justify-content: flex-start; margin: 0; font-size: 15px; color: #55565c; }
+.duelo .brecha strong { font-size: 1rem; color: #131313; }
+.canal { display: block; height: 16px; border-radius: 99px; background: #e7e8ea; }
+.canal > span { display: block; height: 100%; border-radius: 99px; background: #7b7c82; }
+.canal > span[data-propia] { background: var(--tono); }
+.columnas { position: relative; display: flex; align-items: flex-end; gap: clamp(3px, .8vw, 10px); height: 140px; margin-top: 40px; }
+.columnas span { flex: 1; min-width: 0; border-radius: 6px 6px 0 0; background: #cfd1d6; }
+.columnas span[data-propia] { background: var(--tono); }
+.columnas span[data-nota] { background-image: repeating-linear-gradient(135deg, transparent 0 4px, #13131340 4px 6px); }
+.columnas i { position: absolute; left: 0; right: 0; border-top: 2px dashed #131313; }
+.pie { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; max-width: none !important; margin: 10px 0 0; font-size: 13px; color: #55565c; }
+@media (min-width: 800px) { .cabeza { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .columnas span { transform-origin: bottom; animation: subir linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+  }
+}
+@keyframes subir { from { transform: scaleY(0); } }

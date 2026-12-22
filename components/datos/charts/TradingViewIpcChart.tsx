@@ -19,17 +19,6 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -38,6 +27,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import s from "@/components/datos/vivo/InflacionGrafico.module.css";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { trackDatosChartDownload } from "@/lib/analytics/marketing";
 import {
@@ -146,7 +136,7 @@ export function TradingViewIpcChart({ serie, className }: TradingViewIpcChartPro
     const chart = createChart(container, {
       layout: {
         background: { type: ColorType.Solid, color: "#FFFFFF" },
-        textColor: "#475569",
+        textColor: "#55575d",
         fontFamily: "var(--font-sans), system-ui, -apple-system, sans-serif",
         fontSize: 12,
         attributionLogo: false,
@@ -154,30 +144,30 @@ export function TradingViewIpcChart({ serie, className }: TradingViewIpcChartPro
       width: container.clientWidth,
       height: container.clientHeight || 340,
       grid: {
-        vertLines: { color: "#F1F5F9" },
-        horzLines: { color: "#F1F5F9" },
+        vertLines: { visible: false },
+        horzLines: { color: "#eeeef0" },
       },
       crosshair: {
         mode: CrosshairMode.Normal,
         vertLine: {
-          color: "#0F172A",
+          color: "#131313",
           width: 1,
           style: LineStyle.Dashed,
-          labelBackgroundColor: "#0F172A",
+          labelBackgroundColor: "#131313",
         },
         horzLine: {
-          color: "#0F172A",
+          color: "#131313",
           width: 1,
           style: LineStyle.Dashed,
-          labelBackgroundColor: "#0F172A",
+          labelBackgroundColor: "#131313",
         },
       },
       rightPriceScale: {
-        borderColor: "#E2E8F0",
+        borderVisible: false,
         scaleMargins: { top: 0.14, bottom: 0.1 },
       },
       timeScale: {
-        borderColor: "#E2E8F0",
+        borderColor: "#dfe0e3",
         timeVisible: false,
         rightOffset: 2,
         barSpacing: 18,
@@ -205,15 +195,15 @@ export function TradingViewIpcChart({ serie, className }: TradingViewIpcChartPro
 
     if (mode === "indice") {
       const series = chart.addSeries(AreaSeries, {
-        lineColor: "#2563EB",
+        lineColor: "#e8590c",
         lineWidth: 2,
-        topColor: "rgba(37, 99, 235, 0.22)",
-        bottomColor: "rgba(37, 99, 235, 0.01)",
+        topColor: "rgba(232, 89, 12, 0.24)",
+        bottomColor: "rgba(232, 89, 12, 0.01)",
         crosshairMarkerVisible: true,
         crosshairMarkerRadius: 5,
         crosshairMarkerBorderColor: "#FFFFFF",
         crosshairMarkerBorderWidth: 2,
-        crosshairMarkerBackgroundColor: "#2563EB",
+        crosshairMarkerBackgroundColor: "#e8590c",
         priceLineVisible: false,
         lastValueVisible: true,
       });
@@ -237,7 +227,7 @@ export function TradingViewIpcChart({ serie, className }: TradingViewIpcChartPro
         activeSeriesPoints.map((p) => {
           const val = p.momPct ?? 0;
           const color =
-            val > 0.001 ? "#2563EB" : val < -0.001 ? "#10B981" : "#94A3B8";
+            val > 0.001 ? "#e8590c" : val < -0.001 ? "#6b6d74" : "#b9bbc0";
           return {
             time: p.time as Time,
             value: Number(val.toFixed(2)),
@@ -254,15 +244,15 @@ export function TradingViewIpcChart({ serie, className }: TradingViewIpcChartPro
       });
     } else {
       const series = chart.addSeries(AreaSeries, {
-        lineColor: "#2563EB",
+        lineColor: "#e8590c",
         lineWidth: 2,
-        topColor: "rgba(37, 99, 235, 0.20)",
-        bottomColor: "rgba(37, 99, 235, 0.01)",
+        topColor: "rgba(232, 89, 12, 0.22)",
+        bottomColor: "rgba(232, 89, 12, 0.01)",
         crosshairMarkerVisible: true,
         crosshairMarkerRadius: 5,
         crosshairMarkerBorderColor: "#FFFFFF",
         crosshairMarkerBorderWidth: 2,
-        crosshairMarkerBackgroundColor: "#2563EB",
+        crosshairMarkerBackgroundColor: "#e8590c",
         priceLineVisible: false,
         lastValueVisible: true,
       });
@@ -440,57 +430,124 @@ export function TradingViewIpcChart({ serie, className }: TradingViewIpcChartPro
   const ultimoMes = enriched[enriched.length - 1]?.mesCortoLabel ?? "";
 
   return (
-    <Card
-      aria-labelledby="ipc-tv-chart-title"
-      className={cn(
-        "gap-0 overflow-hidden rounded-xl border border-border bg-white py-0 shadow-xs ring-0",
-        className
-      )}
-    >
-      <CardHeader className="gap-3 border-b border-border/70 px-5 py-4 sm:px-6">
-        <div className="space-y-1">
-          <CardTitle
-            id="ipc-tv-chart-title"
-            className="text-base font-semibold tracking-tight text-foreground"
+    <section aria-labelledby="ipc-tv-chart-title" className={cn(s.seccion, className)}>
+      <header className={s.encabezado}>
+        <h2 id="ipc-tv-chart-title" className={s.titulo}>
+          Evolución oficial del IPC en Chile
+        </h2>
+        <p>
+          Serie mensual INE (Base 2023 = 100) · {primerMes} a {ultimoMes} ({enriched.length} meses)
+        </p>
+      </header>
+
+      <div className={s.bloque}>
+        {/* Controles de modo y ventana temporal */}
+        <div className={s.controles}>
+          <ToggleGroup
+            type="single"
+            value={mode}
+            onValueChange={(val) => {
+              if (val === "indice" || val === "mensual" || val === "anual") {
+                setMode(val);
+                setHoveredTime(null);
+              }
+            }}
+            aria-label="Modo del gráfico IPC"
+            className={s.modos}
           >
-            Evolución oficial del IPC en Chile
-          </CardTitle>
-          <CardDescription className="text-xs text-muted-foreground">
-            Serie mensual INE (Base 2023 = 100) · {primerMes} a {ultimoMes} ({enriched.length} meses)
-          </CardDescription>
+            <ToggleGroupItem value="indice" className={s.pildora}>
+              Índice IPC (2023=100)
+            </ToggleGroupItem>
+            <ToggleGroupItem value="mensual" className={s.pildora}>
+              Variación mensual (%)
+            </ToggleGroupItem>
+            <ToggleGroupItem value="anual" className={s.pildora}>
+              Inflación 12 meses (%)
+            </ToggleGroupItem>
+          </ToggleGroup>
+
+          {!showTable ? (
+            <div role="group" aria-label="Ventana temporal" className={s.ventana}>
+              {TIMEFRAMES.map((tf) => (
+                <button
+                  key={tf.key}
+                  type="button"
+                  onClick={() => handleTimeframeClick(tf.key)}
+                  aria-pressed={timeframe === tf.key}
+                >
+                  {tf.label}
+                </button>
+              ))}
+            </div>
+          ) : null}
         </div>
 
-        <CardAction className="flex flex-wrap items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => setShowTable((prev) => !prev)}
-            aria-pressed={showTable}
-            className="h-8 gap-1.5 bg-white text-xs font-medium"
-          >
-            {showTable ? (
-              <>
-                <BarChart3 className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                Ver gráfico
-              </>
-            ) : (
-              <>
-                <Table2 className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                Ver tabla
-              </>
-            )}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={handleDescargarCsv}
-            className="h-8 gap-1.5 bg-white text-xs font-medium"
-          >
-            <Download className="size-3.5 text-muted-foreground" aria-hidden="true" />
+        <div ref={captureRef} className={s.lienzo}>
+          {!showTable && hudPoint && hudDisplay ? (
+            <div className={s.lectura}>
+              <p>
+                <span>{formatMesHud(hudPoint.m)}</span>
+                <strong>{hudDisplay.value}</strong>
+                <span>{hudDisplay.unit}</span>
+              </p>
+              <p className={s.delta}>
+                {hudDisplay.deltaDirection > 0 ? (
+                  <TrendingUp aria-hidden="true" />
+                ) : hudDisplay.deltaDirection < 0 ? (
+                  <TrendingDown aria-hidden="true" />
+                ) : null}
+                {hudDisplay.deltaLabel}
+              </p>
+            </div>
+          ) : null}
+
+          {/* Contenedor TradingView o Tabla */}
+          {!showTable ? (
+            <div
+              ref={containerRef}
+              className={s.grafico}
+              role="group"
+              aria-label="Gráfico interactivo de evolución del IPC en Chile"
+            />
+          ) : (
+            <div className={s.tabla} tabIndex={0} role="region" aria-label="Tabla del IPC">
+              <Table className="tabular-nums">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Período</TableHead>
+                    <TableHead className="text-right">Índice IPC</TableHead>
+                    <TableHead className="text-right">Var. mensual</TableHead>
+                    <TableHead className="text-right">Inflación 12m</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {[...enriched].reverse().map((row) => (
+                    <TableRow key={row.m}>
+                      <TableCell className="font-medium">{row.mesLargoLabel}</TableCell>
+                      <TableCell className="text-right font-semibold">{formatNumeroCl(row.v, 2)}</TableCell>
+                      <TableCell className="text-right">
+                        {row.momPct !== null ? formatPctCl(row.momPct, 2, true) : "Sin dato"}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        {row.yoyPct !== null ? formatPctCl(row.yoyPct, 2, false) : "Sin dato"}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+        </div>
+
+        <div className={s.descargas}>
+          <button type="button" onClick={() => setShowTable((prev) => !prev)} aria-pressed={showTable} className={s.accion}>
+            {showTable ? <BarChart3 aria-hidden="true" /> : <Table2 aria-hidden="true" />}
+            {showTable ? "Ver gráfico" : "Ver tabla"}
+          </button>
+          <button type="button" onClick={handleDescargarCsv} className={s.accion}>
+            <Download aria-hidden="true" />
             Exportar CSV
-          </Button>
+          </button>
           <ChartExportBar
             inline
             variant="shadcn"
@@ -509,181 +566,15 @@ export function TradingViewIpcChart({ serie, className }: TradingViewIpcChartPro
             pngDisabled={showTable}
             onBeforeCapture={() => setHoveredTime(null)}
           />
-        </CardAction>
-      </CardHeader>
-
-      <CardContent className="space-y-4 p-5 sm:p-6">
-        {/* Controles de modo y ventana temporal */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <ToggleGroup
-            type="single"
-            value={mode}
-            onValueChange={(val) => {
-              if (val === "indice" || val === "mensual" || val === "anual") {
-                setMode(val);
-                setHoveredTime(null);
-              }
-            }}
-            aria-label="Modo del gráfico IPC"
-            className="gap-1 rounded-lg bg-slate-100 p-1"
-          >
-            <ToggleGroupItem
-              value="indice"
-              className={cn(
-                "h-7 rounded-md border-0 px-2.5 text-xs font-medium shadow-none",
-                mode === "indice"
-                  ? "bg-white text-slate-900 shadow-xs hover:bg-white"
-                  : "bg-transparent text-slate-600 hover:bg-transparent hover:text-slate-900"
-              )}
-            >
-              Índice IPC (2023=100)
-            </ToggleGroupItem>
-            <ToggleGroupItem
-              value="mensual"
-              className={cn(
-                "h-7 rounded-md border-0 px-2.5 text-xs font-medium shadow-none",
-                mode === "mensual"
-                  ? "bg-white text-slate-900 shadow-xs hover:bg-white"
-                  : "bg-transparent text-slate-600 hover:bg-transparent hover:text-slate-900"
-              )}
-            >
-              Variación mensual (%)
-            </ToggleGroupItem>
-            <ToggleGroupItem
-              value="anual"
-              className={cn(
-                "h-7 rounded-md border-0 px-2.5 text-xs font-medium shadow-none",
-                mode === "anual"
-                  ? "bg-white text-slate-900 shadow-xs hover:bg-white"
-                  : "bg-transparent text-slate-600 hover:bg-transparent hover:text-slate-900"
-              )}
-            >
-              Inflación 12 meses (%)
-            </ToggleGroupItem>
-          </ToggleGroup>
-
-          {!showTable ? (
-            <div
-              role="group"
-              aria-label="Ventana temporal"
-              className="inline-flex w-fit items-center gap-1 rounded-lg border border-border bg-white p-0.5"
-            >
-              {TIMEFRAMES.map((tf) => {
-                const active = timeframe === tf.key;
-                return (
-                  <button
-                    key={tf.key}
-                    type="button"
-                    onClick={() => handleTimeframeClick(tf.key)}
-                    aria-pressed={active}
-                    className={cn(
-                      "rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
-                      active
-                        ? "bg-slate-900 text-white"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                    )}
-                  >
-                    {tf.label}
-                  </button>
-                );
-              })}
-            </div>
-          ) : null}
         </div>
+      </div>
 
-        <div ref={captureRef} className="space-y-4">
-        {/* Live Financial HUD */}
-        {!showTable && hudPoint && hudDisplay ? (
-          <div className="flex flex-wrap items-baseline justify-between gap-3 rounded-lg border border-slate-200/80 bg-slate-50/70 px-4 py-3">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                {formatMesHud(hudPoint.m)}
-              </span>
-              <span className="text-2xl font-bold tracking-tight text-slate-900 tabular-nums sm:text-3xl">
-                {hudDisplay.value}
-              </span>
-              <span className="text-xs font-medium text-slate-500">{hudDisplay.unit}</span>
-            </div>
-
-            <Badge
-              variant="secondary"
-              className={cn(
-                "h-auto gap-1 rounded-md px-2.5 py-0.5 text-xs font-semibold tabular-nums",
-                hudDisplay.deltaDirection > 0 &&
-                  "border border-blue-200/80 bg-blue-50 text-blue-700",
-                hudDisplay.deltaDirection < 0 &&
-                  "border border-emerald-200/80 bg-emerald-50 text-emerald-700",
-                hudDisplay.deltaDirection === 0 &&
-                  "border border-slate-200 bg-white text-slate-600"
-              )}
-            >
-              {hudDisplay.deltaDirection > 0 ? (
-                <TrendingUp className="size-3" aria-hidden="true" />
-              ) : hudDisplay.deltaDirection < 0 ? (
-                <TrendingDown className="size-3" aria-hidden="true" />
-              ) : null}
-              {hudDisplay.deltaLabel}
-            </Badge>
-          </div>
-        ) : null}
-
-        {/* Contenedor TradingView o Tabla */}
-        {!showTable ? (
-          <div
-            ref={containerRef}
-            className="min-h-[300px] h-[340px] w-full overflow-hidden rounded-lg border border-slate-100 bg-white"
-            aria-label="Gráfico interactivo de evolución del IPC en Chile"
-          />
-        ) : (
-          <div className="max-h-[400px] overflow-auto rounded-lg border border-border">
-            <Table className="tabular-nums">
-              <TableHeader className="sticky top-0 bg-slate-50">
-                <TableRow className="hover:bg-slate-50">
-                  <TableHead>Período</TableHead>
-                  <TableHead className="text-right">Índice IPC</TableHead>
-                  <TableHead className="text-right">Var. mensual</TableHead>
-                  <TableHead className="text-right">Inflación 12m</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {[...enriched].reverse().map((row) => (
-                  <TableRow key={row.m}>
-                    <TableCell className="font-medium text-foreground">
-                      {row.mesLargoLabel}
-                    </TableCell>
-                    <TableCell className="text-right font-semibold text-foreground">
-                      {formatNumeroCl(row.v, 2)}
-                    </TableCell>
-                    <TableCell
-                      className={cn(
-                        "text-right font-medium",
-                        row.momPct !== null && row.momPct < 0
-                          ? "text-emerald-700"
-                          : "text-muted-foreground"
-                      )}
-                    >
-                      {row.momPct !== null ? formatPctCl(row.momPct, 2, true) : "—"}
-                    </TableCell>
-                    <TableCell className="text-right text-muted-foreground">
-                      {row.yoyPct !== null ? formatPctCl(row.yoyPct, 2, false) : "—"}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-        )}
-        </div>
-      </CardContent>
-
-      <CardFooter className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 bg-slate-50/60 px-5 py-3 text-xs text-muted-foreground sm:px-6">
-        <span>
-          {mode === "anual"
-            ? "Línea punteada indica la meta de inflación del Banco Central de Chile (3,0% anual)."
-            : "Pasa el cursor sobre el gráfico para inspeccionar el detalle mensual."}
-        </span>
-        <span className="font-medium text-slate-600">Fuente: INE · Base 2023 = 100</span>
-      </CardFooter>
-    </Card>
+      <p className={s.pie}>
+        {mode === "anual"
+          ? "Línea punteada indica la meta de inflación del Banco Central de Chile (3,0% anual)."
+          : "Pasa el cursor sobre el gráfico para inspeccionar el detalle mensual."}{" "}
+        Fuente: INE · Base 2023 = 100
+      </p>
+    </section>
   );
 }

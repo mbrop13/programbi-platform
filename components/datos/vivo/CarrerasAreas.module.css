@@ -1,0 +1,24 @@
+.area {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-content: space-between; gap: 8px 12px; width: 100%; min-height: 64px;
+  padding: 10px 14px; border-radius: 16px; text-align: left; color: #161616; cursor: pointer; transition: background .2s;
+}
+.area:hover { background: #fff; }
+.nombre { font-size: 15px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.nombre small { margin-left: 8px; font-size: 12px; font-weight: 450; letter-spacing: 0; color: #63656c; }
+.area b { font-size: 15px; font-weight: 610; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pista { grid-column: 1 / -1; display: block; height: 6px; border-radius: 99px; background: #e4e4e9; }
+.pista i { display: block; height: 100%; border-radius: inherit; background: var(--tono, #3442de); transform-origin: left; transition: width .5s cubic-bezier(.2,.75,.22,1); }
+.area[aria-pressed="true"] { background: #171717; color: #fff; }
+.area[aria-pressed="true"] small { color: #c9c9ce; }
+.area[aria-pressed="true"] .pista { background: #45454a; }
+.area[aria-pressed="true"] i { background: #fff; }
+@media (max-width: 639px) {
+  .area { grid-template-columns: minmax(0,1fr); gap: 6px; padding: 10px; }
+  .nombre { font-size: 13.5px; }
+  .nombre small { display: none; }
+  .pista { order: 3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pista i { animation: llenar .7s cubic-bezier(.2,.75,.22,1) backwards; }
+}
+@keyframes llenar { from { transform: scaleX(0); } }

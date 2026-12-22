@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/accordion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import s from "./vivo/Bloques.module.css";
 
 export interface FaqItemDatos {
   pregunta: string;
@@ -31,25 +32,23 @@ export function FaqDatos({
 
   return (
     <Card
+      data-slot="bloque"
       aria-labelledby={id}
-      className={cn(
-        "gap-2 rounded-xl border border-border bg-card py-6 shadow-xs ring-0",
-        className
-      )}
+      className={cn("ring-0", s.faq, className)}
     >
-      <CardHeader className="px-6 pb-1">
-        <CardTitle id={id} className="text-lg font-semibold tracking-tight text-foreground">
+      <CardHeader>
+        <CardTitle id={id} className={s.tituloFaq}>
           {titulo}
         </CardTitle>
       </CardHeader>
-      <CardContent className="px-6">
+      <CardContent>
         <Accordion>
           {faqs.map((item, idx) => (
             <AccordionItem key={item.pregunta} value={`faq-${idx}`}>
-              <AccordionTrigger className="text-[15px] font-medium text-foreground">
+              <AccordionTrigger className={s.pregunta}>
                 {item.pregunta}
               </AccordionTrigger>
-              <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+              <AccordionContent className={s.respuesta}>
                 {item.respuesta}
               </AccordionContent>
             </AccordionItem>

@@ -64,6 +64,7 @@ import {
   variacionPorcentual,
 } from "@/lib/datos/formato";
 import { cn } from "@/lib/utils";
+import s from "./vivo/CarrerasTabla.module.css";
 
 function EmpleabilidadBadge({ emp1 }: { emp1: number | null }) {
   if (emp1 === null) {
@@ -110,7 +111,7 @@ function MiniRangoBar({
   const mid = p50 !== null ? Math.max(left, Math.min(right, (p50 / maxGlobal) * 100)) : null;
 
   return (
-    <div className="w-28 space-y-1">
+    <div className="w-36 space-y-1">
       <div className="relative h-1.5 w-full rounded-full bg-slate-200/80">
         <div
           className="absolute top-0 h-1.5 rounded-full bg-blue-500/40"
@@ -207,6 +208,12 @@ export function TablaRankingCarreras({
     [rows, suppliedMaxP90]
   );
 
+  // Escala de la barra de sueldo: parte en 0 y termina en el mayor sueldo de la tabla.
+  const maxSueldo = React.useMemo(
+    () => rows.reduce((max, row) => Math.max(max, Math.round((row.ing4 ?? 0) * factor)), 1),
+    [rows, factor]
+  );
+
   const columns = React.useMemo<LegacyColumnDef<RankingItem>[]>(
     () => [
       {
@@ -219,7 +226,7 @@ export function TablaRankingCarreras({
           const rankIndex = sortedRows.findIndex((r) => r.id === row.id);
           const pos = rankIndex >= 0 ? rankIndex + 1 : row.index + 1;
           return (
-            <span className="block text-center text-xs font-medium text-muted-foreground tabular-nums">
+            <span className={s.puesto}>
               {pos}
             </span>
           );
@@ -241,10 +248,10 @@ export function TablaRankingCarreras({
         cell: ({ row }) => {
           const item = row.original;
           return (
-            <div className="min-w-[165px] max-w-[220px]">
+            <div className={s.carrera}>
               <a
                 href={`/datos/carreras/${item.slug}${item.tipo !== "u" ? `#tipo-${item.tipo}` : ""}`}
-                className="line-clamp-2 text-sm font-semibold text-foreground transition-colors hover:text-blue-700 hover:underline"
+                className={s.nombre}
               >
                 {item.nombre}
               </a>
@@ -291,11 +298,16 @@ export function TablaRankingCarreras({
         cell: ({ getValue }) => {
           const val = getValue<number | null>();
           return (
-            <div className="text-right text-sm font-semibold text-foreground tabular-nums">
+            <div className={s.sueldo}>
               {val !== null ? (
-                pesos(val)
+                <>
+                  <b>{pesos(val)}</b>
+                  <span aria-hidden="true">
+                    <i style={{ width: `${(val / maxSueldo) * 100}%` }} />
+                  </span>
+                </>
               ) : (
-                <span className="font-normal text-xs text-muted-foreground">Sin dato</span>
+                <span className="text-xs text-muted-foreground">Sin dato</span>
               )}
             </div>
           );
@@ -471,22 +483,17 @@ export function TablaRankingCarreras({
                 disabled={!onToggleCompare}
                 aria-pressed={inCompare}
                 aria-label={`${inCompare ? "Quitar de comparación" : "Comparar"}: ${item.nombre}`}
-                className={cn(
-                  "inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-colors",
-                  inCompare
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-card text-foreground hover:bg-muted disabled:opacity-50"
-                )}
+                className={s.comparar}
               >
                 {inCompare ? (
                   <>
-                    <Check className="size-3" aria-hidden="true" />
-                    En lista
+                    <Check className="size-3.5" aria-hidden="true" />
+                    <span>En lista</span>
                   </>
                 ) : (
                   <>
-                    <Plus className="size-3" aria-hidden="true" />
-                    Comparar
+                    <Plus className="size-3.5" aria-hidden="true" />
+                    <span>Comparar</span>
                   </>
                 )}
               </button>
@@ -495,7 +502,7 @@ export function TablaRankingCarreras({
         },
       },
     ],
-    [compareSlugs, factor, interactiveTooltips, maxP90, onToggleCompare]
+    [compareSlugs, factor, interactiveTooltips, maxP90, maxSueldo, onToggleCompare]
   );
 
   // eslint-disable-next-line react-hooks/incompatible-library
@@ -527,7 +534,7 @@ export function TablaRankingCarreras({
   const pageCount = Math.max(1, table.getPageCount());
 
   const paginationBar = totalFiltered > 0 && (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-xs shadow-xs">
+    <div className={cn(s.paginas, "flex flex-wrap items-center justify-between gap-3 text-[13px]")}>
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-muted-foreground tabular-nums">
           Mostrando <strong className="font-semibold text-foreground">{startItem}–{endItem}</strong> de{" "}
@@ -734,7 +741,7 @@ export function TablaRankingCarreras({
   }
 
   const contenidoTabla = (
-    <div className="min-w-0 max-w-full space-y-3">
+    <div className={cn(s.tabla, "min-w-0 max-w-full space-y-3")}>
       {/* Barra superior de columnas */}
       <div className="flex items-center justify-end">
         <DropdownMenu>
@@ -772,13 +779,13 @@ export function TablaRankingCarreras({
       </div>
 
       {/* Tabla shadcn + TanStack Table */}
-      <div className="w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-xs">
-        <Table aria-label="Ranking de carreras">
+      <div className={s.marco}>
+        <Table role="table" aria-label="Ranking de carreras">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id} className="bg-muted/50 hover:bg-muted/50">
+              <TableRow role="row" key={headerGroup.id} className={s.cabecera}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} className="h-11 px-2.5 whitespace-nowrap normal-case">
+                  <TableHead role="columnheader" data-col={header.column.id} key={header.id} className="h-11 px-2.5 whitespace-nowrap normal-case">
                     {header.isPlaceholder
                       ? null
                       : flexRender(header.column.columnDef.header, header.getContext())}
@@ -790,12 +797,13 @@ export function TablaRankingCarreras({
           <TableBody>
             {pageRows.map((row) => (
               <TableRow
+                role="row"
                 key={`${row.original.slug}-${row.original.tipo}`}
                 onMouseEnter={onSelectSlug ? () => onSelectSlug(row.original.slug) : undefined}
-                className="hover:bg-muted/35"
+                className={s.fila}
               >
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className="px-2.5 py-3">
+                  <TableCell role="cell" data-col={cell.column.id} key={cell.id} className="px-2.5 py-3.5">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}

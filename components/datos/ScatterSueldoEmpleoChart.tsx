@@ -291,7 +291,7 @@ export default function ScatterSueldoEmpleoChart({
                       key={`${p.slug}-${p.tipo}`}
                       fill={isSelected ? "#0f172a" : p.accent}
                       fillOpacity={isSelected ? 1 : isDimmed ? 0.14 : 0.78}
-                      stroke={isSelected ? "#2563eb" : "#ffffff"}
+                      stroke={isSelected ? "#3442de" : "#ffffff"}
                       strokeWidth={isSelected ? 2.25 : 1}
                       style={{ cursor: "pointer" }}
                     />

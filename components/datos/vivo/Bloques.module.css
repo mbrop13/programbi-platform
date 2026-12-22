@@ -1,0 +1,136 @@
+/*
+ * Bloques que comparten las páginas de datos: resumen, preguntas, llamados, metodología y cita.
+ * Se usan también fuera de ConTema, por eso --tono lleva un valor de respaldo.
+ * Una clase por regla: los ajustes de cada página (dos o más) siguen mandando.
+ */
+/* --panel-fondo y --panel-aire permiten anidarlo en un bloque que ya es gris. */
+.panel { background: var(--panel-fondo,#f5f5f6); border: 0; border-radius: 28px; box-shadow: none; padding: var(--panel-aire,clamp(24px,4vw,52px)); }
+
+/* Resumen: título a un lado, lectura al otro */
+.resumen { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 18px clamp(24px,5vw,72px); }
+.resumen > * { padding-inline: 0; }
+.tituloBloque { font-size: clamp(1.7rem,3vw,2.5rem); font-weight: 610; line-height: 1.08; letter-spacing: -.045em; color: #161616; text-wrap: balance; }
+.lectura { display: grid; gap: 14px; }
+.lectura p { margin: 0; max-width: 60ch; font-size: clamp(1.02rem,1.3vw,1.18rem); line-height: 1.5; letter-spacing: -.015em; color: #232326; }
+.lectura .pie { font-size: 13px; letter-spacing: 0; color: #5f6067; }
+
+/* Preguntas */
+.faq { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 24px clamp(24px,5vw,72px); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.faq > * { padding-inline: 0; }
+.tituloFaq { font-size: clamp(1.95rem,3.6vw,3.2rem); font-weight: 600; line-height: 1.07; letter-spacing: -.048em; color: #161616; text-wrap: balance; }
+.pregunta { min-height: 64px; font-size: clamp(1.02rem,1.4vw,1.2rem); font-weight: 570; line-height: 1.35; letter-spacing: -.022em; color: #161616; }
+.respuesta { font-size: 1rem; line-height: 1.6; color: #4c4d53; }
+
+/* Llamado final */
+.cta { display: block; background: #f5f5f6; border: 0; border-radius: 28px; box-shadow: none; }
+.ctaCuerpo { display: grid; grid-template-columns: minmax(0,1fr); align-items: end; gap: 28px clamp(28px,5vw,80px); padding: clamp(24px,4.4vw,60px); }
+.ctaTexto { margin: 18px 0 0; max-width: 36em; font-size: clamp(1rem,1.3vw,1.15rem); line-height: 1.5; letter-spacing: -.012em; color: #4c4d53; }
+.ctaLado { display: grid; gap: 22px; min-width: 0; }
+.chips, .ctaAcciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 99px; background: #fff; color: #151515; font-size: 15px; font-weight: 550; letter-spacing: -.02em; text-decoration: none; transition: background-color .2s; }
+.chip:hover { background: #e6e6e9; }
+.chip:active { background: #dcdce0; }
+.claro { background: #fff !important; }
+.claro:hover { background: #e6e6e9 !important; }
+.ctaPie { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.6; color: #55565c; }
+.enlace, .ctaPie a { color: var(--tono-tinta,#2a35c2); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.enlace:hover, .ctaPie a:hover { text-decoration-thickness: 2px; }
+
+/* Pestañas en segmentos */
+.pestanas { display: inline-flex; width: max-content; height: auto; gap: 4px; padding: 4px; border-radius: 99px; background: #f0f0f1; }
+.pestana { min-height: 44px; padding: 0 20px; border: 0; border-radius: 99px; font-size: 15px; font-weight: 560; letter-spacing: -.02em; color: #4c4d53; box-shadow: none; }
+.pestana:hover { color: #161616; }
+.pestana[aria-selected="true"] { background: #171717; color: #fff; }
+
+/* Metodología */
+.metodo { display: grid; gap: 28px; font-size: 15px; line-height: 1.6; color: #4c4d53; }
+.metodo > * { padding-inline: 0; }
+.criterios { display: grid; gap: 24px clamp(20px,3vw,40px); margin: 0; }
+.criterios > div { border-top: 2px solid #171717; padding-top: 14px; min-width: 0; }
+.criterios dt, .criterios h3 { margin: 0; font-size: 1.1rem; font-weight: 610; line-height: 1.25; letter-spacing: -.025em; color: #161616; }
+.criterios dd, .criterios p { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #4c4d53; }
+.notas { display: grid; gap: 12px; margin-top: 28px; }
+.notas p { margin: 0; max-width: 76ch; }
+.notas strong { font-weight: 620; color: #161616; }
+.cierre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin-top: 24px; font-size: 14px; color: #55565c; }
+.cierre a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Por qué cambian */
+.cambios { display: grid; gap: clamp(28px,4vw,48px); }
+.entrada { margin: 14px 0 0; max-width: 44em; font-size: 1.08rem; line-height: 1.5; color: #55565c; }
+.tablaCambios { padding: var(--panel-aire,clamp(16px,2.6vw,36px)); }
+.tablaCambios h3 { margin: 0; font-size: clamp(1.25rem,2vw,1.65rem); font-weight: 610; line-height: 1.15; letter-spacing: -.035em; color: #161616; }
+.tablaCambios > p { margin: 10px 0 0; max-width: 68ch; font-size: 14px; line-height: 1.55; color: #55565c; }
+.tablaCambios table { margin: 20px 0 8px; }
+.tablaCambios th { font-size: 13px; font-weight: 500; color: #55565c; }
+.tablaCambios tbody tr { border-top: 1px solid #dfdfe3; }
+.tablaCambios tbody tr:hover { background: #ececee; }
+
+/* Cita y descarga */
+.cita { display: grid; gap: 28px; }
+.citaCabeza { display: grid; gap: 22px; }
+.textoCita { margin: 0; max-width: 74ch; font-size: 15px; line-height: 1.6; color: #232326; overflow-wrap: anywhere; }
+.citaCaja { display: grid; gap: 14px; border-radius: 20px; background: #fff; padding: clamp(18px,2.4vw,28px); }
+.citaCaja h3 { margin: 0; font-size: 1.1rem; font-weight: 610; letter-spacing: -.025em; color: #161616; }
+.copiar { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: #f0f0f1; color: #151515; font-size: 15px; font-weight: 550; letter-spacing: -.02em; cursor: pointer; }
+.copiar:hover { background: #e4e4e6; }
+.copiar:active { background: #d9d9dc; }
+
+/* Descargas y comparador en Excel */
+.descarga { display: grid; grid-template-columns: minmax(0,1fr); align-items: end; gap: 24px clamp(28px,5vw,72px); }
+.descarga > * { padding-inline: 0; }
+.descarga p { margin: 12px 0 0; max-width: 42em; font-size: 1rem; line-height: 1.5; color: #4c4d53; }
+.descarga form { flex-wrap: wrap; }
+.descarga form input { flex: 1 1 14rem; font-size: 16px; }
+.descarga form button { flex: 1 0 auto; white-space: nowrap; }
+.descarga > div a[href*="wa.me"], .descarga > div a[href*="whatsapp"] { min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: #fff; font-size: 15px; font-weight: 550; letter-spacing: -.02em; color: #151515; }
+.descarga button:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Código para insertar */
+.dialogo { position: fixed; inset: 0; margin: auto; width: min(100% - 2rem,38rem); max-height: calc(100% - 2rem); overflow: auto; border: 0; border-radius: 28px; padding: clamp(20px,4vw,36px); background: #fff; color: #161616; }
+.dialogo::backdrop { background: #0f0f10a6; }
+.dialogoCabeza { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.dialogoCabeza h3 { margin: 6px 0 0; font-size: clamp(1.35rem,2.4vw,1.75rem); font-weight: 610; line-height: 1.12; letter-spacing: -.04em; text-wrap: balance; }
+.cerrar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f0f0f1; color: #151515; cursor: pointer; }
+.cerrar:hover { background: #e4e4e6; }
+.dialogo p { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: #4c4d53; }
+.dialogo pre { margin: 20px 0; max-height: 11rem; overflow: auto; border-radius: 16px; background: #f5f5f6; padding: 16px; font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dialogo .cierre { margin-top: 0; }
+
+/* Institución */
+.inst { display: flex; flex-direction: column; height: 100%; min-width: 0; color: #161616; text-decoration: none; }
+.instFoto { position: relative; aspect-ratio: 16 / 10; overflow: clip; border-radius: 22px; background: #f5f5f6; }
+.instFoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.75,.22,1); }
+.instFoto > div { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.6rem; font-weight: 640; letter-spacing: -.05em; color: #fff; }
+.instTexto { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 10px; padding: 14px 4px 0; }
+.instTexto h3 { margin: 0; font-size: 1.18rem; font-weight: 610; line-height: 1.2; letter-spacing: -.03em; }
+.instTexto p { margin: 0; font-size: 14px; color: #55565c; }
+.instTexto h3 + p { margin-top: 4px; }
+.instTexto strong { font-size: 1.3rem; font-weight: 640; letter-spacing: -.035em; color: #161616; }
+a.inst:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Listas largas: en móvil se muestran las primeras y el resto se despliega (sin JavaScript). */
+.verTodas { display: none; }
+@media (max-width: 760px) {
+  .corta:not(:has(+ details[open])) > li:nth-child(n+11) { display: none; }
+  .verTodas { display: block; margin-top: 18px; }
+  .verTodas[open] { display: none; }
+  .verTodas summary { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 99px; background: #171717; color: #fff; font-size: 16px; font-weight: 570; letter-spacing: -.02em; list-style: none; cursor: pointer; }
+  .verTodas summary::-webkit-details-marker { display: none; }
+  .verTodas summary:active { background: #363636; }
+}
+
+@media (min-width: 700px) {
+  .criterios[data-cols="2"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .criterios[data-cols="3"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 900px) {
+  .resumen { grid-template-columns: minmax(0,4fr) minmax(0,8fr); }
+  .faq { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
+  .ctaCuerpo { grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); }
+  .descarga { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+  .citaCabeza { grid-template-columns: minmax(0,1fr) auto; align-items: end; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a.inst:hover .instFoto img { transform: scale(1.045); }
+}

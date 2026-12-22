@@ -1,9 +1,12 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import Link from "@/components/datos/EnlaceNavegacionDatos";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TarjetaInstitucion, type TarjetaInstitucionDatos } from "@/components/datos/TarjetaInstitucion";
+import { TitularDoble } from "./vivo/Vivo";
+import s from "./vivo/CarrerasHub.module.css";
 
 const GRUPOS: { id: "U" | "IP" | "CFT"; label: string }[] = [
   { id: "U", label: "Universidades" },
@@ -11,57 +14,63 @@ const GRUPOS: { id: "U" | "IP" | "CFT"; label: string }[] = [
   { id: "CFT", label: "Técnicos (CFT)" },
 ];
 
+/** Avanza o retrocede casi una pantalla del carrusel que está junto al botón. */
+function mover(e: MouseEvent<HTMLButtonElement>, sentido: 1 | -1) {
+  const carril = e.currentTarget.parentElement?.parentElement?.querySelector("ul");
+  carril?.scrollBy({ left: sentido * carril.clientWidth * 0.85 });
+}
+
 export function InstitucionesDestacadas({
   instituciones,
 }: {
   instituciones: readonly TarjetaInstitucionDatos[];
 }) {
   return (
-    <section aria-labelledby="instituciones-destacadas-titulo" className="space-y-5">
-      <Tabs defaultValue="U" className="flex flex-col gap-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 id="instituciones-destacadas-titulo" className="h2-datos text-foreground">
-              Conoce las instituciones
-            </h2>
-            <p className="mt-2 max-w-xl text-base text-muted-foreground">
-              Qué carreras imparte cada una, en qué sedes, cuánto cuesta y cuántos años de
-              acreditación tiene, según el Buscador de Carreras 2026 del SIES.
-            </p>
-          </div>
+    <>
+      <TitularDoble id="instituciones-destacadas-titulo" gris="las instituciones">
+        Conoce
+      </TitularDoble>
+      <p className={s.bajada}>
+        Qué carreras imparte cada una, en qué sedes, cuánto cuesta y cuántos años de acreditación
+        tiene, según el Buscador de Carreras 2026 del SIES.
+      </p>
 
-          <TabsList className="h-11 w-fit rounded-xl bg-wash p-1">
-            {GRUPOS.map((g) => (
-              <TabsTrigger key={g.id} value={g.id} className="h-9 rounded-lg px-3.5 text-sm font-semibold">
-                {g.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </div>
+      <Tabs defaultValue="U" className="mt-6 flex flex-col gap-4">
+        <TabsList className={s.tabs} aria-label="Tipo de institución">
+          {GRUPOS.map((g) => (
+            <TabsTrigger key={g.id} value={g.id} className={s.tab}>
+              {g.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
 
         {GRUPOS.map((g) => {
           const lista = instituciones.filter((i) => i.tipo === g.id);
           return (
-            <TabsContent key={g.id} value={g.id} keepMounted className="mt-0 data-[hidden]:hidden">
-              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <TabsContent key={g.id} value={g.id} keepMounted className="mt-0 min-w-0 data-[hidden]:hidden">
+              <ul className={s.carril}>
                 {lista.map((inst) => (
                   <li key={inst.key}>
                     <TarjetaInstitucion inst={inst} />
                   </li>
                 ))}
               </ul>
+              <div className={s.flechas}>
+                <button type="button" onClick={(e) => mover(e, -1)} aria-label={`Anteriores: ${g.label}`}>
+                  <ArrowLeft className="size-5" aria-hidden="true" />
+                </button>
+                <button type="button" onClick={(e) => mover(e, 1)} aria-label={`Siguientes: ${g.label}`}>
+                  <ArrowRight className="size-5" aria-hidden="true" />
+                </button>
+              </div>
             </TabsContent>
           );
         })}
       </Tabs>
 
-      <Link
-        href="/datos/carreras/instituciones"
-        className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-foreground underline decoration-2 underline-offset-4 hover:text-blue-700"
-      >
+      <Link href="/datos/carreras/instituciones" className={s.enlace}>
         Ver todas las instituciones destacadas
-        <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
-    </section>
+    </>
   );
 }

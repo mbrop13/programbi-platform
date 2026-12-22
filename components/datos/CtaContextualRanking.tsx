@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "@/components/datos/EnlaceNavegacionDatos";
-import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { trackClickCtaDatos, trackCtaCursoClick } from "@/lib/analytics/marketing";
 import type { PresetAreaContexto } from "@/lib/datos/presets";
+import s from "./CtaContextualRanking.module.css";
 
 const RECOMENDACION_POR_AREA: Record<
   PresetAreaContexto,
@@ -75,17 +75,11 @@ export function CtaContextualRanking({
   const rec = RECOMENDACION_POR_AREA[areaContexto] ?? RECOMENDACION_POR_AREA.general;
 
   return (
-    <aside
-      aria-label="Formación recomendada"
-      className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-blue-200 bg-blue-50/70 p-5 sm:flex-row sm:items-center"
-    >
-      <div className="max-w-2xl">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-blue-800">
-          <GraduationCap className="h-4 w-4" aria-hidden="true" />
-          <span>Ruta recomendada · {rec.cursoNombre}</span>
-        </div>
-        <p className="mt-1 text-base font-bold text-foreground">{rec.titulo}</p>
-        <p className="mt-1 text-sm text-muted-foreground">{rec.descripcion}</p>
+    <aside aria-label="Formación recomendada" className={s.cta}>
+      <div>
+        <p className={s.ruta}>Ruta recomendada: {rec.cursoNombre}</p>
+        <p className={s.titulo}>{rec.titulo}</p>
+        <p className={s.texto}>{rec.descripcion}</p>
       </div>
 
       <Link
@@ -104,10 +98,9 @@ export function CtaContextualRanking({
             href: rec.cursoHref,
           });
         }}
-        className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+        className={s.boton}
       >
         Ver temario y precios
-        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
       </Link>
     </aside>
   );

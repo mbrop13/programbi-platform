@@ -2,20 +2,11 @@
 
 import * as React from "react";
 import Link from "@/components/datos/EnlaceNavegacionDatos";
-import { ArrowUpRight, Search } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { trackDatosCarreraClick } from "@/lib/analytics/marketing";
 import { normalizarTexto } from "@/lib/datos/formato";
-import { cn } from "@/lib/utils";
+import { TitularDoble } from "./vivo/Vivo";
+import s from "./vivo/CarrerasHub.module.css";
 
 export interface FilaMiniRanking {
   slug: string;
@@ -24,6 +15,8 @@ export interface FilaMiniRanking {
   nombre: string;
   area: string;
   metricaTexto: string;
+  /** Valor numérico de la métrica: largo de la barra, desde 0. */
+  valor: number | null;
 }
 
 export interface GrupoMiniRanking {
@@ -36,104 +29,77 @@ export interface GrupoMiniRanking {
 }
 
 export function HubRankingsRapidos({ grupos }: { grupos: GrupoMiniRanking[] }) {
+  // En móvil se ven los 5 primeros; los demás siguen en el HTML.
+  const [completo, setCompleto] = React.useState(false);
   if (grupos.length === 0) return null;
 
   return (
-    <Card className="gap-0 overflow-hidden rounded-xl border border-border bg-card py-0 shadow-xs ring-0">
-      <Tabs defaultValue={grupos[0].id} className="flex flex-col gap-0">
-        <CardHeader className="border-b border-border bg-muted/30 px-5 pt-5 pb-3 sm:px-6">
-          <div className="flex flex-col gap-3">
-            <div>
-              <CardTitle className="text-lg font-semibold tracking-tight text-foreground">
-                Rankings rápidos por categoría
-              </CardTitle>
-              <CardDescription className="mt-0.5 text-xs">
-                Cambia de pestaña para revisar el Top 10 según tipo de institución, empleabilidad,
-                crecimiento o duración.
-              </CardDescription>
-            </div>
-            <div className="-mx-1 overflow-x-auto px-1 pb-1">
-              <TabsList className="inline-flex h-auto w-max min-w-full flex-nowrap justify-start gap-1 bg-muted p-1 sm:min-w-0">
-                {grupos.map((g) => (
-                  <TabsTrigger
-                    key={g.id}
-                    value={g.id}
-                    className="h-8 shrink-0 px-3 text-xs font-medium whitespace-nowrap"
-                  >
-                    {g.tabLabel}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </div>
-          </div>
-        </CardHeader>
+    <>
+      <TitularDoble gris="por categoría">Rankings rápidos</TitularDoble>
+      <Tabs defaultValue={grupos[0].id} className={s.rankings}>
+        <div className={s.categorias}>
+          <TabsList className={s.tabs} aria-label="Categoría del ranking">
+            {grupos.map((g) => (
+              <TabsTrigger key={g.id} value={g.id} className={s.tab}>
+                {g.tabLabel}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
 
-        <CardContent className="p-5 sm:p-6">
-          {grupos.map((g) => (
-            <TabsContent key={g.id} value={g.id} keepMounted className="mt-0 data-[hidden]:hidden">
-              <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-                <div>
-                  <h3 className="text-base font-semibold text-foreground">{g.titulo}</h3>
-                  <p className="text-xs text-muted-foreground">{g.subtitulo}</p>
-                </div>
-                <Link
-                  href={g.hrefVerMas}
-                  className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-blue-700 hover:underline"
-                >
-                  Ver ranking completo
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </div>
+        <div className={s.tablero}>
+          {grupos.map((g) => {
+            const max = Math.max(...g.filas.map((f) => f.valor ?? 0)) || 1;
+            return (
+              <TabsContent key={g.id} value={g.id} keepMounted className="mt-0 data-[hidden]:hidden">
+                <h3>{g.titulo}</h3>
+                <p>{g.subtitulo}</p>
 
-              <ol className="grid gap-2 sm:grid-cols-2">
-                {g.filas.map((r, i) => (
-                  <li
-                    key={`${g.id}-${r.slug}-${r.tipo}`}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-border/80 bg-background/50 px-3.5 py-2.5 transition-colors hover:border-slate-300 hover:bg-card"
-                  >
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <span
-                        className={cn(
-                          "flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold tabular-nums",
-                          i < 3
-                            ? "border border-blue-200/80 bg-blue-50 text-blue-700"
-                            : "bg-muted text-muted-foreground"
-                        )}
+                <ol className={completo ? undefined : s.recortada}>
+                  {g.filas.map((r, i) => (
+                    <li key={`${g.id}-${r.slug}-${r.tipo}`}>
+                      <span className={s.num}>{i + 1}</span>
+                      <Link
+                        href={`/datos/carreras/${r.slug}${r.tipo !== "u" ? `#tipo-${r.tipo}` : ""}`}
+                        prefetch={false}
+                        onClick={() =>
+                          trackDatosCarreraClick({
+                            ranking: g.id,
+                            carrera_slug: r.slug,
+                            posicion: i + 1,
+                            tipo: r.tipo,
+                          })
+                        }
                       >
-                        {i + 1}
-                      </span>
-                      <div className="min-w-0">
-                        <Link
-                          href={`/datos/carreras/${r.slug}${r.tipo !== "u" ? `#tipo-${r.tipo}` : ""}`}
-                          prefetch={false}
-                          onClick={() =>
-                            trackDatosCarreraClick({
-                              ranking: g.id,
-                              carrera_slug: r.slug,
-                              posicion: i + 1,
-                              tipo: r.tipo,
-                            })
-                          }
-                          className="block truncate text-sm font-medium text-foreground hover:text-blue-700 hover:underline"
-                        >
-                          {r.nombre}
-                        </Link>
-                        <span className="block truncate text-[11px] text-muted-foreground">
+                        <span>{r.nombre}</span>
+                        <small>
                           {r.tipoCorto} · {r.area}
-                        </span>
-                      </div>
-                    </div>
-                    <span className="shrink-0 text-sm font-semibold text-foreground tabular-nums">
-                      {r.metricaTexto}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </TabsContent>
-          ))}
-        </CardContent>
+                        </small>
+                      </Link>
+                      <b>{r.metricaTexto}</b>
+                      <span className={s.pista} aria-hidden="true">
+                        <i style={{ width: `${((r.valor ?? 0) / max) * 100}%`, "--i": i } as React.CSSProperties} />
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+
+                <div className={s.pie}>
+                  {g.filas.length > 5 ? (
+                    <button type="button" className={s.mas} aria-expanded={completo} onClick={() => setCompleto((v) => !v)}>
+                      {completo ? "Ver sólo 5" : `Ver los ${g.filas.length}`}
+                    </button>
+                  ) : null}
+                  <Link href={g.hrefVerMas} className={s.completo}>
+                    Ver ranking completo
+                  </Link>
+                </div>
+              </TabsContent>
+            );
+          })}
+        </div>
       </Tabs>
-    </Card>
+    </>
   );
 }
 
@@ -153,94 +119,89 @@ export function HubDirectorioAreas({
   edicion: string;
 }) {
   const [filtro, setFiltro] = React.useState("");
+  const [abiertas, setAbiertas] = React.useState<ReadonlySet<string>>(new Set());
   const q = normalizarTexto(filtro);
+  const coincide = (nombre: string) => !q || normalizarTexto(nombre).includes(q);
+  const sinResultados = !grupos.some((g) => g.carreras.some((c) => coincide(c.nombre)));
+  const max = Math.max(1, ...grupos.map((g) => g.carreras.length));
 
   return (
-    <Card
-      aria-labelledby="directorio-carreras-titulo"
-      className="gap-4 rounded-xl border border-border bg-card py-6 shadow-xs ring-0"
-    >
-      <CardHeader className="flex flex-col gap-3 px-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <CardTitle
-            id="directorio-carreras-titulo"
-            className="text-lg font-semibold tracking-tight text-foreground"
-          >
-            Directorio completo por área del conocimiento
-          </CardTitle>
-          <CardDescription className="mt-1 text-xs">
-            Acceso directo a las {totalCarreras} fichas oficiales de mifuturo.cl (edición {edicion}).
-          </CardDescription>
-        </div>
+    <>
+      <TitularDoble id="directorio-carreras-titulo" gris="por área del conocimiento">
+        Directorio completo
+      </TitularDoble>
+      <div className={s.dirCabeza}>
+        <p>
+          Acceso directo a las {totalCarreras} fichas oficiales de mifuturo.cl (edición {edicion}).
+        </p>
+        <input
+          type="search"
+          value={filtro}
+          onChange={(e) => setFiltro(e.target.value)}
+          placeholder="Filtrar directorio..."
+          aria-label="Filtrar directorio de carreras"
+        />
+      </div>
 
-        <div className="relative w-full sm:w-64">
-          <Search
-            className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground"
-            aria-hidden="true"
-          />
-          <Input
-            type="search"
-            value={filtro}
-            onChange={(e) => setFiltro(e.target.value)}
-            placeholder="Filtrar directorio..."
-            aria-label="Filtrar directorio de carreras"
-            className="h-9 bg-background/60 pl-8 text-xs focus-visible:bg-card"
-          />
-        </div>
-      </CardHeader>
+      <div className={s.directorio}>
+        {grupos.map(({ area, areaSlug, carreras }) => {
+          const visibles = carreras.filter((c) => coincide(c.nombre)).length;
 
-      <CardContent className="px-6">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {grupos.map(({ area, areaSlug, carreras }) => {
-            const visibles = q
-              ? carreras.filter((c) => normalizarTexto(c.nombre).includes(q))
-              : carreras;
-
-            return (
-              <div
-                key={area}
-                className={visibles.length === 0 ? "hidden" : "space-y-2.5"}
-              >
-                <div className="flex items-center justify-between gap-2 border-b border-border pb-1.5">
-                  <h3 className="text-xs font-semibold text-foreground">
-                    <Link
-                      href={`/datos/carreras/areas/${areaSlug}`}
-                      className="transition-colors hover:text-blue-700 hover:underline"
-                    >
-                      {area}
-                    </Link>
-                  </h3>
-                  <Badge variant="secondary" className="h-auto rounded px-1.5 py-0 text-[10px]">
-                    {visibles.length}
-                  </Badge>
-                </div>
-                <ul className="space-y-1 text-xs">
-                  {carreras.map((c) => {
-                    const match = !q || normalizarTexto(c.nombre).includes(q);
-                    return (
-                      <li key={c.slug} className={match ? undefined : "hidden"}>
-                        <Link
-                          href={`/datos/carreras/${c.slug}`}
-                          prefetch={false}
-                          onClick={() =>
-                            trackDatosCarreraClick({
-                              ranking: "directorio_areas",
-                              carrera_slug: c.slug,
-                            })
-                          }
-                          className="inline-flex min-h-6 items-center py-0.5 text-muted-foreground transition-colors hover:text-blue-700 hover:underline"
-                        >
-                          {c.nombre}
-                        </Link>
-                      </li>
-                    );
-                  })}
+          return (
+            <details
+              key={area}
+              hidden={visibles === 0}
+              open={q ? visibles > 0 : abiertas.has(area)}
+              onToggle={(e) => {
+                if (q) return;
+                const abierta = e.currentTarget.open;
+                setAbiertas((previas) => {
+                  if (previas.has(area) === abierta) return previas;
+                  const nuevas = new Set(previas);
+                  if (abierta) nuevas.add(area);
+                  else nuevas.delete(area);
+                  return nuevas;
+                });
+              }}
+            >
+              <summary>
+                <h3>{area}</h3>
+                <span className={s.pista} aria-hidden="true">
+                  <i style={{ width: `${(visibles / max) * 100}%` }} />
+                </span>
+                <b>
+                  {visibles}
+                  <span className="sr-only"> carreras</span>
+                </b>
+              </summary>
+              <div>
+                <Link href={`/datos/carreras/areas/${areaSlug}`} className={s.verArea}>
+                  Ver el área {area}
+                </Link>
+                <ul>
+                  {carreras.map((c) => (
+                    <li key={c.slug} hidden={!coincide(c.nombre)}>
+                      <Link
+                        href={`/datos/carreras/${c.slug}`}
+                        prefetch={false}
+                        onClick={() =>
+                          trackDatosCarreraClick({
+                            ranking: "directorio_areas",
+                            carrera_slug: c.slug,
+                          })
+                        }
+                      >
+                        {c.nombre}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </div>
-            );
-          })}
-        </div>
-      </CardContent>
-    </Card>
+            </details>
+          );
+        })}
+      </div>
+      {sinResultados ? <p role="status">Ninguna carrera coincide con la búsqueda.</p> : null}
+    </>
   );
 }

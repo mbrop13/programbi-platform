@@ -1,7 +1,6 @@
 import Link from "@/components/datos/EnlaceNavegacionDatos";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { getMetaCarreras, TIPO_ETIQUETAS } from "@/lib/datos/carreras";
-import { fechaCorta, pesos, porcentaje } from "@/lib/datos/formato";
+import { getMetaCarreras } from "@/lib/datos/carreras";
+import { fechaCorta } from "@/lib/datos/formato";
 import {
   filasPreset,
   PRESETS_MAP,
@@ -34,6 +33,13 @@ import { PorQueCambianRankings } from "./PorQueCambianRankings";
 import { RankingPreset, type FilaRankingPreset, type MetricaPreset } from "./RankingPreset";
 import { RecursoCitableRanking } from "./RecursoCitableRanking";
 import { Top10Directo } from "./Top10Directo";
+import s from "./vivo/Ranking.module.css";
+import { RankingArranque } from "./vivo/RankingArranque";
+import { RankingNav } from "./vivo/RankingNav";
+import { VerTodas } from "./vivo/VerTodas";
+import { ConTema, TitularDoble } from "./vivo/Vivo";
+import b from "./vivo/Bloques.module.css";
+import v from "./vivo/vivo.module.css";
 
 /** Cifra que ordena cada ranking: define la barra de cada fila y qué columna no se repite. */
 const METRICA: Record<PresetSlug, MetricaPreset> = {
@@ -73,108 +79,9 @@ function TituloConMarcador({ texto, marcador }: { texto: string; marcador: strin
   return (
     <>
       {texto.slice(0, i)}
-      <span className="marcador">{marcador}</span>
+      <span className={s.marca}>{marcador}</span>
       {texto.slice(i + marcador.length)}
     </>
-  );
-}
-
-/** Dato de apoyo bajo la cifra principal: la otra mitad de la decisión (sueldo o empleo). */
-function datoApoyo(fila: PresetRow, metrica: MetricaPreset): string {
-  if (metrica === "ing4" || metrica === "arancel") {
-    return `Empleabilidad 1.er año: ${porcentaje(fila.emp1)}`;
-  }
-  return `Sueldo al 4.º año: ${pesos(fila.ing4)}`;
-}
-
-function Podio({
-  filas,
-  etiquetas,
-  metrica,
-  metricaLabel,
-}: {
-  filas: PresetRow[];
-  etiquetas: string[];
-  metrica: MetricaPreset;
-  metricaLabel: string;
-}) {
-  if (filas.length === 0) return null;
-
-  return (
-    <section aria-labelledby="podio-titulo">
-      <h2 id="podio-titulo" className="sr-only">
-        Primeros lugares
-      </h2>
-      <ol className="grid grid-cols-2 gap-3 md:grid-cols-[1.3fr_1fr_1fr]">
-        {filas.map((fila, i) => {
-          const lider = i === 0;
-          return (
-            <li
-              key={`${fila.slug}-${fila.tipo}`}
-              className={cn(
-                "group relative flex flex-col rounded-2xl border transition-colors",
-                lider
-                  ? "col-span-2 border-blue-600 bg-blue-600 p-5 text-white hover:bg-blue-700 sm:p-6 md:col-span-1"
-                  : "border-border bg-card p-4 text-foreground hover:border-foreground/30 sm:p-5",
-                filas.length === 2 && !lider && "col-span-2 md:col-span-1"
-              )}
-            >
-              <p
-                className={cn(
-                  "text-sm font-medium",
-                  lider ? "text-white/85" : "text-muted-foreground"
-                )}
-              >
-                {etiquetas[i]}
-              </p>
-              <h3
-                className={cn(
-                  "mt-2 font-display leading-tight font-bold tracking-tight text-balance",
-                  lider ? "text-xl sm:text-2xl" : "text-base sm:text-lg"
-                )}
-              >
-                <Link
-                  href={`/datos/carreras/${fila.slug}${fila.tipo !== "u" ? `#tipo-${fila.tipo}` : ""}`}
-                  className={cn(
-                    "underline-offset-4 after:absolute after:inset-0 after:rounded-2xl group-hover:underline focus-visible:outline-none! focus-visible:after:ring-2 focus-visible:after:ring-offset-2",
-                    lider ? "focus-visible:after:ring-blue-600" : "focus-visible:after:ring-ring"
-                  )}
-                >
-                  {fila.nombre}
-                </Link>
-              </h3>
-              <p className={cn("mt-1 text-sm", lider ? "text-white/85" : "text-muted-foreground")}>
-                {fila.area}
-              </p>
-
-              <div className={cn("mt-auto", lider ? "pt-5" : "pt-4 sm:pt-5")}>
-                <p
-                  className={cn(
-                    "font-display leading-none font-extrabold tracking-tight tabular-nums",
-                    lider ? "kpi-hero" : "text-2xl sm:text-3xl"
-                  )}
-                >
-                  {fila.textoMetrica}
-                </p>
-                <p className={cn("mt-1.5 text-sm", lider ? "text-white/85" : "text-muted-foreground")}>
-                  {metricaLabel}
-                </p>
-                <p
-                  className={cn(
-                    "mt-3 border-t pt-3 tabular-nums",
-                    lider
-                      ? "border-white/25 text-sm text-white"
-                      : "border-border text-xs text-foreground sm:text-sm"
-                  )}
-                >
-                  {datoApoyo(fila, metrica)}
-                </p>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
   );
 }
 
@@ -217,105 +124,83 @@ export function VistaPreset({ slug }: { slug: PresetSlug }) {
     ],
   };
 
-  // Mejor pagadas: cada tipo es su propio ranking, así que el podio muestra al primero de cada uno.
-  const podio = esMejorPagadas
+  // Mejor pagadas: cada tipo es su propio ranking, así que se muestra al primero de cada uno.
+  const lideres = esMejorPagadas
     ? [filasU[0], filasIp[0], filasCft[0]].filter((f): f is PresetRow => Boolean(f))
-    : filasUnicas.slice(0, 3);
-  const etiquetasPodio = esMejorPagadas
-    ? podio.map((f) => `N.º 1 en ${TIPO_ETIQUETAS[f.tipo].plural}`)
-    : podio.map((f, i) => `${i + 1}.º lugar · ${TIPO_ETIQUETAS[f.tipo].singular}`);
+    : undefined;
+  const maxTipos = Math.max(0, ...[...filasIp, ...filasCft].map((r) => r.ing4 ?? 0)) || 1;
 
   const filasCliente = esMejorPagadas
     ? [...aFilas(filasU), ...aFilas(filasIp), ...aFilas(filasCft)]
     : aFilas(filasUnicas);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:space-y-10 lg:py-10">
+    <ConTema tema="carreras" className={s.pagina}>
       <DatosViewTracker evento="datos_preset_view" params={{ preset: slug }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <div className="space-y-6">
-        <MigasDatos migas={migas} />
+      <MigasDatos migas={migas} />
 
-        <header className="max-w-3xl space-y-4">
-          <h1 className="h1-datos text-foreground">
-            <TituloConMarcador texto={def.h1} marcador={def.h1Marcador} />
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {def.descriptionSeo}
-          </p>
-          <p className="text-sm font-medium text-blue-700">
-            Edición {meta.edicion} · pesos de septiembre de 2026 · fuente mifuturo.cl (SIES, Mineduc) ·
-            revisado el {fechaCorta(meta.fetched_at)}
-          </p>
-        </header>
+      <header className={v.portada}>
+        <h1 className={s.titulo}>
+          <TituloConMarcador texto={def.h1} marcador={def.h1Marcador} />
+        </h1>
+        <p className={v.bajada}>{def.descriptionSeo}</p>
+        <p className={v.fuente}>
+          Edición {meta.edicion} · pesos de septiembre de 2026 · fuente mifuturo.cl (SIES, Mineduc) ·
+          revisado el <span className="whitespace-nowrap">{fechaCorta(meta.fetched_at)}</span>
+        </p>
+      </header>
 
-        <nav aria-label="Rankings de carreras">
-          <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
-            {PRESET_SLUGS.map((s) => {
-              const actual = s === slug;
-              return (
-                <li key={s} className="shrink-0">
-                  <Link
-                    href={`/datos/carreras/${s}`}
-                    aria-current={actual ? "page" : undefined}
-                    className={cn(
-                      "inline-flex h-11 items-center rounded-xl border px-3.5 text-sm font-medium whitespace-nowrap transition-colors sm:h-9",
-                      actual
-                        ? "border-foreground bg-foreground text-background"
-                        : "border-border bg-card text-foreground hover:border-foreground/40 active:bg-muted"
-                    )}
-                  >
-                    {PRESETS_MAP[s].tituloCorto}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+      <RankingNav
+        actual={`/datos/carreras/${slug}`}
+        items={PRESET_SLUGS.map((p) => ({
+          href: `/datos/carreras/${p}`,
+          label: PRESETS_MAP[p].tituloCorto,
+        }))}
+      />
+
+      <div className={s.escena}>
+        <Top10Directo
+          filas={filasUnicas.slice(0, 10)}
+          fraseRespuesta={respuestaDirectaPreset(slug, filasUnicas)}
+          tipoColumna={def.metrica}
+          rankingSlug={slug}
+          lideres={lideres}
+          tituloLista={esMejorPagadas ? "Las 10 primeras en Universidades" : undefined}
+          medida={
+            metrica === "ratio"
+              ? {
+                  label: def.columnaExtraLabel,
+                  datos: filasUnicas.map((r) => ({ valor: r.valorMetrica, texto: r.textoMetrica })),
+                }
+              : undefined
+          }
+        />
       </div>
 
-      <Podio
-        filas={podio}
-        etiquetas={etiquetasPodio}
-        metrica={metrica}
-        metricaLabel={def.columnaExtraLabel}
-      />
-
-      <Top10Directo
-        filas={filasUnicas.slice(0, 10)}
-        fraseRespuesta={respuestaDirectaPreset(slug, filasUnicas)}
-        tipoColumna={def.metrica}
-        rankingSlug={slug}
-      />
-
-      <CtaContextualRanking areaContexto={def.areaContexto} rankingSlug={slug} />
+      <div className={s.sec}>
+        <CtaContextualRanking areaContexto={def.areaContexto} rankingSlug={slug} />
+      </div>
 
       {slug === "mas-empleabilidad" ? (
-        <Card className="rounded-xl border border-border bg-card py-4 shadow-xs ring-0">
-          <CardContent className="px-5 text-sm leading-relaxed text-muted-foreground">
-            ¿Buscas entrar a un área con alta demanda laboral sin cursar otra carrera larga? Revisa nuestra guía sobre{" "}
-            <Link href="/guias/como-ser-analista-de-datos" className="font-semibold text-blue-700 hover:underline">
-              cómo ser analista de datos
-            </Link>{" "}
-            y conoce el{" "}
-            <Link href="/cursos/analisis-de-datos" className="font-semibold text-blue-700 hover:underline">
-              curso de análisis de datos en vivo
-            </Link>
-            .
-          </CardContent>
-        </Card>
+        <p className={cn(s.guia, "mt-8")}>
+          ¿Buscas entrar a un área con alta demanda laboral sin cursar otra carrera larga? Revisa nuestra guía sobre{" "}
+          <Link href="/guias/como-ser-analista-de-datos">cómo ser analista de datos</Link>{" "}
+          y conoce el{" "}
+          <Link href="/cursos/analisis-de-datos">curso de análisis de datos en vivo</Link>.
+        </p>
       ) : null}
 
-      <section aria-labelledby="ranking-titulo" className="space-y-4">
-        <div className="space-y-1">
-          <h2 id="ranking-titulo" className="h2-datos text-foreground">
+      <section aria-labelledby="ranking-titulo" className={s.sec}>
+        <div className={s.intro}>
+          <TitularDoble id="ranking-titulo" gris="Filtra, busca y ordena.">
             Ranking completo
-          </h2>
-          <p className="text-sm text-muted-foreground sm:text-base">
+          </TitularDoble>
+          <p>
             Abre cualquier carrera para ver su sueldo año a año, las instituciones que la dictan y
             sus aranceles.
           </p>
@@ -328,126 +213,87 @@ export function VistaPreset({ slug }: { slug: PresetSlug }) {
           hrefExplorador={`/datos/carreras${def.queryFiltros}`}
           rankingSlug={slug}
         />
-
-        {esMejorPagadas && (filasIp.length > 0 || filasCft.length > 0) ? (
-          <div className="grid gap-4 lg:grid-cols-2">
-            {[
-              {
-                id: "top-ip-ssr",
-                titulo: `Top ${filasIp.length} en Institutos Profesionales (IP)`,
-                filas: filasIp,
-              },
-              {
-                id: "top-cft-ssr",
-                titulo: `Top ${filasCft.length} en Centros de Formación Técnica (CFT)`,
-                filas: filasCft,
-              },
-            ]
-              .filter((bloque) => bloque.filas.length > 0)
-              .map((bloque) => (
-                <Card
-                  key={bloque.id}
-                  aria-labelledby={bloque.id}
-                  className="gap-3 rounded-xl border border-border bg-card py-5 shadow-xs ring-0"
-                >
-                  <CardHeader className="px-5 pb-0">
-                    <CardTitle
-                      id={bloque.id}
-                      className="text-base font-semibold tracking-tight text-foreground"
-                    >
-                      {bloque.titulo}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="px-5">
-                    <ol className="divide-y divide-border/70 text-sm">
-                      {bloque.filas.map((r, idx) => (
-                        <li
-                          key={`${bloque.id}-${r.slug}`}
-                          className="flex items-center justify-between gap-3 py-2"
-                        >
-                          <div className="flex min-w-0 items-baseline gap-2.5">
-                            <span className="w-6 shrink-0 text-xs font-semibold text-muted-foreground tabular-nums">
-                              {idx + 1}.
-                            </span>
-                            <div className="min-w-0">
-                              <Link
-                                href={`/datos/carreras/${r.slug}#tipo-${r.tipo}`}
-                                prefetch={false}
-                                className="block truncate font-medium text-foreground hover:text-blue-700 hover:underline"
-                              >
-                                {r.nombre}
-                              </Link>
-                              <span className="block truncate text-xs text-muted-foreground">
-                                {r.area}
-                              </span>
-                            </div>
-                          </div>
-                          <span className="shrink-0 font-semibold text-foreground tabular-nums">
-                            {r.textoMetrica}
-                          </span>
-                        </li>
-                      ))}
-                    </ol>
-                  </CardContent>
-                </Card>
-              ))}
-          </div>
-        ) : null}
       </section>
 
-      <div className="grid items-start gap-4 lg:grid-cols-2">
+      {esMejorPagadas && (filasIp.length > 0 || filasCft.length > 0) ? (
+        <div className={cn(s.sec, s.tipos)}>
+          {[
+            { id: "top-ip-ssr", titulo: `Top ${filasIp.length} en Institutos Profesionales (IP)`, filas: filasIp },
+            { id: "top-cft-ssr", titulo: `Top ${filasCft.length} en Centros de Formación Técnica (CFT)`, filas: filasCft },
+          ]
+            .filter((bloque) => bloque.filas.length > 0)
+            .map((bloque, n) => (
+              <section key={bloque.id} aria-labelledby={bloque.id} className={s.tipo} data-plano={n > 0 || undefined}>
+                <RankingArranque />
+                <h3 id={bloque.id}>{bloque.titulo}</h3>
+                <ol className={b.corta}>
+                  {bloque.filas.map((r, idx) => (
+                    <li key={`${bloque.id}-${r.slug}`} data-carrera>
+                      <span>{idx + 1}.</span>
+                      <div>
+                        <Link href={`/datos/carreras/${r.slug}#tipo-${r.tipo}`} prefetch={false}>
+                          {r.nombre}
+                        </Link>
+                        <small>{r.area}</small>
+                      </div>
+                      <b>{r.textoMetrica}</b>
+                      <i aria-hidden="true" style={{ width: `${(((r.ing4 ?? 0) / maxTipos) * 100).toFixed(1)}%` }} />
+                    </li>
+                  ))}
+                </ol>
+                {bloque.filas.length > 10 ? <VerTodas total={bloque.filas.length} /> : null}
+              </section>
+            ))}
+        </div>
+      ) : null}
+
+      <div className={s.sec}>
         <EnResumen
           frases={resumen}
           fuente={`Fuente: www.mifuturo.cl (SIES, Mineduc), edición ${meta.edicion}.`}
         />
-
-        <Card
-          aria-labelledby="metodologia-preset-titulo"
-          className="prose-datos gap-3 rounded-xl border border-border bg-card py-5 shadow-xs ring-0"
-        >
-          <CardHeader className="px-6 pb-0">
-            <CardTitle
-              id="metodologia-preset-titulo"
-              className="text-base font-semibold tracking-tight text-foreground"
-            >
-              Cómo se construye este ranking
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2.5 px-6 text-sm leading-relaxed text-foreground/85">
-            {def.metodologia.map((parrafo) => (
-              <p key={parrafo}>{parrafo}</p>
-            ))}
-          </CardContent>
-        </Card>
       </div>
 
-      <PorQueCambianRankings comparativa={comparativaEdicionCarreras()} />
+      <section aria-labelledby="metodologia-preset-titulo" className={cn(s.sec, s.metodo)}>
+        <TitularDoble id="metodologia-preset-titulo">Cómo se construye este ranking</TitularDoble>
+        <div>
+          {def.metodologia.map((parrafo) => (
+            <p key={parrafo}>{parrafo}</p>
+          ))}
+        </div>
+      </section>
 
-      <MetodologiaRanking meta={meta} />
-
-      <RecursoCitableRanking
-        rankingSlug={slug}
-        titulo={def.h1}
-        urlPath={`/datos/carreras/${slug}`}
-        csvPath={def.csvPath}
-        edicion={meta.edicion}
-      />
-
-      <CarrerasAltaAfinidad />
-
-      <FaqDatos faqs={def.faqs} />
-
-      {slug === "mejor-pagadas" || slug === "mas-empleabilidad" ? (
-        <ComparadorCarrerasLeadBox
-          pais="cl"
-          pageKey={`/datos/carreras/${slug}`}
-          pagina={`/datos/carreras/${slug}`}
+      <div className={cn(s.sec, "space-y-8")}>
+        <PorQueCambianRankings comparativa={comparativaEdicionCarreras()} />
+        <MetodologiaRanking meta={meta} />
+        <RecursoCitableRanking
+          rankingSlug={slug}
+          titulo={def.h1}
+          urlPath={`/datos/carreras/${slug}`}
+          csvPath={def.csvPath}
+          edicion={meta.edicion}
         />
-      ) : null}
+      </div>
 
-      <CtaDatos pagina={`/datos/carreras/${slug}`} />
+      <div className={s.sec}>
+        <CarrerasAltaAfinidad />
+      </div>
 
-      <FuenteLinea edicion={meta.edicion} conAviso />
-    </div>
+      <div className={s.sec}>
+        <FaqDatos faqs={def.faqs} />
+      </div>
+
+      <div className={cn(s.sec, "space-y-8")}>
+        {slug === "mejor-pagadas" || slug === "mas-empleabilidad" ? (
+          <ComparadorCarrerasLeadBox
+            pais="cl"
+            pageKey={`/datos/carreras/${slug}`}
+            pagina={`/datos/carreras/${slug}`}
+          />
+        ) : null}
+        <CtaDatos pagina={`/datos/carreras/${slug}`} />
+        <FuenteLinea edicion={meta.edicion} conAviso />
+      </div>
+    </ConTema>
   );
 }

@@ -1,0 +1,32 @@
+.seccion { padding-top: clamp(72px,9vw,132px); min-width: 0; }
+.encabezado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 32px; margin-bottom: 24px; }
+.titulo { font-size: clamp(1.95rem,4vw,3.4rem) !important; font-weight: 600 !important; letter-spacing: -.048em !important; line-height: 1.06 !important; margin: 0; max-width: 12em; text-wrap: balance; }
+.encabezado p { margin: 0; color: #63656c; font-size: 14px; }
+.bloque { background: #f5f5f6; border-radius: 28px; padding: clamp(12px,2.6vw,36px); }
+.controles { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.controles .modos { display: flex; flex-wrap: wrap; width: auto; gap: 6px; }
+.modos .pildora { min-height: 44px; height: auto; padding: 0 16px; border: 0; border-radius: 99px !important; background: #e8e8ea; color: #151515; font-size: 14px; font-weight: 560; box-shadow: none; }
+.modos .pildora[data-state="on"] { background: #171717; color: #fff; }
+.ventana { display: flex; gap: 4px; }
+.ventana button { min-height: 44px; min-width: 52px; padding: 0 10px; border: 0; border-radius: 99px; background: #e8e8ea; color: #151515; font-size: 14px; font-weight: 560; }
+.ventana button[aria-pressed="true"] { background: #171717; color: #fff; }
+.lienzo { background: #fff; border-radius: 22px; padding: clamp(12px,2.4vw,28px); }
+.lectura { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px; margin-bottom: 12px; }
+.lectura p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-size: 14px; color: #55575d; font-variant-numeric: tabular-nums; }
+.lectura p > span:first-child { flex-basis: 100%; }
+.lectura strong { font-size: clamp(2.4rem,5vw,4rem); font-weight: 630; line-height: 1; letter-spacing: -.055em; color: #131313; }
+.lectura .delta { gap: 6px; align-items: center; font-weight: 570; color: #2b2c30; }
+.delta svg { width: 16px; height: 16px; }
+.grafico { width: 100%; height: clamp(300px,34vw,420px); overflow: clip; }
+.tabla { max-height: 440px; overflow: auto; }
+.descargas { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.descargas .accion, .descargas :is(button, a) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; height: auto; padding: 0 16px; border: 0; border-radius: 99px; background: #fff; color: #151515; font-size: 14px; font-weight: 560; box-shadow: none; }
+.accion svg { width: 16px; height: 16px; }
+.pie { margin: 12px auto 0; max-width: none !important; text-align: center; font-size: 13px; color: #63656c; text-wrap: balance; }
+@media (max-width: 640px) {
+  .controles .modos { width: 100%; }
+  .modos .pildora { flex: 1 1 auto; }
+  .ventana { width: 100%; }
+  .ventana button { flex: 1; }
+  .descargas { justify-content: center; }
+}

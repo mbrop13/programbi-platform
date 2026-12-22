@@ -1,0 +1,28 @@
+.seguro { padding-top: clamp(72px, 9vw, 132px); }
+.panel { display: grid; gap: 40px 72px; margin-top: 32px; padding: clamp(24px, 4vw, 56px); border-radius: 28px; background: #f5f5f6; overflow: clip; }
+.panel p { max-width: 30em; margin: 12px 0 0; font-size: 1.05rem; line-height: 1.45; color: #55565c; }
+.panel .numero { margin: 0; font-size: clamp(3.4rem, 8vw, 6.4rem); font-weight: 610; line-height: 1; letter-spacing: -.065em; color: var(--tono); }
+.panel .aviso { font-size: 15px; }
+.repartos { display: grid; gap: 34px; min-width: 0; }
+.repartos h3 { margin: 0; font-size: 1.05rem; font-weight: 620; letter-spacing: -.02em; color: #131313; }
+.barra { display: flex; gap: 3px; height: 28px; margin: 12px 0 10px; border-radius: 8px; overflow: clip; }
+.barra span { flex-basis: 0; min-width: 4px; background: #0e7a55; }
+.barra span:nth-child(2) { background: #86cbae; }
+.barra span:nth-child(3) { background: #131313; }
+.repartos dl { display: grid; gap: 6px; margin: 0; }
+.repartos dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.repartos dt { font-size: 15px; color: #3f4046; }
+.repartos dt::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 3px; background: #0e7a55; }
+.repartos dl div:nth-child(2) dt::before { background: #86cbae; }
+.repartos dl div:nth-child(3) dt::before { background: #131313; }
+.repartos dd { margin: 0; font-size: 15px; color: #55565c; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.repartos dd strong { margin-right: 6px; font-weight: 620; color: #131313; }
+.nota { max-width: 62em; margin: 18px 0 0; font-size: 14px; line-height: 1.55; color: #55565c; }
+.nota a { color: var(--tono-tinta); text-decoration: underline; text-underline-offset: .2em; }
+@media (min-width: 900px) { .panel { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .barra { transform-origin: left; animation: abrir linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+  }
+}
+@keyframes abrir { from { transform: scaleX(0); } }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import {
   Card,
   CardContent,
@@ -11,6 +11,7 @@ import {
 import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import type { CarreraTipoData } from "@/lib/datos/carreras";
 import { pesos } from "@/lib/datos/formato";
+import s from "@/components/datos/vivo/Ficha.module.css";
 
 interface PercentilesProps {
   pct: CarreraTipoData["pct"];
@@ -31,100 +32,85 @@ interface CortePercentil {
   p90: number | null;
 }
 
-function BarraPercentil({
+/** Titulados que caen entre cortes consecutivos: P10-P25, P25-P50, P50-P75 y P75-P90. */
+const TRAMOS = [
+  { de: "p10", a: "p25", parte: 15, color: "#b7bff8" },
+  { de: "p25", a: "p50", parte: 25, color: "#3442de" },
+  { de: "p50", a: "p75", parte: 25, color: "#3442de" },
+  { de: "p75", a: "p90", parte: 15, color: "#b7bff8" },
+] as const;
+
+const COLUMNAS = [
+  { k: "p10", t: "10 % menor" },
+  { k: "p25", t: "Percentil 25" },
+  { k: "p50", t: "Mediana (P50)" },
+  { k: "p75", t: "Percentil 75" },
+  { k: "p90", t: "10 % mayor" },
+] as const;
+
+/** Densidad del tramo: titulados por peso de ancho. Sólo existe si hay ambos extremos. */
+function densidad(corte: CortePercentil, t: (typeof TRAMOS)[number]) {
+  const de = corte[t.de];
+  const a = corte[t.a];
+  return de !== null && a !== null && a > de ? t.parte / (a - de) : 0;
+}
+
+function Distribucion({
   corte,
   maxGlobal,
+  maxDensidad,
   factorIpc,
 }: {
   corte: CortePercentil;
   maxGlobal: number;
+  maxDensidad: number;
   factorIpc: number;
 }) {
   const esc = (v: number | null) => (v !== null ? Math.round(v * factorIpc) : null);
-  const p10 = esc(corte.p10);
-  const p25 = esc(corte.p25);
-  const p50 = esc(corte.p50);
-  const p75 = esc(corte.p75);
-  const p90 = esc(corte.p90);
+  const posicion = (v: number) => Math.max(0, Math.min(100, ((v * factorIpc) / maxGlobal) * 100));
 
-  if (p10 === null && p50 === null && p90 === null) {
+  if (corte.p10 === null && corte.p50 === null && corte.p90 === null) {
     return (
-      <div className="rounded-lg border border-border bg-muted/40 p-4">
-        <p className="text-sm font-semibold text-foreground">{corte.titulo}</p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Sin información suficiente de dispersión salarial para este año.
-        </p>
+      <div className={s.distFila}>
+        <h3>{corte.titulo}</h3>
+        <p className={s.nada}>Sin información suficiente de dispersión salarial para este año.</p>
       </div>
     );
   }
 
-  const toPct = (v: number) => Math.max(0, Math.min(100, (v / maxGlobal) * 100));
-  const leftOuter = p10 !== null ? toPct(p10) : p25 !== null ? toPct(p25) : 0;
-  const rightOuter = p90 !== null ? toPct(p90) : p75 !== null ? toPct(p75) : 100;
-  const leftIqr = p25 !== null ? toPct(p25) : leftOuter;
-  const rightIqr = p75 !== null ? toPct(p75) : rightOuter;
-  const medPos = p50 !== null ? toPct(p50) : null;
-
   return (
-    <div className="rounded-lg border border-border bg-muted/35 p-4">
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-        <span className="text-sm font-semibold text-foreground">{corte.titulo}</span>
-        {p50 !== null ? (
-          <span className="text-xs font-semibold text-blue-700 tabular-nums">
-            Sueldo típico (mediana): {pesos(p50)}
-          </span>
-        ) : null}
+    <div className={s.distFila}>
+      <h3>
+        {corte.titulo}
+        {corte.p50 !== null ? <span>Sueldo típico (mediana): {pesos(esc(corte.p50))}</span> : null}
+      </h3>
+      <div className={s.distLienzo} aria-hidden="true">
+        {TRAMOS.map((t) => {
+          const d = densidad(corte, t);
+          return d > 0 ? (
+            <i
+              key={t.de}
+              style={
+                {
+                  left: `${posicion(corte[t.de]!)}%`,
+                  width: `${posicion(corte[t.a]!) - posicion(corte[t.de]!)}%`,
+                  "--h": `${(d / maxDensidad) * 100}%`,
+                  "--c": t.color,
+                } as CSSProperties
+              }
+            />
+          ) : null;
+        })}
+        {corte.p50 !== null ? <u style={{ left: `${posicion(corte.p50)}%` }} /> : null}
       </div>
-
-      <div className="relative h-7 w-full">
-        <div className="absolute top-1/2 right-0 left-0 h-1.5 -translate-y-1/2 rounded-full bg-slate-200/80" />
-        <div
-          className="absolute top-1/2 h-2.5 -translate-y-1/2 rounded-full bg-blue-500/25"
-          style={{
-            left: `${leftOuter}%`,
-            width: `${Math.max(2, rightOuter - leftOuter)}%`,
-          }}
-        />
-        {p25 !== null && p75 !== null ? (
-          <div
-            className="absolute top-1/2 h-3.5 -translate-y-1/2 rounded-sm bg-blue-600"
-            style={{
-              left: `${leftIqr}%`,
-              width: `${Math.max(2, rightIqr - leftIqr)}%`,
-            }}
-          />
-        ) : null}
-        {medPos !== null ? (
-          <div
-            className="absolute top-1/2 h-6 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-slate-900"
-            style={{ left: `${medPos}%` }}
-            title={`Mediana (P50): ${pesos(p50)}`}
-          />
-        ) : null}
-      </div>
-
-      <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-5">
-        <div>
-          <span className="block text-[11px] text-muted-foreground">10 % menor</span>
-          <span className="font-semibold text-foreground tabular-nums">{pesos(p10)}</span>
-        </div>
-        <div>
-          <span className="block text-[11px] text-muted-foreground">Percentil 25</span>
-          <span className="font-semibold text-foreground tabular-nums">{pesos(p25)}</span>
-        </div>
-        <div>
-          <span className="block text-[11px] font-medium text-blue-700">Mediana (P50)</span>
-          <span className="font-bold text-foreground tabular-nums">{pesos(p50)}</span>
-        </div>
-        <div>
-          <span className="block text-[11px] text-muted-foreground">Percentil 75</span>
-          <span className="font-semibold text-foreground tabular-nums">{pesos(p75)}</span>
-        </div>
-        <div>
-          <span className="block text-[11px] text-muted-foreground">10 % mayor</span>
-          <span className="font-semibold text-foreground tabular-nums">{pesos(p90)}</span>
-        </div>
-      </div>
+      <dl className={s.distValores}>
+        {COLUMNAS.map((c) => (
+          <div key={c.k}>
+            <dt>{c.t}</dt>
+            <dd>{pesos(esc(corte[c.k]))}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
@@ -169,27 +155,27 @@ export function Percentiles({
     .filter((v): v is number => v !== null && v > 0)
     .map((v) => v * factorIpc);
 
-  const maxGlobal = valores.length > 0 ? Math.max(...valores) * 1.08 : 1;
+  const maxGlobal = valores.length > 0 ? Math.max(...valores) * 1.02 : 1;
+  const maxDensidad = Math.max(0, ...cortes.flatMap((c) => TRAMOS.map((t) => densidad(c, t)))) || 1;
 
   return (
-    <Card className="gap-4 rounded-xl border border-border bg-card py-6 shadow-xs ring-0">
+    <Card className={s.panel}>
       <div ref={captureRef} className="space-y-4">
         <CardHeader className="px-6">
-          <CardTitle className="text-base font-semibold text-foreground">
-            ¿Cuánto varía el sueldo dentro de esta carrera?
-          </CardTitle>
-          <CardDescription className="text-xs">
-            Rango entre el 10 % que menos gana (P10), la mitad central en azul (P25–P75) y el 10 %
-            superior (P90) en {etiquetaPesos}.
+          <CardTitle className={s.tituloPanel}>¿Cuánto varía el sueldo dentro de esta carrera?</CardTitle>
+          <CardDescription className="text-sm">
+            Mientras más alto el bloque, más titulados se concentran en ese tramo. En azul, la mitad
+            central (P25 a P75); la línea negra es la mediana. En {etiquetaPesos}.
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="flex flex-col gap-4 px-6">
+        <CardContent className={s.dist}>
           {cortes.map((corte) => (
-            <BarraPercentil
+            <Distribucion
               key={corte.titulo}
               corte={corte}
               maxGlobal={maxGlobal}
+              maxDensidad={maxDensidad}
               factorIpc={factorIpc}
             />
           ))}

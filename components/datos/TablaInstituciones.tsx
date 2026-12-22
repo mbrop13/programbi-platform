@@ -29,6 +29,7 @@ import {
 import { InstitucionAvatar } from "@/components/datos/InstitucionAvatar";
 import type { InstitucionCarrera, ProgramaCarrera } from "@/lib/datos/carreras";
 import { anosDesdeSemestres, normalizarTexto, pesos, porcentaje } from "@/lib/datos/formato";
+import s from "@/components/datos/vivo/Ficha.module.css";
 import { compararTramosDesc, puntoMedioTramo } from "@/lib/datos/tramos";
 import { cn } from "@/lib/utils";
 
@@ -144,6 +145,7 @@ export function TablaInstituciones({
   const [jornadaFiltro, setJornadaFiltro] = useState<string>("todas");
   const [sortKey, setSortKey] = useState<SortKey>("tramo");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
+  const [todas, setTodas] = useState(false);
 
   const { metaPorIes, regionesDisponibles, jornadasDisponibles, tieneAranceles } = useMemo(() => {
     const mapa = new Map<string, { aranceles: number[]; regiones: Set<string>; jornadas: Set<string> }>();
@@ -256,9 +258,9 @@ export function TablaInstituciones({
 
   if (instituciones.length === 0) {
     return (
-      <Card className="gap-2 rounded-xl border border-border bg-card py-6 shadow-xs ring-0">
+      <Card className={s.panel}>
         <CardHeader className="px-6">
-          <CardTitle className="text-base font-semibold text-foreground">
+          <CardTitle className={s.tituloPanel}>
             Resultados por institución
           </CardTitle>
         </CardHeader>
@@ -271,11 +273,11 @@ export function TablaInstituciones({
   }
 
   return (
-    <Card className="gap-4 rounded-xl border border-border bg-card py-6 shadow-xs ring-0">
+    <Card className={s.panel}>
       <CardHeader className="flex flex-col gap-3 px-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <CardTitle className="text-base font-semibold text-foreground">
+            <CardTitle className={s.tituloPanel}>
               Resultados por institución ({filas.length})
             </CardTitle>
             <CardDescription className="mt-0.5 text-xs">
@@ -295,7 +297,7 @@ export function TablaInstituciones({
               onChange={(e) => setBusqueda(e.target.value)}
               placeholder="Filtrar institución o título..."
               aria-label="Filtrar institución o título"
-              className="h-9 bg-background/60 pl-8 text-xs focus-visible:bg-card"
+              className="h-11 bg-background/60 pl-8 text-xs focus-visible:bg-card"
             />
           </div>
         </div>
@@ -304,7 +306,7 @@ export function TablaInstituciones({
           <div className="flex flex-wrap items-center gap-2 pt-1">
             {regionesDisponibles.length > 1 ? (
               <Select value={regionFiltro} onValueChange={setRegionFiltro}>
-                <SelectTrigger className="h-8 w-auto min-w-[160px] bg-background/60 text-xs">
+                <SelectTrigger className="h-11 w-auto min-w-[160px] bg-background/60 text-xs">
                   <SelectValue placeholder="Todas las regiones" />
                 </SelectTrigger>
                 <SelectContent>
@@ -320,7 +322,7 @@ export function TablaInstituciones({
 
             {jornadasDisponibles.length > 1 ? (
               <Select value={jornadaFiltro} onValueChange={setJornadaFiltro}>
-                <SelectTrigger className="h-8 w-auto min-w-[145px] bg-background/60 text-xs">
+                <SelectTrigger className="h-11 w-auto min-w-[145px] bg-background/60 text-xs">
                   <SelectValue placeholder="Todas las jornadas" />
                 </SelectTrigger>
                 <SelectContent>
@@ -345,7 +347,7 @@ export function TablaInstituciones({
         ) : (
           <>
             {/* Desktop Table */}
-            <div className="hidden overflow-x-auto rounded-lg border border-border md:block">
+            <div className="hidden overflow-x-auto rounded-2xl bg-card md:block">
               <Table className="tabular-nums">
                 <TableHeader className="bg-muted/60">
                   <TableRow className="hover:bg-muted/60">
@@ -444,10 +446,10 @@ export function TablaInstituciones({
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filas.map((item) => {
+                  {filas.map((item, i) => {
                     const meta = metaPorIes.get(normalizarTexto(item.institucion));
                     return (
-                      <TableRow key={`${item.codigo_ies}-${item.titulo}`}>
+                      <TableRow key={`${item.codigo_ies}-${item.titulo}`} className={!todas && i >= 8 ? s.resto : undefined}>
                         <TableCell className="align-top">
                           <div className="flex items-start gap-2.5">
                             <InstitucionAvatar
@@ -506,12 +508,12 @@ export function TablaInstituciones({
 
             {/* Mobile Card Rows */}
             <div className="space-y-3 md:hidden">
-              {filas.map((item) => {
+              {filas.map((item, i) => {
                 const meta = metaPorIes.get(normalizarTexto(item.institucion));
                 return (
                   <div
                     key={`${item.codigo_ies}-${item.titulo}-mob`}
-                    className="space-y-3 rounded-lg border border-border bg-background/40 p-3.5 tabular-nums"
+                    className={cn("space-y-3 rounded-2xl bg-card p-3.5 tabular-nums", !todas && i >= 4 && s.restoMovil, !todas && i >= 8 && s.resto)}
                   >
                     <div className="flex items-start justify-between gap-2.5">
                       <div className="flex min-w-0 items-start gap-2.5">
@@ -570,6 +572,13 @@ export function TablaInstituciones({
                 );
               })}
             </div>
+            {filas.length > 4 ? (
+              <div className={cn(s.verMas, filas.length <= 8 && "md:hidden")}>
+                <button type="button" aria-expanded={todas} onClick={() => setTodas((v) => !v)}>
+                  {todas ? "Ver menos resultados" : `Ver los ${filas.length} resultados`}
+                </button>
+              </div>
+            ) : null}
           </>
         )}
       </CardContent>

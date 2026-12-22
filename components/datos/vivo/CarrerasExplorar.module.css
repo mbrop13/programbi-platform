@@ -1,0 +1,20 @@
+.areas { padding: clamp(12px,2vw,24px); border-radius: 28px; background: #f5f5f6; }
+.areasTitulo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 4px 14px 12px; }
+.areasTitulo h3 { margin: 0; font-size: 19px; font-weight: 610; letter-spacing: -.03em; }
+.areasTitulo p { margin: 2px 0 0; font-size: 13px; color: #63656c; }
+.areasTitulo button { min-height: 44px; padding: 0 18px; border-radius: 99px; background: #171717; color: #fff; font-size: 14px; font-weight: 570; }
+.areasGrilla { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+@media (min-width: 640px) { .areasGrilla { column-gap: 20px; grid-auto-flow: column; grid-template-rows: repeat(5,auto); } }
+@media (max-width: 639px) { .areasTitulo { padding-inline: 8px; } }
+
+.filtros { border: 0; border-radius: 24px; background: #f5f5f6; }
+.filtros input, .filtros [data-slot="select-trigger"] { height: 44px; border-radius: 99px; border-color: transparent; background: #fff; font-size: 13px; }
+.filtros input { padding-left: 34px; }
+.filtros button:not([data-slot="switch"]) { min-height: 44px; border-radius: 99px; }
+.filtros [data-slot="tabs-list"] { height: auto; border-radius: 99px; background: #e8e8eb; }
+.filtros [role="group"] button { min-height: 44px; }
+.filtros button[aria-label^="Información"] { display: grid; place-items: center; min-width: 44px; margin: -8px -10px; }
+@media (max-width: 639px) {
+  .filtros [data-slot="select-trigger"] { width: 100% !important; }
+  .filtros [data-slot="select-trigger"] ~ button, .filtros [data-slot="card-content"] > div > div:has([data-slot="select-trigger"]) { width: 100%; }
+}

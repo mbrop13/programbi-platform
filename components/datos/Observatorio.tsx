@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Enlaces estáticos para que el observatorio pueda navegar antes de cargar React. */
-import { Activity, CalendarDays, ChartNoAxesCombined, ChevronRight, CircleHelp, Database, Download, MapPin } from "lucide-react";
+import { Activity, ChartNoAxesCombined, ChevronRight, CircleHelp, Database, Download, MapPin } from "lucide-react";
 import { notFound } from "next/navigation";
 import { SITE_URL } from "@/lib/seo";
 import { datosTerritorio, RANKING, REVISION_DESEMPLEO } from "@/lib/datos/desempleo";
@@ -14,6 +14,10 @@ import { DesglosesDesempleo } from "./DesglosesDesempleo";
 import { SeguroCesantia } from "./SeguroCesantia";
 import { ExploradorDesempleo } from "./ExploradorDesempleo";
 import { MapaRanking, type FilaMapa } from "./MapaRanking";
+import { DesempleoPortada } from "./vivo/DesempleoPortada";
+import { DesempleoUbicacion } from "./vivo/DesempleoUbicacion";
+import { ConTema, Reel, TitularDoble } from "./vivo/Vivo";
+import vivo from "./vivo/vivo.module.css";
 import estilos from "./Observatorio.module.css";
 
 const migasNacional = [...MIGAS_DATOS, { label: "Desempleo", path: RUTA_DESEMPLEO }];
@@ -68,42 +72,47 @@ export function Observatorio({ slug }: { slug: string }) {
   ].filter((texto): texto is string => typeof texto === "string");
 
   return (
+    <ConTema tema="empleo">
     <article className={estilos.contenedor}>
       <VistaDatos territorio={slug} periodo={actual.p} />
       <Migas elementos={migas} />
-      <header className={estilos.encabezado}>
-        <h1>{region ? `Desempleo en ${nombre}` : `Tasa de desempleo en Chile: ${tasa(actual.tasa)} (${trimestre})`}</h1>
-        <p>{region ? `Tasa regional, comparación con Chile y evolución desde 2010.` : "Tasa de desocupación, evolución histórica y panorama de las 16 regiones de Chile."}</p>
+      <header className={vivo.portada}>
+        <h1 className={vivo.titular}>
+          {region ? <>Desempleo en {nombre}<Reel simbolos={["anillo", "chile", "barras"]} /></> : <>Tasa de desempleo en Chile:<Reel simbolos={["anillo", "chile", "barras"]} />{" "}<span className={vivo.gris}>{tasa(actual.tasa)} ({trimestre})</span></>}
+        </h1>
+        <p className={vivo.bajada}>{region ? `Tasa regional, comparación con Chile y evolución desde 2010.` : "Tasa de desocupación, evolución histórica y panorama de las 16 regiones de Chile."}</p>
       </header>
-      <div className={estilos.heroes}>
-        <section className={estilos.heroPrincipal} aria-label="Tasa de desocupación actual">
-          <div className={estilos.heroIndicador}>
-            <p className={estilos.periodo}><CalendarDays size={16} aria-hidden="true" /> {trimestre}</p>
-            <p className={estilos.valorHero} data-tasa-hero={actual.tasa}>{cifra(actual.tasa)}<span> %</span>{nota && <sup aria-label={`Nota ${nota} de calidad`}>{nota}</sup>}</p>
-            <p className={estilos.etiquetaHero}>Tasa de desocupación</p>
-            <p className={estilos.recuento}>{personas(actual.des)} personas desocupadas{actual.notas.des && <sup aria-label={`Nota ${actual.notas.des} de calidad`}>{actual.notas.des}</sup>}</p>
-          </div>
-          <MiniSerie serie={serie} />
-          <div className={estilos.heroFuente}><Fuente edicion /></div>
-        </section>
-        <section className={estilos.heroComparacion} aria-labelledby="comparacion-anual">
-          <h2 id="comparacion-anual"><ChartNoAxesCombined size={19} aria-hidden="true" /> Variación en doce meses</h2>
-          {haceUnAno && indicadores.yoy_pp !== null && <>
-            <p className={estilos.valorDelta} data-yoy-hero={indicadores.yoy_pp}>{puntos(indicadores.yoy_pp)}</p>
-            <dl className={estilos.parPeriodos}>
-              <div><dt>{periodo(haceUnAno.p)}</dt><dd>{tasa(haceUnAno.tasa)}</dd></div>
-              <div><dt>{trimestre}</dt><dd>{tasa(actual.tasa)}</dd></div>
-            </dl>
-            <p>{comparable
-              ? `Último registro igual o mayor para estos meses: ${tasa(comparable.tasa)} en ${periodo(comparable.p)}.`
-              : "Tasa más alta de la serie para este mismo trimestre móvil."}</p>
-          </>}
+      <section aria-label="Tasa de desocupación actual">
+        <DesempleoPortada
+          valor={actual.tasa}
+          texto={cifra(actual.tasa)}
+          periodo={trimestre}
+          personas={personas(actual.des)}
+          nota={nota}
+          notaPersonas={actual.notas.des}
+        />
+        <div className={estilos.heroFuente}><Fuente edicion /></div>
+      </section>
+      <section className={estilos.anual} aria-labelledby="comparacion-anual">
+        <div>
+          <h2 id="comparacion-anual">Variación en doce meses</h2>
+          {haceUnAno && indicadores.yoy_pp !== null && <p className={estilos.valorDelta} data-yoy-hero={indicadores.yoy_pp}>{puntos(indicadores.yoy_pp)}</p>}
           <div className={estilos.comparacionPie}>
             {indicadores.anterior_pp !== null && <span><strong>{puntos(indicadores.anterior_pp)}</strong> vs. trimestre anterior</span>}
             {region && <span><strong>{puntos(brecha)}</strong> vs. Chile · Puesto {posicion} de {RANKING.length}</span>}
           </div>
-        </section>
-      </div>
+        </div>
+        {haceUnAno && indicadores.yoy_pp !== null && <div>
+          <dl className={estilos.parPeriodos}>
+            <div><dt>{periodo(haceUnAno.p)}</dt><dd>{tasa(haceUnAno.tasa)}</dd></div>
+            <div><dt>{trimestre}</dt><dd>{tasa(actual.tasa)}</dd></div>
+          </dl>
+          <p className={estilos.comparable}>{comparable
+            ? `Último registro igual o mayor para estos meses: ${tasa(comparable.tasa)} en ${periodo(comparable.p)}.`
+            : "Tasa más alta de la serie para este mismo trimestre móvil."}</p>
+        </div>}
+        <MiniSerie serie={serie} />
+      </section>
 
       <DatosEstructurados nodos={[breadcrumbs(migas), dataset(slug, nombre, descripcion, serie), faqSchema(preguntas), ...(region ? [] : [itemList])]} />
       <nav className={estilos.indice} aria-label="En esta página">
@@ -114,15 +123,21 @@ export function Observatorio({ slug }: { slug: string }) {
         <a href="#metodologia"><CircleHelp size={16} aria-hidden="true" /> Metodología</a>
       </nav>
 
+      {region && <DesempleoUbicacion filas={filasMapa} slug={slug} nombre={nombre} tasaChile={chile.actual.tasa} brecha={puntos(brecha)} periodo={trimestre} />}
+
       {!region && (
-        <section id="regiones" className={estilos.bloque} aria-labelledby="titulo-regiones">
-          <div className={estilos.tituloSeccion}><h2 id="titulo-regiones">Desempleo por región</h2><p>Compara la tasa del trimestre {trimestre} y su variación anual. Selecciona una región para explorar su serie.</p></div>
-          <MapaRanking filas={filasMapa} tasaChile={actual.tasa} periodo={trimestre} />
+        <section id="regiones" className={vivo.seccion} aria-labelledby="titulo-regiones">
+          <TitularDoble id="titulo-regiones">Desempleo por región</TitularDoble>
+          <p className={estilos.entradilla}>Compara la tasa del trimestre {trimestre} y su variación anual. Selecciona una región para explorar su serie.</p>
+          <div className={`${vivo.bloque} ${estilos.escenaRegiones}`}>
+            <MapaRanking filas={filasMapa} tasaChile={actual.tasa} periodo={trimestre} />
+          </div>
         </section>
       )}
 
-      <section id="historico" className={estilos.bloque} aria-labelledby="titulo-historico">
-        <div className={estilos.tituloSeccion}><h2 id="titulo-historico">Histórico y comparadores</h2><p>Tasas de desocupación por trimestre móvil. Usa la serie desde 2010 para explorar cambios por año, región o período.</p></div>
+      <section id="historico" className={vivo.seccion} aria-labelledby="titulo-historico">
+        <TitularDoble id="titulo-historico">Histórico y comparadores</TitularDoble>
+        <p className={estilos.entradilla}>Tasas de desocupación por trimestre móvil. Usa la serie desde 2010 para explorar cambios por año, región o período.</p>
         <ExploradorDesempleo territorio={slug} nombre={nombre} version={REVISION_DESEMPLEO}>
           <TablaHistorica serie={serie} nombre={nombre} nacional={region ? chile.serie : undefined} />
         </ExploradorDesempleo>
@@ -187,5 +202,6 @@ export function Observatorio({ slug }: { slug: string }) {
         <a href="/guias/sueldo-analista-de-datos-latinoamerica">Guía de sueldos de analistas en Latinoamérica <ChevronRight aria-hidden="true" size={16} /></a>
       </aside>
     </article>
+    </ConTema>
   );
 }

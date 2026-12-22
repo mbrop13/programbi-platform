@@ -1,4 +1,7 @@
 import {
+  ANO_FINAL,
+  ANO_INICIAL,
+  ANO_PREVIO,
   getCarreras,
   getInstitucionesCarrera,
   getMetaCarreras,
@@ -183,7 +186,7 @@ export function resumenFichaCarrera(carrera: CarreraRecord, ctx: ContextoCompara
   }
   if (data.variacion.crec_20_24 !== null) {
     frases.push(
-      `Entre los años de cálculo 2020 y 2024, el ingreso real al 4.º año varió ${variacionPorcentual(data.variacion.crec_20_24)}${data.variacion.yoy_23_24 !== null ? ` (${variacionPorcentual(data.variacion.yoy_23_24)} entre 2023 y 2024)` : ""}, con una duración real promedio de ${semestres(data.dur_real)}.`
+      `Entre los años de cálculo ${ANO_INICIAL} y ${ANO_FINAL}, el ingreso real al 4.º año varió ${variacionPorcentual(data.variacion.crec_20_24)}${data.variacion.yoy_23_24 !== null ? ` (${variacionPorcentual(data.variacion.yoy_23_24)} entre ${ANO_PREVIO} y ${ANO_FINAL})` : ""}, con una duración real promedio de ${semestres(data.dur_real)}.`
     );
   }
   return frases;

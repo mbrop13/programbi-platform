@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Enlaces estáticos para que el observatorio pueda navegar antes de cargar React. */
+import type { CSSProperties } from "react";
 import { ArrowUpRight, BriefcaseBusiness, Users } from "lucide-react";
 import { EDAD, INFORMALIDAD, SEXO, seriesSectores, type FuenteDesglose } from "@/lib/datos/desempleo-desgloses";
 import { personas, periodo, tasa } from "@/lib/datos/desempleo-formato";
@@ -38,7 +39,7 @@ function Barras({ medidas, escala = 100 }: { medidas: Medida[]; escala?: number 
           <dd>
             {valor === undefined ? "Sin estimación" : tasa(valor)} <NotaDesglose nota={nota} />
             <span className={estilo.canal} aria-hidden="true">
-              {valor !== undefined && <span style={{ width: `${Math.min(100, valor / escala * 100)}%` }} />}
+              {valor !== undefined && <span style={{ "--w": `${Math.min(100, valor / escala * 100)}%` } as CSSProperties} />}
             </span>
           </dd>
         </div>

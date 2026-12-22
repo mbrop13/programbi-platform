@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import Link from "@/components/datos/EnlaceNavegacionDatos";
-import { ArrowRight, ChevronDown, Calculator, ArrowDownToLine } from "lucide-react";
+import { ChevronDown, Calculator, ArrowDownToLine } from "lucide-react";
 import { CtaDatos } from "@/components/datos/CtaDatos";
 import { EnResumen } from "@/components/datos/EnResumen";
 import { FaqDatos } from "@/components/datos/FaqDatos";
 import { FuenteLinea } from "@/components/datos/FuenteLinea";
 import { InflacionInteractiva } from "@/components/datos/InflacionInteractiva";
 import { MigasDatos } from "@/components/datos/MigasDatos";
+import { InflacionDoceMeses } from "@/components/datos/vivo/InflacionDoceMeses";
+import { InflacionEncoge } from "@/components/datos/vivo/InflacionEncoge";
+import s from "@/components/datos/vivo/Inflacion.module.css";
+import { ConTema, Reel, TitularDoble } from "@/components/datos/vivo/Vivo";
+import vivo from "@/components/datos/vivo/vivo.module.css";
 import PlantillaDescarga from "@/components/marketing/PlantillaDescarga";
 import { PLANTILLAS_GUIAS } from "@/lib/leads-magnet";
 import { cifra, mesLargo, variacionPorcentual } from "@/lib/datos/formato";
@@ -140,185 +145,133 @@ export default function InflacionPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1180px] space-y-10 px-4 py-6 sm:px-6 lg:py-8">
+    <ConTema tema="ipc" className={s.pagina}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
       />
 
-      <div className="space-y-4">
-        <MigasDatos migas={MIGAS} />
+      <MigasDatos migas={MIGAS} />
 
-        <header className="grid items-stretch gap-5 lg:grid-cols-[1.25fr_0.75fr]">
-          <div className="flex flex-col justify-center py-2">
-            <p className="text-sm font-semibold text-ipc-tinta">
-              Calculadora de IPC · INE, actualizado a {mesLargo(ultimo.m)}
-            </p>
-            <h1 className="h1-datos mt-3 text-foreground">
-              ¿Cuánto <span className="marcador">poder de compra</span> pierde tu plata?
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Calcula el reajuste por IPC en Chile con el índice oficial del INE para actualizar un
-              monto, sueldo, arriendo o contrato entre dos fechas.{" "}
-              {var12Meses !== null ? (
-                <>
-                  En {mesLargo(ultimo.m)}, el IPC del INE acumula{" "}
-                  <strong className="font-semibold text-foreground">
-                    {cifra(var12Meses * 100)} %
-                  </strong>{" "}
-                  en 12 meses (índice {ultimo.v.toFixed(2).replace(".", ",")}, base 2023 = 100).
-                </>
-              ) : null}
-            </p>
-            <div className="datos-acciones">
-              <a href="#calculadora-ipc"><Calculator size={17} aria-hidden /> Calcular reajuste</a>
-              <a href="#plantilla-reajuste-ipc"><ArrowDownToLine size={17} aria-hidden /> Plantilla Excel</a>
-            </div>
-          </div>
-
+      <header className={vivo.portada}>
+        <h1 className={`${vivo.titular} ${s.h1}`}>
+          ¿Cuánto <Reel simbolos={["peso", "curva", "barras"]} /> poder de compra pierde tu plata?
+        </h1>
+        <p className={`${vivo.bajada} ${s.bajada}`}>
+          Calcula el reajuste por IPC en Chile con el índice oficial del INE para actualizar un
+          monto, sueldo, arriendo o contrato entre dos fechas.{" "}
           {var12Meses !== null ? (
-            <div className="flex flex-col justify-between gap-6 rounded-[1.75rem] bg-ipc p-6 text-foreground sm:p-8">
-              <p className="text-sm font-semibold">Inflación de los últimos 12 meses</p>
-              <p className="font-display text-[clamp(3.5rem,8vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.05em] tabular-nums">
-                {variacionPorcentual(var12Meses)}
-              </p>
-              <p className="text-[15px] leading-snug font-medium">
-                {mesLargo(mesHace12)} a {mesLargo(ultimo.m)}. Índice actual:{" "}
-                {ultimo.v.toFixed(2).replace(".", ",")} puntos (base 2023 = 100).
-              </p>
-            </div>
+            <>
+              En {mesLargo(ultimo.m)}, el IPC del INE acumula{" "}
+              <strong>{cifra(var12Meses * 100)} %</strong> en 12 meses (índice{" "}
+              {ultimo.v.toFixed(2).replace(".", ",")}, base 2023 = 100).
+            </>
           ) : null}
-        </header>
-      </div>
+        </p>
+        <div className={`${vivo.acciones} ${s.acciones}`}>
+          <a href="#calculadora-ipc" className={vivo.boton}>
+            <Calculator size={17} aria-hidden /> Calcular reajuste
+          </a>
+          <a href="#plantilla-reajuste-ipc" className={vivo.boton} data-suave="">
+            <ArrowDownToLine size={17} aria-hidden /> Plantilla Excel
+          </a>
+        </div>
+        <p className={vivo.fuente}>Calculadora de IPC · INE, actualizado a {mesLargo(ultimo.m)}</p>
+      </header>
+
+      <InflacionEncoge serie={serie} />
 
       <InflacionInteractiva serie={serie} />
 
-      <section
-        aria-labelledby="plantilla-reajuste-ipc"
-        className="rounded-[1.75rem] border border-line bg-paper p-6 sm:p-8"
-      >
-        <h2 id="plantilla-reajuste-ipc" className="font-display text-2xl font-bold text-foreground">
+      {var12Meses !== null ? <InflacionDoceMeses serie={serie} anual={var12Meses} /> : null}
+
+      <section aria-labelledby="plantilla-reajuste-ipc" className={`${s.plantilla} ${vivo.revelar}`}>
+        <h2 id="plantilla-reajuste-ipc" className={vivo.titular2}>
           Descarga la plantilla de reajuste por IPC (.xlsx)
         </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Lleva el cálculo a Excel con la guía de{" "}
-          <Link
-            href="/guias/reajuste-arriendo-ipc-excel"
-            className="font-semibold text-foreground underline underline-offset-4"
-          >
-            reajuste de arriendo por IPC en Excel
-          </Link>{" "}
-          o calcula aumentos salariales con{" "}
-          <Link
-            href="/guias/reajuste-sueldo-ipc-excel"
-            className="font-semibold text-foreground underline underline-offset-4"
-          >
-            reajuste de sueldos por IPC para RR. HH.
-          </Link>
-          .
-        </p>
-        <div className="mt-4">
-          <PlantillaDescarga
-            pais="cl"
-            country="cl"
-            location="datos:inflacion"
-            page={PATH}
-            label="Descargar plantilla de reajuste por IPC (.xlsx)"
-            recurso={PLANTILLAS_GUIAS.reajusteArriendoIpc.recurso}
-            archivoUrl={PLANTILLAS_GUIAS.reajusteArriendoIpc.archivoUrl}
-            nombreArchivo={PLANTILLAS_GUIAS.reajusteArriendoIpc.nombreArchivo}
-            course="Excel"
-            courseSlug="excel"
-            mostrarWhatsappAlternativo
-            whatsappLabel="Pedir plantilla por WhatsApp"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-ink px-5 text-sm font-semibold text-canvas transition-opacity hover:opacity-90 disabled:opacity-60"
-          />
+        <div>
+          <p className={s.texto}>
+            Lleva el cálculo a Excel con la guía de{" "}
+            <Link href="/guias/reajuste-arriendo-ipc-excel" className={s.enlace}>
+              reajuste de arriendo por IPC en Excel
+            </Link>{" "}
+            o calcula aumentos salariales con{" "}
+            <Link href="/guias/reajuste-sueldo-ipc-excel" className={s.enlace}>
+              reajuste de sueldos por IPC para RR. HH.
+            </Link>
+          </p>
+          <div className={s.descarga}>
+            <PlantillaDescarga
+              pais="cl"
+              country="cl"
+              location="datos:inflacion"
+              page={PATH}
+              label="Descargar plantilla de reajuste por IPC (.xlsx)"
+              recurso={PLANTILLAS_GUIAS.reajusteArriendoIpc.recurso}
+              archivoUrl={PLANTILLAS_GUIAS.reajusteArriendoIpc.archivoUrl}
+              nombreArchivo={PLANTILLAS_GUIAS.reajusteArriendoIpc.nombreArchivo}
+              course="Excel"
+              courseSlug="excel"
+              mostrarWhatsappAlternativo
+              whatsappLabel="Pedir plantilla por WhatsApp"
+              className={vivo.boton}
+            />
+          </div>
         </div>
       </section>
 
       {/* Puente al observatorio de carreras (sus sueldos vienen en pesos de sep-2025) */}
-      <section
-        aria-labelledby="inflacion-carreras"
-        className="flex flex-col gap-5 rounded-[1.75rem] bg-carreras p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8"
-      >
-        <div className="max-w-2xl">
-          <h2 id="inflacion-carreras" className="font-display text-2xl font-bold">
-            ¿Revisando sueldos de carreras?
-          </h2>
-          <p className="mt-2 text-base leading-relaxed">
-            En el ranking de carreras puedes ver todos los sueldos de mifuturo.cl en pesos de hoy
-            con un clic, usando esta misma serie del IPC.
-          </p>
-        </div>
-        <Link
-          href="/datos/carreras"
-          className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-white px-5 text-[15px] font-semibold text-foreground transition-colors hover:bg-[#e6f4ff]"
-        >
+      <section aria-labelledby="inflacion-carreras" className={`${vivo.bloque} ${s.puente} ${vivo.revelar}`}>
+        <TitularDoble id="inflacion-carreras">¿Revisando sueldos de carreras?</TitularDoble>
+        <p className={s.texto}>
+          En el ranking de carreras puedes ver todos los sueldos de mifuturo.cl en pesos de hoy con un
+          clic, usando esta misma serie del IPC.
+        </p>
+        <Link href="/datos/carreras" className={vivo.boton}>
           Ver sueldos de carreras
-          <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </section>
 
-      <details className="group rounded-[1.25rem] border border-line bg-white">
-        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-6 py-4 text-base font-semibold text-foreground select-none hover:bg-slate-50">
+      <div className={vivo.seccion}>
+        <FaqDatos faqs={FAQS} />
+      </div>
+
+      <details className={s.resumen}>
+        <summary>
           <span>En resumen y nota metodológica oficial</span>
-          <ChevronDown
-            className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-open:rotate-180"
-            aria-hidden="true"
-          />
+          <ChevronDown size={20} aria-hidden="true" />
         </summary>
-        <div className="border-t border-border/70">
-          <EnResumen
-            frases={resumenFrases}
-            fuente="Fuente: Instituto Nacional de Estadísticas (INE) de Chile · Base 2023 = 100 · Licencia CC BY-SA 4.0."
-            className="rounded-none border-0 shadow-none"
-          />
-        </div>
+        <EnResumen
+          frases={resumenFrases}
+          fuente="Fuente: Instituto Nacional de Estadísticas (INE) de Chile · Base 2023 = 100 · Licencia CC BY-SA 4.0."
+          className={s.enResumen}
+        />
       </details>
 
-      <FaqDatos faqs={FAQS} />
-
-      <section
-        aria-labelledby="guias-indicadores-excel"
-        className="rounded-[1.25rem] border border-line bg-white p-6"
-      >
-        <h2 id="guias-indicadores-excel" className="text-base font-semibold text-foreground">
-          Guías relacionadas con indicadores en Excel
-        </h2>
-        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+      <section aria-labelledby="guias-indicadores-excel" className={`${vivo.seccion} ${s.guias}`}>
+        <TitularDoble id="guias-indicadores-excel">Guías relacionadas con indicadores en Excel</TitularDoble>
+        <ul>
           <li>
-            <Link
-              href="/guias/uf-utm-ipc-en-excel-automatico"
-              className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
-            >
-              UF, UTM e IPC en Excel automático
-            </Link>
+            <Link href="/guias/uf-utm-ipc-en-excel-automatico">UF, UTM e IPC en Excel automático</Link>
           </li>
           <li>
-            <Link
-              href="/guias/dolar-observado-en-excel-automatico"
-              className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
-            >
-              Dólar observado en Excel automático
-            </Link>
+            <Link href="/guias/dolar-observado-en-excel-automatico">Dólar observado en Excel automático</Link>
           </li>
           <li>
-            <Link
-              href="/guias/operacion-renta-2027-excel"
-              className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
-            >
-              Operación Renta 2027 en Excel
-            </Link>
+            <Link href="/guias/operacion-renta-2027-excel">Operación Renta 2027 en Excel</Link>
           </li>
         </ul>
       </section>
 
-      <CtaDatos slug="inflacion" pagina={PATH} />
+      <div className={vivo.seccion}>
+        <CtaDatos slug="inflacion" pagina={PATH} />
+      </div>
 
       <FuenteLinea
+        className={s.pie}
         fuente="Fuente: Instituto Nacional de Estadísticas (INE) de Chile vía Banco Central de Chile · Licencia CC BY-SA 4.0."
         conAviso={false}
       />
-    </div>
+    </ConTema>
   );
 }

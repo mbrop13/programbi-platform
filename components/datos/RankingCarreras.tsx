@@ -52,6 +52,9 @@ import {
 import { ChipsFiltros } from "./ChipsFiltros";
 import { ScatterSueldoEmpleo } from "./ScatterSueldoEmpleo";
 import { TablaRankingCarreras } from "./TablaRankingCarreras";
+import { TitularDoble } from "./vivo/Vivo";
+import vivo from "./vivo/vivo.module.css";
+import s from "./vivo/CarrerasExplorar.module.css";
 
 interface ProgramaCompacto {
   s: string;
@@ -81,7 +84,7 @@ const ORDEN_OPCIONES: { value: OrdenRankingKey; label: string }[] = [
   { value: "emp1", label: "Mayor empleabilidad (1.er año)" },
   { value: "ing1", label: "Mejor sueldo al egresar (1.er año)" },
   { value: "ing5", label: "Mejor sueldo (5.º año)" },
-  { value: "yoy_real_4", label: "Más crecieron (2020–2024)" },
+  { value: "yoy_real_4", label: "Más crecieron (2021–2025)" },
   { value: "dur_real", label: "Más cortas (duración real)" },
   { value: "arancel_asc", label: "Arancel más económico" },
   { value: "arancel_med", label: "Arancel más alto" },
@@ -353,50 +356,38 @@ export function RankingCarreras({
   return (
     <div className="min-w-0 max-w-full space-y-8">
       <div className="min-w-0 max-w-full space-y-4">
-        {/* Tira visual de Áreas del Conocimiento */}
-        <div className="min-w-0 max-w-full space-y-2.5">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold text-foreground">
-              Explora por área del conocimiento
-            </h3>
+        {/* Áreas del conocimiento como gráfico de barras que además filtra */}
+        <div className={s.areas}>
+          <div className={s.areasTitulo}>
+            <div>
+              <h3>Explora por área del conocimiento</h3>
+              <p>Sueldo mediano al 4.º año. Toca un área para filtrar.</p>
+            </div>
             {filtros.area ? (
-              <button
-                type="button"
-                onClick={() => updateFiltros({ ...filtros, area: "" })}
-                className="text-xs font-medium text-blue-700 hover:underline"
-              >
+              <button type="button" onClick={() => updateFiltros({ ...filtros, area: "" })}>
                 Ver todas las áreas
               </button>
-            ) : (
-              <span className="text-xs text-muted-foreground">
-                Haz clic en un área para filtrar
-              </span>
-            )}
+            ) : null}
           </div>
-          <div className="w-full max-w-full min-w-0 overflow-x-auto pb-2 md:overflow-visible md:pb-0">
-            <div className="flex w-max gap-3 md:grid md:w-full md:grid-cols-5">
-              {areaStats.map(({ area, count, medianSalary }) => (
-                <div key={area} className="w-44 shrink-0 md:w-auto md:min-w-0">
-                  <AreaVisualCard
-                    area={area}
-                    count={count}
-                    medianSalary={medianSalary}
-                    active={filtros.area === area}
-                    onClick={() =>
-                      updateFiltros({
-                        ...filtros,
-                        area: filtros.area === area ? "" : area,
-                      })
-                    }
-                  />
-                </div>
+          <div className={s.areasGrilla}>
+            {[...areaStats]
+              .sort((a, b) => (b.medianSalary ?? 0) - (a.medianSalary ?? 0))
+              .map(({ area, count, medianSalary }) => (
+                <AreaVisualCard
+                  key={area}
+                  area={area}
+                  count={count}
+                  medianSalary={medianSalary}
+                  max={Math.max(1, ...areaStats.map((x) => x.medianSalary ?? 0))}
+                  active={filtros.area === area}
+                  onClick={() => updateFiltros({ ...filtros, area: filtros.area === area ? "" : area })}
+                />
               ))}
-            </div>
           </div>
         </div>
 
         {/* Barra principal de exploración (ancho completo, sin sidebar apretado) */}
-        <Card className="gap-0 rounded-xl border border-border bg-card py-0 shadow-xs ring-0">
+        <Card className={cn(s.filtros, "gap-0 py-0 shadow-none ring-0")}>
           <CardContent className="space-y-3.5 p-4">
             {/* Fila 1: Tabs U/IP/CFT + Búsqueda rápida + Vista Tabla/Tarjetas */}
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -686,11 +677,11 @@ export function RankingCarreras({
       ) : null}
 
       {/* Gráfico interactivo Sueldo vs Empleabilidad */}
-      <section aria-labelledby="heading-scatter" className="space-y-3">
+      <section aria-labelledby="heading-scatter" className={cn(vivo.seccion, "space-y-6")}>
         <div>
-          <h2 id="heading-scatter" className="h2-datos text-foreground">
-            Mapa sueldo vs. empleabilidad
-          </h2>
+          <TitularDoble id="heading-scatter" gris="vs. empleabilidad">
+            Mapa sueldo
+          </TitularDoble>
           <p className="mt-1 text-sm text-muted-foreground">
             Cada punto es una carrera en {TIPO_ETIQUETAS[filtros.tipo].plural.toLowerCase()} según
             tus filtros. Arriba a la derecha están las carreras con mejor sueldo y mayor empleo.

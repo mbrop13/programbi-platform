@@ -15,7 +15,7 @@ interface PerfilEstudiantesProps {
 }
 
 const SEGMENTOS_ORIGEN = [
-  { key: "subvencionado" as const, label: "Particular subvencionado", color: "#2563eb" },
+  { key: "subvencionado" as const, label: "Particular subvencionado", color: "#3442de" },
   { key: "municipal" as const, label: "Municipal / SLEP", color: "#334155" },
   { key: "pagado" as const, label: "Particular pagado", color: "#d97706" },
   { key: "delegada" as const, label: "Adm. delegada", color: "#94a3b8" },
@@ -49,28 +49,28 @@ export function PerfilEstudiantes({ data }: PerfilEstudiantesProps) {
 
       <CardContent className="space-y-4 px-6">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-lg border border-border bg-muted/35 p-3.5 tabular-nums">
+          <div className="rounded-2xl bg-white p-4 tabular-nums">
             <span className="text-xs text-muted-foreground">Titulados 2024</span>
             <div className="mt-1 text-xl font-bold text-foreground">{entero(titulados.t)}</div>
           </div>
-          <div className="rounded-lg border border-border bg-muted/35 p-3.5 tabular-nums">
+          <div className="rounded-2xl bg-white p-4 tabular-nums">
             <span className="text-xs text-muted-foreground">Matrícula total 2025</span>
             <div className="mt-1 text-xl font-bold text-foreground">
               {entero(matricula.total)}
             </div>
             {matricula.primer_ano_t !== null ? (
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 1.er año: {entero(matricula.primer_ano_t)}
               </span>
             ) : null}
           </div>
-          <div className="rounded-lg border border-border bg-muted/35 p-3.5 tabular-nums">
+          <div className="rounded-2xl bg-white p-4 tabular-nums">
             <span className="text-xs text-muted-foreground">Retención 1.er año</span>
             <div className="mt-1 text-xl font-bold text-blue-700">
               {porcentaje(retencion.r1)}
             </div>
           </div>
-          <div className="rounded-lg border border-border bg-muted/35 p-3.5 tabular-nums">
+          <div className="rounded-2xl bg-white p-4 tabular-nums">
             <span className="text-xs text-muted-foreground">Retención 2.º año</span>
             <div className="mt-1 text-xl font-bold text-foreground">
               {porcentaje(retencion.r2)}
@@ -78,7 +78,7 @@ export function PerfilEstudiantes({ data }: PerfilEstudiantesProps) {
           </div>
         </div>
 
-        <div className="rounded-lg border border-border p-4">
+        <div className="rounded-2xl bg-white p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h4 className="text-sm font-semibold text-foreground">
               Mujeres y hombres (titulados 2024)
@@ -125,7 +125,7 @@ export function PerfilEstudiantes({ data }: PerfilEstudiantesProps) {
           </p>
         </div>
 
-        <div className="rounded-lg border border-border p-4">
+        <div className="rounded-2xl bg-white p-4">
           <h4 className="text-sm font-semibold text-foreground">Colegio de origen (matrícula)</h4>
           {tieneOrigen ? (
             <>

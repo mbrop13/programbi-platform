@@ -1,0 +1,72 @@
+.seccion { padding-top: clamp(72px,9vw,132px); scroll-margin-top: 4rem; }
+.encabezado { text-align: center; margin-bottom: 28px; }
+.seccion .tabs { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+.seccion .modos { display: flex; flex-wrap: wrap; justify-content: center; align-self: center; gap: 6px; height: auto; background: none; padding: 0; }
+.seccion .modo { flex: none; min-height: 46px; height: auto; gap: 8px; padding: 0 20px; border: 0; border-radius: 99px; background: #f0f0f1; color: #151515; font-size: 15px; font-weight: 570; box-shadow: none; white-space: normal; }
+.seccion .modo svg { width: 16px; height: 16px; }
+.seccion .modo[aria-selected="true"] { background: #171717; color: #fff; }
+.seccion .modo::after { display: none; }
+.seccion .panel { background: #f5f5f6; border-radius: 28px; padding: clamp(16px,2.6vw,36px); min-width: 0; }
+.dos { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: clamp(24px,4vw,56px); align-items: start; }
+.formulario { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.campo { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.etiqueta { font-size: 14px; font-weight: 560; color: #4b4d53; }
+.pesos { display: flex; align-items: center; gap: 6px; min-height: 60px; padding: 0 20px; background: #fff; border: 1px solid #85878e; border-radius: 16px; font-size: 26px; font-weight: 610; letter-spacing: -.03em; }
+.pesos:focus-within { outline: 2px solid #131313; outline-offset: 2px; }
+.pesos input { width: 100%; min-width: 0; border: 0; outline: 0; background: none; font: inherit; color: #131313; font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: #e8e8ea; color: #151515; font-size: 14px; font-weight: 560; }
+.chips button[aria-pressed="true"] { background: #171717; color: #fff; }
+.formulario > .chips { margin-top: -10px; }
+.fechas { display: grid; grid-template-columns: minmax(0,1fr) 48px minmax(0,1fr); gap: 8px; align-items: end; }
+.campo .selector { width: 100%; height: 48px; background: #fff; border: 1px solid #85878e; border-radius: 99px; padding-inline: 16px; font-size: 14.5px; font-weight: 560; }
+.invertir { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #e8e8ea; color: #151515; }
+.invertir svg { width: 18px; height: 18px; }
+.nota { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; margin: 0; font-size: 13px; color: #55575d; max-width: none !important; }
+.nota a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #131313; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.nota svg { width: 14px; height: 14px; }
+
+.resultado { background: #fff; border-radius: 22px; padding: clamp(20px,3vw,36px); min-width: 0; }
+.frase { margin: 0; color: #55575d; font-size: 16px; line-height: 1.45; }
+.frase strong { color: #131313; }
+.cifra { margin: 8px 0 14px; font-size: clamp(2.6rem,6vw,5rem); font-weight: 640; line-height: 1.02; letter-spacing: -.06em; color: #131313; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cifra small { font-size: .26em; font-weight: 520; letter-spacing: -.01em; color: #55575d; margin-left: 6px; }
+.veredicto { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 4px; padding: 10px 16px; border-radius: 16px; background: #ffe0cc; color: #5c2103; font-size: 15px; font-weight: 610; font-variant-numeric: tabular-nums; }
+.veredicto svg { width: 18px; height: 18px; flex: none; }
+.veredicto[data-estado="gana"] { background: #d8f0e5; color: #07432f; }
+.veredicto[data-estado="empate"] { background: #ececee; color: #131313; }
+.veredicto + .frase { margin-top: 18px; }
+.filas { margin: 22px 0 0; }
+.filas > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; padding: 16px 0; border-top: 1px solid #e4e5e8; }
+.filas dt { font-size: 14.5px; font-weight: 560; color: #2b2c30; }
+.filas dt span { display: block; font-weight: 420; font-size: 13px; color: #5f6067; font-variant-numeric: tabular-nums; }
+.filas dd { margin: 0; font-size: 1.45rem; font-weight: 620; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.acciones button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 99px; background: #f0f0f1; color: #151515; font-size: 14.5px; font-weight: 570; }
+.acciones button:first-child { background: #171717; color: #fff; }
+.acciones svg { width: 16px; height: 16px; }
+.verFormula { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; background: none; border: 0; padding: 0; text-align: left; font-size: 14px; font-weight: 570; color: #4b4d53; }
+.verFormula svg { width: 16px; height: 16px; flex: none; }
+.verFormula svg[data-abierto] { transform: rotate(180deg); }
+.formula { font-size: 13.5px; color: #4b4d53; background: #f5f5f6; border-radius: 16px; padding: 16px; margin-top: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.formula p { margin: 6px 0 0; }
+.formula b, .formula strong { color: #131313; }
+.subtitulo { margin: 0; font-size: clamp(1.25rem,2vw,1.65rem) !important; font-weight: 610 !important; letter-spacing: -.04em !important; line-height: 1.15 !important; text-wrap: balance; }
+.ayuda { margin: 8px 0 0; font-size: 14.5px; color: #55575d; }
+.ayuda strong { display: block; color: #131313; margin-top: 4px; }
+.par { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 12px; align-items: end; }
+.par .pesos { font-size: 20px; min-height: 52px; }
+.tabla { margin-top: 20px; background: #fff; border-radius: 22px; padding: clamp(8px,1.6vw,20px); overflow: clip; font-size: 15px; }
+.usar { min-height: 44px; min-width: 64px; border: 0; border-radius: 99px; background: #f0f0f1; color: #151515; font-weight: 570; }
+
+@media (max-width: 860px) {
+  .dos { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 767px) {
+  .seccion .modos { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-self: stretch; }
+  .seccion .modo { flex-direction: column; justify-content: center; gap: 3px; padding: 8px 4px; min-height: 60px; border-radius: 18px; font-size: 13px; }
+}
+@media (max-width: 520px) {
+  .fechas { grid-template-columns: minmax(0,1fr); }
+  .invertir { justify-self: center; }
+}

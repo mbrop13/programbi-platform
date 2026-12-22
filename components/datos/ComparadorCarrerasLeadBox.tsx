@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { FileSpreadsheet } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import PlantillaDescarga from "@/components/marketing/PlantillaDescarga";
 import { configLeadCarrera, LEAD_CARRERAS_ENABLED } from "@/config/carreras-lead";
 import { PLANTILLAS_DATOS_CARRERAS } from "@/lib/leads-magnet";
+import { cn } from "@/lib/utils";
+import s from "./vivo/Bloques.module.css";
+import v from "./vivo/vivo.module.css";
 
 interface Props {
   pais: "cl" | "pe" | "co";
@@ -25,23 +27,23 @@ export function ComparadorCarrerasLeadBox({ pais, pageKey, pagina, area }: Props
 
   return (
     <Card
+      data-slot="bloque"
       aria-labelledby="comparador-carreras-excel-titulo"
-      className="gap-3 rounded-xl border border-border bg-card py-5 shadow-xs ring-0"
+      className={cn("ring-0", s.panel, s.descarga)}
     >
-      <CardHeader className="px-6 pb-0">
+      <CardHeader>
         <CardTitle
           id="comparador-carreras-excel-titulo"
-          className="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground"
+          className={s.tituloBloque}
         >
-          <FileSpreadsheet className="size-4 text-blue-700" aria-hidden="true" />
           Comparador de carreras en Excel (.xlsx)
         </CardTitle>
-        <CardDescription>
+        <CardDescription className={s.ctaTexto}>
           Compara sueldo, empleabilidad y costo de hasta 3 carreras lado a lado con los mismos datos
           oficiales de esta página.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-3 px-6">
+      <CardContent>
         <PlantillaDescarga
           pais={pais}
           country={pais}
@@ -51,6 +53,7 @@ export function ComparadorCarrerasLeadBox({ pais, pageKey, pagina, area }: Props
           recurso={plantilla.recurso}
           archivoUrl={plantilla.archivoUrl}
           nombreArchivo={plantilla.nombreArchivo}
+          className={v.boton}
           label="Descargar comparador (.xlsx)"
           course={cfg.courseName}
           courseSlug={cfg.courseInterest}
@@ -58,9 +61,9 @@ export function ComparadorCarrerasLeadBox({ pais, pageKey, pagina, area }: Props
           whatsappLabel="Pedir comparador por WhatsApp"
         />
         {cfg.guiaHref && cfg.guiaLabel ? (
-          <p className="text-xs text-muted-foreground">
+          <p>
             ¿Quieres dar el salto a datos? Revisa nuestra guía:{" "}
-            <Link href={cfg.guiaHref} className="font-semibold text-blue-700 hover:underline">
+            <Link href={cfg.guiaHref} className={s.enlace}>
               {cfg.guiaLabel}
             </Link>
             .

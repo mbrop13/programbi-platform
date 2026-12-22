@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { trackEvent } from "@/lib/analytics/marketing";
 import { ChartExportBar } from "./chart-export/ChartExportBar";
-import { colores, numero, type FilaMapa } from "./mapa-ranking-utils";
+import { colorDe, colores, numero, type FilaMapa } from "./mapa-ranking-utils";
 import styles from "./MapaRanking.module.css";
+import vivo from "./vivo/vivo.module.css";
 
 type Props = {
   filas: readonly FilaMapa[];
@@ -14,7 +15,7 @@ type Props = {
   mapa: ReactNode;
 };
 const variacion = (n: number | null) =>
-  n === null ? "—" : `${n > 0 ? "+" : ""}${numero(n)} pp.`;
+  n === null ? "Sin dato" : `${n > 0 ? "+" : ""}${numero(n)} pp.`;
 
 type Activa = { slug: string; x: number; y: number; ancho: number; fijada: boolean };
 const RUTA = "/datos/desempleo/";
@@ -23,6 +24,9 @@ export function MapaRankingCliente({ filas, tasaChile, periodo, mapa }: Props) {
   const [vista, setVista] = useState<"mapa" | "tiles">("mapa");
   const [orden, setOrden] = useState<"mayor" | "menor" | "norte">("mayor");
   const [activa, setActiva] = useState<Activa | null>(null);
+  const [apuntada, setApuntada] = useState<string | null>(null);
+  const listaRef = useRef<HTMLOListElement>(null);
+  const posiciones = useRef(new Map<string, DOMRect>());
   const geoRef = useRef<HTMLDivElement>(null);
   const captureRef = useRef<HTMLDivElement>(null);
   const ocultar = useRef<number | null>(null);
@@ -39,6 +43,36 @@ export function MapaRankingCliente({ filas, tasaChile, periodo, mapa }: Props) {
   const porTasa = [...filas].sort((a, b) => b.tasa - a.tasa);
   const filaActiva = activa ? filas.find((f) => f.slug === activa.slug) ?? null : null;
   const puesto = filaActiva ? porTasa.findIndex((f) => f.slug === filaActiva.slug) + 1 : 0;
+
+  // Mapa y ranking comparten la región destacada.
+  const destacada = apuntada ?? activa?.slug ?? null;
+  const filaDestacada = filas.find((f) => f.slug === destacada) ?? null;
+  useEffect(() => {
+    geoRef.current?.querySelectorAll("svg a").forEach((enlace) => {
+      enlace.toggleAttribute("data-activa", enlace.getAttribute("href") === `${RUTA}${destacada}`);
+    });
+  }, [destacada, vista]);
+
+  // Al cambiar el orden, cada fila viaja desde su puesto anterior.
+  useLayoutEffect(() => {
+    const previas = posiciones.current;
+    if (!previas.size || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    listaRef.current?.querySelectorAll<HTMLElement>("li[data-slug]").forEach((li) => {
+      const antes = previas.get(li.dataset.slug!);
+      const ahora = li.getBoundingClientRect();
+      if (antes) li.animate(
+        [{ transform: `translate(${antes.left - ahora.left}px, ${antes.top - ahora.top}px)` }, { transform: "none" }],
+        { duration: 600, easing: "cubic-bezier(.2,.75,.22,1)" },
+      );
+    });
+    previas.clear();
+  }, [orden]);
+  function ordenar(nuevo: typeof orden) {
+    if (nuevo === orden) return;
+    listaRef.current?.querySelectorAll<HTMLElement>("li[data-slug]").forEach((li) =>
+      posiciones.current.set(li.dataset.slug!, li.getBoundingClientRect()));
+    setOrden(nuevo);
+  }
 
   const cancelarOcultar = () => {
     if (ocultar.current !== null) window.clearTimeout(ocultar.current);
@@ -60,13 +94,7 @@ export function MapaRankingCliente({ filas, tasaChile, periodo, mapa }: Props) {
     return caja ? { x: clientX - caja.left, y: clientY - caja.top } : { x: 0, y: 0 };
   };
 
-  // Espacio a la derecha del mapa hasta el borde del recuadro: en escritorio la tarjeta puede
-  // quedar sobre el ranking para no tapar Chile (el mapa es angosto).
-  const anchoDisponible = () => {
-    const geo = geoRef.current;
-    const caja = geo?.closest(`.${styles.contenedor}`)?.getBoundingClientRect();
-    return geo && caja ? caja.right - geo.getBoundingClientRect().left : 0;
-  };
+  const anchoDisponible = () => geoRef.current?.clientWidth ?? 0;
 
   useEffect(() => {
     if (!activa) return;
@@ -78,13 +106,7 @@ export function MapaRankingCliente({ filas, tasaChile, periodo, mapa }: Props) {
   useEffect(() => () => cancelarOcultar(), []);
   const minimo = Math.min(...filas.map((f) => f.tasa));
   const maximo = Math.max(...filas.map((f) => f.tasa));
-  const color = (tasa: number) =>
-    colores[
-      Math.min(
-        colores.length - 1,
-        Math.floor(((tasa - minimo) / (maximo - minimo || 1)) * colores.length),
-      )
-    ];
+  const color = (tasa: number) => colorDe(tasa, minimo, maximo);
   const ordenadas = [...filas];
   if (orden !== "norte")
     ordenadas.sort((a, b) =>
@@ -127,32 +149,33 @@ export function MapaRankingCliente({ filas, tasaChile, periodo, mapa }: Props) {
         })()
       : null;
 
+  const mayor = porTasa[0];
+  const menor = porTasa.at(-1);
+
   return (
     <div className={styles.contenedor} ref={captureRef}>
       <div className={styles.encabezado}>
-        <span className={styles.etiqueta}>VISTA GEOGRÁFICA</span>
-        <div
-          className={styles.selector}
-          role="group"
-          aria-label="Vista geográfica"
-        >
-          <button
-            type="button"
-            aria-pressed={vista === "mapa"}
-            onClick={() => cambiarVista("mapa")}
-          >
+        <p className={styles.lectura}>
+          {filaDestacada ? (
+            <span>
+              <strong>{numero(filaDestacada.tasa)} %</strong> {filaDestacada.nombre}
+              {filaDestacada.nota && <sup>{filaDestacada.nota}</sup>}, puesto {porTasa.indexOf(filaDestacada) + 1} de {filas.length}
+            </span>
+          ) : mayor && menor ? (
+            <span>
+              <strong>{numero(mayor.tasa)} %</strong> {mayor.nombre}, la más alta. La más baja: {menor.nombre}, {numero(menor.tasa)} %.
+            </span>
+          ) : null}
+        </p>
+        <div className={styles.selector} role="group" aria-label="Vista geográfica">
+          <button type="button" aria-pressed={vista === "mapa"} onClick={() => cambiarVista("mapa")}>
             Mapa
           </button>
-          <button
-            type="button"
-            aria-pressed={vista === "tiles"}
-            onClick={() => cambiarVista("tiles")}
-          >
+          <button type="button" aria-pressed={vista === "tiles"} onClick={() => cambiarVista("tiles")}>
             Tiles
           </button>
         </div>
       </div>
-      <div className={styles.columnas}>
         <div
           ref={geoRef}
           className={styles.geografia}
@@ -212,12 +235,9 @@ export function MapaRankingCliente({ filas, tasaChile, periodo, mapa }: Props) {
                     href={`/datos/desempleo/${f.slug}`}
                     style={{
                       backgroundColor: color(f.tasa),
-                      color:
-                        (f.tasa - minimo) / (maximo - minimo || 1) >= 0.5
-                          ? "#fff"
-                          : "#102e43",
+                      color: colores.indexOf(color(f.tasa)) >= 3 ? "#fff" : "#131313",
                       backgroundImage: f.nota
-                        ? "repeating-linear-gradient(135deg, transparent 0 5px, #172e4533 5px 7px)"
+                        ? "repeating-linear-gradient(135deg, transparent 0 5px, #13131333 5px 7px)"
                         : undefined,
                     }}
                   >
@@ -232,10 +252,14 @@ export function MapaRankingCliente({ filas, tasaChile, periodo, mapa }: Props) {
             </ol>
           )}
           {tarjetaNodo}
+        </div>
+        <div className={styles.pie}>
           <div className={styles.leyenda}>
-            <span>Menor</span>
-            <span className={styles.gradiente} />
-            <span>Mayor</span>
+            <span>{numero(minimo)} %</span>
+            <span className={styles.gradiente} aria-hidden="true">
+              {colores.map((c) => <i key={c} style={{ backgroundColor: c }} />)}
+            </span>
+            <span>{numero(maximo)} %</span>
           </div>
           <p className={styles.nota}>
             Cartografía: BCN. Rapa Nui y Juan Fernández no se muestran en el
@@ -248,46 +272,49 @@ export function MapaRankingCliente({ filas, tasaChile, periodo, mapa }: Props) {
               <h3>Ranking regional</h3>
               <p>Chile: {numero(tasaChile)} %</p>
             </div>
-            <label>
-              Ordenar{" "}
-              <select
-                value={orden}
-                onChange={(e) => setOrden(e.target.value as typeof orden)}
-              >
-                <option value="mayor">Mayor tasa</option>
-                <option value="menor">Menor tasa</option>
-                <option value="norte">Norte a sur</option>
-              </select>
-            </label>
+            <div className={styles.selector} role="group" aria-label="Ordenar el ranking">
+              {([["mayor", "Mayor tasa"], ["menor", "Menor tasa"], ["norte", "Norte a sur"]] as const).map(([valor, texto]) => (
+                <button key={valor} type="button" aria-pressed={orden === valor} onClick={() => ordenar(valor)}>
+                  {texto}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className={styles.cabecera}>
-            <span>Región</span>
-            <span>Tasa</span>
-            <span>12 meses</span>
-          </div>
-          <ol className={styles.lista}>
+          <p className={styles.cabecera}>
+            Tasa del trimestre y variación en 12 meses. La marca negra es la tasa de Chile.
+          </p>
+          <ol className={styles.lista} ref={listaRef}>
             {ordenadas.map((f, i) => (
-              <li key={f.slug}>
+              <li
+                key={f.slug}
+                data-slug={f.slug}
+                data-activa={destacada === f.slug || undefined}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setApuntada(f.slug)}
+                onPointerLeave={() => setApuntada(null)}
+                onFocus={() => setApuntada(f.slug)}
+                onBlur={() => setApuntada(null)}
+              >
                 <a href={`/datos/desempleo/${f.slug}`}>
                   <span className={styles.nombre}>
-                    <span className={styles.indice}>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span>
-                      {f.nombre}
-                      {f.nota && <sup>{f.nota}</sup>}
-                      <span className={styles.barra}>
-                        <span
-                          style={{
-                            width: `${maximo ? (f.tasa / maximo) * 100 : 0}%`,
-                            backgroundColor: color(f.tasa),
-                          }}
-                        />
-                      </span>
-                    </span>
+                    <span className={styles.indice}>{i + 1}</span>
+                    {f.nombre}
+                    {f.nota && <sup>{f.nota}</sup>}
                   </span>
                   <strong>{numero(f.tasa)} %</strong>
                   <span className={styles.variacion}>{variacion(f.yoy)}</span>
+                  <span className={styles.barra} aria-hidden="true">
+                    <span
+                      className={`${vivo.crecer} ${vivo.alVer}`}
+                      style={{
+                        width: `${maximo ? (f.tasa / maximo) * 100 : 0}%`,
+                        backgroundColor: color(f.tasa),
+                        backgroundImage: f.nota
+                          ? "repeating-linear-gradient(135deg, transparent 0 4px, #13131355 4px 6px)"
+                          : undefined,
+                      }}
+                    />
+                    <i style={{ left: `${maximo ? (tasaChile / maximo) * 100 : 0}%` }} />
+                  </span>
                 </a>
               </li>
             ))}
@@ -300,7 +327,6 @@ export function MapaRankingCliente({ filas, tasaChile, periodo, mapa }: Props) {
             </p>
           )}
         </div>
-      </div>
       <ChartExportBar
         targetRef={captureRef}
         chartId="desempleo-mapa-ranking-regional"
@@ -418,7 +444,7 @@ function TarjetaRegion({
         </p>
       ) : null}
       <a href={`${RUTA}${fila.slug}`} className={styles.tarjetaBoton}>
-        Ver más sobre {fila.nombre} →
+        Ver más sobre {fila.nombre}
       </a>
     </div>
   );

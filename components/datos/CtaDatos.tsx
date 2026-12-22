@@ -2,8 +2,7 @@
 
 import type { MouseEvent } from "react";
 import Link from "@/components/datos/EnlaceNavegacionDatos";
-import { ArrowUpRight, GraduationCap, MessageCircle } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button-variants";
+import { MessageCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   CLASE_GRATIS_HABILITADA,
@@ -19,6 +18,8 @@ import {
 import { cursosParaCarrera } from "@/lib/datos/carreras-cursos";
 import { whatsappHref, withPageUtms } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
+import s from "./vivo/Bloques.module.css";
+import v from "./vivo/vivo.module.css";
 
 const CURSOS_DATOS = [
   { slug: "analisis-de-datos", href: "/cursos/analisis-de-datos", nombre: "Análisis de Datos" },
@@ -73,26 +74,23 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
 
     return (
       <Card
+        data-slot="bloque"
         aria-labelledby="cta-datos-soft-titulo"
-        className={cn(
-          "gap-0 rounded-xl border border-border bg-card py-0 shadow-xs ring-0",
-          className,
-        )}
+        className={cn("py-0 ring-0", s.cta, className)}
       >
-        <CardContent className="space-y-4 p-5 sm:p-6">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl space-y-1.5">
-              <h2
-                id="cta-datos-soft-titulo"
-                className="text-base font-semibold tracking-tight text-foreground sm:text-lg"
-              >
+        <CardContent className={s.ctaCuerpo}>
+            <div>
+              <h2 id="cta-datos-soft-titulo" className={v.titular2}>
                 Aprende a analizar estos datos
               </h2>
-              <p className="text-sm leading-relaxed text-muted-foreground">
+              <p className={s.ctaTexto}>
                 Si quieres trabajar con reportes, indicadores o planillas de tu área, puedes revisar
                 el temario y precios en la ficha de Excel o Power BI.
               </p>
-              <div className="flex flex-wrap gap-2 pt-1">
+            </div>
+
+            <div className={s.ctaLado}>
+              <div className={s.chips}>
                 {[
                   { slug: "excel", href: "/cursos/excel", nombre: "Excel" },
                   { slug: "power-bi", href: "/cursos/power-bi", nombre: "Power BI" },
@@ -116,43 +114,34 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
                         href: curso.href,
                       });
                     }}
-                    className={cn(
-                      buttonVariants({ variant: "secondary", size: "sm" }),
-                      "h-7 gap-1 rounded-md px-2.5 text-xs font-medium",
-                    )}
+                    className={s.chip}
                   >
                     {curso.nombre}
-                    <ArrowUpRight className="size-3 text-muted-foreground" aria-hidden="true" />
                   </Link>
                 ))}
               </div>
-            </div>
-
-            <div className="shrink-0">
+              <div className={s.ctaAcciones}>
               <a
                 href={softWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-wa-tracked="1"
                 onClick={handleSoftWhatsApp}
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "default" }),
-                  "min-h-10 w-full justify-center gap-2 rounded-lg bg-card px-4 text-sm font-medium sm:w-auto",
-                )}
+                className={v.boton}
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
                 Consultar por WhatsApp
               </a>
+              </div>
             </div>
-          </div>
 
-          <p className="border-t border-border pt-3 text-xs text-muted-foreground">
+          <p className={s.ctaPie}>
             También puedes comparar esta carrera en el{" "}
-            <Link href="/datos/carreras/comparar" className="font-medium text-blue-700 hover:underline">
+            <Link href="/datos/carreras/comparar">
               comparador de sueldos y empleabilidad
             </Link>{" "}
             o volver al{" "}
-            <Link href="/datos/carreras" className="font-medium text-blue-700 hover:underline">
+            <Link href="/datos/carreras">
               ranking de carreras en Chile
             </Link>
             .
@@ -229,26 +218,17 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
 
   return (
     <Card
+      data-slot="bloque"
       aria-labelledby="cta-datos-titulo"
-      className={cn(
-        "gap-0 rounded-xl border border-border bg-card py-0 shadow-xs ring-0",
-        className
-      )}
+      className={cn("py-0 ring-0", s.cta, className)}
     >
-      <CardContent className="p-6 sm:p-7">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl space-y-2.5">
-            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <GraduationCap className="size-4 text-blue-600" aria-hidden="true" />
-              <span>Formación aplicada · ProgramBI</span>
-            </div>
-            <h2
-              id="cta-datos-titulo"
-              className="text-lg font-semibold tracking-tight text-foreground sm:text-xl"
-            >
-              ¿Quieres sumar habilidades de datos a tu carrera?
+      <CardContent className={s.ctaCuerpo}>
+          <div>
+            <h2 id="cta-datos-titulo" className={v.titular2}>
+              ¿Quieres sumar habilidades de datos a tu carrera?{" "}
+              <span className={v.gris}>Formación aplicada en ProgramBI.</span>
             </h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className={s.ctaTexto}>
               {recomendacion && slug
                 ? recomendacion.banda === "alta" && recomendacion.chips.length === 3
                   ? `Para ${nombreCorto ?? slug} te recomendamos SQL Server, Python y Análisis de Datos. Clases en vivo con proyectos reales, ${CUOTAS_SIN_INTERES} cuotas sin interés${OFERTA_CLASE_GRATIS_WHATSAPP ? " y clase gratis." : "."}`
@@ -257,8 +237,10 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
                     : `Para ${nombreCorto ?? slug} te recomendamos ${recomendacion.principal.nombre} y ${recomendacion.secundario.nombre}. Clases en vivo con proyectos reales, ${CUOTAS_SIN_INTERES} cuotas sin interés${OFERTA_CLASE_GRATIS_WHATSAPP ? " y clase gratis." : "."}`
                 : `Aprende herramientas prácticas de análisis, visualización y bases de datos con clases en vivo y proyectos reales. Disponible en ${CUOTAS_SIN_INTERES} cuotas sin interés${OFERTA_CLASE_GRATIS_WHATSAPP ? " y clase gratis para probar." : "."}`}
             </p>
+          </div>
 
-            <div className="flex flex-wrap gap-2 pt-1.5">
+          <div className={s.ctaLado}>
+            <div className={s.chips}>
               {chips.map((curso) => (
                 <Link
                   key={curso.href}
@@ -281,29 +263,20 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
                       href: curso.href,
                     });
                   }}
-                  className={cn(
-                    buttonVariants({ variant: "secondary", size: "sm" }),
-                    "h-7 gap-1 rounded-md px-2.5 text-xs font-medium"
-                  )}
+                  className={s.chip}
                 >
                   {curso.nombre}
-                  <ArrowUpRight className="size-3 text-muted-foreground" aria-hidden="true" />
                 </Link>
               ))}
             </div>
-          </div>
-
-          <div className="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+          <div className={s.ctaAcciones}>
             <a
               href={waBase}
               target="_blank"
               rel="noopener noreferrer"
               data-wa-tracked="1"
               onClick={handleWhatsApp}
-              className={cn(
-                buttonVariants({ variant: "default", size: "lg" }),
-                "min-h-11 w-full justify-center gap-2 rounded-lg px-4 text-sm font-medium sm:w-auto"
-              )}
+              className={v.boton}
             >
               <MessageCircle className="size-4" aria-hidden="true" />
               {OFERTA_CLASE_GRATIS_WHATSAPP
@@ -323,17 +296,14 @@ export function CtaDatos({ slug, area, nombreCorto, pagina, className }: CtaDato
                     href: "/clase-gratis",
                   })
                 }
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "lg" }),
-                  "min-h-11 w-full justify-center gap-1.5 rounded-lg bg-card px-4 text-sm font-medium sm:w-auto"
-                )}
+                className={cn(v.boton, s.claro)}
+                data-suave
               >
                 Clase gratis
-                <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             ) : null}
           </div>
-        </div>
+          </div>
       </CardContent>
     </Card>
   );

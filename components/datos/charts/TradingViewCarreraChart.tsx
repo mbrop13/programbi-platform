@@ -12,6 +12,7 @@ import {
 } from "lightweight-charts";
 import { Badge } from "@/components/ui/badge";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { ANOS_SERIE } from "@/lib/datos/carreras-tipos";
 import { pesos, pesosEje, puntos, variacionPorcentual } from "@/lib/datos/formato";
 import { cn } from "@/lib/utils";
 
@@ -24,8 +25,6 @@ export interface TradingViewCarreraChartProps {
 }
 
 type MetricaKey = "ing4" | "emp1";
-
-const ANOS_SERIE = ["2020", "2021", "2022", "2023", "2024"] as const;
 
 interface PuntoSerie {
   ano: string;
@@ -170,16 +169,16 @@ export function TradingViewCarreraChart({
     });
 
     const series: ISeriesApi<"Area"> = chart.addSeries(AreaSeries, {
-      lineColor: "#2563eb",
-      topColor: "rgba(37, 99, 235, 0.22)",
-      bottomColor: "rgba(37, 99, 235, 0.01)",
+      lineColor: "#3442de",
+      topColor: "rgba(52, 66, 222, 0.22)",
+      bottomColor: "rgba(52, 66, 222, 0.01)",
       lineWidth: 2,
       priceLineVisible: false,
       lastValueVisible: true,
       crosshairMarkerVisible: true,
       crosshairMarkerRadius: 5,
       crosshairMarkerBorderColor: "#ffffff",
-      crosshairMarkerBackgroundColor: "#2563eb",
+      crosshairMarkerBackgroundColor: "#3442de",
       priceFormat:
         metricaActiva === "ing4"
           ? { type: "custom", minMove: 1, formatter: (v: number) => pesosEje(v) }

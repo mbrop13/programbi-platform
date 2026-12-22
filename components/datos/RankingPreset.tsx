@@ -8,7 +8,9 @@ import { trackDatosCarreraClick } from "@/lib/analytics/marketing";
 import { TIPO_ETIQUETAS, type TipoIesKey } from "@/lib/datos/carreras-tipos";
 import { expandirConsulta, SINONIMOS_CARRERAS } from "@/lib/datos/carreras-sinonimos";
 import { anosDesdeSemestres, pesos, porcentaje } from "@/lib/datos/formato";
-import { cn } from "@/lib/utils";
+import b from "./vivo/Bloques.module.css";
+import s from "./vivo/RankingLista.module.css";
+import { VerTodas } from "./vivo/VerTodas";
 
 /** Qué cifra ordena el ranking. Decide la columna con barra y cuál secundaria se omite. */
 export type MetricaPreset = "ing4" | "emp1" | "ratio" | "arancel" | "crec";
@@ -140,6 +142,9 @@ export function RankingPreset({
     [delTipo, q, orden]
   );
 
+  // Con una búsqueda activa se muestran todas las coincidencias, también en móvil.
+  const sinPlegar = Boolean(q) || visibles.length <= 10;
+
   // Si la búsqueda no encuentra nada en el tipo activo, cuenta cuántas hay en los otros.
   const enOtrosTipos = React.useMemo(() => {
     if (!q || visibles.length > 0 || tipo === "todas") return [];
@@ -153,29 +158,30 @@ export function RankingPreset({
       .filter((o) => o.n > 0);
   }, [q, visibles.length, tipo, filas]);
 
+  // La escala incluye siempre el cero; las variaciones negativas crecen hacia la izquierda.
   const escala = React.useMemo(() => {
-    if (metrica === "emp1") return 1;
     const valores = delTipo.map((f) => f.valor ?? 0);
-    return Math.max(...valores, 0) || 1;
+    const lo = Math.min(0, ...valores);
+    const hi = metrica === "emp1" ? 1 : Math.max(0, ...valores);
+    return { lo, rango: hi - lo || 1 };
   }, [delTipo, metrica]);
 
   const columnas = COLUMNAS.filter((c) => c.key !== metrica);
   const ordenes = ORDENES.filter((o) => o.key !== metrica);
   const mostrarTipo = !separadoPorTipo;
 
-  // Carrera | métrica con barra | secundarias.
-  const plantillaDesktop = `2.5rem minmax(13rem,1fr) minmax(10rem,15rem) repeat(${columnas.length}, minmax(6rem,7.25rem))`;
-
   const limpiar = () => {
     setConsulta("");
     inputRef.current?.focus();
   };
 
+  const plantilla = { "--sec": columnas.length } as React.CSSProperties;
+
   const etiquetaTipo = opcionesTipo.find((o) => o.key === tipo)?.label ?? "";
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card">
-      <div className="space-y-4 border-b border-border p-4 sm:p-5">
+    <div>
+      <div className={s.controles}>
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
           <div className="min-w-0 flex-1">
             <label
@@ -203,7 +209,7 @@ export function RankingPreset({
                 }}
                 placeholder="Nombre, área o apodo (ej. enfermería, tens, informática)"
                 autoComplete="off"
-                className="h-11 w-full rounded-xl border border-input bg-background pr-11 pl-10 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-ring sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+                className={s.campo}
               />
               {consulta ? (
                 <button
@@ -230,7 +236,7 @@ export function RankingPreset({
                 id={`${idBase}-orden`}
                 value={orden}
                 onChange={(e) => setOrden(e.target.value as Orden)}
-                className="h-11 w-full appearance-none rounded-xl border border-input bg-background pr-10 pl-3.5 text-base text-foreground hover:border-foreground/30 focus-visible:border-ring sm:text-sm"
+                className={s.selector}
               >
                 {ordenes.map((o) => (
                   <option key={o.key} value={o.key}>
@@ -251,7 +257,7 @@ export function RankingPreset({
             <div
               role="group"
               aria-label="Tipo de institución"
-              className="-mx-1 flex gap-1.5 overflow-x-auto px-1 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className={s.segmentos}
             >
               {opcionesTipo.map((o) => {
                 const activo = tipo === o.key;
@@ -261,20 +267,9 @@ export function RankingPreset({
                     type="button"
                     aria-pressed={activo}
                     onClick={() => setTipo(o.key)}
-                    className={cn(
-                      "inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl border px-3.5 text-sm font-medium whitespace-nowrap transition-colors sm:h-9",
-                      activo
-                        ? "border-foreground bg-foreground text-background"
-                        : "border-border bg-background text-foreground hover:border-foreground/40 active:bg-muted"
-                    )}
                   >
                     {o.label}
-                    <span
-                      className={cn(
-                        "tabular-nums",
-                        activo ? "text-background/75" : "text-muted-foreground"
-                      )}
-                    >
+                    <span>
                       {o.n}
                     </span>
                   </button>
@@ -302,7 +297,7 @@ export function RankingPreset({
       </p>
 
       {visibles.length === 0 ? (
-        <div className="space-y-4 px-5 py-10 text-center sm:px-8">
+        <div className="space-y-4 rounded-[28px] bg-[#f5f5f6] px-5 py-12 text-center sm:px-8">
           <p className="mx-auto max-w-md text-base text-foreground">
             Ninguna carrera de {tipo === "todas" ? "este ranking" : `la lista de ${etiquetaTipo}`}{" "}
             coincide con <strong className="font-semibold">«{consulta.trim()}»</strong>.
@@ -314,7 +309,7 @@ export function RankingPreset({
                   key={o.key}
                   type="button"
                   onClick={() => setTipo(o.key)}
-                  className="inline-flex h-11 items-center rounded-xl border border-foreground bg-foreground px-4 text-sm font-medium text-background hover:bg-foreground/85"
+                  className="inline-flex h-11 items-center rounded-full border border-foreground bg-foreground px-4 text-sm font-medium text-background hover:bg-foreground/85"
                 >
                   Ver {o.n} en {o.label}
                 </button>
@@ -330,7 +325,7 @@ export function RankingPreset({
             <button
               type="button"
               onClick={limpiar}
-              className="inline-flex h-11 items-center rounded-xl border border-border bg-background px-4 text-sm font-medium text-foreground hover:border-foreground/40 active:bg-muted"
+              className="inline-flex h-11 items-center rounded-full border border-border bg-background px-4 text-sm font-medium text-foreground hover:border-foreground/40 active:bg-muted"
             >
               Borrar búsqueda
             </button>
@@ -338,7 +333,7 @@ export function RankingPreset({
               variante="boton"
               atajos={false}
               consultaInicial={consulta.trim()}
-              botonClassName="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-background px-4 text-sm font-medium text-blue-700 hover:border-foreground/40 active:bg-muted"
+              botonClassName="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-background px-4 text-sm font-medium text-blue-700 hover:border-foreground/40 active:bg-muted"
             >
               <Search className="size-4" aria-hidden="true" />
               Buscar en todas las carreras
@@ -347,116 +342,72 @@ export function RankingPreset({
         </div>
       ) : (
         <>
-          <div
-            aria-hidden="true"
-            className="hidden items-end gap-x-3 border-b border-border bg-muted/50 px-5 py-2.5 text-xs font-medium text-muted-foreground lg:grid xl:gap-x-4"
-            style={{ gridTemplateColumns: plantillaDesktop }}
-          >
-            <span className="text-center">#</span>
+          <div aria-hidden="true" className={s.encabezado} style={plantilla}>
+            <span>#</span>
             <span>Carrera</span>
             <span>{metricaLabel}</span>
             {columnas.map((c) => (
-              <span key={c.key} className="text-right">
-                {c.label}
-              </span>
+              <span key={c.key}>{c.label}</span>
             ))}
           </div>
 
-          <ol className="divide-y divide-border">
+          <ol className={sinPlegar ? undefined : b.corta}>
             {visibles.map((f) => {
-              const ancho = f.valor !== null ? Math.max(0, Math.min(1, f.valor / escala)) : 0;
-              const podio = f.pos <= 3;
+              const ancho = f.valor !== null ? (Math.abs(f.valor) / escala.rango) * 100 : 0;
+              const cero = (-escala.lo / escala.rango) * 100;
+              const izq = f.valor !== null && f.valor < 0 ? cero - ancho : cero;
               return (
-                <li
-                  key={`${f.slug}-${f.tipo}`}
-                  className="group relative grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 px-4 py-4 transition-colors hover:bg-muted/40 sm:px-5 lg:items-center lg:gap-x-3 xl:gap-x-4 lg:py-3.5 lg:[grid-template-columns:var(--cols)]"
-                  style={{ ["--cols" as string]: plantillaDesktop }}
-                >
-                  <span
-                    className={cn(
-                      "pt-0.5 text-center font-display text-lg leading-none font-extrabold tabular-nums lg:pt-0",
-                      podio ? "text-blue-700" : "text-muted-foreground"
-                    )}
-                  >
+                <li key={`${f.slug}-${f.tipo}`} className={s.fila} style={plantilla}>
+                  <span className={s.num}>
                     <span className="sr-only">Puesto </span>
                     {f.pos}
                   </span>
 
-                  <div className="min-w-0 lg:contents">
-                    <div className="min-w-0">
-                      <Link
-                        href={`/datos/carreras/${f.slug}${f.tipo !== "u" ? `#tipo-${f.tipo}` : ""}`}
-                        onClick={() =>
-                          trackDatosCarreraClick({
-                            ranking: rankingSlug,
-                            carrera_slug: f.slug,
-                            posicion: f.pos,
-                            tipo: f.tipo,
-                          })
-                        }
-                        className="font-semibold text-foreground decoration-blue-700 underline-offset-4 after:absolute after:inset-0 after:rounded-[inherit] group-hover:underline focus-visible:outline-none! focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
-                      >
-                        {f.nombre}
-                      </Link>
-                      <div className="mt-0.5 text-sm text-muted-foreground">
-                        {f.area}
-                        {mostrarTipo ? ` · ${TIPO_ETIQUETAS[f.tipo].corto}` : null}
-                      </div>
-                    </div>
-
-                    <div className="mt-3 lg:mt-0">
-                      <div
-                        aria-hidden="true"
-                        className="mb-1 flex items-baseline justify-between gap-2 lg:hidden"
-                      >
-                        <span className="text-xs text-muted-foreground">{metricaLabel}</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <div
-                          className="h-2.5 min-w-0 flex-1 overflow-hidden rounded-full bg-blue-50"
-                          aria-hidden="true"
-                        >
-                          <div
-                            className="h-full rounded-full bg-blue-600"
-                            style={{ width: `${(ancho * 100).toFixed(1)}%` }}
-                          />
-                        </div>
-                        <span className="w-[5.75rem] shrink-0 text-right font-display text-base font-bold text-foreground tabular-nums">
-                          <span className="sr-only">{metricaLabel}: </span>
-                          {f.texto}
-                        </span>
-                      </div>
-                    </div>
-
-                    <dl className="mt-3 grid grid-cols-3 gap-2 text-sm lg:contents">
-                      {columnas.map((c, i) => (
-                        <div
-                          key={c.key}
-                          className={cn(
-                            "min-w-0 lg:text-right",
-                            // En móvil caben tres cifras; la cuarta (duración) se ve en la ficha.
-                            i >= 3 && "hidden lg:block"
-                          )}
-                        >
-                          <dt className="text-xs text-muted-foreground lg:sr-only">{c.corto}</dt>
-                          <dd
-                            className={cn(
-                              "font-medium tabular-nums",
-                              c.key === "dur" || c.key === "arancel"
-                                ? "text-foreground/80"
-                                : "text-foreground"
-                            )}
-                          >
-                            {c.formato(f)}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
+                  <div className={s.nombre}>
+                    <Link
+                      href={`/datos/carreras/${f.slug}${f.tipo !== "u" ? `#tipo-${f.tipo}` : ""}`}
+                      onClick={() =>
+                        trackDatosCarreraClick({
+                          ranking: rankingSlug,
+                          carrera_slug: f.slug,
+                          posicion: f.pos,
+                          tipo: f.tipo,
+                        })
+                      }
+                    >
+                      {f.nombre}
+                    </Link>
+                    <span>
+                      {f.area}
+                      {mostrarTipo ? ` · ${TIPO_ETIQUETAS[f.tipo].corto}` : null}
+                    </span>
                   </div>
+
+                  <div className={s.metrica}>
+                    <b>
+                      <span className="sr-only">{metricaLabel}: </span>
+                      {f.texto}
+                    </b>
+                    <div aria-hidden="true" className={s.fina}>
+                      <i style={{ left: `${izq.toFixed(2)}%`, width: `${ancho.toFixed(2)}%` }} />
+                      {escala.lo < 0 ? <em style={{ left: `${cero}%` }} /> : null}
+                    </div>
+                  </div>
+
+                  <dl className={s.datos}>
+                    {columnas.map((c, i) => (
+                      // En móvil caben tres cifras; la cuarta (duración) se ve en la ficha.
+                      <div key={c.key} data-extra={i >= 3 || undefined}>
+                        <dt>{c.corto}</dt>
+                        <dd>{c.formato(f)}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </li>
               );
             })}
           </ol>
+          {sinPlegar ? null : <VerTodas key={`${tipo}-${orden}`} total={visibles.length} />}
         </>
       )}
     </div>

@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/datos/EnlaceNavegacionDatos";
 import { notFound } from "next/navigation";
-import { Calculator, GitCompare, Trophy } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button-variants";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CarrerasParecidas } from "@/components/datos/CarrerasParecidas";
 import { CtaCarreraSueldo } from "@/components/datos/CtaCarreraSueldo";
 import { ComparadorCarrerasLeadBox } from "@/components/datos/ComparadorCarrerasLeadBox";
@@ -20,6 +17,9 @@ import { FuenteLinea } from "@/components/datos/FuenteLinea";
 import { FotosInstitucionesCarrera } from "@/components/datos/FotosInstitucionesCarrera";
 import { BarraCarreraFicha } from "@/components/datos/BarraCarreraFicha";
 import { EsParaTi, NavegacionFicha, SobreLaCarrera } from "@/components/datos/PerfilCarreraSecciones";
+import { ConTema, CifraViva, TitularDoble } from "@/components/datos/vivo/Vivo";
+import { FichaTira } from "@/components/datos/vivo/FichaTira";
+import s from "@/components/datos/vivo/Ficha.module.css";
 import { getPerfilCarrera, preguntasPerfilCarrera } from "@/lib/datos/perfiles-carreras";
 import { MigasDatos } from "@/components/datos/MigasDatos";
 import {
@@ -50,7 +50,6 @@ import {
   narrativaUnicaFicha,
   resumenFichaCarrera,
 } from "@/lib/datos/textos-carreras";
-import { cn } from "@/lib/utils";
 
 export const dynamic = "force-static";
 export const revalidate = false;
@@ -116,6 +115,8 @@ export default async function FichaCarreraPage({
   const tienePaginaArea = getAreaCarreraPorSlug(areaSlug) !== null;
   const ing4 = ctx.data.ing[3];
   const emp1 = ctx.data.emp1;
+  const delTipo = instituciones.filter((i) => i.tipo === ctx.tipo);
+  const plural = TIPO_ETIQUETAS[ctx.tipo].plural.toLowerCase();
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -131,7 +132,7 @@ export default async function FichaCarreraPage({
   };
 
   return (
-    <div className="mx-auto max-w-[1180px] space-y-10 px-4 py-6 sm:px-6 lg:py-8">
+    <ConTema tema="carreras" className={s.pagina}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -139,130 +140,68 @@ export default async function FichaCarreraPage({
         }}
       />
 
-      <div className="space-y-4">
-        <MigasDatos migas={migas} />
+      <MigasDatos migas={migas} />
 
-        <BarraCarreraFicha slugActual={carrera.slug} />
+      <header className={s.hero}>
+        <h1 className={s.h1}>
+          <span>{tituloFicha.titulo}</span>
+          {tituloFicha.subtitulo ? (
+            <>
+              {" "}
+              <span>{tituloFicha.subtitulo}</span>
+            </>
+          ) : null}
+        </h1>
 
-        <header className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0 flex-1 space-y-4">
-            <div className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="rounded-lg bg-carreras-suave px-2.5 py-1 font-semibold text-blue-800">
-                {carrera.area}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-resalte px-2.5 py-1 font-semibold text-white shadow-[0_2px_8px_rgba(24,144,255,0.28)]">
-                <Trophy className="size-3.5" aria-hidden="true" />
-                <span>
-                  <span className="tabular-nums">#{ctx.posicionTipo}</span> de {ctx.totalTipo} en{" "}
-                  {TIPO_ETIQUETAS[ctx.tipo].plural.toLowerCase()}
-                </span>
-              </span>
-              <span className="text-muted-foreground">
-                Edición {meta.edicion} · pesos de septiembre de 2026 · fuente mifuturo.cl (SIES, Mineduc) ·
-                revisado el {fechaCorta(meta.fetched_at)}
-              </span>
-            </div>
+        <p className={s.gigante}>{ing4 !== null ? <CifraViva texto={pesos(ing4)} /> : "Sin dato"}</p>
+        <p className={s.contexto}>
+          Sueldo bruto mensual promedio al 4.º año en {plural}, en pesos de septiembre de 2026.
+        </p>
 
-            <h1 className="max-w-4xl text-foreground">
-              <span className="h1-datos block">{tituloFicha.titulo}</span>
-              {tituloFicha.subtitulo ? (
-                <>
-                  {" "}
-                  <span className="mt-3 block text-lg font-medium leading-snug tracking-normal text-muted-foreground sm:text-xl">
-                    {tituloFicha.subtitulo}
-                  </span>
-                </>
-              ) : null}
-            </h1>
+        <FichaTira
+          slug={carrera.slug}
+          nombre={carrera.nombre}
+          tipo={ctx.tipo}
+          posicion={ctx.posicionTipo}
+          total={ctx.totalTipo}
+          mediana={ctx.medianaTipo}
+        />
 
-            <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
-              Un titulado de <strong className="text-foreground">{carrera.nombre}</strong> (
-              {TIPO_ETIQUETAS[ctx.tipo].plural.toLowerCase()}) registra un ingreso bruto mensual promedio de{" "}
-              <strong className="text-foreground">{ing4 !== null ? pesos(ing4) : "sin dato"}</strong> al
-              4.º año (pesos de septiembre de 2026)
-              {emp1 !== null ? (
-                <>
-                  {" "}
-                  y una empleabilidad al 1.er año de{" "}
-                  <strong className="text-foreground">{porcentaje(emp1)}</strong>
-                </>
-              ) : null}
-              . Compara con{" "}
-              <Link href="/datos/carreras" className="font-medium text-blue-700 hover:underline">
-                el ranking general
-              </Link>
-              ,{" "}
-              <Link href="/datos/carreras/mejor-pagadas" className="font-medium text-blue-700 hover:underline">
-                las mejor pagadas
-              </Link>
-              ,{" "}
-              <Link href="/datos/carreras/mas-empleabilidad" className="font-medium text-blue-700 hover:underline">
-                mayor empleabilidad
-              </Link>
-              {tienePaginaArea ? (
-                <>
-                  , el área de{" "}
-                  <Link href={`/datos/carreras/areas/${areaSlug}`} className="font-medium text-blue-700 hover:underline">
-                    {carrera.area}
-                  </Link>
-                </>
-              ) : null}{" "}
-              y la{" "}
-              <Link href="/datos/carreras/regiones" className="font-medium text-blue-700 hover:underline">
-                oferta por región
-              </Link>
-              .
-            </p>
+        <div className={s.acciones}>
+          {similares[0] ? (
+            <Link
+              href={`/datos/carreras/comparar?c=${encodeURIComponent(`${carrera.slug},${similares[0].slug}`)}`}
+              data-principal=""
+            >
+              Comparar con {similares[0].nombre}
+            </Link>
+          ) : null}
+          <a href="#calculadora-retorno">Calcular retorno</a>
+          <CompartirFichaButton titulo={carrera.nombre} />
+        </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-0.5">
-              {similares[0] ? (
-                <Link
-                  href={`/datos/carreras/comparar?c=${encodeURIComponent(`${carrera.slug},${similares[0].slug}`)}`}
-                  className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-[#91caff] bg-[#e6f4ff] px-4 text-sm font-semibold text-[#0958d9] transition-colors hover:bg-[#bae0ff]"
-                >
-                  <GitCompare className="size-4" aria-hidden="true" />
-                  Comparar con {similares[0].nombre}
-                </Link>
-              ) : null}
-              <a
-                href="#calculadora-retorno"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "sm" }),
-                  "h-11 shrink-0 gap-2 rounded-xl border-line-strong bg-white px-4 text-sm font-semibold"
-                )}
-              >
-                <Calculator className="size-4" aria-hidden="true" />
-                Calcular retorno
-              </a>
-              <CompartirFichaButton titulo={carrera.nombre} />
-            </div>
-          </div>
+        <p className={s.procedencia}>
+          {carrera.area} · Edición {meta.edicion} · fuente mifuturo.cl (SIES, Mineduc) · revisado el{" "}
+          {fechaCorta(meta.fetched_at)}
+        </p>
+      </header>
 
-          <FotosInstitucionesCarrera
-            instituciones={instituciones.filter((i) => i.tipo === ctx.tipo)}
-            total={instituciones.filter((i) => i.tipo === ctx.tipo).length}
-          />
-        </header>
+      <NavegacionFicha conPerfil={perfil !== null} />
 
-        <NavegacionFicha conPerfil={perfil !== null} />
-      </div>
-
-      {/* Panel interactivo unificado (incluye los 4 KPIs SSR + selector U/IP/CFT + ajuste IPC) */}
-      <div id="cifras" className="scroll-mt-24">
-      <FichaCarreraClient
-        carrera={carrera}
-        tipoInicial={ctx.tipo}
-        instituciones={instituciones}
-        programas={programas}
-        edicion={meta.edicion}
-        ctaSueldo={
-          <CtaCarreraSueldo
-            slug={carrera.slug}
-            nombreCorto={nombreCorto}
-            area={carrera.area}
-          />
-        }
-      />
+      {/* Panel interactivo unificado (incluye las cifras SSR + selector U/IP/CFT + ajuste IPC) */}
+      <div id="cifras" className={s.seccion}>
+        <div className={s.cabeza}>
+          <TitularDoble gris="Sueldo, empleo, duración y arancel.">Las cifras de la carrera</TitularDoble>
+        </div>
+        <FichaCarreraClient
+          carrera={carrera}
+          tipoInicial={ctx.tipo}
+          instituciones={instituciones}
+          programas={programas}
+          edicion={meta.edicion}
+          ctaSueldo={<CtaCarreraSueldo slug={carrera.slug} nombreCorto={nombreCorto} area={carrera.area} />}
+          fotos={<FotosInstitucionesCarrera instituciones={delTipo} total={delTipo.length} />}
+        />
       </div>
 
       {/* Perfil de la carrera: qué hace, para quién es y «¿Deberías estudiarla?» */}
@@ -274,76 +213,102 @@ export default async function FichaCarreraPage({
       ) : null}
 
       {/* Bloque "En resumen" citable */}
-      <EnResumen
-        frases={resumen}
-        fuente={`Fuente: www.mifuturo.cl (Mineduc), edición ${meta.edicion}. Cifras en pesos de septiembre de 2026.`}
-      />
+      <div className={s.seccion}>
+        <EnResumen
+          frases={resumen}
+          fuente={`Fuente: www.mifuturo.cl (Mineduc), edición ${meta.edicion}. Cifras en pesos de septiembre de 2026.`}
+        />
+      </div>
 
       {/* Análisis editorial determinista (≥ 250 palabras SSR) */}
-      <Card
-        aria-labelledby="analisis-titulo"
-        className="prose-datos gap-3 rounded-xl border border-border bg-card py-6 shadow-xs ring-0"
-      >
-        <CardHeader className="px-6 pb-0">
-          <CardTitle id="analisis-titulo" className="text-lg font-semibold text-foreground">
-            Análisis de {carrera.nombre} en Chile
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="px-6 text-sm leading-relaxed text-foreground/85">
+      <section aria-labelledby="analisis-titulo" className={`${s.seccion} ${s.analisis}`}>
+        <TitularDoble id="analisis-titulo">Análisis de {carrera.nombre} en Chile</TitularDoble>
+        <div className={s.analisisTexto}>
+          <p>
+              Un titulado de <strong>{carrera.nombre}</strong> (
+              {TIPO_ETIQUETAS[ctx.tipo].plural.toLowerCase()}) registra un ingreso bruto mensual promedio de{" "}
+              <strong>{ing4 !== null ? pesos(ing4) : "sin dato"}</strong> al
+              4.º año (pesos de septiembre de 2026)
+              {emp1 !== null ? (
+                <>
+                  {" "}
+                  y una empleabilidad al 1.er año de{" "}
+                  <strong>{porcentaje(emp1)}</strong>
+                </>
+              ) : null}
+              . Compara con{" "}
+              <Link href="/datos/carreras">
+                el ranking general
+              </Link>
+              ,{" "}
+              <Link href="/datos/carreras/mejor-pagadas">
+                las mejor pagadas
+              </Link>
+              ,{" "}
+              <Link href="/datos/carreras/mas-empleabilidad">
+                mayor empleabilidad
+              </Link>
+              {tienePaginaArea ? (
+                <>
+                  , el área de{" "}
+                  <Link href={`/datos/carreras/areas/${areaSlug}`}>
+                    {carrera.area}
+                  </Link>
+                </>
+              ) : null}{" "}
+              y la{" "}
+              <Link href="/datos/carreras/regiones">
+                oferta por región
+              </Link>
+              .
+            </p>
           <AnalisisCarreraCollapsible parrafos={narrativa} />
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
-      {/* Carreras parecidas + Mismo sueldo menos años + Ranking + Cursos */}
-      <div id="parecidas" className="scroll-mt-24">
-      <CarrerasParecidas
-        slugActual={carrera.slug}
-        nombreActual={carrera.nombre}
-        tipoActual={ctx.tipo}
-        similares={similares}
-        menosAnos={menosAnos}
-        anteriorEnRanking={ctx.anteriorEnRanking}
-        siguienteEnRanking={ctx.siguienteEnRanking}
-      />
-
+      {/* Carreras parecidas + Mismo sueldo menos años + Ranking */}
+      <div id="parecidas" className={s.seccion}>
+        <CarrerasParecidas
+          slugActual={carrera.slug}
+          nombreActual={carrera.nombre}
+          tipoActual={ctx.tipo}
+          similares={similares}
+          menosAnos={menosAnos}
+          anteriorEnRanking={ctx.anteriorEnRanking}
+          siguienteEnRanking={ctx.siguienteEnRanking}
+          ing4Actual={ing4}
+        />
+        <BarraCarreraFicha slugActual={carrera.slug} />
       </div>
 
       {/* Preguntas frecuentes */}
-      <div id="preguntas" className="scroll-mt-24">
-      <FaqDatos
-        faqs={faqs}
-        titulo={`Preguntas frecuentes sobre ${carrera.nombre}`}
-      />
+      <div id="preguntas" className={s.seccion}>
+        <FaqDatos faqs={faqs} titulo={`Preguntas frecuentes sobre ${carrera.nombre}`} />
       </div>
 
       {/* CTA ProgramBI */}
+      <div className={`${s.seccion} grid grid-cols-1 gap-6`}>
       {CARRERAS_CON_GUIA_DATOS.has(carrera.slug) ? (
-        <Card className="rounded-xl border border-border bg-card py-4 shadow-xs ring-0">
-          <CardContent className="px-5 text-sm leading-relaxed text-muted-foreground">
+        <p className={s.nota}>
             <Link
               href="/guias/como-ser-analista-de-datos"
-              className="font-semibold text-blue-700 hover:underline"
             >
               ¿Quieres trabajar con datos en {carrera.nombre}?
             </Link>{" "}
             Revisa la ruta práctica para sumar SQL, Power BI y Python a tu perfil profesional.
-          </CardContent>
-        </Card>
+        </p>
       ) : null}
 
       {carrera.slug === "ingenieria-civil-en-minas" || carrera.slug === "tecnico-en-mineria" ? (
-        <Card className="rounded-xl border border-border bg-card py-4 shadow-xs ring-0">
-          <CardContent className="px-5 text-sm leading-relaxed text-muted-foreground">
+        <p className={s.nota}>
             ¿Trabajas con reportes de flota, turnos o mantenimiento? Revisa nuestra guía paso a paso de{" "}
             <Link
               href="/guias/power-bi-mineria-dashboard-oee"
-              className="font-semibold text-blue-700 hover:underline"
             >
               dashboard de OEE para minería en Power BI
             </Link>{" "}
             (incluye medidas DAX y plantilla descargable).
-          </CardContent>
-        </Card>
+        </p>
       ) : null}
 
       {CARRERAS_CL_CON_LEAD.has(carrera.slug) ? (
@@ -362,8 +327,10 @@ export default async function FichaCarreraPage({
         pagina={`/datos/carreras/${carrera.slug}`}
       />
 
+      </div>
+
       {/* Fuente y aviso legal */}
       <FuenteLinea edicion={meta.edicion} conAviso />
-    </div>
+    </ConTema>
   );
 }

@@ -22,7 +22,9 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { TradingViewCarreraChart } from "@/components/datos/charts/TradingViewCarreraChart";
 import { ChartExportBar } from "@/components/datos/chart-export/ChartExportBar";
 import type { CarreraTipoData } from "@/lib/datos/carreras";
+import { ANO_FINAL, ANO_INICIAL, ANO_PREVIO, ANOS_SERIE } from "@/lib/datos/carreras-tipos";
 import { pesos, porcentaje, variacionPorcentual } from "@/lib/datos/formato";
+import s from "@/components/datos/vivo/Ficha.module.css";
 import { cn } from "@/lib/utils";
 
 interface EvolucionYoYProps {
@@ -37,8 +39,6 @@ interface EvolucionYoYProps {
   tipoCorto?: string;
   edicion?: string;
 }
-
-const ANOS_SERIE = ["2020", "2021", "2022", "2023", "2024"] as const;
 
 function DeltaPill({ label, value }: { label: string; value: number }) {
   return (
@@ -77,11 +77,11 @@ export function EvolucionYoY({
   );
 
   return (
-    <Card className="gap-4 rounded-xl border border-border bg-card py-6 shadow-xs ring-0">
+    <Card className={s.panel}>
       <CardHeader className="flex flex-col gap-3 px-6 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <CardTitle className="text-base font-semibold text-foreground">
-            Evolución histórica 2020–2024
+          <CardTitle className={s.tituloPanel}>
+            Evolución histórica {ANO_INICIAL}–{ANO_FINAL}
           </CardTitle>
           <CardDescription className="mt-0.5 text-xs">
             Tendencia real de ingresos y empleabilidad en {etiquetaPesos}.
@@ -90,10 +90,10 @@ export function EvolucionYoY({
 
         <div className="flex flex-wrap items-center gap-2">
           {variacion.yoy_23_24 !== null ? (
-            <DeltaPill label="2023→2024" value={variacion.yoy_23_24} />
+            <DeltaPill label={`${ANO_PREVIO}→${ANO_FINAL}`} value={variacion.yoy_23_24} />
           ) : null}
           {variacion.crec_20_24 !== null ? (
-            <DeltaPill label="2020→2024" value={variacion.crec_20_24} />
+            <DeltaPill label={`${ANO_INICIAL}→${ANO_FINAL}`} value={variacion.crec_20_24} />
           ) : null}
           {variacion.edicion_anterior_yoy_real !== null ? (
             <DeltaPill label="vs ed. anterior" value={variacion.edicion_anterior_yoy_real} />
@@ -103,6 +103,7 @@ export function EvolucionYoY({
             <ToggleGroup
               type="single"
               value={vista}
+              className="rounded-lg bg-white"
               onValueChange={(v) => {
                 if (v === "grafico" || v === "tabla") setVista(v);
               }}
@@ -127,7 +128,7 @@ export function EvolucionYoY({
             Sin serie histórica de ingresos o empleabilidad disponible para este tipo de institución.
           </div>
         ) : vista === "grafico" ? (
-          <div ref={captureRef}>
+          <div ref={captureRef} className={`${s.blanco} p-3`}>
             <TradingViewCarreraChart
               evolIng4={evolIng4}
               evolEmp1={evolEmp1}
@@ -136,7 +137,7 @@ export function EvolucionYoY({
             />
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-border">
+          <div className="overflow-x-auto rounded-2xl bg-card">
             <Table className="tabular-nums">
               <TableHeader className="bg-muted/60">
                 <TableRow className="hover:bg-muted/60">
@@ -180,12 +181,12 @@ export function EvolucionYoY({
           <ChartExportBar
             targetRef={captureRef}
             chartId={`carreras-evolucion-${carreraSlug}`}
-            title={`Evolución histórica 2020–2024: ${carreraNombre}${tipoCorto ? ` (${tipoCorto})` : ""}`}
+            title={`Evolución histórica ${ANO_INICIAL}–${ANO_FINAL}: ${carreraNombre}${tipoCorto ? ` (${tipoCorto})` : ""}`}
             sourceLabel={`mifuturo.cl (SIES, Mineduc), edición ${edicion}`}
             dataset="carreras"
             country="CL"
             canonicalPath={`/datos/carreras/${carreraSlug}`}
-            period="2020-2024"
+            period={`${ANO_INICIAL}-${ANO_FINAL}`}
             actions={["png", "csv"]}
             variant="shadcn"
             pngDisabled={vista === "tabla"}

@@ -1,0 +1,74 @@
+/* Mosaico desigual: la comparación manda; las otras tres se reparten el resto. */
+.mosaico { display: grid; gap: 12px; margin: 32px 0 0; padding: 0; list-style: none; grid-template-columns: minmax(0,1fr); }
+.mosaico > li { display: grid; min-width: 0; }
+.pieza { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; color: #161616; transition: background .25s, transform .3s var(--suave-curva); }
+.pieza:hover { background: #ededf0; transform: translateY(-3px); }
+.pieza:focus-visible { outline: 3px solid var(--tono); outline-offset: 3px; }
+.texto { display: grid; gap: 6px; }
+.titulo { font-size: clamp(1.3rem,2vw,1.7rem); font-weight: 610; letter-spacing: -.035em; line-height: 1.12; }
+.desc { font-size: 15px; line-height: 1.4; color: #5f6067; max-width: 26em; }
+.mini { display: block; min-width: 0; }
+
+.duelo { display: grid; gap: 18px; }
+.rival { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px 12px; align-items: baseline; font-size: 15px; font-weight: 550; }
+.rival b { font-size: clamp(1.35rem,3vw,2.3rem); font-weight: 610; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.pista { grid-column: 1 / -1; display: block; height: 14px; border-radius: 99px; background: #e6e6ea; }
+.pista i { display: block; height: 100%; border-radius: inherit; background: var(--tono); transform-origin: left; }
+.rival + .rival .pista i { background: #161616; }
+.duelo small, .cuotas small { display: block; font-size: 13px; color: #5f6067; }
+
+.prioridades { display: grid; gap: 8px; }
+.prioridades > span { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 14px; border-radius: 14px; background: #fff; font-size: 14px; font-weight: 550; }
+.prioridades b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: var(--tono-suave); color: var(--tono-tinta); font-size: 13px; }
+.prioridades em { margin-left: auto; font-style: normal; font-variant-numeric: tabular-nums; color: #5f6067; }
+
+.cuotas { display: grid; gap: 12px; }
+.cuotas > span { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 5px; }
+.cuotas i { display: block; aspect-ratio: 1; border-radius: 30%; background: var(--tono); }
+
+.medidor { display: grid; justify-items: center; gap: 8px; width: 100%; max-width: 280px; margin: 0 auto; }
+.medidor svg { width: 100%; height: auto; }
+.arco, .avance { fill: none; stroke-width: 18; stroke-linecap: round; }
+.arco { stroke: #e2e2e7; }
+.avance { stroke: var(--tono); stroke-dasharray: 1; stroke-dashoffset: .26; }
+.aguja { transform-origin: 100px 100px; transform: rotate(100deg); }
+.aguja path { stroke: #161616; stroke-width: 5; stroke-linecap: round; }
+.medidor circle { fill: #161616; }
+.medidor > span { display: flex; gap: 6px; font-size: 13px; font-weight: 550; }
+.medidor > span span { padding: 4px 12px; border-radius: 99px; background: #fff; }
+
+/* En móvil, las cuatro van en un carril: se ve una y asoma la siguiente. */
+@media (max-width: 899px) {
+  .mosaico { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(84%,380px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: thin; }
+  .mosaico > li { scroll-snap-align: start; }
+  .pieza:hover { transform: none; }
+  .pieza:focus-visible { outline-offset: -3px; }
+}
+
+@media (min-width: 900px) {
+  .mosaico { grid-template-columns: repeat(12,minmax(0,1fr)); gap: 16px; }
+  .comparar { grid-column: span 7; }
+  .test { grid-column: span 5; }
+  .retorno { grid-column: span 5; }
+  .paes { grid-column: span 7; }
+  .paes .pieza { flex-direction: row; align-items: center; }
+  .paes .texto { flex: 1; }
+  .paes .mini { flex: 1; }
+}
+
+/* Sólo en mosaico: dentro del carril móvil view() mediría contra el carril y las dejaría a medias. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pista i { animation: llenarBarra linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    .rival + .rival .pista i { animation-range: entry 20% cover 40%; }
+    .prioridades > span { animation: ordenar linear both; animation-timeline: view(); animation-range: entry 50% cover 28%; }
+    .cuotas i { animation: cuota linear both; animation-timeline: view(); animation-range: entry calc(20% + var(--i) * 6%) entry calc(60% + var(--i) * 6%); }
+    .avance { animation: medir linear both; animation-timeline: view(); animation-range: entry 30% cover 40%; }
+    .aguja { animation: girar linear both; animation-timeline: view(); animation-range: entry 30% cover 40%; }
+  }
+}
+@keyframes llenarBarra { from { transform: scaleX(0); } }
+@keyframes ordenar { from { transform: translateY(calc(var(--desde) * 54px)); } }
+@keyframes cuota { from { opacity: .16; transform: scale(.6); } }
+@keyframes medir { from { stroke-dashoffset: 1; } }
+@keyframes girar { from { transform: rotate(0deg); } }

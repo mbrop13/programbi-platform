@@ -1,0 +1,28 @@
+.escena { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 56px; align-items: center; margin-top: clamp(24px, 3.5svh, 40px); }
+.puntos { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(5px, 1vw, 10px); width: 100%; max-width: 380px; margin: 0 auto; }
+.puntos i { position: relative; display: block; aspect-ratio: 1; border-radius: 50%; background: #dcdde1; }
+.puntos b { position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(90deg, var(--tono) var(--p), transparent var(--p)); }
+.puntos[data-nota] b { background: repeating-linear-gradient(135deg, transparent 0 4px, #ffffff8c 4px 6px), linear-gradient(90deg, var(--tono) var(--p), transparent var(--p)); clip-path: circle(50%); }
+.leyenda { max-width: 440px !important; margin: 16px auto 0; font-size: 13.5px; line-height: 1.45; color: #5f6067; text-align: center; text-wrap: balance; }
+.lectura { min-width: 0; text-align: center; }
+.periodo { margin: 0 auto; font-size: 15px; font-weight: 550; color: #55565c; }
+.valor { max-width: none !important; margin: 4px 0 0; font-size: clamp(5.5rem, 14vw, 10.5rem); font-weight: 610; line-height: 1; letter-spacing: -.065em; color: #131313; white-space: nowrap; }
+.signo { font-size: .42em; letter-spacing: -.03em; color: var(--tono); }
+.valor sup { font-size: .17em; vertical-align: super; letter-spacing: 0; }
+.etiqueta { margin: 0 auto; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 560; letter-spacing: -.03em; }
+.personas { margin: 8px auto 0; font-size: 1.05rem; color: #55565c; }
+.personas strong { color: #131313; font-weight: 620; }
+.calidad { margin: 8px auto 0; font-size: 14px; color: #55565c; }
+@media (max-width: 859px) {
+  .lectura { order: -1; }
+  .puntos { max-width: 300px; }
+}
+@media (min-width: 860px) {
+  .escena { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-block: 32px; }
+  .lectura { text-align: left; }
+  .lectura p { margin-inline: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .puntos b { animation: encender .45s cubic-bezier(.3,1.5,.5,1) calc(.6s + var(--i) * 130ms) backwards; }
+}
+@keyframes encender { from { opacity: 0; transform: scale(.2); } }

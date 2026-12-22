@@ -1,7 +1,8 @@
 import Link from "@/components/datos/EnlaceNavegacionDatos";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { pesos, porcentaje } from "@/lib/datos/formato";
 import { cn } from "@/lib/utils";
+import s from "./vivo/Bloques.module.css";
+import v from "./vivo/vivo.module.css";
 
 export interface ComparativaEdicionItem {
   slug: string;
@@ -49,52 +50,38 @@ export function PorQueCambianRankings({
   comparativa: ComparativaEdicionItem[];
 }) {
   return (
-    <section aria-labelledby="por-que-cambian-titulo" className="space-y-5">
-      <div className="space-y-1.5">
-        <h2 id="por-que-cambian-titulo" className="h2-datos text-foreground">
+    <section aria-labelledby="por-que-cambian-titulo" className={s.cambios}>
+      <div>
+        <h2 id="por-que-cambian-titulo" className={v.titular2}>
           Por qué cambian los rankings entre listas y ediciones
         </h2>
-        <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+        <p className={s.entrada}>
           Dos listados basados en fuentes oficiales pueden mostrar posiciones distintas según el
           corte elegido y la cohorte vigente. Estos cuatro criterios explican la diferencia.
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className={s.criterios} data-cols="2">
         {FACTORES_CAMBIO.map((factor) => (
-          <Card
-            key={factor.titulo}
-            className="gap-1.5 rounded-xl border border-border bg-card py-4 shadow-xs ring-0"
-          >
-            <CardHeader className="px-5 pb-0">
-              <CardTitle className="text-sm font-semibold text-foreground sm:text-base">
-                {factor.titulo}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="px-5 text-sm leading-relaxed text-muted-foreground">
-              <p>{factor.texto}</p>
-            </CardContent>
-          </Card>
+          <div key={factor.titulo}>
+            <h3>{factor.titulo}</h3>
+            <p>{factor.texto}</p>
+          </div>
         ))}
       </div>
 
       {comparativa.length > 0 ? (
-        <Card className="gap-0 overflow-hidden rounded-xl border border-border bg-card py-0 shadow-xs ring-0">
-          <CardHeader className="border-b border-border bg-muted/40 px-4 py-4 sm:px-6">
-            <CardTitle className="text-base font-semibold tracking-tight text-foreground">
-              Cambios reales: edición 2025-2026 (histórico) vs. 2026-2027 (vigente)
-            </CardTitle>
-            <p className="text-xs leading-relaxed text-muted-foreground">
+        <div className={cn(s.panel, s.tablaCambios)}>
+            <h3>Cambios reales: edición 2025-2026 (histórico) vs. 2026-2027 (vigente)</h3>
+            <p>
               Comparación directa de ingresos brutos al 4.º año y empleabilidad al 1.er año entre
               la publicación anterior (pesos de septiembre de 2025) y la vigente (pesos de
               septiembre de 2026).
             </p>
-          </CardHeader>
-          <CardContent className="p-0">
             <table className="w-full table-fixed border-collapse text-left text-sm sm:table-auto">
-              <thead className="border-b border-border bg-muted/25 text-xs font-medium text-muted-foreground">
+              <thead>
                 <tr>
-                  <th scope="col" className="px-4 py-2.5 sm:px-6">
+                  <th scope="col" className="py-2.5 pr-3">
                     Carrera
                   </th>
                   <th scope="col" className="hidden px-3 py-2.5 text-right md:table-cell">
@@ -106,17 +93,17 @@ export function PorQueCambianRankings({
                   <th scope="col" className="hidden px-3 py-2.5 text-right md:table-cell">
                     Empleo 1.er (2025-2026 histórico)
                   </th>
-                  <th scope="col" className="hidden px-4 py-2.5 text-right sm:table-cell sm:px-6">
+                  <th scope="col" className="hidden py-2.5 pl-3 text-right sm:table-cell">
                     Empleo 1.er (2026-2027 vigente)
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border/80">
+              <tbody>
                 {comparativa.map((row) => {
                   const empDelta = deltaEmpTexto(row.emp1Anterior, row.emp1Actual);
                   return (
-                    <tr key={`${row.slug}-${row.nombre}`} className="hover:bg-muted/30">
-                      <td className="min-w-0 px-4 py-3 sm:px-6">
+                    <tr key={`${row.slug}-${row.nombre}`}>
+                      <td className="min-w-0 py-3 pr-3">
                         <Link
                           href={`/datos/carreras/${row.slug}`}
                           className="font-medium text-foreground underline-offset-4 hover:text-blue-700 hover:underline"
@@ -144,7 +131,7 @@ export function PorQueCambianRankings({
                       <td className="hidden px-3 py-3 text-right text-muted-foreground tabular-nums md:table-cell">
                         {row.emp1Anterior !== null ? porcentaje(row.emp1Anterior) : "Sin dato"}
                       </td>
-                      <td className="hidden px-4 py-3 text-right tabular-nums sm:table-cell sm:px-6">
+                      <td className="hidden py-3 pl-3 text-right tabular-nums sm:table-cell">
                         <span className="font-semibold text-foreground">
                           {row.emp1Actual !== null ? porcentaje(row.emp1Actual) : "Sin dato"}
                         </span>
@@ -168,14 +155,13 @@ export function PorQueCambianRankings({
                 })}
               </tbody>
             </table>
-            <p className="border-t border-border bg-muted/20 px-4 py-3 text-xs leading-relaxed text-muted-foreground sm:px-6">
+            <p>
               Elaboración propia a partir de base publicada en www.mifuturo.cl (SIES, Mineduc). Los
               ingresos de la edición 2025-2026 (histórico) están expresados en pesos de septiembre de
               2025 y los de 2026-2027 (vigente) en pesos de septiembre de 2026. Cuando una cohorte
               no cuenta con registro en una edición se informa «Sin dato».
             </p>
-          </CardContent>
-        </Card>
+        </div>
       ) : null}
     </section>
   );
