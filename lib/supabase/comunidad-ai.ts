@@ -1133,7 +1133,9 @@ export async function adminBulkImport(rows: { email: string; curso_slug: string;
       }
 
       // Create enrollment
-      const { error } = await supabase.from("enrollments").upsert({
+      // Con service role (rol admin ya verificado): no hay política que permita
+      // inscribir a terceros con la sesión.
+      const { error } = await createAdminClient().from("enrollments").upsert({
         user_id: profile.id,
         course_slug: row.curso_slug,
         status: "active",
@@ -1455,9 +1457,16 @@ export async function getCourseLessons(courseId: string) {
       isUnlocked = !isCampusCourse && l.is_free_preview === true;
     }
 
+    if (isUnlocked) {
+      return { ...l, video_url: l.video_url || "" };
+    }
+    // Una clase bloqueada no entrega su contenido ni sus archivos.
     return {
       ...l,
-      video_url: isUnlocked ? (l.video_url || "") : "",
+      video_url: "",
+      description: "",
+      content_markdown: "",
+      resources: [],
     };
   });
 
@@ -1995,11 +2004,28 @@ export async function adminDeleteCoupon(couponId: string) {
   if (error) throw new Error(error.message);
 }
 
+/** Freno a la adivinación de códigos: por IP, holgado para una compra normal. */
+async function couponAttemptAllowed() {
+  try {
+    const { headers } = await import("next/headers");
+    const h = await headers();
+    const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip")?.trim() || "unknown";
+    const { rateLimit } = await import("@/lib/rate-limit");
+    return (await rateLimit(`coupon-validate:${ip}`, { maxRequests: 40, windowSeconds: 600 })).allowed;
+  } catch {
+    return true;
+  }
+}
+
 export async function validateCouponAction(code: string, itemSlugs?: string[], userEmail?: string | null) {
   const supabase = createAdminClient();
   const cleanCode = code.trim().toUpperCase();
   if (!cleanCode) {
     return { valid: false, message: "Ingresa un código de descuento" };
+  }
+
+  if (!(await couponAttemptAllowed())) {
+    return { valid: false, message: "Error al validar el cupón" };
   }
 
   const { data: coupon, error } = await supabase
@@ -2051,35 +2077,6 @@ export async function validateCouponAction(code: string, itemSlugs?: string[], u
     applicable_courses: coupon.applicable_courses || null,
     coupon_type: "standard" as const,
   };
-}
-
-export async function adminIncrementCouponUsedCount(code: string, commerceOrder?: string | null) {
-  const adminDb = createAdminClient();
-  const cleanCode = code.trim().toUpperCase();
-  
-  const { data: coupon, error: selectErr } = await adminDb
-    .from("coupons")
-    .select("id, used_count")
-    .eq("code", cleanCode)
-    .maybeSingle();
-
-  if (selectErr || !coupon) {
-    const { markBuyerGiftCouponUsed } = await import("@/lib/regalos/service");
-    const marked = await markBuyerGiftCouponUsed(cleanCode, commerceOrder);
-    if (!marked && selectErr) {
-      console.error("Coupon not found for incrementing:", selectErr);
-    }
-    return;
-  }
-
-  const { error: updateErr } = await adminDb
-    .from("coupons")
-    .update({ used_count: (coupon.used_count || 0) + 1, updated_at: new Date().toISOString() })
-    .eq("id", coupon.id);
-
-  if (updateErr) {
-    console.error("Error updating coupon used count:", updateErr);
-  }
 }
 
 // ─── PRICE OVERRIDES ───

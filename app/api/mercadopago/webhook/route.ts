@@ -4,6 +4,7 @@ import { getMPSubscription, getMPPayment, MP_PLAN_MAP } from "@/lib/mercadopago/
 import { cuentaFirmaMercadoPago } from "@/lib/security/webhook-signature";
 import { tokenPorCuenta } from "@/lib/paises/cobro";
 import { mergePaymentMethodMetadata } from "@/lib/pago/confirmacion-token";
+import { pagoCorrespondeAOrden } from "@/lib/pago/verificar-pago";
 
 export async function POST(req: NextRequest) {
   try {
@@ -119,6 +120,11 @@ export async function POST(req: NextRequest) {
                  .maybeSingle();
 
                if (paymentRecord && paymentRecord.status !== "paid") {
+                 if (!pagoCorrespondeAOrden(payment, commerceOrder, paymentRecord)) {
+                   console.error(`❌ MP Webhook: el pago ${paymentId} no cuadra con la orden ${commerceOrder} (monto o moneda). Revisar a mano.`);
+                   return NextResponse.json({ success: true });
+                 }
+
                  // Parse cart items from temporary payment_method JSON
                  let cartItems: any[] = [];
                  let schedulingSlots: any[] = [];
@@ -178,8 +184,8 @@ export async function POST(req: NextRequest) {
                  // Increment coupon used count
                  if (couponCodeToIncrement) {
                    try {
-                     const { adminIncrementCouponUsedCount } = await import("@/lib/supabase/comunidad-ai");
-                     await adminIncrementCouponUsedCount(couponCodeToIncrement, commerceOrder);
+                     const { incrementCouponUsedCount } = await import("@/lib/coupons/usage");
+                     await incrementCouponUsedCount(couponCodeToIncrement, commerceOrder);
                      console.log(`✅ Coupon ${couponCodeToIncrement} used count incremented via webhook.`);
                    } catch (couponErr) {
                      console.error("❌ Error incrementing coupon:", couponErr);
@@ -280,7 +286,8 @@ export async function POST(req: NextRequest) {
              if (planId.endsWith("_semestral")) months = 6;
              if (planId.endsWith("_anual")) months = 12;
 
-             const expiresAt = new Date();
+             // Desde la aprobación del pago: una reentrega del webhook no suma tiempo.
+             const expiresAt = new Date(payment.date_approved || Date.now());
              expiresAt.setMonth(expiresAt.getMonth() + months);
 
              const adminDb = createAdminClient();
@@ -312,6 +319,36 @@ export async function POST(req: NextRequest) {
                commerceOrder,
                reason: String(payment.status),
              });
+           }
+         } else if (
+           (payment.status === "refunded" || payment.status === "charged_back") &&
+           payment.metadata?.type === "course_purchase"
+         ) {
+           // El acceso no se retira solo: queda marcado en la orden para revisión manual.
+           const commerceOrder = payment.metadata?.commerce_order || payment.external_reference;
+           if (commerceOrder) {
+             const adminDb = createAdminClient();
+             const { data: record } = await adminDb
+               .from("payments")
+               .select("id, payment_method")
+               .eq("flow_order", commerceOrder)
+               .maybeSingle();
+             if (record?.payment_method?.startsWith("{")) {
+               try {
+                 await adminDb
+                   .from("payments")
+                   .update({
+                     payment_method: JSON.stringify({
+                       ...JSON.parse(record.payment_method),
+                       refund: { status: payment.status, at: new Date().toISOString() },
+                     }),
+                   })
+                   .eq("id", record.id);
+               } catch (refundErr) {
+                 console.error("MP Webhook: no se pudo marcar el reembolso:", refundErr);
+               }
+             }
+             console.warn(`⚠️ MP Webhook: orden ${commerceOrder} ${payment.status}. Revisar acceso a mano.`);
            }
          }
       }

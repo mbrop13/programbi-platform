@@ -20,7 +20,7 @@ export function generateSignature(params: Record<string, string | number>): stri
  * Creates a payment order in Flow.
  * Returns the token and redirect URL for the user to pay.
  * urlConfirmation/urlReturn can be overridden for independent payment
- * loops (e.g. bolsa de trabajo) without touching the default course flow.
+ * loops without touching the default course flow.
  */
 export async function createFlowPayment(data: {
   commerceOrder: string;

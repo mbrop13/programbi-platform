@@ -43,6 +43,7 @@ interface Notification {
   user_id?: string;
 }
 import { cn } from "@/lib/utils";
+import { isSameOriginLink } from "@/lib/auth/safe-next";
 
 interface NotificationCenterProps {
   open: boolean;
@@ -160,7 +161,7 @@ export default function NotificationCenter({ open, onClose, onUnreadChange, coll
       await markNotificationRead(notif.id);
     }
     // Navigate if link exists
-    if (notif.link) {
+    if (notif.link && isSameOriginLink(notif.link, window.location.origin)) {
       window.location.href = notif.link;
       onClose();
     }

@@ -7,9 +7,8 @@ import net from "net";
  * Rules:
  *  - Only http/https schemes
  *  - No userinfo
- *  - Host must NOT be an IP literal in private/loopback/link-local/metadata ranges
- *  - For hostnames, resolve DNS and reject if any resolved address is private/loopback/etc.
- *  - Block known SSRF targets (169.254.169.254 metadata, localhost variants)
+ *  - The host (IP literal or every DNS answer) must be a public address
+ *  - Unresolvable hosts are rejected
  */
 export async function assertSafeFetchUrl(
   raw: string,
@@ -29,20 +28,20 @@ export async function assertSafeFetchUrl(
     return { ok: false, reason: "Userinfo no permitida en la URL" };
   }
 
-  const host = url.hostname.toLowerCase();
+  // IPv6 literals keep their brackets in `hostname`; "host." equals "host".
+  const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.+$/, "");
 
-  // Block obvious localhost / metadata hostname aliases
-  const BLOCKED_HOSTS = new Set([
-    "localhost",
-    "metadata.google.internal",
-  ]);
-  if (BLOCKED_HOSTS.has(host) || host.endsWith(".internal") || host.endsWith(".local")) {
+  if (
+    host === "localhost" ||
+    host.endsWith(".localhost") ||
+    host.endsWith(".internal") ||
+    host.endsWith(".local")
+  ) {
     return { ok: false, reason: "Host no permitido" };
   }
 
   if (opts.allowPrivate) return { ok: true, url };
 
-  // If host is an IP literal, validate directly
   if (net.isIP(host)) {
     if (isForbiddenIp(host)) {
       return { ok: false, reason: "IP interna/loopback no permitida" };
@@ -50,41 +49,47 @@ export async function assertSafeFetchUrl(
     return { ok: true, url };
   }
 
-  // Resolve hostname and reject if any A/AAAA record is private
   try {
-    const addrs = await dns.resolve4(host).catch(() => [] as string[]);
-    const addrs6 = await dns.resolve6(host).catch(() => [] as string[]);
-    for (const a of [...addrs, ...addrs6]) {
-      if (isForbiddenIp(a)) {
-        return { ok: false, reason: `DNS resuelve a IP interna: ${a}` };
-      }
+    const addresses = await dns.lookup(host, { all: true });
+    if (addresses.length === 0 || addresses.some((a) => isForbiddenIp(a.address))) {
+      return { ok: false, reason: "El host resuelve a una dirección no permitida" };
     }
   } catch {
-    // Resolution failed — fail closed
     return { ok: false, reason: "No se pudo resolver el host" };
   }
 
   return { ok: true, url };
 }
 
+// IPv4-mapped IPv6 addresses (::ffff:a.b.c.d) are matched against the IPv4 rules.
+const forbidden = new net.BlockList();
+for (const [subnet, prefix] of [
+  ["0.0.0.0", 8],
+  ["10.0.0.0", 8],
+  ["100.64.0.0", 10],
+  ["127.0.0.0", 8],
+  ["169.254.0.0", 16],
+  ["172.16.0.0", 12],
+  ["192.0.0.0", 24],
+  ["192.168.0.0", 16],
+  ["198.18.0.0", 15],
+  ["224.0.0.0", 3],
+] as const) {
+  forbidden.addSubnet(subnet, prefix, "ipv4");
+}
+for (const [subnet, prefix] of [
+  ["::", 96], // unspecified, loopback and IPv4-compatible
+  ["64:ff9b::", 96], // NAT64
+  ["2002::", 16], // 6to4
+  ["fc00::", 7],
+  ["fe80::", 10],
+  ["ff00::", 8],
+] as const) {
+  forbidden.addSubnet(subnet, prefix, "ipv6");
+}
+
 function isForbiddenIp(ip: string): boolean {
-  if (!net.isIP(ip)) return false;
-  // Loopback v4/v6
-  if (ip === "127.0.0.1" || ip === "::1") return true;
-  // Link-local / metadata
-  if (ip.startsWith("169.254.")) return true;
-  if (ip.startsWith("fe80")) return true;
-  // Private v4
-  if (
-    ip.startsWith("10.") ||
-    ip.startsWith("192.168.") ||
-    /^172\.(1[6-9]|2\d|3[01])\./.test(ip)
-  ) {
-    return true;
-  }
-  // Private v6 unique local fc00::/7
-  if (ip.startsWith("fc") || ip.startsWith("fd")) return true;
-  // Unspecified
-  if (ip === "0.0.0.0" || ip === "::") return true;
-  return false;
+  const family = net.isIP(ip);
+  if (!family) return true;
+  return forbidden.check(ip, family === 6 ? "ipv6" : "ipv4");
 }

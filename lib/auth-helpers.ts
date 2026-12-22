@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { createServiceClient } from "@/lib/supabase";
 
 /**
  * Auth helpers for API routes — enforce ASVS L3 authentication/authorization
@@ -33,33 +32,6 @@ export async function requireUser(): Promise<
   }
 
   return { ok: true, data: { user: { id: user.id, email: user.email ?? undefined }, supabase } };
-}
-
-/** Require an authenticated ADMIN user. Returns 401/403 JSON response otherwise. */
-export async function requireAdmin(): Promise<
-  { ok: true; data: AuthResult } | { ok: false; response: NextResponse }
-> {
-  const auth = await requireUser();
-  if (!auth.ok) return auth;
-
-  const service = createServiceClient();
-  const { data: adminCheck, error } = await service
-    .from("admin_users")
-    .select("role")
-    .eq("user_id", auth.data.user.id)
-    .maybeSingle();
-
-  if (error || !adminCheck || adminCheck.role !== "admin") {
-    return {
-      ok: false,
-      response: NextResponse.json(
-        { error: "Prohibido. Se requieren privilegios de administrador." },
-        { status: 403 }
-      ),
-    };
-  }
-
-  return auth;
 }
 
 /** Extract the client IP from common proxy headers. */

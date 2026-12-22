@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getFlowRegisterStatus, createFlowSubscription, FLOW_STATUS } from "@/lib/flow/client";
 import { createAdminClient } from "@/lib/supabase/server";
+import { verifyOrderConfirmationToken } from "@/lib/pago/confirmacion-token";
+import { SUBSCRIPTIONS_ENABLED } from "@/lib/data/community-flags";
 
 async function handleReturn(req: NextRequest, token: string | null, planId: string | null) {
-  if (!token || !planId) {
+  if (!SUBSCRIPTIONS_ENABLED || !token || !planId) {
     return NextResponse.redirect(new URL("/comunidad/cursos?subscription=error", req.url));
   }
 
@@ -17,18 +19,32 @@ async function handleReturn(req: NextRequest, token: string | null, planId: stri
     }
 
     const customerId = flowStatus.customerId;
+    const sig = req.nextUrl.searchParams.get("sig") || "";
+    if (!verifyOrderConfirmationToken(`flowsub:${customerId}:${planId}`, sig)) {
+      return NextResponse.redirect(new URL("/comunidad/cursos?subscription=error", req.url));
+    }
     const adminDb = createAdminClient();
 
     // 2. Identify user by flow_customer_id
     const { data: profile } = await adminDb
       .from("profiles")
-      .select("id")
+      .select("id, subscription_plan, subscription_expires_at, flow_subscription_id")
       .eq("flow_customer_id", customerId)
       .single();
 
     if (!profile) {
       console.error("❌ User not found for customerId:", customerId);
       return NextResponse.redirect(new URL("/comunidad/cursos?subscription=error", req.url));
+    }
+
+    // Repetir el retorno no crea otra suscripción.
+    if (
+      profile.flow_subscription_id &&
+      profile.subscription_plan === planId.split("_")[0] &&
+      profile.subscription_expires_at &&
+      new Date(profile.subscription_expires_at) > new Date()
+    ) {
+      return NextResponse.redirect(new URL("/comunidad/inicio?subscription=success", req.url));
     }
 
     // 3. Create Flow Subscription

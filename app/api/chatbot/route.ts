@@ -14,7 +14,10 @@ import { streamText } from 'ai'
 import { createAdminClient } from '@/lib/supabase/server'
 import { buildChatbotContext } from './context'
 import { z } from 'zod'
-import { isRateLimited } from '@/lib/security/rate-limiter'
+import { rateLimit } from '@/lib/rate-limit'
+
+// Muy por encima de una respuesta de 1024 tokens; lo que exceda se recorta.
+const MAX_MESSAGE_CHARS = 8000
 
 const chatbotSchema = z.object({
   messages: z.array(z.object({
@@ -43,8 +46,8 @@ export async function POST(req: Request) {
   try {
     // ─── Rate Limiting ───
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "127.0.0.1";
-    const limitRes = isRateLimited(ip, "chatbot", 20, 60 * 1000); // Max 20 requests per minute
-    if (limitRes.limited) {
+    const limitRes = await rateLimit(`chatbot:${ip}`, { maxRequests: 20, windowSeconds: 60 });
+    if (!limitRes.allowed) {
       return new Response(
         'Has superado el límite de mensajes permitidos por minuto. Por favor, espera un momento.',
         { status: 429, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
@@ -61,11 +64,15 @@ export async function POST(req: Request) {
     }
 
     const {
-      messages,
       conversationId: existingConvId,
       visitorId,
       sourcePage,
     } = validation.data
+
+    // Solo turnos de usuario y asistente: el system prompt es exclusivo del servidor.
+    const messages = validation.data.messages
+      .filter((m) => m.role === 'user' || m.role === 'assistant')
+      .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_CHARS) }))
 
     // ─── Obtener contexto dinámico (con caché interna de 5min) ───
     let dynamicContext: string
@@ -133,6 +140,18 @@ ${dynamicContext}`
 
     // ─── Determinar o crear el conversationId ───
     let conversationId = existingConvId || null
+
+    // Una conversación existente solo admite mensajes del visitante que la creó.
+    if (conversationId) {
+      const { data: owned } = await createAdminClient()
+        .from('chatbot_conversations')
+        .select('visitor_id')
+        .eq('id', conversationId)
+        .maybeSingle()
+      if (!owned || (owned.visitor_id && owned.visitor_id !== visitorId)) {
+        conversationId = null
+      }
+    }
 
 
 

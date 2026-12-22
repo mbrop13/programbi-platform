@@ -2,7 +2,9 @@ import { NextRequest, NextResponse, after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { sendNotifyMeConfirmation } from "@/lib/email/mailersend";
 import { z } from "zod";
-import { isRateLimited } from "@/lib/security/rate-limiter";
+import { canEmailRecipient, isFormIpLimited } from "@/lib/security/email-limits";
+import { stripLinks } from "@/lib/security/email-input";
+import { getCourseBySlug } from "@/lib/data/courses";
 import { normalizarPais } from "@/config/paises";
 
 const notifySchema = z
@@ -34,8 +36,7 @@ export async function POST(req: NextRequest) {
   try {
     // ─── Rate Limiting ───
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "127.0.0.1";
-    const limitRes = isRateLimited(ip, "leads-notify", 5, 60 * 1000); // Max 5 requests per minute
-    if (limitRes.limited) {
+    if (await isFormIpLimited(ip, "leads-notify")) {
       return NextResponse.json({ error: "Demasiados intentos. Por favor intente más tarde." }, { status: 429 });
     }
 
@@ -88,11 +89,14 @@ export async function POST(req: NextRequest) {
     if (cleanEmail) {
       after(async () => {
         try {
+          if (!(await canEmailRecipient(cleanEmail, "notify"))) return;
+          // El título sale del catálogo: el correo no repite texto libre del formulario.
+          const catalogTitle = getCourseBySlug(courseSlug)?.title;
           await sendNotifyMeConfirmation({
-            name: name?.trim() || "Estudiante",
+            name: stripLinks(name?.trim() || "") || "Estudiante",
             email: cleanEmail,
-            courseName: courseName || courseSlug,
-            levelName: levelName ?? undefined,
+            courseName: catalogTitle || stripLinks(courseName || courseSlug) || "tu curso",
+            levelName: levelName ? stripLinks(levelName) : undefined,
           });
         } catch (err) {
           console.error("MailerSend notify email error:", err);

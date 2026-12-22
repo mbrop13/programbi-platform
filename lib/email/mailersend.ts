@@ -35,6 +35,8 @@ import { zonaDe } from "@/lib/paises/horarios";
 import { precioCurso } from "@/lib/paises/precios";
 import { montoConCodigo } from "@/lib/paises/detalle-curso";
 import { createAdminClient } from "../supabase/server";
+import { escapeHtml as esc } from "@/lib/security/escape";
+import { cleanDisplayName } from "@/lib/security/email-input";
 
 // ─── Config ────────────────────────────────────────────────────────────────────
 const SMTP_HOST = process.env.SES_SMTP_HOST || "email-smtp.us-east-1.amazonaws.com";
@@ -117,7 +119,8 @@ async function sendEmail(params: {
   const transporter = getTransporter();
   await transporter.sendMail({
     from: fromAddress(),
-    to: params.toName ? `"${params.toName}" <${params.to}>` : params.to,
+    // Como objeto: un nombre con comillas o comas no puede añadir destinatarios.
+    to: params.toName ? { name: cleanDisplayName(params.toName), address: params.to } : params.to,
     subject: params.subject,
     html: params.html,
     text: params.text,
@@ -412,31 +415,31 @@ export async function sendNewMemberNotification(params: {
       <div style="display:inline-block;background-color:#DCFCE7;color:#166534;font-size:10.5px;font-weight:800;padding:4px 12px;border-radius:9999px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">
         Nuevo Registro en Campus
       </div>
-      <h1 style="margin:4px 0;font-size:24px;font-weight:900;color:#171716;letter-spacing:-0.5px;">¡Se registró ${name}!</h1>
+      <h1 style="margin:4px 0;font-size:24px;font-weight:900;color:#171716;letter-spacing:-0.5px;">¡Se registró ${esc(name)}!</h1>
       <p style="margin:0;font-size:12px;color:#8C8B85;">${timestamp}</p>
     </div>
 
     <table style="width:100%;border-collapse:collapse;margin:16px 0 24px;">
       <tr>
         <td style="padding:10px 0;border-bottom:1px solid #EAEAE6;font-size:13px;color:#5F5E59;width:120px;">Nombre</td>
-        <td style="padding:10px 0;border-bottom:1px solid #EAEAE6;font-size:14px;font-weight:700;color:#171716;">${name}</td>
+        <td style="padding:10px 0;border-bottom:1px solid #EAEAE6;font-size:14px;font-weight:700;color:#171716;">${esc(name)}</td>
       </tr>
       <tr>
         <td style="padding:10px 0;border-bottom:1px solid #EAEAE6;font-size:13px;color:#5F5E59;">Email</td>
         <td style="padding:10px 0;border-bottom:1px solid #EAEAE6;font-size:14px;font-weight:600;">
-          <a href="mailto:${email}" style="color:#171716;text-decoration:underline;">${email}</a>
+          <a href="mailto:${esc(email)}" style="color:#171716;text-decoration:underline;">${esc(email)}</a>
         </td>
       </tr>
       ${phone ? `<tr>
         <td style="padding:10px 0;border-bottom:1px solid #EAEAE6;font-size:13px;color:#5F5E59;">WhatsApp</td>
         <td style="padding:10px 0;border-bottom:1px solid #EAEAE6;font-size:14px;font-weight:700;">
-          <a href="https://wa.me/${phone.replace(/[^0-9]/g, "")}" style="color:#166534;text-decoration:none;">${phone}</a>
+          <a href="https://wa.me/${phone.replace(/[^0-9]/g, "")}" style="color:#166534;text-decoration:none;">${esc(phone)}</a>
         </td>
       </tr>` : ""}
     </table>
 
     <div style="text-align:center;">
-      <a href="mailto:${email}?subject=Bienvenido a ProgramBI — ${encodeURIComponent(name)}" 
+      <a href="mailto:${esc(email)}?subject=Bienvenido a ProgramBI — ${encodeURIComponent(name)}" 
          style="display:inline-block;background-color:#171716;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13.5px;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:9999px;">
         📧 Enviar bienvenida personalizada →
       </a>
@@ -501,8 +504,8 @@ export async function sendNotifyMeConfirmation(params: {
 
     <div style="background-color:#F7F7F4;border:1px solid #E5E5E0;border-radius:14px;padding:20px 24px;margin:20px 0 24px;text-align:center;">
       <div style="font-size:10.5px;font-weight:800;color:#8C8B85;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;">Esperando apertura de</div>
-      <div style="font-size:19px;font-weight:900;color:#171716;">${courseName}</div>
-      ${levelName ? `<div style="font-size:12.5px;color:#5F5E59;margin-top:4px;font-weight:600;">Nivel: ${levelName}</div>` : ""}
+      <div style="font-size:19px;font-weight:900;color:#171716;">${esc(courseName)}</div>
+      ${levelName ? `<div style="font-size:12.5px;color:#5F5E59;margin-top:4px;font-weight:600;">Nivel: ${esc(levelName)}</div>` : ""}
     </div>
 
     <p style="font-size:13.5px;color:#5F5E59;line-height:1.6;text-align:center;margin:0 0 24px;">
@@ -811,14 +814,14 @@ export async function sendMembershipWelcome(params: {
       <div style="display:inline-block;background-color:#DCFCE7;color:#166534;font-size:10.5px;font-weight:800;padding:4px 12px;border-radius:9999px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">
         🚀 Membresía Activa
       </div>
-      <h1 style="margin:4px 0 6px;font-size:24px;font-weight:900;color:#171716;letter-spacing:-0.5px;">¡Bienvenido, ${name}!</h1>
-      <p style="margin:0;font-size:14px;color:#5F5E59;max-width:380px;margin:6px auto 0;">Ahora eres parte oficial de la comunidad ProgramBI. Tu suscripción a <strong>${planName}</strong> ya está habilitada.</p>
+      <h1 style="margin:4px 0 6px;font-size:24px;font-weight:900;color:#171716;letter-spacing:-0.5px;">¡Bienvenido, ${esc(name)}!</h1>
+      <p style="margin:0;font-size:14px;color:#5F5E59;max-width:380px;margin:6px auto 0;">Ahora eres parte oficial de la comunidad ProgramBI. Tu suscripción a <strong>${esc(planName)}</strong> ya está habilitada.</p>
     </div>
 
     <!-- TARJETA PLAN DARK -->
     <div style="background-color:#171716;border-radius:16px;padding:24px;margin-bottom:24px;text-align:center;color:#FFFFFF;border:1px solid #2B2A27;">
       <div style="font-size:10.5px;font-weight:800;color:#8C8B85;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;">Plan Activo</div>
-      <div style="font-size:26px;font-weight:900;color:#FFFFFF;letter-spacing:-0.5px;">${planName}</div>
+      <div style="font-size:26px;font-weight:900;color:#FFFFFF;letter-spacing:-0.5px;">${esc(planName)}</div>
       <div style="font-size:15px;color:#EBEBE6;margin-top:4px;font-weight:600;">${formatCLP(price)} / mes</div>
     </div>
 
@@ -854,301 +857,5 @@ export async function sendMembershipWelcome(params: {
     subject: `🚀 ¡Bienvenido a ProgramBI ${planName}!`,
     html,
     text: `¡Bienvenido ${name}! Tu membresía ${planName} está activa. Accede a la comunidad en programbi.com/comunidad`,
-  });
-}
-
-// ─── Bolsa de Trabajo ────────────────────────────────────────────────────────
-
-export async function sendCompanyApprovalEmail(params: {
-  to: string;
-  companyName: string;
-  approved: boolean;
-  reason?: string;
-}) {
-  const { to, companyName, approved, reason } = params;
-  const html = wrapHtml(
-    approved ? "Empresa aprobada" : "Registro rechazado",
-    `
-    <p style="margin:0;font-size:15px;color:#171716;font-weight:700;">Hola,</p>
-    ${
-      approved
-        ? `
-      <p style="margin:14px 0 0;font-size:14px;line-height:1.65;color:#5F5E59;">
-        <strong style="color:#171716;">«${companyName}» fue aprobada</strong> para publicar vacantes en la
-        Bolsa de Trabajo de ProgramBI. Ya puedes crear tu primera vacante desde tu panel.
-      </p>
-      <div style="text-align:center;margin-top:24px;">
-        <a href="https://www.programbi.com/comunidad/empleos" style="display:inline-block;background-color:#171716;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13.5px;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:9999px;">
-          Publicar mi primera vacante →
-        </a>
-      </div>`
-        : `
-      <p style="margin:14px 0 0;font-size:14px;line-height:1.65;color:#5F5E59;">
-        Tu solicitud para registrar a <strong style="color:#171716;">«${companyName}»</strong> en la Bolsa de
-        Trabajo de ProgramBI no fue aprobada${reason ? `: <em>${reason}</em>` : ""}.
-      </p>
-      <p style="margin:12px 0 0;font-size:13px;color:#8C8B85;">
-        Si crees que fue un error, escríbenos a ${ADMIN_EMAIL}.
-      </p>`
-    }
-  `
-  );
-
-  await sendEmail({
-    to,
-    subject: approved
-      ? `✅ ${companyName} aprobada en la Bolsa de Trabajo ProgramBI`
-      : `Registro de ${companyName} en la Bolsa de Trabajo`,
-    html,
-    text: approved
-      ? `${companyName} fue aprobada para publicar vacantes. Entra a programbi.com/comunidad/empleos`
-      : `Tu solicitud para ${companyName} no fue aprobada${reason ? `: ${reason}` : ""}.`,
-  });
-}
-
-export async function sendNewApplicationEmail(params: {
-  to: string;
-  companyName: string;
-  jobTitle: string;
-  candidateName: string;
-  verifiedSkills: string[];
-  hasCv: boolean;
-}) {
-  const { to, companyName, jobTitle, candidateName, verifiedSkills, hasCv } = params;
-  const html = wrapHtml(
-    "Nueva postulación",
-    `
-    <p style="margin:0;font-size:15px;color:#171716;font-weight:700;">Hola equipo ${companyName},</p>
-    <p style="margin:14px 0 0;font-size:14px;line-height:1.65;color:#5F5E59;">
-      <strong style="color:#171716;">${candidateName}</strong> postuló a tu vacante <strong style="color:#171716;">«${jobTitle}»</strong>.
-    </p>
-    ${
-      verifiedSkills.length
-        ? `<p style="margin:14px 0 0;font-size:12.5px;color:#5F5E59;font-weight:700;">
-             Certificados ProgramBI verificados del candidato:
-           </p>
-           <div style="margin-top:8px;">
-             ${verifiedSkills
-               .map(
-                 (s) =>
-                   `<span style="display:inline-block;background-color:#DCFCE7;color:#166534;border:1px solid #BBF7D0;border-radius:9999px;padding:3px 10px;font-size:11.5px;font-weight:700;margin:0 4px 4px 0;">✓ ${s}</span>`
-               )
-               .join("")}
-           </div>`
-        : ""
-    }
-    ${hasCv ? `<p style="margin:12px 0 0;font-size:12.5px;color:#8C8B85;">El candidato adjuntó su CV (descargable desde el panel).</p>` : ""}
-    <div style="text-align:center;margin-top:24px;">
-      <a href="https://www.programbi.com/comunidad/empleos" style="display:inline-block;background-color:#171716;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13.5px;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:9999px;">
-        Revisar postulación →
-      </a>
-    </div>
-  `
-  );
-
-  await sendEmail({
-    to,
-    subject: `📌 Nueva postulación: ${candidateName} → ${jobTitle}`,
-    html,
-    text: `${candidateName} postuló a «${jobTitle}». Revisa la postulación en programbi.com/comunidad/empleos`,
-  });
-}
-
-export async function sendCandidateStatusEmail(params: {
-  to: string;
-  candidateName: string;
-  jobTitle: string;
-  companyName: string;
-  statusLabel: string;
-}) {
-  const { to, candidateName, jobTitle, companyName, statusLabel } = params;
-  const html = wrapHtml(
-    "Actualización de tu postulación",
-    `
-    <p style="margin:0;font-size:15px;color:#171716;font-weight:700;">Hola ${candidateName},</p>
-    <p style="margin:14px 0 0;font-size:14px;line-height:1.65;color:#5F5E59;">
-      Tu postulación a <strong style="color:#171716;">«${jobTitle}»</strong> (${companyName}) avanzó de etapa:
-    </p>
-    <div style="background-color:#F7F7F4;border:1px solid #E5E5E0;border-radius:12px;padding:18px;text-align:center;margin-top:16px;">
-      <div style="font-size:10.5px;font-weight:800;color:#8C8B85;text-transform:uppercase;letter-spacing:1.2px;">Nuevo estado</div>
-      <div style="font-size:20px;font-weight:900;color:#171716;margin-top:4px;">${statusLabel}</div>
-    </div>
-    <div style="text-align:center;margin-top:24px;">
-      <a href="https://www.programbi.com/comunidad/empleos" style="display:inline-block;background-color:#171716;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13.5px;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:9999px;">
-        Ver mis postulaciones →
-      </a>
-    </div>
-  `
-  );
-
-  await sendEmail({
-    to,
-    toName: candidateName,
-    subject: `🔄 Tu postulación a «${jobTitle}»: ${statusLabel}`,
-    html,
-    text: `Tu postulación a «${jobTitle}» (${companyName}) ahora está en estado: ${statusLabel}.`,
-  });
-}
-
-export async function sendJobExpiringEmail(params: {
-  to: string;
-  companyName: string;
-  jobTitle: string;
-  daysLeft: number;
-}) {
-  const { to, companyName, jobTitle, daysLeft } = params;
-  const html = wrapHtml(
-    "Tu vacante está por expirar",
-    `
-    <p style="margin:0;font-size:15px;color:#171716;font-weight:700;">Hola equipo ${companyName},</p>
-    <p style="margin:14px 0 0;font-size:14px;line-height:1.65;color:#5F5E59;">
-      Tu vacante <strong style="color:#171716;">«${jobTitle}»</strong> ${
-        daysLeft <= 0
-          ? "ya expiró y dejó de aparecer en la bolsa de trabajo."
-          : `expira en <strong style="color:#171716;">${daysLeft} ${daysLeft === 1 ? "día" : "días"}</strong>.`
-      }
-    </p>
-    <p style="margin:12px 0 0;font-size:13px;color:#8C8B85;">
-      Extiende su vigencia 30 días más con un clic desde tu panel si el cargo sigue abierto.
-    </p>
-    <div style="text-align:center;margin-top:24px;">
-      <a href="https://www.programbi.com/comunidad/empleos" style="display:inline-block;background-color:#171716;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13.5px;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:9999px;">
-        Gestionar mis vacantes →
-      </a>
-    </div>
-  `
-  );
-
-  await sendEmail({
-    to,
-    subject: `⏳ «${jobTitle}» ${daysLeft <= 0 ? "expiró" : `expira en ${daysLeft} ${daysLeft === 1 ? "día" : "días"}`}`,
-    html,
-    text: `Tu vacante «${jobTitle}» ${daysLeft <= 0 ? "expiró" : `expira en ${daysLeft} días`}. Extiéndela desde programbi.com/comunidad/empleos`,
-  });
-}
-
-export async function sendFeatureConfirmationEmail(params: {
-  to: string;
-  companyName: string;
-  jobTitle: string;
-  days: number;
-  featuredUntil: string;
-  amountClp: number | null;
-}) {
-  const { to, companyName, jobTitle, days, featuredUntil, amountClp } = params;
-  const until = new Date(featuredUntil).toLocaleDateString("es-CL", { day: "numeric", month: "long" });
-  const html = wrapHtml(
-    "Tu vacante está destacada",
-    `
-    <p style="margin:0;font-size:15px;color:#171716;font-weight:700;">Hola equipo ${companyName},</p>
-    <div style="background-color:#DCFCE7;border:1px solid #BBF7D0;border-radius:14px;padding:20px;margin:20px 0;text-align:center;">
-      <div style="font-size:10.5px;font-weight:800;color:#166534;text-transform:uppercase;letter-spacing:1.2px;">Vacante Destacada Activa</div>
-      <div style="font-size:20px;font-weight:900;color:#171716;margin-top:4px;">${jobTitle}</div>
-      <div style="font-size:13.5px;color:#166534;margin-top:6px;font-weight:600;">
-        ${days} días · visible arriba del listado hasta el <strong>${until}</strong>
-      </div>
-      ${amountClp ? `<div style="font-size:12px;color:#5F5E59;margin-top:4px;">Pagado: ${formatCLP(amountClp)}</div>` : ""}
-    </div>
-    <p style="margin:0;font-size:13.5px;line-height:1.65;color:#5F5E59;">
-      Tu vacante aparecerá en primer lugar en la Bolsa de Trabajo y con la etiqueta
-      «Destacada», recibiendo en promedio mucha más visibilidad.
-    </p>
-    <div style="text-align:center;margin-top:24px;">
-      <a href="https://www.programbi.com/comunidad/empleos" style="display:inline-block;background-color:#171716;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13.5px;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:9999px;">
-        Ver mis vacantes →
-      </a>
-    </div>
-  `
-  );
-
-  await sendEmail({
-    to,
-    subject: `⭐ «${jobTitle}» ahora está destacada por ${days} días`,
-    html,
-    text: `Tu vacante «${jobTitle}» está destacada hasta el ${until}.`,
-  });
-}
-
-export async function sendJobAlertsDigestEmail(params: {
-  to: string;
-  candidateName: string;
-  alertName: string;
-  jobs: Array<{ title: string; company: string; location: string; url: string; salary?: string | null }>;
-}) {
-  const { to, candidateName, alertName, jobs } = params;
-  const rows = jobs
-    .map(
-      (j) => `
-      <a href="${j.url}" style="display:block;background-color:#F7F7F4;border:1px solid #E5E5E0;border-radius:12px;padding:14px 16px;margin-bottom:10px;text-decoration:none;">
-        <div style="font-size:14.5px;font-weight:700;color:#171716;">${j.title}</div>
-        <div style="font-size:12.5px;color:#5F5E59;margin-top:2px;">${j.company} · ${j.location}${j.salary ? ` · <strong style="color:#171716;">${j.salary}</strong>` : ""}</div>
-      </a>`
-    )
-    .join("");
-
-  const html = wrapHtml(
-    "Nuevas vacantes para ti",
-    `
-    <p style="margin:0;font-size:15px;color:#171716;font-weight:700;">Hola ${candidateName},</p>
-    <p style="margin:14px 0 0;font-size:14px;line-height:1.65;color:#5F5E59;">
-      Tu alerta <strong style="color:#171716;">«${alertName}»</strong> encontró ${jobs.length} ${
-        jobs.length === 1 ? "vacante nueva" : "vacantes nuevas"
-      } en la Bolsa de Trabajo de ProgramBI:
-    </p>
-    <div style="margin-top:16px;">${rows}</div>
-    <div style="text-align:center;margin-top:24px;">
-      <a href="https://www.programbi.com/empleos" style="display:inline-block;background-color:#171716;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13.5px;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:9999px;">
-        Ver todas las vacantes →
-      </a>
-    </div>
-  `
-  );
-
-  await sendEmail({
-    to,
-    toName: candidateName,
-    subject: `🔔 ${jobs.length} ${jobs.length === 1 ? "vacante nueva" : "vacantes nuevas"} para tu alerta «${alertName}»`,
-    html,
-    text: `Tu alerta «${alertName}» encontró ${jobs.length} vacantes nuevas: ${jobs.map((j) => j.title).join(", ")}.`,
-  });
-}
-
-export async function sendTalentContactEmail(params: {
-  to: string;
-  candidateName: string;
-  companyName: string;
-  jobContext?: string | null;
-  message?: string | null;
-}) {
-  const { to, candidateName, companyName, jobContext, message } = params;
-  const html = wrapHtml(
-    "Una empresa quiere contactarte",
-    `
-    <p style="margin:0;font-size:15px;color:#171716;font-weight:700;">Hola ${candidateName},</p>
-    <div style="background-color:#F7F7F4;border:1px solid #E5E5E0;border-radius:12px;padding:18px;margin:18px 0;">
-      <p style="margin:0;font-size:14px;line-height:1.65;color:#5F5E59;">
-        La empresa <strong style="color:#171716;">${companyName}</strong> vio tu perfil en el directorio de talento
-        de ProgramBI${jobContext ? ` y quiere conversar por <strong style="color:#171716;">${jobContext}</strong>` : ""}.
-      </p>
-      ${message ? `<p style="margin:10px 0 0;font-size:13px;line-height:1.6;color:#8C8B85;font-style:italic;">"${message}"</p>` : ""}
-    </div>
-    <p style="margin:0;font-size:13px;color:#5F5E59;">
-      Si te interesa, responde directamente al email de contacto de la empresa que
-      aparece en la notificación dentro de tu portal ProgramBI.
-    </p>
-    <div style="text-align:center;margin-top:24px;">
-      <a href="https://www.programbi.com/comunidad" style="display:inline-block;background-color:#171716;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13.5px;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:9999px;">
-        Ir a mi portal →
-      </a>
-    </div>
-  `
-  );
-
-  await sendEmail({
-    to,
-    toName: candidateName,
-    subject: `💼 ${companyName} quiere contactarte`,
-    html,
-    text: `La empresa ${companyName} vio tu perfil en el directorio de talento de ProgramBI y quiere contactarte.`,
   });
 }

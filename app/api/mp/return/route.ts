@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { getMPPayment } from "@/lib/mercadopago/client";
 import { tokenPorCuenta } from "@/lib/paises/cobro";
 import { mergePaymentMethodMetadata, signOrderConfirmationToken } from "@/lib/pago/confirmacion-token";
+import { pagoCorrespondeAOrden } from "@/lib/pago/verificar-pago";
 import { sendPaymentConfirmation, sendNewPurchaseNotificationToAdmin } from "@/lib/email/mailersend";
 
 /**
@@ -134,7 +135,7 @@ export async function GET(req: NextRequest) {
     // Re-query MercadoPago to get the AUTHORITATIVE payment status. We do not
     // trust `collection_status` from the URL.
     let mpPayment: any = null;
-    if (collectionId) {
+    if (collectionId && /^\d+$/.test(collectionId)) {
       try {
         mpPayment = await getMPPayment(collectionId, tokenPorCuenta(metaPago.mpAccount));
       } catch (err) {
@@ -145,6 +146,13 @@ export async function GET(req: NextRequest) {
       }
     } else {
       // Without the payment id we cannot verify — defer to the webhook.
+      return destino("pending");
+    }
+
+    // The payment must belong to THIS order (reference, amount and currency):
+    // `collection_id` comes from the URL and could point to any other payment.
+    if (!pagoCorrespondeAOrden(mpPayment, externalReference, payment)) {
+      console.warn("MP Return: el pago consultado no corresponde a la orden", externalReference, collectionId);
       return destino("pending");
     }
 
@@ -208,8 +216,8 @@ export async function GET(req: NextRequest) {
     // Increment coupon used count if a coupon was used
     if (couponCodeToIncrement) {
       try {
-        const { adminIncrementCouponUsedCount } = await import("@/lib/supabase/comunidad-ai");
-        await adminIncrementCouponUsedCount(couponCodeToIncrement, externalReference);
+        const { incrementCouponUsedCount } = await import("@/lib/coupons/usage");
+        await incrementCouponUsedCount(couponCodeToIncrement, externalReference);
       } catch (couponErr) {
         console.error("❌ Error incrementing coupon used count:", couponErr);
       }

@@ -1,12 +1,11 @@
+import { randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 
-// Helper function to generate a sanitized password meeting common security standards
-function generatePassword(companyName: string, employeeName: string): string {
-  const cleanCompany = companyName.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const cleanName = employeeName.toLowerCase().replace(/[^a-z0-9]/g, "");
-  // Ensures password has a letters, numbers, and special characters
-  return `${cleanCompany}_${cleanName || "user"}_secure2026!`;
+// Random initial password. It is never shown or sent: employees set their own
+// through "recuperar contraseña". The suffix covers character-class rules.
+function generatePassword(): string {
+  return `${randomBytes(24).toString("base64url")}aA1!`;
 }
 
 // Simple CSV parser for multipart form-data uploads
@@ -205,7 +204,7 @@ export async function POST(req: NextRequest) {
 
         // B. If user doesn't exist, create them in Supabase Auth
         if (!userId) {
-          const password = generatePassword(companyName, employee.name);
+          const password = generatePassword();
 
           const { data: authData, error: authCreateError } = await adminDb.auth.admin.createUser({
             email: employee.email,
@@ -248,8 +247,9 @@ export async function POST(req: NextRequest) {
             email: employee.email,
             full_name: employee.name,
             organization_id: organizationId,
-            role: "student", // default role in the platform
-            ...(isNewUser ? { registration_source: "admin/empresas" } : {}),
+            // Existing accounts keep their role (an admin in the CSV is not demoted);
+            // a new row without it takes the column default, "student".
+            ...(isNewUser ? { role: "student", registration_source: "admin/empresas" } : {}),
           });
 
         if (profileError) {

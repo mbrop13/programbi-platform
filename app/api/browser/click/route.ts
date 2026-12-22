@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { clickCoordinate } from "@/lib/services/browser-manager";
+import { clickCoordinate, getSessionOwner } from "@/lib/services/browser-manager";
 import { z } from "zod";
 
 const clickSchema = z.object({
@@ -26,15 +26,20 @@ export async function POST(req: NextRequest) {
     }
 
     const { sessionId, x, y } = parsed.data;
+    if ((await getSessionOwner(sessionId)) !== user.id) {
+      return NextResponse.json({ error: "Error al hacer clic" }, { status: 404 });
+    }
+
     const result = await clickCoordinate(sessionId, x, y);
     
     if (!result.success) {
-      return NextResponse.json({ error: result.message || "Error al hacer clic" }, { status: 404 });
+      console.warn("[Browser Click API]", result.message);
+      return NextResponse.json({ error: "Error al hacer clic" }, { status: 404 });
     }
 
     return NextResponse.json({ success: true, url: result.url });
   } catch (error: any) {
     console.error("[Browser Click API] Error:", error);
-    return NextResponse.json({ success: false, error: error.message || String(error) }, { status: 500 });
+    return NextResponse.json({ success: false, error: "Error al hacer clic" }, { status: 500 });
   }
 }

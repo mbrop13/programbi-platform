@@ -1,3 +1,4 @@
+import { createHash } from 'crypto';
 import { generateText, LanguageModel } from 'ai';
 import { containsArtifact, parseArtifact, ParsedAction, validateDiffsAgainstFile } from '@/lib/webbuilder-parser';
 import { validateFileSyntax } from '@/lib/webbuilder-syntax-validator';
@@ -66,7 +67,10 @@ export async function runOrchestration(
   let totalTokensUsed = 0;
   
   // Clean message for cache key lookup, including the mode to prevent collisions
-  const cacheKey = `${isWebBuilder ? 'webbuilder' : 'finance'}:${userMessage.trim().toLowerCase()}`;
+  // La decisión se genera con el portafolio del usuario: forma parte de la clave
+  // para no entregar a otro usuario tareas derivadas de él.
+  const contextHash = createHash('sha256').update(portfolioContext || '').digest('hex');
+  const cacheKey = `${isWebBuilder ? 'webbuilder' : 'finance'}:${contextHash}:${userMessage.trim().toLowerCase()}`;
   const cached = classificationCache.get(cacheKey);
   
   let isComplex = false;

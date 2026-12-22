@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/seo";
+import { cleanDisplayName } from "@/lib/security/email-input";
 import { formatClp } from "./format";
 import { STATUS_LABELS } from "./status";
 import type { ReferralStatus } from "./types";
@@ -38,7 +39,7 @@ async function sendHtml(params: {
     });
     await transporter.sendMail({
       from: `"${FROM_NAME}" <${FROM_EMAIL}>`,
-      to: params.toName ? `"${params.toName}" <${params.to}>` : params.to,
+      to: params.toName ? { name: cleanDisplayName(params.toName), address: params.to } : params.to,
       subject: params.subject,
       html: params.html,
       text: params.text,

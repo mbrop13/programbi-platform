@@ -51,6 +51,7 @@ interface StoredPaymentMeta {
   pais?: string;
   currency?: string;
   method?: string;
+  guest?: { name?: string; email?: string };
 }
 
 function firstParam(value: string | string[] | undefined): string {
@@ -79,6 +80,10 @@ function parsePaymentMeta(raw: unknown): StoredPaymentMeta {
         pais: typeof obj.pais === "string" ? obj.pais : undefined,
         currency: typeof obj.currency === "string" ? obj.currency : undefined,
         method: typeof obj.method === "string" ? obj.method : undefined,
+        guest:
+          obj.guest && typeof obj.guest === "object"
+            ? (obj.guest as { name?: string; email?: string })
+            : undefined,
       };
     }
   } catch {
@@ -295,7 +300,12 @@ export default async function PagoConfirmacionPage({
           }
         }
 
-        if (payment.user_id) {
+        if (meta.guest && user?.id !== payment.user_id) {
+          // Compra sin sesión: se muestra lo escrito en el checkout, no el perfil
+          // de la cuenta que tenga ese correo.
+          if (meta.guest.name) fullName = String(meta.guest.name).trim();
+          if (meta.guest.email) buyerEmail = String(meta.guest.email).trim();
+        } else if (payment.user_id) {
           const { data: profile } = await adminDb
             .from("profiles")
             .select("full_name, email")

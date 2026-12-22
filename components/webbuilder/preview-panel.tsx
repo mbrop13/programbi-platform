@@ -87,6 +87,16 @@ function getPreviewIframe(): HTMLIFrameElement | null {
   );
 }
 
+/** true si el mensaje viene de un iframe de vista previa (Sandpack o srcdoc). */
+function isFromPreviewIframe(source: MessageEventSource | null): boolean {
+  if (!source) return false;
+  return Array.from(
+    document.querySelectorAll<HTMLIFrameElement>(
+      "iframe.sp-preview-iframe, .sp-preview iframe, iframe[src*='codesandbox'], iframe[title='Sandpack Preview'], iframe[srcdoc]"
+    )
+  ).some((frame) => frame.contentWindow === source);
+}
+
 // ─── File Icon Resolver ────────────────────────────
 function getFileIcon(path: string) {
   if (path.endsWith(".tsx") || path.endsWith(".ts"))
@@ -1521,6 +1531,7 @@ export function PreviewPanel() {
   // Turn off inspector when a click happens (message from iframe) or sync on reload
   useEffect(() => {
     const handleMessage = (e: MessageEvent) => {
+      if (!isFromPreviewIframe(e.source)) return;
       if (e.data?.type === 'MAVERLANG_INSPECTOR_DISABLED') {
         setIsInspectorActive(false);
       } else if (e.data?.type === 'MAVERLANG_ELEMENT_CLICKED') {

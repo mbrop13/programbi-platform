@@ -710,6 +710,9 @@ export async function incrementTokenUsage(userId: string, tokens: number): Promi
   const isGuest = userId.startsWith("guest-");
   const safeTokens = Math.max(0, Math.floor(tokens));
 
+  // Estas RPC no reciben el usuario y se llaman con service_role: si la función
+  // usa auth.uid() falla y la cuota no sube. Se deja visible en los logs.
+
   // 1. Log event en token_usage_logs (RPC atómica, hace también purge inline)
   try {
     const { error: logErr } = await supabase.rpc("log_token_usage", { p_tokens: safeTokens });
@@ -727,7 +730,7 @@ export async function incrementTokenUsage(userId: string, tokens: number): Promi
         });
     }
   } catch (dbErr) {
-    console.warn("[incrementTokenUsage] Failed to write token_usage_logs:", dbErr);
+    console.error("[incrementTokenUsage] NO SE REGISTRÓ CONSUMO en token_usage_logs:", dbErr);
   }
 
   // 2. Guest path: service_role RPC atómica con IP hasheada
@@ -768,7 +771,7 @@ export async function incrementTokenUsage(userId: string, tokens: number): Promi
       await legacyLifetimeIncrement(userId, "ai_tokens_total", safeTokens);
     }
   } catch (dbErr) {
-    console.warn("[incrementTokenUsage] Failed token increment (RPC path):", dbErr);
+    console.error("[incrementTokenUsage] NO SE CONTABILIZÓ el consumo mensual/total:", dbErr);
   }
 }
 

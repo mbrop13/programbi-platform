@@ -388,6 +388,7 @@ export const getCourseSyllabus = cache(async (courseId: string): Promise<CourseS
     const key = (l.title || "").trim().toLowerCase();
     if (seen.has(key)) return;
     seen.add(key);
+    const unlocked = lessonUnlocked(access, l, index);
     lessons.push({
       id: l.id,
       title: l.title,
@@ -398,8 +399,8 @@ export const getCourseSyllabus = cache(async (courseId: string): Promise<CourseS
       duration_minutes: l.duration_minutes || 0,
       is_free_preview: l.is_free_preview === true,
       superclass_language: l.superclass_language || null,
-      resources: Array.isArray(l.resources) ? l.resources : [],
-      unlocked: lessonUnlocked(access, l, index),
+      resources: unlocked && Array.isArray(l.resources) ? l.resources : [],
+      unlocked,
     });
   });
 

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { cancelMPSubscription, createMPSubscription } from "@/lib/mercadopago/client";
 import { communityPlans } from "@/lib/data/community_plans";
 
@@ -81,7 +81,8 @@ export async function GET(req: NextRequest) {
     }
 
     // Remove trial flag locally so they don't get blocked while paying
-    await supabase.from("profiles").update({ is_on_trial: false }).eq("id", user.id);
+    // Con service role: las columnas de suscripción no se editan con la sesión del usuario.
+    await createAdminClient().from("profiles").update({ is_on_trial: false }).eq("id", user.id);
 
     return NextResponse.redirect(subscription.init_point);
 

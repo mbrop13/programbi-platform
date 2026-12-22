@@ -1,12 +1,7 @@
 import { requireReferralAdmin } from "@/lib/referrals/auth";
 import { listAdminReferrals } from "@/lib/referrals/queries";
 import { STATUS_LABELS } from "@/lib/referrals/status";
-
-function csvEscape(v: unknown): string {
-  const s = v == null ? "" : String(v);
-  if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
-  return s;
-}
+import { csvCell } from "@/lib/security/csv";
 
 export async function GET() {
   const auth = await requireReferralAdmin();
@@ -51,7 +46,7 @@ export async function GET() {
         r.commission?.commission_amount_clp,
         r.commission?.status,
       ]
-        .map(csvEscape)
+        .map(csvCell)
         .join(",")
     );
   }

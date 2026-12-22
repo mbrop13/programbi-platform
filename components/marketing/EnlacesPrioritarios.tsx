@@ -126,7 +126,7 @@ export function ObjetivosCursos({ contexto = "home" }: { contexto?: Contexto }) 
 }
 
 /**
- * Comparativas, glosario, FAQ y bolsa de trabajo. Son las páginas chilenas que
+ * Comparativas, glosario y FAQ. Son las páginas chilenas que
  * el índice de Google todavía no tiene: se enlazan con el nombre real de cada
  * una y con una línea de contexto, no como una lista de URLs.
  */

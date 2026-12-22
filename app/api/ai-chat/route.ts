@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { streamText, StreamData, formatStreamPart, tool } from 'ai';
 import { z } from 'zod';
 import { runPythonCode } from "@/lib/services/pyodide-sandbox";
+import { capFiles, capMessages, webBuilderFilesTooLarge } from "@/lib/ai/request-limits";
 import { createClient } from "@/lib/supabase/server";
 import { getUserTier, checkTokenLimit, incrementTokenUsage } from "@/lib/check-limits";
 import { rateLimit, rateLimitResponse, AI_CHAT_LIMIT } from "@/lib/rate-limit";
@@ -90,7 +91,14 @@ export async function POST(req: NextRequest) {
       }), { status: 400 });
     }
 
-    const { messages, articles, files, modelId, activeTools, contextOverride, webSearch, browser, webBuilder, webBuilderFiles, projectType, buildMode, approvedPlan, replanFeedback, cancelPlan, originalUserMessage, codeInterpreter } = parseResult.data;
+    const { messages: rawMessages, articles, files: rawFiles, modelId, activeTools, contextOverride, webSearch, browser, webBuilder, webBuilderFiles, projectType, buildMode, approvedPlan, replanFeedback, cancelPlan, originalUserMessage, codeInterpreter } = parseResult.data;
+
+    // Roles y tamaños: el system prompt es exclusivo del servidor.
+    const messages = capMessages(rawMessages);
+    const files = capFiles(rawFiles);
+    if (webBuilderFilesTooLarge(webBuilderFiles)) {
+      return new Response(JSON.stringify({ error: "El proyecto es demasiado grande." }), { status: 413 });
+    }
 
     // #6 SANITIZACIÓN: el feedback/mensaje original del usuario se inyecta en
     // el prompt del planner. Saneamos para neutralizar intentos de prompt
@@ -133,7 +141,7 @@ export async function POST(req: NextRequest) {
     if (lastUserMessage) {
       const securityCheck = detectSuspiciousPatterns(lastUserMessage);
       if (securityCheck.isSuspicious) {
-        console.warn(`[SECURITY_ALERT] [PRE-CHECK_DETECTION] Intento de Prompt Injection o solicitud dudosa del usuario ${userId}. Motivo: ${securityCheck.reason}. Contenido: "${lastUserMessage}"`);
+        console.warn(`[SECURITY_ALERT] [PRE-CHECK_DETECTION] Intento de Prompt Injection o solicitud dudosa del usuario ${userId}. Motivo: ${securityCheck.reason}. Longitud: ${lastUserMessage.length}`);
         return new Response(JSON.stringify({ 
           error: "Solicitud bloqueada por políticas de seguridad (Intento de evasión detectado).", 
           code: "SECURITY_VIOLATION" 
@@ -226,7 +234,7 @@ export async function POST(req: NextRequest) {
 
       return {
         role: m.role,
-        content: i === 0 && m.role === 'user' ? contextPrefix + (contextOverride || content) : content,
+        content: i === 0 && m.role === 'user' ? contextPrefix + (contextOverride?.slice(0, 100_000) || content) : content,
       };
     });
 
@@ -292,6 +300,11 @@ export async function POST(req: NextRequest) {
         clearInterval(heartbeatInterval);
       }
     }, 10000);
+
+    // Cobro de la respuesta final cuando el cliente corta: onFinish no se ejecuta en ese caso.
+    let finalPromptChars = 0;
+    let finalOutputChars = 0;
+    let finalBilled = false;
 
     // Run async execution in the background
     (async () => {
@@ -492,9 +505,8 @@ export async function POST(req: NextRequest) {
           );
         }
 
-        if (isAborted()) return;
-
-        // Track orchestrator tokens (token-only metering)
+        // Track orchestrator tokens (token-only metering).
+        // Se cobra antes de mirar el aborto: ese consumo ya ocurrió.
         if (orchestrationResult.totalTokensUsed > 0) {
           await incrementTokenUsage(userId, orchestrationResult.totalTokensUsed).catch(console.error);
           
@@ -508,6 +520,8 @@ export async function POST(req: NextRequest) {
             throw new Error("TOKEN_LIMIT_REACHED");
           }
         }
+
+        if (isAborted()) return;
 
         if (planTurnHandled) {
           // El turno del plan ya se resolvió (tarjeta emitida / cancelado / replanificado).
@@ -761,6 +775,11 @@ REGLAS OBLIGATORIAS PARA EL MODO NAVEGADOR:
 
         if (isAborted()) return;
 
+        finalPromptChars = systemPrompt.length + messagesForFinalLlm.reduce(
+          (total: number, m: any) => total + (typeof m?.content === 'string' ? m.content.length : 0),
+          0
+        );
+
         const result = await streamText({
           model: llm(finalModelStr),
           system: systemPrompt,
@@ -771,7 +790,7 @@ REGLAS OBLIGATORIAS PARA EL MODO NAVEGADOR:
           abortSignal,
           tools: webBuilder ? {} : {
             ...getFinanceTools({ user, userId }),
-            ...(browser ? getBrowserTools({ streamData: fakeStreamData }) : {}),
+            ...(browser ? getBrowserTools({ streamData: fakeStreamData, ownerId: userId }) : {}),
             run_python: tool({
               description: 'Ejecuta código Python en un sandbox seguro de WebAssembly y retorna la salida (stdout, valor de retorno y errores). Úsalo para cálculos matemáticos, análisis de datos complejos, procesamiento de texto o cualquier lógica algorítmica.',
               parameters: z.object({
@@ -792,13 +811,14 @@ REGLAS OBLIGATORIAS PARA EL MODO NAVEGADOR:
             })
           },
           onFinish: async ({ text, usage, finishReason }) => {
+            finalBilled = true;
             // Token-only metering: we no longer increment message counters for AI chat.
             // Still bill tokens even on partial/aborted responses when usage is reported.
             if (usage && usage.totalTokens && usage.totalTokens > 0) {
               await incrementTokenUsage(userId, usage.totalTokens).catch(console.error);
             }
             if (text && (text.includes("[ALERTA_SEGURIDAD]") || text.includes("ALERTA DE SEGURIDAD") || text.includes("intento de evasión detectado"))) {
-              console.warn(`[SECURITY_ALERT] [LLM_DETECTION] El modelo Maverlang AI detectó un intento de manipulación o solicitud inusual del usuario ${userId}. Respuesta del modelo: "${text}"`);
+              console.warn(`[SECURITY_ALERT] [LLM_DETECTION] El modelo Maverlang AI detectó un intento de manipulación o solicitud inusual del usuario ${userId}.`);
             }
             void finishReason;
           }
@@ -806,6 +826,7 @@ REGLAS OBLIGATORIAS PARA EL MODO NAVEGADOR:
 
         // Pipe the final LLM text data stream chunks into our custom stream
         const textStreamReader = result.toDataStream().getReader();
+        const streamDecoder = new TextDecoder();
         try {
           while (true) {
             if (isAborted()) {
@@ -814,6 +835,7 @@ REGLAS OBLIGATORIAS PARA EL MODO NAVEGADOR:
             }
             const { done, value } = await textStreamReader.read();
             if (done) break;
+            if (value) finalOutputChars += streamDecoder.decode(value, { stream: true }).length;
             if (streamCtrl.current && value && !isAborted()) {
               try {
                 streamCtrl.current.enqueue(value);
@@ -834,10 +856,17 @@ REGLAS OBLIGATORIAS PARA EL MODO NAVEGADOR:
           console.log("[AI Chat Stream] Aborted by client");
         } else {
           console.error("[AI Chat Stream] Error in stream execution:", err);
-          sendData('error', err.message || String(err));
+          sendData('error', err?.message === "TOKEN_LIMIT_REACHED"
+            ? "TOKEN_LIMIT_REACHED"
+            : "Ocurrió un error al procesar la solicitud. Por favor, intenta de nuevo.");
         }
       } finally {
         clearInterval(heartbeatInterval);
+        if (finalPromptChars > 0 && !finalBilled && isAborted()) {
+          // Estimación (~4 caracteres por token) de lo ya enviado y recibido.
+          const estimated = Math.ceil((finalPromptChars + finalOutputChars) / 4);
+          await incrementTokenUsage(userId, estimated).catch(console.error);
+        }
         try {
           streamCtrl.current?.close();
         } catch {
@@ -854,6 +883,6 @@ REGLAS OBLIGATORIAS PARA EL MODO NAVEGADOR:
     });
   } catch (error: any) {
     console.error("[AI Chat Stream] Error:", error);
-    return new Response(JSON.stringify({ error: error.message }), { status: 500 });
+    return new Response(JSON.stringify({ error: "Error interno del servidor" }), { status: 500 });
   }
 }

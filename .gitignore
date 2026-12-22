@@ -50,3 +50,13 @@ next-env.d.ts
 # INE source downloads (derived data is versioned)
 /data/desempleo/raw/
 
+
+# Informes internos
+/security-audit/AUDITORIA_*.md
+
+# Restos locales que no deben publicarse
+*.log
+.claude/
+supabase/.temp/
+/_bak_*/
+/scratch_radar*

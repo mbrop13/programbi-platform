@@ -61,6 +61,7 @@ export function CanvasPreview({ stableFiles }: { stableFiles: Record<string, { c
   // el código del usuario falla en runtime (sintaxis, TypeError, etc.).
   useEffect(() => {
     const handler = (e: MessageEvent) => {
+      if (e.source !== iframeRef.current?.contentWindow) return;
       if (e.data?.type === "MAVERLANG_RUNTIME_ERROR" && e.data?.message) {
         const errMsg = `Error en tiempo de ejecución: ${e.data.message}` +
           (e.data.lineno ? ` (línea ${e.data.lineno})` : "");

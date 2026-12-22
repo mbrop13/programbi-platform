@@ -28,6 +28,8 @@ import {
 import { courses as allCourses } from "@/lib/data/courses";
 import ArticleBlockEditor from "@/components/shared/ArticleBlockEditor";
 import { HoldToDeleteButton } from "@/components/admin/HoldToDeleteButton";
+import { csvCell, neutralizeCsvFormula } from "@/lib/security/csv";
+import { sanitizeHtml } from "@/lib/security/sanitize";
 import {
   formatRegistrationSource,
 } from "@/lib/registration-source";
@@ -626,12 +628,12 @@ export function AdminExportCsv() {
     const rows = filtered.map(u => {
       const coursesNames = (u.enrollments || []).map((e: any) => e.course_slug).join(' | ');
       return [
-        u.email || '',
-        `"${u.full_name || ''}"`,
+        csvCell(u.email),
+        `"${neutralizeCsvFormula(u.full_name).replace(/"/g, '""')}"`,
         u.id,
         u.role || 'student',
         u.subscription_plan || 'ninguno',
-        `"${coursesNames}"`,
+        `"${neutralizeCsvFormula(coursesNames).replace(/"/g, '""')}"`,
         new Date(u.created_at).toLocaleDateString("es-MX")
       ].join(',');
     });
@@ -1334,7 +1336,7 @@ export function AdminPopups() {
                       <div>
                         <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">Vista Previa</label>
                         <div className="bg-black/80 rounded-2xl p-8 flex items-center justify-center min-h-[200px] overflow-hidden">
-                          <div className="max-w-lg w-full" dangerouslySetInnerHTML={{ __html: form.custom_html }} />
+                          <div className="max-w-lg w-full" dangerouslySetInnerHTML={{ __html: sanitizeHtml(form.custom_html) }} />
                         </div>
                       </div>
                     )}

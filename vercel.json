@@ -868,6 +868,26 @@
       "statusCode": 301
     },
     {
+      "source": "/empleos",
+      "destination": "/cursos",
+      "statusCode": 301
+    },
+    {
+      "source": "/empleos/:rest*",
+      "destination": "/cursos",
+      "statusCode": 301
+    },
+    {
+      "source": "/comunidad/empleos",
+      "destination": "/comunidad",
+      "statusCode": 301
+    },
+    {
+      "source": "/admin/empleos",
+      "destination": "/admin",
+      "statusCode": 301
+    },
+    {
       "source": "/comunidad/configuracion",
       "destination": "/comunidad/ajustes",
       "statusCode": 301
@@ -1019,14 +1039,6 @@
     }
   ],
   "crons": [
-    {
-      "path": "/api/cron/jobs-expiry",
-      "schedule": "0 12 * * *"
-    },
-    {
-      "path": "/api/cron/job-alerts",
-      "schedule": "30 13 * * *"
-    },
     {
       "path": "/api/cron/regalos",
       "schedule": "*/15 * * * *"

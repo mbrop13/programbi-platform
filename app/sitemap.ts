@@ -300,9 +300,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entrada("/blog", 0.25, "weekly"),
     entrada("/versus", 0.4, "monthly"),
     entrada("/us/miami", 0.7, "monthly"),
-    entrada("/empleos", 0.55, "weekly"),
-    entrada("/empleos/talento", 0.5, "weekly"),
-    entrada("/empleos/para-empresas", 0.5, "monthly"),
     entrada("/privacidad", 0.1, "yearly"),
     entrada("/terminos", 0.1, "yearly"),
   ];

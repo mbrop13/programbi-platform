@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { BookOpen, ChevronRight, Search, X, Sparkles, DollarSign, Cpu, Sliders, ChevronLeft, Trophy } from "lucide-react";
 import BlogPreferences, { BlogPrefs, defaultPrefs } from "@/components/shared/BlogPreferences";
 import { applyInlineMarkdown } from "@/components/shared/ArticleBlockRenderer";
+import { sanitizeHtml } from "@/lib/security/sanitize";
 import { isVideoUrl } from "@/lib/utils";
 import type { Articulo } from "@/lib/blog/data";
 import type { User } from "@supabase/supabase-js";
@@ -301,7 +302,7 @@ function ArticleCard({ article, index }: { article: Articulo; index: number }) {
           {article.excerpt && (
             <p 
               className="text-sm text-slate-650 leading-relaxed font-light line-clamp-3 mb-5 flex-1"
-              dangerouslySetInnerHTML={{ __html: applyInlineMarkdown(article.excerpt) }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(applyInlineMarkdown(article.excerpt)) }}
             />
           )}
           <div className="text-[11px] text-slate-400 font-semibold mt-auto flex items-center gap-1.5">

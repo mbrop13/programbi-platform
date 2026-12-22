@@ -3,6 +3,7 @@ import path from "path";
 import regionesDatos from "./lib/datos/regiones-catalogo.json";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   turbopack: {
     root: path.join(__dirname),
   },
@@ -817,6 +818,28 @@ const nextConfig: NextConfig = {
       {
         source: "/:pais(ar|bo|co|cr|ec|sv|gt|hn|mx|ni|pa|py|pe|do|uy|ve|us|es)/cursos/gemini/:rest*",
         destination: "/:pais/cursos/ia-productividad",
+        statusCode: 301,
+      },
+
+      // ── Bolsa de trabajo retirada ──────────────────────────────────────
+      {
+        source: "/empleos",
+        destination: "/cursos",
+        statusCode: 301,
+      },
+      {
+        source: "/empleos/:rest*",
+        destination: "/cursos",
+        statusCode: 301,
+      },
+      {
+        source: "/comunidad/empleos",
+        destination: "/comunidad",
+        statusCode: 301,
+      },
+      {
+        source: "/admin/empleos",
+        destination: "/admin",
         statusCode: 301,
       },
 

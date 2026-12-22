@@ -1,4 +1,6 @@
 import { Redis } from "@upstash/redis";
+import { randomUUID } from "crypto";
+import { assertSafeFetchUrl } from "@/lib/url-guard";
 
 /**
  * Browser Manager Service
@@ -21,6 +23,7 @@ export interface BrowserStep {
 }
 
 interface BrowserSession {
+  ownerId: string;
   browser: any;
   context: any;
   page: any;
@@ -75,6 +78,34 @@ async function startBrowserlessSession(token: string): Promise<{ connect: string
 }
 
 /**
+ * Aborta las peticiones de la página hacia redes internas (SSRF). Playwright no
+ * intercepta redirecciones: por eso además se valida la URL final con `assertSafePage`.
+ */
+async function guardContext(context: any): Promise<void> {
+  const verdicts = new Map<string, boolean>();
+  await context.route("**/*", async (route: any) => {
+    const url: string = route.request().url();
+    if (!/^https?:/i.test(url)) return route.continue();
+    const host = new URL(url).host;
+    let safe = verdicts.get(host);
+    if (safe === undefined) {
+      safe = (await assertSafeFetchUrl(url)).ok;
+      verdicts.set(host, safe);
+    }
+    return safe ? route.continue() : route.abort();
+  });
+}
+
+/** Vacía la página y falla si terminó (redirección, clic) en un destino interno. */
+async function assertSafePage(page: any): Promise<void> {
+  const url: string = page.url();
+  if (!/^https?:/i.test(url)) return;
+  if ((await assertSafeFetchUrl(url)).ok) return;
+  await page.goto("about:blank");
+  throw new Error("Destino no permitido");
+}
+
+/**
  * Executes a function using the page context from the active session.
  * Connects on-demand to the remote CDP session if Redis is configured (serverless mode),
  * or reads from the local in-memory map (development/fallback mode).
@@ -93,6 +124,7 @@ async function withSessionPage<T>(
       const browser = await ch.connectOverCDP(connectUrl);
       try {
         const context = browser.contexts()[0];
+        await guardContext(context);
         const page = context.pages()[0] || await context.newPage();
         return await fn(page);
       } finally {
@@ -109,11 +141,11 @@ async function withSessionPage<T>(
 /**
  * Creates a new browser session and returns the session ID.
  */
-export async function createSession(): Promise<string> {
+export async function createSession(ownerId: string): Promise<string> {
   const wsUrl = process.env.BROWSERLESS_WS_URL;
   const tokenMatch = wsUrl?.match(/token=([a-zA-Z0-9\-]+)/);
   const token = tokenMatch ? tokenMatch[1] : "";
-  const sessionId = `browser-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const sessionId = `browser-${randomUUID()}`;
 
   if (wsUrl && token && redis) {
     console.log("[BrowserManager] Creating persistent Browserless session via REST API...");
@@ -122,6 +154,7 @@ export async function createSession(): Promise<string> {
       
       // Store connection URL in Redis
       await redis.set(`browser:session:${sessionId}`, JSON.stringify({
+        ownerId,
         connectUrl: sessionInfo.connect,
         stopUrl: sessionInfo.stop,
         createdAt: Date.now()
@@ -166,9 +199,11 @@ export async function createSession(): Promise<string> {
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
   });
 
+  await guardContext(context);
   const page = await context.newPage();
 
   const session: BrowserSession = {
+    ownerId,
     browser,
     context,
     page,
@@ -202,6 +237,7 @@ export async function navigateTo(
     return await withSessionPage(sessionId, async (page) => {
       await page.goto(url, { waitUntil: "domcontentloaded", timeout: 15000 });
       await page.waitForTimeout(1000);
+      await assertSafePage(page);
 
       await captureAndEmitFrame(sessionId, page);
 
@@ -235,6 +271,7 @@ export async function clickCoordinate(
     return await withSessionPage(sessionId, async (page) => {
       await page.mouse.click(x, y, { delay: 100 });
       await page.waitForTimeout(600);
+      await assertSafePage(page);
       await captureAndEmitFrame(sessionId, page);
       await emitStep(sessionId, "click", desc, "done");
       return { success: true, message: `Clicked at (${x}, ${y})`, url: page.url() };
@@ -260,6 +297,7 @@ export async function clickElement(
     return await withSessionPage(sessionId, async (page) => {
       await page.click(selector, { timeout: 5000 });
       await page.waitForTimeout(800);
+      await assertSafePage(page);
       await captureAndEmitFrame(sessionId, page);
       await emitStep(sessionId, "click", desc, "done");
       return { success: true, message: `Clicked on ${selector}` };
@@ -286,6 +324,7 @@ export async function typeText(
     return await withSessionPage(sessionId, async (page) => {
       await page.fill(selector, text, { timeout: 5000 });
       await page.waitForTimeout(500);
+      await assertSafePage(page);
       await captureAndEmitFrame(sessionId, page);
       await emitStep(sessionId, "type", desc, "done");
       return { success: true, message: `Typed into ${selector}` };
@@ -311,6 +350,7 @@ export async function scrollPage(
       const delta = direction === "down" ? amount : -amount;
       await page.evaluate((d: number) => window.scrollBy(0, d), delta);
       await page.waitForTimeout(500);
+      await assertSafePage(page);
       await captureAndEmitFrame(sessionId, page);
       await emitStep(sessionId, "scroll", `Página desplazada`, "done");
       return { success: true };
@@ -328,6 +368,7 @@ export async function takeScreenshot(
   sessionId: string
 ): Promise<string> {
   return await withSessionPage(sessionId, async (page) => {
+    await assertSafePage(page);
     const buffer = await page.screenshot({
       type: "jpeg",
       quality: 75,
@@ -395,6 +436,18 @@ export async function destroySession(sessionId: string): Promise<void> {
   sessions.delete(sessionId);
 }
 
+/** Devuelve el dueño de la sesión, o null si no existe. */
+export async function getSessionOwner(sessionId: string): Promise<string | null> {
+  if (redis) {
+    const raw = await redis.get(`browser:session:${sessionId}`);
+    if (raw) {
+      const data = typeof raw === "string" ? JSON.parse(raw) : (raw as { ownerId?: string });
+      return data.ownerId ?? null;
+    }
+  }
+  return sessions.get(sessionId)?.ownerId ?? null;
+}
+
 /**
  * Checks whether a session exists.
  */
@@ -411,6 +464,7 @@ export async function hasSession(sessionId: string): Promise<boolean> {
  */
 export async function refreshSessionFrame(sessionId: string): Promise<void> {
   await withSessionPage(sessionId, async (page) => {
+    await assertSafePage(page);
     await captureAndEmitFrame(sessionId, page);
   });
 }

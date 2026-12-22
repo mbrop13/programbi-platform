@@ -1,6 +1,9 @@
 import { createOpenAI } from '@ai-sdk/openai';
 import { streamText } from 'ai';
 import { z } from 'zod';
+import { createClient } from '@/lib/supabase/server';
+import { rateLimit, rateLimitResponse } from '@/lib/rate-limit';
+import { buildTutorMessages } from '@/lib/ai/tutor-messages';
 
 const openrouter = createOpenAI({
   baseURL: 'https://openrouter.ai/api/v1',
@@ -25,6 +28,18 @@ const chatSchema = z.object({
 
 export async function POST(req: Request) {
   try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      return new Response(JSON.stringify({ error: "No autorizado" }), {
+        status: 401,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    const limit = await rateLimit(`ai-tutor:${user.id}`, { maxRequests: 20, windowSeconds: 60 });
+    if (!limit.allowed) return rateLimitResponse(limit.retryAfterSeconds);
+
     if (!process.env.OPENROUTER_API_KEY) {
       return new Response(JSON.stringify({ error: "OPENROUTER_API_KEY no está configurado." }), {
         status: 500,
@@ -46,17 +61,15 @@ export async function POST(req: Request) {
 
     const result = await streamText({
       model: openrouter('meta-llama/llama-3.3-70b-instruct'),
-      messages: messages.map(m => ({
-        role: m.role,
-        content: m.content,
-      })),
+      messages: buildTutorMessages(messages),
       temperature: 0.7,
+      maxTokens: 4096,
     });
 
     return result.toDataStreamResponse();
   } catch (err: any) {
     console.error("[AulaVirtual AI Chat Error]:", err);
-    return new Response(JSON.stringify({ error: err.message || "Error al procesar la solicitud." }), {
+    return new Response(JSON.stringify({ error: "Error al procesar la solicitud." }), {
       status: 500,
       headers: { "Content-Type": "application/json" },
     });

@@ -3,7 +3,6 @@ import {
   Activity,
   Award,
   BarChart3,
-  Briefcase,
   Building,
   Calendar,
   CalendarDays,
@@ -68,7 +67,6 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { href: "/admin/regalos", label: "Regalos", icon: Gift },
       { href: "/admin/carritos", label: "Carritos", icon: ShoppingCart },
       { href: "/admin/asesorias", label: "Asesorías", icon: Video, badgeKey: "asesorias" },
-      { href: "/admin/empleos", label: "Bolsa de trabajo", icon: Briefcase },
     ],
   },
   {
@@ -106,7 +104,6 @@ export const ADMIN_TAB_REDIRECTS: Record<string, string> = {
   class_tracking: "/admin/asistencia",
   support: "/admin/soporte",
   companies: "/admin/empresas",
-  empleos_admin: "/admin/empleos",
   members: "/admin/miembros",
   leads: "/admin/formularios",
   referidos: "/admin/referidos",

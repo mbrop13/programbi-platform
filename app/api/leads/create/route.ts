@@ -2,7 +2,8 @@ import { NextRequest, NextResponse, after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { z } from "zod";
 import { courses as courseCatalog, type Course } from "@/lib/data/courses";
-import { isRateLimited } from "@/lib/security/rate-limiter";
+import { canEmailRecipient, isFormIpLimited } from "@/lib/security/email-limits";
+import { stripLinks } from "@/lib/security/email-input";
 import { normalizeReferralCode } from "@/lib/referrals/cookie";
 import { REFERRAL_COOKIE_NAME } from "@/lib/referrals/constants";
 import { recordOpenReferral } from "@/lib/referrals/open-lead";
@@ -151,8 +152,7 @@ export async function POST(req: NextRequest) {
   try {
     // ─── Rate Limiting ───
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "127.0.0.1";
-    const limitRes = isRateLimited(ip, "leads-create", 5, 60 * 1000); // Max 5 requests per minute
-    if (limitRes.limited) {
+    if (await isFormIpLimited(ip, "leads-create")) {
       return NextResponse.json({ error: "Demasiados intentos. Por favor intente más tarde." }, { status: 429 });
     }
 
@@ -313,21 +313,24 @@ export async function POST(req: NextRequest) {
       }
 
       // 2. Confirmación al lead (diferente para empresa vs. individual, se omite para webinar)
-      if (leadType !== "webinar") {
+      // Con tope por destinatario el lead se guarda igual; solo se omite el correo.
+      if (leadType !== "webinar" && (await canEmailRecipient(email, "quote"))) {
+        const safeName = stripLinks(name) || "Hola";
+        const safeCourses = courses.map(stripLinks).filter(Boolean);
         try {
           if (isEnterprise && company) {
             await sendEnterpriseQuoteToLead({
-              name,
+              name: safeName,
               email,
-              company,
-              courses,
-              employeeCount: employeeCount ?? undefined,
+              company: stripLinks(company),
+              courses: safeCourses,
+              employeeCount: employeeCount ? stripLinks(employeeCount) : undefined,
             });
           } else {
             await sendQuoteConfirmationToLead({
-              name,
+              name: safeName,
               email,
-              courses,
+              courses: safeCourses,
               message: message ?? undefined,
               pais,
             });

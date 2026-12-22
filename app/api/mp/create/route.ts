@@ -8,6 +8,7 @@ import { COBRO_CLP_FALLBACK, getPais, normalizarPais, type SlugCurso } from "@/c
 import { resolverCobro as resolverCobroPais } from "@/lib/paises/cobro";
 import { bloqueoPorMercado } from "@/lib/paises/arbitraje";
 import { resolveOrCreateGuestUser } from "@/lib/pago/guest-user";
+import { filtrarHorariosAsesoria, validarLineasCarrito } from "@/lib/pago/carrito";
 import { rateLimit } from "@/lib/rate-limit";
 import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
 import { calcularPrecioRegalo } from "@/lib/regalos/pricing";
@@ -323,6 +324,7 @@ export async function POST(req: NextRequest) {
         currency: chargeCurrency,
         gift: true,
         giftId: giftRow.id,
+        ...(!user ? { guest: { name: giftInput.buyerName.trim(), email: payerEmail } } : {}),
       });
 
       await insertAttributed(req, {
@@ -383,6 +385,12 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    const lineas = validarLineasCarrito(items);
+    if (!lineas) {
+      return NextResponse.json({ error: "Cantidad de cursos inválida" }, { status: 400 });
+    }
+    items = lineas;
+
     const { courses: masterCourses } = await import("@/lib/data/courses");
     
     // Evaluate discount based on authenticated user subscription profile only
@@ -390,8 +398,9 @@ export async function POST(req: NextRequest) {
     let specDiscountPercent = 0;
 
     if (user) {
-      const { data: profile } = await supabase.from('profiles').select('subscription_plan').eq('id', user.id).single();
-      if (profile?.subscription_plan) {
+      const { data: profile } = await supabase.from('profiles').select('subscription_plan, subscription_expires_at').eq('id', user.id).single();
+      const vigente = !profile?.subscription_expires_at || new Date(profile.subscription_expires_at) >= new Date();
+      if (profile?.subscription_plan && vigente) {
         const userPlan = profile.subscription_plan;
         if (userPlan === 'pro') { baseDiscountPercent = 20; specDiscountPercent = 10; }
         else if (userPlan === 'max') { baseDiscountPercent = 25; specDiscountPercent = 12.5; }
@@ -652,15 +661,19 @@ export async function POST(req: NextRequest) {
     // We try to get the id of the first course for relational data backwards compatibility
     const { data: firstCourseId } = await adminDb.from("courses").select("id").eq("slug", validatedItems[0].slug).maybeSingle();
 
+    const horarios = filtrarHorariosAsesoria(body.scheduling_slots, validatedItems);
+
     // Store cart data temporarily in payment_method so the webhook can retrieve it
     const tempMetadata = JSON.stringify({
       items: validatedItems,
-      slots: body.scheduling_slots || [],
+      slots: horarios,
       couponCode: couponCode || null,
       couponType,
       pais,
       mpAccount: chargeCuenta,
       currency: chargeCurrency,
+      // Lo que escribió el invitado: la confirmación no muestra el perfil de la cuenta.
+      ...(!user ? { guest: { name: String(body.guestName || "").trim(), email } } : {}),
     });
 
     const pricingVariant = await getPricingVariantForUser(adminDb, userId);
@@ -684,9 +697,8 @@ export async function POST(req: NextRequest) {
     }
 
     // Save scheduling_slots as pending_payment
-    const { scheduling_slots = [] } = body;
-    if (Array.isArray(scheduling_slots) && scheduling_slots.length > 0) {
-      const slotsToInsert = scheduling_slots.map((slot: { date: string; time: string }) => ({
+    if (horarios.length > 0) {
+      const slotsToInsert = horarios.map((slot) => ({
         slot_date: slot.date,
         slot_time: slot.time,
         status: "pending_payment",
@@ -695,7 +707,7 @@ export async function POST(req: NextRequest) {
       }));
       // Delete any conflicting pending slots first (cleanup just in case)
       for (const s of slotsToInsert) {
-         await adminDb.from("asesoria_slots").delete().match({ slot_date: s.slot_date, slot_time: s.slot_time, status: "pending_payment" });
+         await adminDb.from("asesoria_slots").delete().match({ slot_date: s.slot_date, slot_time: s.slot_time, status: "pending_payment", user_email: email });
       }
       const { error: slotsErr } = await adminDb.from("asesoria_slots").insert(slotsToInsert);
       if (slotsErr) {

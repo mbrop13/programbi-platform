@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
-import { hasSession } from "@/lib/services/browser-manager";
+import { hasSession, getSessionOwner } from "@/lib/services/browser-manager";
+import { createClient } from "@/lib/supabase/server";
 import { Redis } from "@upstash/redis";
 
 export const runtime = "nodejs";
@@ -23,6 +24,20 @@ export async function GET(req: NextRequest) {
       JSON.stringify({ error: "Session not found" }),
       { status: 404, headers: { "Content-Type": "application/json" } }
     );
+  }
+
+  // Las sesiones de un usuario registrado solo las ve él. Las de invitado se
+  // protegen con el sessionId aleatorio (la IP puede cambiar entre peticiones).
+  const owner = await getSessionOwner(sessionId);
+  if (owner && !owner.startsWith("guest-")) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user?.id !== owner) {
+      return new Response(
+        JSON.stringify({ error: "Session not found" }),
+        { status: 404, headers: { "Content-Type": "application/json" } }
+      );
+    }
   }
 
   const encoder = new TextEncoder();

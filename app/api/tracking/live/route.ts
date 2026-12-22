@@ -17,6 +17,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error: any) {
-    return NextResponse.json({ error: error?.message || "Internal server error" }, { status: 500 });
+    console.error("API Error in tracking:", error);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

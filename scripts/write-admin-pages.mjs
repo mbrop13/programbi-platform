@@ -28,11 +28,6 @@ export default function Page() {
   { slug: "soporte", name: "AdminSupport" },
   { slug: "empresas", name: "AdminCompanies" },
   {
-    slug: "empleos",
-    import: 'import AdminEmpleos from "@/components/comunidad/tabs/admin/AdminEmpleos";',
-    jsx: "<AdminEmpleos />",
-  },
-  {
     slug: "referidos",
     import: 'import AdminReferidos from "@/components/comunidad/tabs/admin/AdminReferidos";',
     jsx: "<AdminReferidos />",

@@ -1,12 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { isCurrentUserAdmin } from "@/lib/supabase/comunidad";
-
-function csvCell(v: unknown): string {
-  const s = v == null ? "" : String(v);
-  if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
-  return s;
-}
+import { csvCell } from "@/lib/security/csv";
 
 export async function GET(req: NextRequest) {
   const isAdmin = await isCurrentUserAdmin();

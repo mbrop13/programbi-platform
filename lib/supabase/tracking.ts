@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient, createAdminClient } from "./server";
+import { isCurrentUserAdmin } from "./comunidad";
 
 export interface LiveAttendanceRecord {
   id: string;
@@ -91,7 +92,7 @@ export async function recordLiveClassAttendance(classId: string, incrementSecond
     return { success: true };
   } catch (error: any) {
     console.error("Error in recordLiveClassAttendance:", error);
-    return { success: false, error: error?.message };
+    return { success: false, error: "No se pudo registrar la actividad." };
   }
 }
 
@@ -159,7 +160,7 @@ export async function recordLessonView(
     return { success: true };
   } catch (error: any) {
     console.error("Error in recordLessonView:", error);
-    return { success: false, error: error?.message };
+    return { success: false, error: "No se pudo registrar la actividad." };
   }
 }
 
@@ -168,6 +169,8 @@ export async function recordLessonView(
  */
 export async function adminGetLiveClassAttendees(classId: string) {
   try {
+    if (!(await isCurrentUserAdmin())) return [];
+
     const adminDb = createAdminClient();
 
     const { data: attendance, error } = await adminDb
@@ -209,6 +212,8 @@ export async function adminGetLiveClassAttendees(classId: string) {
  */
 export async function adminGetTrackingStats() {
   try {
+    if (!(await isCurrentUserAdmin())) throw new Error("Solo administradores");
+
     const adminDb = createAdminClient();
 
     const [

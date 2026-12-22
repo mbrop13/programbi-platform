@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Award,
-  Briefcase,
   Building2,
   GraduationCap,
   LayoutDashboard,
@@ -43,7 +42,6 @@ export const CAMPUS_NAV: CampusNavGroup[] = [
     label: "Personal",
     items: [
       { href: "/comunidad/certificados", label: "Certificados", icon: Award },
-      { href: "/comunidad/empleos", label: "Empleos", icon: Briefcase, hidden: true },
     ],
   },
   {
@@ -53,7 +51,6 @@ export const CAMPUS_NAV: CampusNavGroup[] = [
 ];
 
 export const CAMPUS_MORE_LINKS: CampusNavItem[] = [
-  { href: "/comunidad/empleos", label: "Empleos", icon: Briefcase, hidden: true },
   { href: "/comunidad/certificados", label: "Certificados", icon: Award },
   { href: "/ai", label: "Mentor IA", icon: Sparkles, external: true, hidden: true },
   { href: "/comunidad/ajustes", label: "Ajustes", icon: Settings },

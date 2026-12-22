@@ -5,9 +5,11 @@ import { assertSafeFetchUrl } from "@/lib/url-guard";
 
 interface BrowserToolsParams {
   streamData: StreamData;
+  /** Usuario (o "guest-<ip>") dueño de la sesión de navegador. */
+  ownerId: string;
 }
 
-export function getBrowserTools({ streamData }: BrowserToolsParams) {
+export function getBrowserTools({ streamData, ownerId }: BrowserToolsParams) {
   return {
     browser_navigate: tool({
       description: 'Navegar a una URL en el navegador virtual. Usar cuando el usuario pida visitar un sitio web, buscar algo en internet, o ver una página específica.',
@@ -26,7 +28,7 @@ export function getBrowserTools({ streamData }: BrowserToolsParams) {
           // Create session if not exists (stored in streamData)
           let sessionId = (streamData as any)?._browserSessionId;
           if (!sessionId) {
-            sessionId = await BrowserManager.createSession();
+            sessionId = await BrowserManager.createSession(ownerId);
             (streamData as any)._browserSessionId = sessionId;
             streamData.append({ type: 'browser_session', sessionId });
           }

@@ -2,6 +2,7 @@
 
 import { createClient } from "./server";
 import { revalidatePath } from "next/cache";
+import { safeNextPath } from "@/lib/auth/safe-next";
 
 /**
  * Get the current user's profile data.
@@ -504,6 +505,11 @@ export async function getActiveUsers() {
 // NOTIFICATIONS
 // ------------------------------------------
 
+/** Solo rutas internas; cualquier otro destino se descarta. */
+function internalLink(link?: string): string | null {
+  return (link && safeNextPath(link, "")) || null;
+}
+
 export async function getNotifications() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -563,7 +569,10 @@ export async function markAllNotificationsRead() {
 }
 
 /**
- * Create a notification for a specific user (admin-only, uses admin client to bypass RLS).
+ * Create a notification for a specific user (uses admin client to bypass RLS).
+ * Admins may send any internal notification. Everyone else can only notify the
+ * author of a post they have just commented on: title, text and link are then
+ * derived on the server and the values sent by the client are ignored.
  */
 export async function createNotification(
   userId: string,
@@ -572,18 +581,45 @@ export async function createNotification(
   body: string,
   link?: string
 ) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return;
+
   const { createAdminClient } = await import("./server");
   const adminDb = createAdminClient();
 
+  let notification = { type, title, body, link: internalLink(link) };
+
+  if (!(await isCurrentUserAdmin())) {
+    if (type !== "comment" || userId === user.id) return;
+
+    const since = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+    const [commentRes, profileRes] = await Promise.all([
+      adminDb
+        .from("comments")
+        .select("content, posts!inner(author_id)")
+        .eq("author_id", user.id)
+        .eq("posts.author_id", userId)
+        .gte("created_at", since)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+      adminDb.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
+    ]);
+    const content: string | undefined = commentRes.data?.content;
+    if (!content) return;
+
+    notification = {
+      type: "comment",
+      title: `${profileRes.data?.full_name || "Alguien"} comentó en tu publicación`,
+      body: content.length > 100 ? content.substring(0, 100) + "..." : content,
+      link: "/comunidad/inicio",
+    };
+  }
+
   const { error } = await adminDb
     .from("notifications")
-    .insert({
-      user_id: userId,
-      type,
-      title,
-      body,
-      link: link || null,
-    });
+    .insert({ user_id: userId, ...notification });
 
   if (error) {
     console.error("Error creating notification:", error);
@@ -599,8 +635,11 @@ export async function broadcastNotification(
   body: string,
   link?: string
 ) {
+  if (!(await isCurrentUserAdmin())) throw new Error("Solo administradores");
+
   const { createAdminClient } = await import("./server");
   const adminDb = createAdminClient();
+  const safeLink = internalLink(link);
 
   // Get all users with active enrollments
   const { data: enrollments } = await adminDb
@@ -618,7 +657,7 @@ export async function broadcastNotification(
     type,
     title,
     body,
-    link: link || null,
+    link: safeLink,
   }));
 
   // Insert in batches of 100

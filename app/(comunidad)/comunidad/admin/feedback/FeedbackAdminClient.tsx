@@ -23,6 +23,7 @@ import {
   Award,
 } from "lucide-react";
 import type { FeedbackAnalytics } from "@/lib/supabase/feedback";
+import { neutralizeCsvFormula } from "@/lib/security/csv";
 
 interface Props {
   analytics: FeedbackAnalytics;
@@ -71,7 +72,7 @@ export default function FeedbackAdminClient({ analytics }: Props) {
       (r.open_feedback ?? "").replace(/\n/g, " "),
     ]);
     const csv = [headers, ...rows]
-      .map((row) => row.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(","))
+      .map((row) => row.map((c) => `"${neutralizeCsvFormula(c).replace(/"/g, '""')}"`).join(","))
       .join("\n");
     const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);

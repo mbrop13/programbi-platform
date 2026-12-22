@@ -11,6 +11,7 @@ import {
   adminGetAllUsers,
   adminGetLeads,
 } from "@/lib/supabase/comunidad-ai";
+import { csvCell, neutralizeCsvFormula } from "@/lib/security/csv";
 import { HoldToDeleteButton } from "./HoldToDeleteButton";
 import { AdminEmpty, AdminPageHeader, AdminPagination, AdminTableWrap, SelectCheck } from "./ui";
 
@@ -200,12 +201,12 @@ export default function AdminLeadsPage() {
         const date = new Date(l.created_at).toLocaleDateString("es-CL");
         const courses = (l.selected_courses || []).join(" | ");
         return [
-          l.email || "",
-          `"${(l.name || "").replace(/"/g, '""')}"`,
-          l.whatsapp || "",
-          `"${courses}"`,
-          `"${(l.message || "").replace(/"/g, '""')}"`,
-          l.source_course || "",
+          csvCell(l.email),
+          `"${neutralizeCsvFormula(l.name).replace(/"/g, '""')}"`,
+          csvCell(l.whatsapp),
+          `"${neutralizeCsvFormula(courses).replace(/"/g, '""')}"`,
+          `"${neutralizeCsvFormula(l.message).replace(/"/g, '""')}"`,
+          csvCell(l.source_course),
           l.pricing_variant === "direct" ? "Vio precio" : l.pricing_variant === "gate" ? "Candado" : "",
           date,
         ].join(",");
@@ -242,7 +243,7 @@ export default function AdminLeadsPage() {
       }
       const rows = ["email,name"];
       emailMap.forEach((name, email) => {
-        rows.push(`${email},${name ? `"${name.replace(/"/g, '""')}"` : '""'}`);
+        rows.push(`${csvCell(email)},${name ? `"${neutralizeCsvFormula(name).replace(/"/g, '""')}"` : '""'}`);
       });
       downloadCsv(`programbi_todos_los_contactos_sin_duplicados_${new Date().toISOString().split("T")[0]}.csv`, rows.join("\n"));
     } catch {

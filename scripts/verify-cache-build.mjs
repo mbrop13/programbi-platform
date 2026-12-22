@@ -73,7 +73,6 @@ for (const [route, entry] of Object.entries(after.routes)) {
 }
 assert.equal(ttl("/llms.txt"), false);
 assert.equal(ttl("/llms-full.txt"), false);
-assert.equal(ttl("/empleos/vacantes"), 60, "Job expiry freshness must remain unchanged");
 
 const sitemapFile = (dir) => path.join(dir, "server", "app", "sitemap.xml.body");
 const sitemapUrls = (dir) => [...fs.readFileSync(sitemapFile(dir), "utf8").matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]).sort();

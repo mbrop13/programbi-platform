@@ -46,9 +46,6 @@ const RUTAS_DESCUBIERTAS = [
   "/cursos/machine-learning",
   "/cursos/mercado-financiero",
   "/glosario",
-  "/empleos/para-empresas",
-  "/empleos/talento",
-  "/empleos/vacantes",
 ];
 
 const PAISES_SIMILITUD = ["pe", "mx", "ar", "co", "es"];

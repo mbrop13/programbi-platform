@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Download, Globe, GraduationCap, Loader2, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { csvCell, neutralizeCsvFormula } from "@/lib/security/csv";
 import {
   Sheet,
   SheetContent,
@@ -278,13 +279,13 @@ export default function AdminMembersPage() {
       const head = ["email", "name", "ID", "Teléfono", "Rol", "Origen Registro", "Ruta Origen", "Variante precio", "Fecha Registro"];
       const rows = filtered.map((u: Member) =>
         [
-          u.email || "",
-          `"${(u.full_name || "").replace(/"/g, '""')}"`,
+          csvCell(u.email),
+          `"${neutralizeCsvFormula(u.full_name).replace(/"/g, '""')}"`,
           u.id,
-          u.phone || "",
+          csvCell(u.phone),
           u.role || "student",
-          `"${formatRegistrationSource(u.registration_source).replace(/"/g, '""')}"`,
-          `"${(u.registration_source || "").replace(/"/g, '""')}"`,
+          `"${neutralizeCsvFormula(formatRegistrationSource(u.registration_source)).replace(/"/g, '""')}"`,
+          `"${neutralizeCsvFormula(u.registration_source).replace(/"/g, '""')}"`,
           u.pricing_variant === "direct" ? "Vio precio" : u.pricing_variant === "gate" ? "Candado" : "",
           u.created_at ? new Date(u.created_at).toLocaleDateString("es-CL") : "",
         ].join(",")
@@ -321,7 +322,7 @@ export default function AdminMembersPage() {
       }
       const rows = ["email,name"];
       emailMap.forEach((name, email) => {
-        rows.push(`${email},${name ? `"${name.replace(/"/g, '""')}"` : '""'}`);
+        rows.push(`${csvCell(email)},${name ? `"${neutralizeCsvFormula(name).replace(/"/g, '""')}"` : '""'}`);
       });
       downloadCsv(`programbi_todos_los_contactos_sin_duplicados_${new Date().toISOString().split("T")[0]}.csv`, rows.join("\n"));
     } catch {

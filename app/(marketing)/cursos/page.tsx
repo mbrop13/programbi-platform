@@ -25,12 +25,10 @@ export const revalidate = 86400;
  * Rutas no-país que GSC marcó como «descubierta, sin indexar» y que no
  * aparecen en el bloque `RecursosDatos` de arriba. Se enlazan desde el
  * catálogo chileno para darles una ruta de rastreo real; las fichas salen de
- * `courses` y las páginas de empleo ya existen, no se inventa contenido.
+ * `courses`, no se inventa contenido.
  */
 const DESCUBIERTAS = [
   { href: "/cursos/mercado-financiero", label: "Curso de mercado financiero" },
-  { href: "/empleos/para-empresas", label: "Publicar vacantes" },
-  { href: "/empleos/talento", label: "Talento certificado" },
 ] as const;
 
 export const metadata: Metadata = {
@@ -230,11 +228,10 @@ export default async function CursosPage({
         >
           <div className="mx-auto max-w-[1400px]">
             <h2 id="especializaciones-y-recursos" className="text-xl font-semibold text-ink">
-              Especialización financiera y bolsa de trabajo
+              Especialización financiera
             </h2>
             <p className="mt-2 max-w-[52rem] text-sm leading-relaxed text-mute">
-              La ficha del curso de mercado financiero y las páginas para publicar vacantes o
-              contratar talento con certificados verificados.
+              La ficha del curso de mercado financiero.
             </p>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-ink">
               {DESCUBIERTAS.map((item) => (

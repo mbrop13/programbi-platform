@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { sendNewMemberNotification } from "@/lib/email/mailersend";
 import { z } from "zod";
 import { isRateLimited } from "@/lib/security/rate-limiter";
+import { stripLinks } from "@/lib/security/email-input";
 
 const memberSchema = z.object({
   name: z.string().min(2).max(120),
@@ -26,7 +27,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Datos de entrada inválidos" }, { status: 400 });
     }
 
-    const { name, email, phone } = validation.data;
+    const { email, phone } = validation.data;
+    const name = stripLinks(validation.data.name) || "Usuario";
 
     await sendNewMemberNotification({ name, email, phone: phone ?? undefined });
     console.log("✅ New member notification sent for:", name, email);

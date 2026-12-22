@@ -21,6 +21,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { csvCell, neutralizeCsvFormula } from "@/lib/security/csv";
 import {
   adminGetTrackingStats,
   adminGetLiveClassAttendees,
@@ -96,9 +97,9 @@ export default function ClassTrackingTab() {
     activityTimeline.forEach((item) => {
       const row = [
         item.type === "live_attendance" ? "Clase en Vivo" : "Leccion Grabada",
-        `"${item.title.replace(/"/g, '""')}"`,
-        `"${item.user_name.replace(/"/g, '""')}"`,
-        item.user_email,
+        `"${neutralizeCsvFormula(item.title).replace(/"/g, '""')}"`,
+        `"${neutralizeCsvFormula(item.user_name).replace(/"/g, '""')}"`,
+        csvCell(item.user_email),
         item.duration_minutes,
         new Date(item.timestamp).toLocaleString("es-CL"),
       ].join(",");
