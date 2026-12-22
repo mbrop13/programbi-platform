@@ -62,15 +62,16 @@ export function generateMetadata(): Metadata {
   const serie = getIpcSeries();
   const ultimo = getUltimoIpc();
   const [ultimoY, ultimoM] = ultimo.m.split("-");
+  const anioActual = ultimoY || "2026";
   const mesHace12 = ultimoY && ultimoM ? `${Number(ultimoY) - 1}-${ultimoM}` : "2025-11";
   const var12Meses = variacionIpc(mesHace12, ultimo.m, serie);
   const mesCorto = mesLargo(ultimo.m).replace(" de ", " ").replace(/^([a-z]{3})[a-z]+\s+/i, "$1 ");
   const tasa12m = var12Meses !== null ? `${cifra(var12Meses * 100)} %` : null;
 
-  const title = "Calculadora IPC Chile: ajusta sueldo y arriendo (nov 2026)";
+  const title = `Calculadora IPC Chile ${anioActual}: ajusta tu plata con el INE`;
   const description = tasa12m
-    ? `Calculadora de IPC para ajustar sueldos, arriendos y contratos a pesos de hoy. IPC a 12 meses ${tasa12m} (${mesCorto}) e índice oficial del INE.`
-    : "Calculadora de IPC para ajustar sueldos, arriendos y contratos a pesos de hoy. Serie mensual e índice oficial del INE Chile (base 2023=100).";
+    ? `Calcula el reajuste de sueldos, arriendos, contratos y pesos históricos con la serie oficial del INE en Chile. IPC a 12 meses: ${tasa12m} (${mesCorto}).`
+    : "Calcula el reajuste de sueldos, arriendos, contratos y pesos históricos con el índice oficial del INE en Chile (serie mensual, base 2023 = 100).";
 
   return metadataSimpleDatos({
     path: PATH,
@@ -84,7 +85,7 @@ export default function InflacionPage() {
   const primer = serie[0];
   const ultimo = getUltimoIpc();
   const [ultimoY, ultimoM] = ultimo.m.split("-");
-  const mesHace12 = ultimoY && ultimoM ? `${Number(ultimoY) - 1}-${ultimoM}` : "2025-10";
+  const mesHace12 = ultimoY && ultimoM ? `${Number(ultimoY) - 1}-${ultimoM}` : "2025-11";
   const var12Meses = variacionIpc(mesHace12, ultimo.m, serie);
   const varSep25 = variacionIpc("2025-09", ultimo.m, serie);
   const varTotal = primer ? variacionIpc(primer.m, ultimo.m, serie) : null;
@@ -157,24 +158,17 @@ export default function InflacionPage() {
               ¿Cuánto <span className="marcador">poder de compra</span> pierde tu plata?
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              Calcula el reajuste por IPC en Chile con el índice oficial del INE para actualizar un
+              monto, sueldo, arriendo o contrato entre dos fechas.{" "}
               {var12Meses !== null ? (
                 <>
                   En {mesLargo(ultimo.m)}, el IPC del INE acumula{" "}
                   <strong className="font-semibold text-foreground">
                     {cifra(var12Meses * 100)} %
                   </strong>{" "}
-                  en 12 meses (índice {ultimo.v.toFixed(2).replace(".", ",")}, base 2023 = 100).{" "}
+                  en 12 meses (índice {ultimo.v.toFixed(2).replace(".", ",")}, base 2023 = 100).
                 </>
               ) : null}
-              Mira cuánto rinde hoy un sueldo, arriendo o ahorro de antes si no se reajustó, y cuánto
-              necesitarías para comprar lo mismo. También puedes estimar tu declaración anual en{" "}
-              <Link
-                href="/guias/operacion-renta-2027-excel"
-                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
-              >
-                Operación Renta 2027 en Excel
-              </Link>
-              .
             </p>
             <div className="datos-acciones">
               <a href="#calculadora-ipc"><Calculator size={17} aria-hidden /> Calcular reajuste</a>
@@ -283,6 +277,41 @@ export default function InflacionPage() {
       </details>
 
       <FaqDatos faqs={FAQS} />
+
+      <section
+        aria-labelledby="guias-indicadores-excel"
+        className="rounded-[1.25rem] border border-line bg-white p-6"
+      >
+        <h2 id="guias-indicadores-excel" className="text-base font-semibold text-foreground">
+          Guías relacionadas con indicadores en Excel
+        </h2>
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+          <li>
+            <Link
+              href="/guias/uf-utm-ipc-en-excel-automatico"
+              className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+            >
+              UF, UTM e IPC en Excel automático
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/guias/dolar-observado-en-excel-automatico"
+              className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+            >
+              Dólar observado en Excel automático
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/guias/operacion-renta-2027-excel"
+              className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+            >
+              Operación Renta 2027 en Excel
+            </Link>
+          </li>
+        </ul>
+      </section>
 
       <CtaDatos slug="inflacion" pagina={PATH} />
 

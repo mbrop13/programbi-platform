@@ -7,7 +7,7 @@ import { getAreasCarreras } from "@/lib/datos/areas-paginas";
 import { getMetaCarreras, TIPO_ETIQUETAS } from "@/lib/datos/carreras";
 import { entero, pesos, porcentaje } from "@/lib/datos/formato";
 import { breadcrumbsSchema, metadataSimpleDatos, MIGAS_BASE } from "@/lib/datos/seo-carreras";
-import { jsonLdString } from "@/lib/seo";
+import { jsonLdString, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
 export const revalidate = false;
@@ -20,6 +20,7 @@ export function generateMetadata(): Metadata {
     title: "Carreras en Chile por área 2026: sueldos y empleo",
     description:
       "Compara carreras en Chile por área de conocimiento (Salud, Tecnología, Administración, Educación y más) con datos SIES 2026-2027.",
+    ogImage: `${SITE_URL}/opengraph-image`,
   });
 }
 

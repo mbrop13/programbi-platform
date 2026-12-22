@@ -6,6 +6,7 @@ import { ArrowDown, ArrowRight, CalendarDays, ChartNoAxesCombined, ChevronDown, 
 import { usePriceUnlock } from "@/hooks/usePriceUnlock";
 import { formatMoneda } from "@/lib/paises/precios";
 import { CAMPANA_REGALOS_CONFIG as config } from "@/lib/campanas/regalos-navidad";
+import { CLASE_GRATIS_HABILITADA } from "@/config/flags";
 import { dedicatorias } from "@/lib/regalos/dedicatorias";
 import { trackGiftStart } from "@/lib/analytics/marketing";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
@@ -151,7 +152,9 @@ export function GiftHubClient({ courses, campaignActive, faqs }: {
         <ol>{steps.map(({ icon: Icon, title, text }) => (
           <li key={title}><Icon size={26} strokeWidth={1.7} aria-hidden /><h3>{title}</h3><p>{text}</p></li>
         ))}</ol>
-        <Link className={s.textLink} href="/clase-gratis">Conoce una clase gratis <ArrowRight size={16} aria-hidden /></Link>
+        {CLASE_GRATIS_HABILITADA && (
+          <Link className={s.textLink} href="/clase-gratis">Conoce una clase gratis <ArrowRight size={16} aria-hidden /></Link>
+        )}
       </section>
 
       <section className={s.faq}>

@@ -823,6 +823,11 @@ const nextConfig: NextConfig = {
 
       // ── Bolsa de trabajo retirada ──────────────────────────────────────
       {
+        source: "/empleos/para-empresas",
+        destination: "/empresas",
+        statusCode: 301,
+      },
+      {
         source: "/empleos",
         destination: "/cursos",
         statusCode: 301,
@@ -932,6 +937,32 @@ const nextConfig: NextConfig = {
       {
         source: "/datos/carreras/ingenieria-civil-bioquimica",
         destination: "/datos/carreras/bioquimica",
+        statusCode: 301,
+      },
+      // ── Guías consolidadas a la versión raíz ───────────────────────────
+      {
+        source: "/ar/guias/power-bi-vs-tableau",
+        destination: "/guias/power-bi-vs-tableau",
+        statusCode: 301,
+      },
+      {
+        source: "/pe/guias/power-bi-vs-tableau",
+        destination: "/guias/power-bi-vs-tableau",
+        statusCode: 301,
+      },
+      {
+        source: "/cr/guias/power-bi-vs-tableau",
+        destination: "/guias/power-bi-vs-tableau",
+        statusCode: 301,
+      },
+      {
+        source: "/pe/guias/curso-online-vs-presencial-power-bi",
+        destination: "/guias/curso-online-vs-presencial-power-bi",
+        statusCode: 301,
+      },
+      {
+        source: "/cr/guias/curso-online-vs-presencial-power-bi",
+        destination: "/guias/curso-online-vs-presencial-power-bi",
         statusCode: 301,
       },
     ];

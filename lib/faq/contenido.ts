@@ -280,7 +280,7 @@ export function faqDePais(isoPais: string | null | undefined): FaqContenido {
           pregunta: "¿Los cursos son en vivo o son solo videos grabados?",
           respuesta:
             "Los cursos son en vivo por Zoom: cada clase tiene un docente en tiempo real y además cuentas con acceso al campus virtual con las clases y el material usado durante el curso. No son cursos solo de video sin fecha ni profesor.",
-          enlace: { href: href("/guias/curso-online-vs-presencial-power-bi"), texto: "Ver la diferencia entre curso online y presencial" },
+          enlace: { href: "/guias/curso-online-vs-presencial-power-bi", texto: "Ver la diferencia entre curso online y presencial" },
         },
         {
           id: "grabaciones-de-por-vida",
@@ -344,7 +344,7 @@ export function faqDePais(isoPais: string | null | undefined): FaqContenido {
           pregunta: "¿Por qué Power BI y no Tableau?",
           respuesta:
             "Power BI Desktop es una descarga gratuita de Microsoft y se integra con Microsoft 365, que es el ecosistema que ya usan la mayoría de las empresas de la región. Tableau también es una herramienta de inteligencia de negocios válida, pero se licencia aparte.",
-          enlace: { href: href("/guias/power-bi-vs-tableau"), texto: "Ver la comparación Power BI vs. Tableau" },
+          enlace: { href: "/guias/power-bi-vs-tableau", texto: "Ver la comparación Power BI vs. Tableau" },
         },
       ],
     },
@@ -475,7 +475,7 @@ export function faqDePais(isoPais: string | null | undefined): FaqContenido {
           pregunta: "¿Cómo me inscribo en un curso?",
           respuesta:
             `Te inscribes en línea: creas tu cuenta con tu correo, confirmas el enlace de confirmación, eliges el curso y el nivel en la página de Inscripción, y pagas${cuotas ? ` en ${CUOTAS}` : " con tarjeta"}. Si prefieres, puedes escribir por WhatsApp y el equipo te guía en el mismo proceso.`,
-          enlace: { href: href("/pago"), texto: "Ir a Inscripción" },
+          enlace: { href: iso === "cl" ? "/pago" : `/pago?pais=${iso}`, texto: "Ir a Inscripción" },
         },
         {
           id: "necesito-cuenta",

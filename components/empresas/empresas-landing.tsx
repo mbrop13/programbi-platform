@@ -585,6 +585,16 @@ function Tools({ href }: LocalLinks) {
             href: "/por-que-fallan-proyectos-power-bi",
             label: "Por qué fallan proyectos Power BI",
           },
+          {
+            href: "/casos/pronostico-demanda-stock",
+            label: "Caso: pronóstico de demanda y stock",
+          },
+          {
+            href: "/casos/dashboards-ventas-bi",
+            label: "Caso: dashboards de ventas en BI",
+          },
+          { href: "/plantillas", label: "Plantillas Power BI y SQL" },
+          { href: "/test-nivel", label: "Test de nivel SQL y Excel" },
         ].map((e) => (
           <Link href={href(e.href)} key={e.href}>
             {e.label} <ArrowUpRight size={14} />

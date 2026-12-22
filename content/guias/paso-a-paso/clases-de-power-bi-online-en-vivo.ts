@@ -152,7 +152,7 @@ DIVIDE(
       resumenHowTo:
         "Prueba la dinámica real del profesor y resuelve tus dudas antes de pagar.",
       parrafos: [
-        "Antes de inscribirte en cualquier programa en vivo conviene ver cómo explica el profesor, qué nivel de profundidad tienen los ejercicios y si la modalidad se adapta a tu forma de aprender. Por eso puedes agendar una [clase gratis de Power BI](/clase-gratis) sin compromiso.",
+        "Antes de inscribirte en cualquier programa en vivo conviene ver cómo explica el profesor, qué nivel de profundidad tienen los ejercicios y si la modalidad se adapta a tu forma de aprender. Por eso puedes agendar un [curso de Power BI en vivo](/cursos/power-bi) sin compromiso.",
         "La clase gratis no es un video pregrabado de marketing: es una instancia práctica donde conoces la metodología aplicada a casos reales de negocio, ves cómo se pasa de planillas sueltas a un modelo en Power BI y puedes preguntar directamente qué nivel te conviene según tu experiencia previa en Excel o bases de datos.",
         "Para reservarla, solo eliges tu curso de interés en la página de clase gratis o dejas tus datos en el formulario de recurso descargable de esta guía; recibirás los próximos horarios disponibles para conectarte por Zoom.",
       ],

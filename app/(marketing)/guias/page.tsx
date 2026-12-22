@@ -3,15 +3,55 @@ import Link from "next/link";
 import s from "@/components/guias/GuiasHub.module.css";
 import { GuiaScope } from "@/components/guias/GuiaEditorialPrimitives";
 import GuiasHub from "@/components/guias/GuiasHub";
+import { getPais, esIsoPais } from "@/config/paises";
 import { GUIAS_PASO_A_PASO } from "@/content/guias/paso-a-paso";
+import { getCourseBySlug } from "@/lib/data/courses";
 import { TARJETAS_GUIAS_COMPARATIVAS } from "@/lib/guias/comparativas-decision";
 import { GUIAS } from "@/lib/guias/generado";
+import type { TarjetaGuia } from "@/lib/guias/hub";
 import { indiceGuias } from "@/lib/guias";
-import { nombreCurso, opcionesCurso, opcionesPais, paisesConConteo } from "@/lib/guias/opciones";
+import { nombreCurso, opcionesCurso, opcionesPais, ordenPais, paisesConConteo } from "@/lib/guias/opciones";
+import { GUIAS_PASO_A_PASO_AR } from "@/lib/guias/paso-a-paso-ar";
+import { GUIAS_PASO_A_PASO_CO } from "@/lib/guias/paso-a-paso-co";
+import { GUIAS_PASO_A_PASO_MX } from "@/lib/guias/paso-a-paso-mx";
+import { GUIAS_PASO_A_PASO_PE } from "@/lib/guias/paso-a-paso-pe";
+import { tiempoLecturaPasoAPaso } from "@/lib/guias/paso-a-paso-seo";
+import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
+import { fechaActualizado, metaDescripcionGuia } from "@/lib/guias/precio";
 import { esGuiaPublicada } from "@/lib/guias/relacionadas";
 import { tarjetasDeGuias, tarjetasDePasoAPaso } from "@/lib/guias/tarjetas";
 import { hreflangDe } from "@/lib/paises/rutas";
 import { absoluteUrl, jsonLdString, pageOg } from "@/lib/seo";
+
+const PAISES_EXTRA_CARPETA = ["ni", "pa", "py", "sv", "us"] as const;
+
+function tarjetasLocalesPasoAPaso(
+  guias: readonly GuiaPasoAPaso[],
+  pais: string,
+  nombrePais: string
+): TarjetaGuia[] {
+  return guias.map((guia) => {
+    const curso = getCourseBySlug(guia.curso);
+    return {
+      path: `/${pais}/guias/${guia.slug}`,
+      title: guia.title,
+      h1: guia.h1,
+      description: metaDescripcionGuia(guia.meta, 155),
+      course: guia.curso,
+      courseName: nombreCurso(guia.curso),
+      country: pais,
+      countryName: nombrePais,
+      countryOrder: ordenPais(pais),
+      updated: guia.updated,
+      updatedLabel: fechaActualizado(guia.updated),
+      imageUrl: curso?.imageUrl,
+      accentColor: curso?.accentColor ?? "#171716",
+      readingMinutes: tiempoLecturaPasoAPaso(guia),
+      herramienta: guia.herramienta,
+      nivel: guia.nivel,
+    };
+  });
+}
 
 const title = "Guías prácticas de datos, IA, Claude y Power BI | ProgramBI";
 const description =
@@ -52,22 +92,42 @@ export default function GuiasIndexPage() {
   const guias = GUIAS.filter(esGuiaPublicada);
   const paises = opcionesPais(guias);
   const cursosBase = opcionesCurso(guias);
-  const paisesConCarpeta = paisesConConteo(guias).filter((pais) => pais.iso !== "cl");
+  const paisesBase = paisesConConteo(guias).filter((pais) => pais.iso !== "cl");
+  const paisesVistos = new Set(paisesBase.map((p) => p.iso));
+  const paisesConCarpeta = [...paisesBase];
+  for (const iso of PAISES_EXTRA_CARPETA) {
+    if (!paisesVistos.has(iso) && esIsoPais(iso)) {
+      paisesVistos.add(iso);
+      paisesConCarpeta.push({
+        iso,
+        nombre: getPais(iso).nombre,
+        cantidad: 0,
+      });
+    }
+  }
   const pasoAPasoTarjetas = tarjetasDePasoAPaso(GUIAS_PASO_A_PASO);
+  const pasoAPasoLocales = [
+    ...tarjetasLocalesPasoAPaso(GUIAS_PASO_A_PASO_CO, "co", getPais("co").nombre),
+    ...tarjetasLocalesPasoAPaso(GUIAS_PASO_A_PASO_MX, "mx", getPais("mx").nombre),
+    ...tarjetasLocalesPasoAPaso(GUIAS_PASO_A_PASO_PE, "pe", getPais("pe").nombre),
+    ...tarjetasLocalesPasoAPaso(GUIAS_PASO_A_PASO_AR, "ar", getPais("ar").nombre),
+  ];
   const pathsDestacados = new Set([
     ...TARJETAS_GUIAS_COMPARATIVAS.map((t) => t.path),
     ...pasoAPasoTarjetas.map((t) => t.path),
+    ...pasoAPasoLocales.map((t) => t.path),
   ]);
   const tarjetas = [
     ...TARJETAS_GUIAS_COMPARATIVAS,
     ...pasoAPasoTarjetas,
+    ...pasoAPasoLocales,
     ...tarjetasDeGuias(guias).filter((t) => !pathsDestacados.has(t.path)),
   ];
 
   // Asegura que los cursos de guías paso a paso también aparezcan en el filtro de curso.
   const cursosVistos = new Set(cursosBase.map((c) => c.valor));
   const cursos = [...cursosBase];
-  for (const t of pasoAPasoTarjetas) {
+  for (const t of [...pasoAPasoTarjetas, ...pasoAPasoLocales]) {
     if (!cursosVistos.has(t.course)) {
       cursosVistos.add(t.course);
       cursos.push({ valor: t.course, etiqueta: nombreCurso(t.course) });
@@ -169,7 +229,7 @@ export default function GuiasIndexPage() {
               <li key={pais.iso}>
                 <Link href={indiceGuias(pais.iso)}>
                   {pais.nombre}
-                  <small>{pais.cantidad}</small>
+                  {pais.cantidad > 0 && <small>{pais.cantidad}</small>}
                 </Link>
               </li>
             ))}

@@ -7,7 +7,7 @@ import { getMetaCarreras } from "@/lib/datos/carreras";
 import { entero, pesos } from "@/lib/datos/formato";
 import { getRegionesCarreras } from "@/lib/datos/regiones-paginas";
 import { breadcrumbsSchema, metadataSimpleDatos, MIGAS_BASE } from "@/lib/datos/seo-carreras";
-import { jsonLdString } from "@/lib/seo";
+import { jsonLdString, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
 export const revalidate = false;
@@ -20,6 +20,7 @@ export function generateMetadata(): Metadata {
     title: "Carreras por región en Chile 2026: oferta y sueldos",
     description:
       "Oferta vigente de carreras en cada región de Chile (aranceles y sedes regionales) junto con promedios nacionales de sueldo y empleabilidad SIES 2026-2027.",
+    ogImage: `${SITE_URL}/opengraph-image`,
   });
 }
 

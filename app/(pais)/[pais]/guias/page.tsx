@@ -559,6 +559,30 @@ export default async function GuiasPaisPage({ params }: { params: Promise<Params
           ) : null}
           {pais === "ar" ? (
             <>
+              <p className="w-full text-sm leading-relaxed text-[var(--g-muted)]">
+                Si estás comparando opciones de formación en Argentina, revisa nuestra guía para{" "}
+                <Link
+                  href="/ar/guias/curso-excel-argentina"
+                  className="font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)]"
+                >
+                  elegir curso de Excel en Argentina
+                </Link>
+                , la guía de{" "}
+                <Link
+                  href="/ar/guias/curso-analisis-de-datos-argentina"
+                  className="font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)]"
+                >
+                  análisis de datos en Argentina
+                </Link>{" "}
+                y la comparativa{" "}
+                <Link
+                  href="/ar/versus/programbi-vs-coderhouse-power-bi"
+                  className="font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)]"
+                >
+                  ProgramBI vs. Coderhouse en Argentina
+                </Link>
+                .
+              </p>
               <Link
                 href="/ar/cursos/power-bi"
                 className="inline-flex min-h-[44px] items-center font-semibold text-[var(--g-accent)] underline underline-offset-4 hover:text-[var(--g-ink)] sm:min-h-0"

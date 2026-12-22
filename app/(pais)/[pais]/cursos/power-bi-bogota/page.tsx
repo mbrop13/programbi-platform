@@ -309,6 +309,27 @@ export default async function PowerBiBogotaPage({
             ))}
           </div>
         </section>
+
+        <nav
+          aria-label="Más recursos de Power BI en Colombia"
+          className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-sm"
+        >
+          <Link href={`/${PAIS}/cursos/power-bi`} className="font-semibold text-ink underline underline-offset-4">
+            Curso de Power BI en Colombia
+          </Link>
+          <Link href={`/${PAIS}/cursos/power-bi-medellin`} className="font-semibold text-ink underline underline-offset-4">
+            Curso de Power BI en Medellín
+          </Link>
+          <Link href={`/${PAIS}/guias/certificacion-pl-300-colombia`} className="text-mute underline underline-offset-4 hover:text-ink">
+            Certificación PL-300 en Colombia
+          </Link>
+          <Link href={`/${PAIS}/guias/diferencia-sena-vs-curso-en-vivo-power-bi`} className="text-mute underline underline-offset-4 hover:text-ink">
+            SENA vs. curso en vivo de Power BI
+          </Link>
+          <Link href={`/${PAIS}/guias/diplomado-power-bi-colombia`} className="text-mute underline underline-offset-4 hover:text-ink">
+            Diplomado de Power BI en Colombia
+          </Link>
+        </nav>
       </div>
     </article>
   );

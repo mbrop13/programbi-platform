@@ -195,6 +195,12 @@ export async function PageArMejorPagadas({
         >
           Ver ranking por salida laboral →
         </Link>
+        <Link
+          href="/ar/datos/carreras/mas-demandadas"
+          className="underline decoration-border underline-offset-4 hover:decoration-foreground"
+        >
+          Ver ranking de carreras más elegidas (DIU 2024) →
+        </Link>
       </div>
 
       <CtaDatosAr

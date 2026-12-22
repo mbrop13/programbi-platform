@@ -11,7 +11,7 @@ import {
   type RankingItem,
 } from "./carreras";
 import { entero, pesos, porcentaje } from "./formato";
-import { ajustarDescripcion, ajustarTitulo, ogUrlDe } from "./seo-carreras";
+import { ajustarDescripcion, ajustarTitulo } from "./seo-carreras";
 
 export interface RegionCarreraPagina {
   slug: string;
@@ -137,7 +137,7 @@ export function metadataRegionCarrera(region: RegionCarreraPagina): Metadata {
     [conOficial, conCorto, conCortoBreve],
     `Carreras en ${region.nombre} (${meta.edicion}): oferta y sueldos.`
   );
-  const ogImg = ogUrlDe("/datos/carreras", meta.edicion);
+  const ogImg = `${SITE_URL}/opengraph-image`;
   return {
     title: { absolute: title },
     description,

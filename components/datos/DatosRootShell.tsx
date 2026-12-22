@@ -22,6 +22,7 @@ const FOOTER_DATOS_LINKS = [
   { href: "/datos/inflacion", label: "Calculadora de inflación (IPC)" },
   { href: "/datos/desempleo", label: "Desempleo en Chile" },
   { href: "/datos/capacitacion", label: "Capacitación SENCE" },
+  { href: "/datos/codigo", label: "Código abierto (Python)" },
 ];
 
 const FOOTER_HERRAMIENTAS = [
@@ -29,6 +30,10 @@ const FOOTER_HERRAMIENTAS = [
   { href: "/datos/carreras/test", label: "Test por prioridades" },
   { href: "/datos/carreras/retorno", label: "Calculadora de retorno" },
   { href: "/datos/carreras/puntaje-ponderado", label: "Puntaje ponderado PAES" },
+  { href: "/pe/datos", label: "Datos de Perú" },
+  { href: "/co/datos", label: "Datos de Colombia" },
+  { href: "/mx/datos", label: "Datos de México" },
+  { href: "/ar/datos", label: "Datos de Argentina" },
 ];
 
 export function DatosRootShell({

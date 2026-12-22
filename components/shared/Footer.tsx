@@ -56,7 +56,11 @@ const GUIAS_POR_PAIS = new Set([
   "do",
   "ec",
   "gt",
+  "ni",
+  "pa",
+  "py",
   "sv",
+  "us",
   "ve",
 ]);
 

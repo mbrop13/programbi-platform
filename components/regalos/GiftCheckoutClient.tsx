@@ -20,6 +20,7 @@ import type { CheckoutPriceOverride, CheckoutPromotion } from "@/lib/pago/catalo
 import { calcularPrecioRegalo } from "@/lib/regalos/pricing";
 import { availableDeliveryOptions, type GiftDeliveryMode } from "@/lib/regalos/validation";
 import { CAMPANA_REGALOS_CONFIG } from "@/lib/campanas/regalos-navidad";
+import { CLASE_GRATIS_HABILITADA } from "@/config/flags";
 import { trackGiftLead, trackLeadSubmit } from "@/lib/analytics/marketing";
 
 interface GiftCheckoutClientProps {
@@ -428,7 +429,7 @@ function GiftOrder({
           <ul>
             <li><Check size={16} aria-hidden />Envío por correo inmediato o programado.</li>
             <li><Check size={16} aria-hidden />Certificado en PDF con QR y sin precio.</li>
-            <li><Check size={16} aria-hidden /><span>Clases por Zoom. <Link href="/clase-gratis">Conoce una clase gratis</Link></span></li>
+            <li><Check size={16} aria-hidden /><span>Clases por Zoom.{CLASE_GRATIS_HABILITADA && <> <Link href="/clase-gratis">Conoce una clase gratis</Link></>}</span></li>
           </ul>
         </div>
       </aside>

@@ -46,8 +46,8 @@ import { getTarjetasInstituciones } from "@/lib/datos/instituciones-paginas";
 import { getAreasCarreras } from "@/lib/datos/areas-paginas";
 import { getRegionesCarreras } from "@/lib/datos/regiones-paginas";
 import { PRESET_SLUGS } from "@/lib/datos/presets";
-import { ogUrlDe } from "@/lib/datos/seo-carreras";
 import { alternatesSitemapDatosDe } from "@/lib/seo/datos-hreflang";
+import { RUTAS_CARRERAS_FUERA_DE_SITEMAP } from "@/lib/seo/sitemap-exclusiones";
 import { hayRepositoriosPublicados } from "@/lib/datos/repositorios-github";
 import { proyectosPublicados } from "@/lib/proyectos/egresados";
 
@@ -119,6 +119,7 @@ function entrada(
   images?: string[]
 ): EntradaPosible {
   if (!esRutaAnunciable(path)) return null;
+  if (RUTAS_CARRERAS_FUERA_DE_SITEMAP.has(path)) return null;
   const url = sitemapLoc(path);
   if (!url) return null;
 
@@ -156,6 +157,8 @@ function uniqueEntries(entries: EntradaPosible[]): MetadataRoute.Sitemap {
     // Las imágenes generadas por ruta (/opengraph-image, /twitter-image) no
     // son páginas: fuera aunque alguna lista las arrastre.
     if (/\/(opengraph-image|twitter-image)(\/|$)/.test(pathname)) continue;
+    // Carreras/regiones excluidas del sitemap (siguen 200 e indexables).
+    if (RUTAS_CARRERAS_FUERA_DE_SITEMAP.has(pathname)) continue;
     // Una sola fuente para noindex global, país no indexable y variantes thin.
     if (!esRutaAnunciable(pathname)) continue;
     if (seen.has(url)) continue;
@@ -422,25 +425,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const metaCarreras = getMetaCarreras();
   const carrerasLastmod = metaCarreras.fetched_at.slice(0, 10);
-  const carrerasVersion = metaCarreras.edicion;
   const datosCarrerasPages: EntradaPosible[] = [
 
-    entrada("/datos/inflacion", 0.75, "monthly", carrerasLastmod, [ogUrlDe("/datos/inflacion", carrerasVersion)]),
-    entrada("/datos/carreras", 0.9, "weekly", carrerasLastmod, [ogUrlDe("/datos/carreras", carrerasVersion)]),
-    entrada("/datos/carreras/comparar", 0.8, "monthly", carrerasLastmod, [ogUrlDe("/datos/carreras/comparar", carrerasVersion)]),
-    entrada("/datos/carreras/retorno", 0.75, "monthly", carrerasLastmod, [ogUrlDe("/datos/carreras/retorno", carrerasVersion)]),
-    entrada("/datos/carreras/test", 0.8, "monthly", carrerasLastmod, [ogUrlDe("/datos/carreras/test", carrerasVersion)]),
-    entrada("/datos/carreras/puntaje-ponderado", 0.75, "monthly", carrerasLastmod, [ogUrlDe("/datos/carreras/puntaje-ponderado", carrerasVersion)]),
-    entrada("/datos/carreras/tecnologia-y-datos", 0.8, "monthly", carrerasLastmod, [ogUrlDe("/datos/carreras/tecnologia-y-datos", carrerasVersion)]),
+    entrada("/datos/inflacion", 0.75, "monthly", carrerasLastmod),
+    entrada("/datos/carreras", 0.9, "weekly", carrerasLastmod),
+    entrada("/datos/carreras/comparar", 0.8, "monthly", carrerasLastmod),
+    entrada("/datos/carreras/retorno", 0.75, "monthly", carrerasLastmod),
+    entrada("/datos/carreras/test", 0.8, "monthly", carrerasLastmod),
+    entrada("/datos/carreras/puntaje-ponderado", 0.75, "monthly", carrerasLastmod),
+    entrada("/datos/carreras/tecnologia-y-datos", 0.8, "monthly", carrerasLastmod),
     ...PRESET_SLUGS.map((preset) =>
-      entrada(`/datos/carreras/${preset}`, 0.8, "weekly", carrerasLastmod, [ogUrlDe(`/datos/carreras/${preset}`, carrerasVersion)])
+      entrada(`/datos/carreras/${preset}`, 0.8, "weekly", carrerasLastmod)
     ),
     ...getCarreras()
       .filter((c) => esFichaIndexable(c))
       .map((c) =>
-        entrada(`/datos/carreras/${c.slug}`, 0.75, "monthly", carrerasLastmod, [
-          ogUrlDe(`/datos/carreras/${c.slug}`, carrerasVersion),
-        ])
+        entrada(`/datos/carreras/${c.slug}`, 0.75, "monthly", carrerasLastmod)
       ),
     entrada("/datos/carreras/instituciones", 0.8, "monthly", carrerasLastmod),
     ...getTarjetasInstituciones()

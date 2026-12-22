@@ -56,6 +56,8 @@ import {
 } from "@/components/datos/HubRankingsRapidos";
 import { InstitucionesDestacadas } from "@/components/datos/InstitucionesDestacadas";
 import { getTarjetasInstituciones } from "@/lib/datos/instituciones-paginas";
+import { areaSlugDeNombre } from "@/lib/datos/areas-paginas";
+import { getRegionesCarreras } from "@/lib/datos/regiones-paginas";
 import { MetodologiaRanking } from "@/components/datos/MetodologiaRanking";
 import { MigasDatos } from "@/components/datos/MigasDatos";
 import { PorQueCambianRankings } from "@/components/datos/PorQueCambianRankings";
@@ -70,6 +72,15 @@ export const revalidate = false;
 export function generateMetadata(): Metadata {
   return metadataHubCarreras();
 }
+
+const REGIONES_DESTACADAS_SLUGS = [
+  "metropolitana",
+  "valparaiso",
+  "biobio",
+  "araucania",
+  "los-lagos",
+  "maule",
+] as const;
 
 const CARRERAS_POPULARES = [
   { slug: "medicina", label: "Medicina" },
@@ -232,12 +243,18 @@ export default function CarrerasHubPage() {
   const gruposDirectorio: GrupoDirectorioArea[] = areas
     .map((areaNombre) => ({
       area: areaNombre,
+      areaSlug: areaSlugDeNombre(areaNombre),
       carreras: todasIndexables
         .filter((c) => c.area === areaNombre)
         .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"))
         .map((c) => ({ slug: c.slug, nombre: c.nombre })),
     }))
     .filter((g) => g.carreras.length > 0);
+  const regionesDisponibles = new Map(getRegionesCarreras().map((r) => [r.slug, r]));
+  const regionesDestacadas = REGIONES_DESTACADAS_SLUGS.flatMap((slug) => {
+    const reg = regionesDisponibles.get(slug);
+    return reg ? [{ slug: reg.slug, nombre: reg.nombre }] : [];
+  });
 
   const cita = `ProgramBI (${meta.fetched_at.slice(0, 4)}). Observatorio de Carreras en Chile: sueldos, empleabilidad y oferta académica (Edición ${meta.edicion}). Elaboración propia a partir de datos de mifuturo.cl (SIES, Mineduc). Disponible en https://www.programbi.com/datos/carreras`;
 
@@ -376,8 +393,29 @@ export default function CarrerasHubPage() {
             >
               Ver por institución
             </Link>
+            <Link
+              href="/datos/carreras/tecnologia-y-datos"
+              className="rounded-full border border-line bg-white px-3 py-1.5 text-foreground hover:border-blue-600 hover:text-blue-700"
+            >
+              Carreras de tecnología y datos en Chile
+            </Link>
           </div>
         </div>
+
+        {regionesDestacadas.length > 0 ? (
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-medium text-muted-foreground">Regiones principales:</span>
+            {regionesDestacadas.map((reg) => (
+              <Link
+                key={reg.slug}
+                href={`/datos/carreras/regiones/${reg.slug}`}
+                className="rounded-full border border-line bg-white px-2.5 py-1 font-medium text-muted-foreground transition-colors hover:border-blue-600 hover:text-blue-700"
+              >
+                {reg.nombre}
+              </Link>
+            ))}
+          </div>
+        ) : null}
 
         <RankingCarrerasProgresivo
           initialRows={initialTop25U}

@@ -48,6 +48,18 @@ export async function metadataPeCarreras({
   });
 }
 
+const SLUGS_MAS_CONSULTADAS_PE = [
+  "administracion-de-empresas",
+  "ciencias-de-la-computacion",
+  "ingenieria-civil",
+  "negocios-internacionales",
+  "ingenieria-de-sistemas",
+  "contabilidad",
+  "medicina",
+  "derecho",
+  "ingenieria-industrial",
+] as const;
+
 export async function PagePeCarreras({
   params,
 }: {
@@ -81,6 +93,12 @@ export async function PagePeCarreras({
   const univTop = getCarrerasPePorTipo("universitaria")[0];
   const tecTop = getCarrerasPePorTipo("tecnica")[0];
   const sistemas = getCarreraPe("ingenieria-de-sistemas");
+
+  const carrerasPorSlug = new Map(carreras.map((c) => [c.slug, c]));
+  const masConsultadas = SLUGS_MAS_CONSULTADAS_PE.flatMap((slug) => {
+    const c = carrerasPorSlug.get(slug);
+    return c ? [{ slug: c.slug, nombre: c.nombre }] : [];
+  });
 
   const faqs: FaqItemPe[] = [
     {
@@ -211,6 +229,25 @@ export async function PagePeCarreras({
         verTodasHref="#tabla-38-carreras"
         verTodasTexto={`Ver las ${entero(carreras.length)} carreras con todos sus datos`}
       />
+
+      {/* Accesos rápidos a las carreras más consultadas */}
+      <section aria-labelledby="carreras-mas-consultadas-pe" className="rounded-xl border border-border bg-card p-4">
+        <h2 id="carreras-mas-consultadas-pe" className="text-sm font-semibold text-foreground">
+          Carreras más consultadas en Perú
+        </h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {masConsultadas.map((c) => (
+            <li key={c.slug}>
+              <Link
+                href={`/pe/datos/carreras/${c.slug}`}
+                className="inline-flex items-center rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted"
+              >
+                {c.nombre}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* Bloque 2: Tabla ordenable con las 38 familias */}
       <section aria-labelledby="tabla-38-carreras" className="scroll-mt-24 space-y-3">

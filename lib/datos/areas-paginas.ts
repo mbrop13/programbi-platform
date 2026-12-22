@@ -10,7 +10,7 @@ import {
   type RankingItem,
 } from "./carreras";
 import { entero, pesos, porcentaje } from "./formato";
-import { ajustarDescripcion, ajustarTitulo, ogUrlDe } from "./seo-carreras";
+import { ajustarDescripcion, ajustarTitulo } from "./seo-carreras";
 import type { PresetAreaContexto } from "./presets";
 
 export interface AreaCarreraPagina {
@@ -109,7 +109,7 @@ export function metadataAreaCarrera(area: AreaCarreraPagina): Metadata {
     [conTop, conTopCorto, sinTop],
     `Ranking de carreras de ${area.nombre} en Chile (${meta.edicion}).`
   );
-  const ogImg = ogUrlDe("/datos/carreras", meta.edicion);
+  const ogImg = `${SITE_URL}/opengraph-image`;
   return {
     title: { absolute: title },
     description,

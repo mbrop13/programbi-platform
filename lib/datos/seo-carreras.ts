@@ -97,17 +97,17 @@ export function ogUrlDe(path: string, version: string): string {
 
 export function metadataHubCarreras(): Metadata {
   const meta = getMetaCarreras();
+  const anio = meta.edicion.split("-")[0] || "2026";
   const path = "/datos/carreras";
-  const title = "Ranking de carreras en Chile 2026: sueldos y empleo";
+  const title = `Buscador de carreras en Chile ${anio}: sueldos y empleo`;
   const description = ajustarDescripcion(
     [
-      `Ranking oficial 2026-2027 de ${meta.conteos.genericas_unicas} carreras en Chile (mifuturo.cl): sueldo bruto al 4.º año en pesos de septiembre 2026, empleabilidad y aranceles.`,
-      `Ranking oficial 2026-2027 de ${meta.conteos.genericas_unicas} carreras en Chile: sueldo bruto al 4.º año, empleabilidad y aranceles (mifuturo.cl).`,
+      `Busca y compara ${meta.conteos.genericas_unicas} carreras en Chile (mifuturo.cl, SIES): sueldos al 4.º año, empleabilidad al 1.er año, aranceles y rankings.`,
+      `Busca y compara ${meta.conteos.genericas_unicas} carreras oficiales de mifuturo.cl (SIES): sueldo al 4.º año, empleabilidad y aranceles en Chile.`,
     ],
-    `Ranking oficial de carreras en Chile (${meta.edicion}): sueldos y empleabilidad.`
+    `Busca y compara carreras en Chile (${meta.edicion}): sueldos, empleabilidad y aranceles oficiales.`
   );
   const url = `${SITE_URL}${path}`;
-  const ogImg = ogUrlDe(path, meta.edicion);
   const finalTitle = ajustarTitulo(title, false);
   const languages = hreflangDatosDe(path);
   return {
@@ -125,9 +125,8 @@ export function metadataHubCarreras(): Metadata {
       url,
       title: finalTitle,
       description,
-      images: [{ url: ogImg, width: 1200, height: 630, alt: finalTitle }],
     },
-    twitter: { card: "summary_large_image", title: finalTitle, description, images: [ogImg] },
+    twitter: { card: "summary_large_image", title: finalTitle, description },
   };
 }
 
@@ -212,14 +211,12 @@ function construirDescripcionFicha(carrera: CarreraRecord): string {
 }
 
 export function metadataFichaCarrera(carrera: CarreraRecord, indexable: boolean): Metadata {
-  const meta = getMetaCarreras();
   const path = `/datos/carreras/${carrera.slug}`;
   const url = `${SITE_URL}${path}`;
 
   const { title } = tituloFichaCarreraConFormato(carrera);
   const description = construirDescripcionFicha(carrera);
 
-  const ogImg = ogUrlDe(path, meta.edicion);
   const languages = indexable ? hreflangDatosDe(path) : undefined;
   return {
     title: { absolute: title },
@@ -236,14 +233,12 @@ export function metadataFichaCarrera(carrera: CarreraRecord, indexable: boolean)
       url,
       title,
       description,
-      images: [{ url: ogImg, width: 1200, height: 630, alt: title }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [ogImg] },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
 export function metadataPreset(preset: PresetSlug): Metadata {
-  const meta = getMetaCarreras();
   const def = PRESETS_MAP[preset];
   const path = `/datos/carreras/${preset}`;
   const url = `${SITE_URL}${path}`;
@@ -252,7 +247,6 @@ export function metadataPreset(preset: PresetSlug): Metadata {
     def.descriptionSeo.length <= 155
       ? def.descriptionSeo
       : ajustarDescripcion([def.descriptionSeo], def.descriptionSeo);
-  const ogImg = ogUrlDe(path, meta.edicion);
   const languages = hreflangDatosDe(path);
   return {
     title: { absolute: title },
@@ -269,9 +263,8 @@ export function metadataPreset(preset: PresetSlug): Metadata {
       url,
       title,
       description,
-      images: [{ url: ogImg, width: 1200, height: 630, alt: title }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [ogImg] },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -279,16 +272,16 @@ export function metadataSimpleDatos({
   path,
   title,
   description,
+  ogImage,
 }: {
   path: string;
   title: string;
   description: string;
+  ogImage?: string;
 }): Metadata {
-  const meta = getMetaCarreras();
   const url = `${SITE_URL}${path}`;
   const finalTitle = ajustarTitulo(title, false);
   const finalDesc = ajustarDescripcion([description], description);
-  const ogImg = ogUrlDe(path, meta.edicion);
   const languages = hreflangDatosDe(path);
   return {
     title: { absolute: finalTitle },
@@ -305,9 +298,16 @@ export function metadataSimpleDatos({
       url,
       title: finalTitle,
       description: finalDesc,
-      images: [{ url: ogImg, width: 1200, height: 630, alt: finalTitle }],
+      ...(ogImage
+        ? { images: [{ url: ogImage, width: 1200, height: 630, alt: finalTitle }] }
+        : {}),
     },
-    twitter: { card: "summary_large_image", title: finalTitle, description: finalDesc, images: [ogImg] },
+    twitter: {
+      card: "summary_large_image",
+      title: finalTitle,
+      description: finalDesc,
+      ...(ogImage ? { images: [ogImage] } : {}),
+    },
   };
 }
 

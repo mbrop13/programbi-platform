@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { UserCheck, BarChart3, Brain, Monitor, Users, Briefcase, ArrowRight, Check } from "lucide-react";
 import { mentors } from "@/lib/data/mentors";
+import { EQUIPO, rutaPerfil } from "@/lib/data/equipo";
 
 const LinkedinIcon = ({ className }: { className?: string }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24">
@@ -236,11 +237,14 @@ export default function MentorsSection() {
                         {/* CTA */}
                         <div className="pt-1 flex justify-start">
                           <Link
-                            href={mentor.isFounder ? "/profesores/manuel-oliva" : "/cursos"}
+                            href={(() => {
+                              const miembro = EQUIPO.find((m) => m.nombre === mentor.name);
+                              return miembro ? rutaPerfil(miembro.slug) : "/profesores";
+                            })()}
                             className="inline-flex items-center gap-1 text-[11px] font-black text-[#171716] hover:text-blue-400 transition-colors group/cta leading-none"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <span>{mentor.isFounder ? "Ver perfil completo" : `Ver cursos de ${mentor.name.split(" ")[0]}`}</span>
+                            <span>{mentor.isFounder ? "Ver perfil completo" : `Ver perfil de ${mentor.name.split(" ")[0]}`}</span>
                             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/cta:translate-x-0.5" />
                           </Link>
                         </div>

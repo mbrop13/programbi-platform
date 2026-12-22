@@ -60,6 +60,16 @@ export async function metadataMxCarreras({
   };
 }
 
+const SLUGS_MAS_CONSULTADAS_MX = [
+  "ciencias-de-la-educacion",
+  "criminologia-y-criminalistica",
+  "economia",
+  "ingenieria-industrial",
+  "mercadotecnia-y-publicidad",
+  "tsu-desarrollo-de-software",
+  "tsu-informatica",
+] as const;
+
 export async function PageMxCarreras({
   params,
 }: {
@@ -92,6 +102,12 @@ export async function PageMxCarreras({
       })),
   }));
 
+
+  const publicablesPorSlug = new Map(publicables.map((c) => [c.slug, c]));
+  const masConsultadas = SLUGS_MAS_CONSULTADAS_MX.flatMap((slug) => {
+    const c = publicablesPorSlug.get(slug);
+    return c ? [{ slug: c.slug, nombre: c.carrera }] : [];
+  });
 
   const breadcrumbs = [
     { label: "Inicio", path: "/mx" },
@@ -176,6 +192,24 @@ export async function PageMxCarreras({
         verTodasHref="#tabla-indice-carreras"
         verTodasTexto={`Ver las ${meta.totalPublicables} carreras con todos sus datos`}
       />
+
+      <section aria-labelledby="carreras-mas-consultadas-mx" className="rounded-xl border border-border bg-surface p-4">
+        <h2 id="carreras-mas-consultadas-mx" className="text-sm font-semibold text-foreground">
+          Carreras más consultadas en México
+        </h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {masConsultadas.map((c) => (
+            <li key={c.slug}>
+              <Link
+                href={`/mx/datos/carreras/${c.slug}`}
+                className="inline-flex items-center rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-hover"
+              >
+                {c.nombre}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section aria-labelledby="tabla-indice-carreras" className="scroll-mt-24 space-y-3">
         <h2 id="tabla-indice-carreras" className="text-2xl font-bold tracking-[-0.02em] text-ink">

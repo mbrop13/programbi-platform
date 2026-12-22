@@ -23,7 +23,7 @@ const TITLE = "Código abierto: datos de Chile en Python y SQL | ProgramBI";
 const DESCRIPTION =
   "Notebooks y scripts abiertos de ProgramBI para replicar datos oficiales de Chile con Python, SQL y Power BI, como el Índice de Remuneraciones del INE.";
 const PUBLICADOS = hayRepositoriosPublicados();
-const OG_IMAGE = `${SITE_URL}/datos/opengraph-image`;
+const OG_IMAGE = `${SITE_URL}/opengraph-image`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

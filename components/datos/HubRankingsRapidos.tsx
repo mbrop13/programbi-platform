@@ -139,6 +139,7 @@ export function HubRankingsRapidos({ grupos }: { grupos: GrupoMiniRanking[] }) {
 
 export interface GrupoDirectorioArea {
   area: string;
+  areaSlug: string;
   carreras: { slug: string; nombre: string }[];
 }
 
@@ -190,7 +191,7 @@ export function HubDirectorioAreas({
 
       <CardContent className="px-6">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {grupos.map(({ area, carreras }) => {
+          {grupos.map(({ area, areaSlug, carreras }) => {
             const visibles = q
               ? carreras.filter((c) => normalizarTexto(c.nombre).includes(q))
               : carreras;
@@ -201,7 +202,14 @@ export function HubDirectorioAreas({
                 className={visibles.length === 0 ? "hidden" : "space-y-2.5"}
               >
                 <div className="flex items-center justify-between gap-2 border-b border-border pb-1.5">
-                  <h3 className="text-xs font-semibold text-foreground">{area}</h3>
+                  <h3 className="text-xs font-semibold text-foreground">
+                    <Link
+                      href={`/datos/carreras/areas/${areaSlug}`}
+                      className="transition-colors hover:text-blue-700 hover:underline"
+                    >
+                      {area}
+                    </Link>
+                  </h3>
                   <Badge variant="secondary" className="h-auto rounded px-1.5 py-0 text-[10px]">
                     {visibles.length}
                   </Badge>

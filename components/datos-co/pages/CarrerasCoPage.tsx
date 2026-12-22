@@ -133,6 +133,27 @@ function TrophyIcon({ className }: { className?: string }) {
   return <GraduationCap className={className} aria-hidden="true" />;
 }
 
+const SLUGS_MAS_CONSULTADAS_CO = [
+  "administracion-de-empresas",
+  "administracion-de-mercadeo",
+  "administracion-de-negocios",
+  "administracion-de-negocios-internacionales",
+  "comunicacion-social",
+  "contaduria-publica",
+  "diseno-grafico",
+  "economia",
+  "finanzas-y-relaciones-internacionales",
+  "ingenieria-agronomica",
+  "ingenieria-ambiental-y-sanitaria",
+  "ingenieria-de-minas",
+  "ingenieria-de-sistemas-y-computacion",
+  "ingenieria-electrica",
+  "ingenieria-financiera",
+  "ingenieria-mecatronica",
+  "instrumentacion-quirurgica",
+  "relaciones-internacionales",
+] as const;
+
 export async function PageCoCarreras({
   params,
 }: {
@@ -171,6 +192,12 @@ export async function PageCoCarreras({
         texto: pesosCo(p.mediana_cop_2026),
       })),
   }));
+
+  const fichasPorSlug = new Map(fichas.map((f) => [f.slug, f]));
+  const masConsultadas = SLUGS_MAS_CONSULTADAS_CO.flatMap((slug) => {
+    const f = fichasPorSlug.get(slug);
+    return f ? [{ slug: f.slug, nombre: nombreProgramaCo(f.programa) }] : [];
+  });
 
   const medUniv = medianaNivelCo("Universitario");
   const medTec = medianaNivelCo("Tecnológico");
@@ -333,6 +360,25 @@ export async function PageCoCarreras({
             niveles={meta.niveles}
             areas={meta.areas}
           />
+
+          <div className="rounded-xl border border-border bg-card p-4">
+            <h3 className="text-sm font-semibold text-foreground">
+              Carreras más consultadas en Colombia
+            </h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {masConsultadas.map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    href={`/co/datos/carreras/${c.slug}`}
+                    prefetch={false}
+                    className="inline-flex items-center rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-blue-300 hover:bg-blue-50/20 hover:text-blue-700"
+                  >
+                    {c.nombre}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <details className="rounded-xl border border-border bg-card p-4">
             <summary className="cursor-pointer text-sm font-semibold text-foreground">

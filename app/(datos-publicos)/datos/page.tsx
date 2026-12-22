@@ -411,6 +411,138 @@ export default function DatosPage() {
             {resumen.map((texto) => (
               <p key={texto}>{texto}</p>
             ))}
+            <p>
+              El observatorio abierto de Datos Públicos de ProgramBI reúne, limpia y explica series
+              oficiales sobre el mercado laboral, la educación superior y el costo de vida en Chile.
+              Toda la información proviene directamente de organismos públicos: el Ministerio de
+              Educación y su Servicio de Información de Educación Superior (SIES, portal
+              mifuturo.cl) para empleabilidad, ingresos y aranceles de carreras; el Instituto
+              Nacional de Estadísticas (INE) para la Encuesta Nacional de Empleo (ENE) y el Índice
+              de Precios al Consumidor (IPC base 2023 = 100); y el Servicio Nacional de Capacitación
+              y Empleo (SENCE) para los registros de formación con Franquicia Tributaria.
+            </p>
+            <p>
+              Cada serie mantiene su calendario oficial de publicación. El IPC se actualiza de forma
+              mensual, lo que permite seguir la inflación acumulada en doce meses y calcular pérdidas
+              de poder adquisitivo al día. El desempleo del INE se renueva cada trimestre móvil,
+              evitando sesgos estacionales al comparar el país y sus dieciséis regiones. En cambio,
+              los datos de carreras del SIES y las participaciones de capacitación SENCE corresponden
+              a ediciones anuales consolidadas, publicadas una vez que las fuentes oficiales cierran
+              el periodo estadístico.
+            </p>
+            <p>
+              Para aprovechar el observatorio según tu decisión, empieza por el{" "}
+              <Link
+                href="/datos/carreras"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                directorio de carreras y sueldos
+              </Link>{" "}
+              si buscas comparar ingresos, empleabilidad y costo de estudio; utiliza la{" "}
+              <Link
+                href="/datos/inflacion"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                calculadora de inflación (IPC)
+              </Link>{" "}
+              para revisar reajustes de sueldos o contratos; consulta el{" "}
+              <Link
+                href="/datos/desempleo"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                observatorio de desempleo
+              </Link>{" "}
+              para evaluar el mercado laboral por región; explora las cifras de{" "}
+              <Link
+                href="/datos/capacitacion"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                capacitación SENCE
+              </Link>{" "}
+              para conocer el uso de la franquicia tributaria; o visita la sección de{" "}
+              <Link
+                href="/datos/codigo"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                código abierto
+              </Link>{" "}
+              si quieres reproducir estas series en Python.
+            </p>
+            <p>
+              Además del panorama nacional, puedes revisar el desempleo en regiones prioritarias
+              como{" "}
+              <Link
+                href="/datos/desempleo/metropolitana"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                Metropolitana
+              </Link>
+              ,{" "}
+              <Link
+                href="/datos/desempleo/valparaiso"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                Valparaíso
+              </Link>
+              ,{" "}
+              <Link
+                href="/datos/desempleo/araucania"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                La Araucanía
+              </Link>
+              ,{" "}
+              <Link
+                href="/datos/desempleo/los-lagos"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                Los Lagos
+              </Link>
+              ,{" "}
+              <Link
+                href="/datos/desempleo/atacama"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                Atacama
+              </Link>{" "}
+              y{" "}
+              <Link
+                href="/datos/desempleo/arica-y-parinacota"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                Arica y Parinacota
+              </Link>
+              . Y si necesitas comparar el mercado laboral y las carreras universitarias o técnicas
+              en otros países de la región, accede a los observatorios de{" "}
+              <Link
+                href="/pe/datos"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                Perú
+              </Link>
+              ,{" "}
+              <Link
+                href="/co/datos"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                Colombia
+              </Link>
+              ,{" "}
+              <Link
+                href="/mx/datos"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                México
+              </Link>{" "}
+              y{" "}
+              <Link
+                href="/ar/datos"
+                className="font-semibold text-foreground underline decoration-line-strong underline-offset-4 hover:decoration-foreground"
+              >
+                Argentina
+              </Link>
+              .
+            </p>
             <div className="pt-2 text-sm text-muted-foreground">
               <p className="mb-2 text-slate-700">
                 ¿Necesitas calcular el ajuste de un contrato o sueldo en planilla? Revisa la guía de{" "}
