@@ -143,7 +143,7 @@ export interface PasoRutaVisual {
   icono: IconoPaso;
 }
 
-export type PaisGuiaPasoAPaso = "cl" | "pe" | "co" | "mx" | "ar" | "uy";
+export type PaisGuiaPasoAPaso = "cl" | "pe" | "co" | "mx" | "ar" | "uy" | "ec";
 
 export type CalculadoraId =
   | "aguinaldo-mx"

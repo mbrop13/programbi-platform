@@ -26,6 +26,7 @@ import { GUIAS_PASO_A_PASO_CO } from "@/lib/guias/paso-a-paso-co";
 import { GUIAS_PASO_A_PASO_MX } from "@/lib/guias/paso-a-paso-mx";
 import { GUIAS_PASO_A_PASO_AR } from "@/lib/guias/paso-a-paso-ar";
 import { GUIAS_PASO_A_PASO_UY } from "@/lib/guias/paso-a-paso-uy";
+import { GUIAS_PASO_A_PASO_EC } from "@/lib/guias/paso-a-paso-ec";
 import { PLANTILLAS } from "@/lib/data/plantillas";
 import { paisesConHubCalculadoras } from "@/config/recursos";
 import { alternatesDeGuia } from "@/lib/guias";
@@ -480,7 +481,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entrada("/co/datos", 0.8, "monthly", coDatosLastmod),
     entrada("/co/datos/desempleo", 0.8, "monthly", coDesempleoLastmod),
     entrada("/co/datos/inflacion", 0.8, "monthly", "2026-12-11"),
-    entrada("/co/datos/salario-minimo", 0.8, "monthly", coDatosLastmod),
+    entrada("/co/datos/salario-minimo", 0.8, "monthly", "2026-12-23"),
     entrada("/co/datos/carreras", 0.8, "weekly", coDatosLastmod),
     entrada("/co/datos/carreras/mejor-pagadas", 0.8, "weekly", coDatosLastmod),
     entrada("/co/datos/carreras/tecnologicas-mejor-pagadas", 0.8, "monthly", coDatosLastmod),
@@ -539,6 +540,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
     ...GUIAS_PASO_A_PASO_UY.map((g) =>
       entrada(`/uy/guias/${g.slug}`, 0.7, "monthly", g.updated)
+    ),
+    ...GUIAS_PASO_A_PASO_EC.map((g) =>
+      entrada(`/ec/guias/${g.slug}`, 0.7, "monthly", g.updated)
     ),
   ];
 

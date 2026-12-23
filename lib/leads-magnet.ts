@@ -43,6 +43,24 @@ export const PLANTILLAS_PERU = {
   },
 } as const satisfies Record<string, PlantillaLeadMagnet>;
 
+export const PLANTILLAS_ECUADOR_2027 = {
+  decimoCuarto: {
+    recurso: "decimo-cuarto-sueldo-ecuador-2027",
+    archivoUrl: "/ec/plantillas/decimo-cuarto-sueldo-ecuador-2027.xlsx",
+    nombreArchivo: "decimo-cuarto-sueldo-ecuador-2027.xlsx",
+  },
+  rolDePagos: {
+    recurso: "rol-de-pagos-ecuador-2027",
+    archivoUrl: "/ec/plantillas/rol-de-pagos-ecuador-2027.xlsx",
+    nombreArchivo: "rol-de-pagos-ecuador-2027.xlsx",
+  },
+  utilidades: {
+    recurso: "utilidades-ecuador-2027",
+    archivoUrl: "/ec/plantillas/utilidades-ecuador-2027.xlsx",
+    nombreArchivo: "utilidades-ecuador-2027.xlsx",
+  },
+} as const satisfies Record<string, PlantillaLeadMagnet>;
+
 export const PLANTILLAS_COLOMBIA_2026 = {
   primaServicios: {
     recurso: "prima-de-servicios-colombia-2026",
@@ -344,6 +362,7 @@ const RECURSOS_PERMITIDOS = new Set<string>([
   "test-sql",
   "test-excel",
   ...Object.values(PLANTILLAS_PERU).map((item) => item.recurso),
+  ...Object.values(PLANTILLAS_ECUADOR_2027).map((item) => item.recurso),
   ...Object.values(PLANTILLAS_COLOMBIA_2026).map((item) => item.recurso),
   ...Object.values(PLANTILLAS_MX).map((item) => item.recurso),
   ...Object.values(PLANTILLAS_GUIAS).map((item) => item.recurso),

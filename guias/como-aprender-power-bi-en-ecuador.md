@@ -100,6 +100,7 @@ Ten Power BI Desktop instalado antes de la primera sesión; según Microsoft, [P
 - **Nivel avanzado de Power BI:** 20 horas sobre publicación en Power BI Service y seguridad a nivel de fila.
 - **[Curso de Análisis de datos](https://www.programbi.com/ec/cursos/analisis-de-datos):** SQL Server, Power BI y Python, 60 horas por nivel.
 - **Certificación PL-300 de Microsoft:** revisa el temario oficial en Microsoft Learn.
+- **Guías de Excel laboral en Ecuador:** [décimo cuarto sueldo 2027 en Excel](/ec/guias/decimo-cuarto-sueldo-excel), [rol de pagos en Excel para Ecuador](/ec/guias/rol-de-pagos-excel) y [utilidades 2027 en Excel](/ec/guias/utilidades-excel).
 
 ## Datos del curso
 

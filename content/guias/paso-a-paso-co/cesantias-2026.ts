@@ -4,11 +4,11 @@ import { PLANTILLAS_COLOMBIA_2026 } from "@/lib/leads-magnet";
 export const guia: GuiaPasoAPaso = {
   slug: "cesantias-2026",
   pais: "co",
-  title: "Cesantías 2026 en Colombia: cálculo en Excel y fechas",
-  meta: "Calcula las cesantías 2026 en Excel para Colombia: SMMLV $1.750.905, auxilio $249.095, fórmula con DIAS360 y plazo de consignación 14 de febrero.",
-  h1: "Cómo calcular las cesantías en Excel en Colombia (2026)",
+  title: "Cesantías en Excel: corte 2026 y plazo de febrero de 2027",
+  meta: "Calcula en Excel las cesantías de 2026 que se consignan en febrero de 2027: fórmula, base con auxilio, plantilla gratis y fecha límite.",
+  h1: "Cómo calcular en Excel las cesantías de 2026 que se consignan en 2027",
   subtitle:
-    "Prepara tu archivo de Excel con hoja Parametros (SMMLV $1.750.905 y auxilio $249.095), cálculo de días laborados con DIAS360, validación de tope de 2 SMMLV y control del plazo de consignación al fondo hasta el 14 de febrero.",
+    "En enero y febrero de 2027 se pagan las cesantías de 2026. Los intereses vencen el 31 de enero y la consignación en el fondo, el 14 de febrero. Los dos días caen domingo, así que conviene pagar a más tardar el viernes 29 de enero y el viernes 12 de febrero. El cálculo se hace con el salario y el auxilio de 2026, no con los de 2027.",
   keywordPrincipal: "cesantias 2026 colombia excel",
   keywords: [
     "cesantias 2026 colombia excel",
@@ -20,12 +20,12 @@ export const guia: GuiaPasoAPaso = {
   cursoSecundario: "power-bi",
   herramienta: "Excel",
   nivel: "Básico",
-  updated: "2026-12-03",
+  updated: "2026-12-23",
   published: "2026-11-25",
   totalTimeIso: "PT20M",
   en30Segundos: {
     queLogras:
-      "Un modelo en Excel con hoja Parametros y cálculo automático de cesantías anuales o proporcionales listo para consignar al fondo antes del 14 de febrero.",
+      "Un modelo en Excel con hoja Parametros y cálculo automático de cesantías anuales o proporcionales listo para consignar al fondo antes del 14 de febrero de 2027.",
     herramienta: "Microsoft Excel (365, 2021, 2019 o Excel Web)",
     tiempo: "20 minutos",
     bullets: [
@@ -91,7 +91,7 @@ export const guia: GuiaPasoAPaso = {
       titulo: "Base de cálculo y plazo de consignación (14 de febrero)",
       esPasoHowTo: true,
       resumenHowTo:
-        "Identifica la base de cesantías (un mes de salario por año laborado más auxilio si aplica) y el plazo máximo de consignación al fondo: 14 de febrero.",
+        "Identifica la base de cesantías (un mes de salario por año laborado más auxilio si aplica) y el plazo máximo de consignación al fondo: 14 de febrero de 2027.",
       parrafos: [
         "Las cesantías corresponden a un mes de salario por cada año de servicio y proporcionalmente por fracciones de año (artículo 249 del Código Sustantivo del Trabajo). Se liquidan con corte al 31 de diciembre y deben consignarse en el fondo de cesantías elegido por el trabajador a más tardar el 14 de febrero del año siguiente.",
         "Cuando el trabajador devenga hasta 2 SMMLV ($3.501.810 COP en 2026), el auxilio de transporte ($249.095 COP) forma parte integral de la base para liquidar cesantías. Si gana más de 2 SMMLV, se calcula únicamente sobre el salario.",
@@ -101,8 +101,8 @@ export const guia: GuiaPasoAPaso = {
         encabezados: ["Obligación", "Fecha límite", "Destino"],
         filas: [
           ["Corte de liquidación anual", "31 de diciembre", "Cálculo contable de nómina"],
-          ["Pago de intereses de cesantías (12 %)", "31 de enero", "Directo al trabajador"],
-          ["Consignación de cesantías", "14 de febrero", "Fondo de cesantías (Porvenir, Protección, Colfondos, FNA, etc.)"],
+          ["Pago de intereses de cesantías (12 %)", "31 de enero de 2027", "Directo al trabajador"],
+          ["Consignación de cesantías", "14 de febrero de 2027", "Fondo de cesantías (Porvenir, Protección, Colfondos, FNA, etc.)"],
         ],
       },
     },
@@ -169,7 +169,7 @@ export const guia: GuiaPasoAPaso = {
         ],
       },
       verificaResultado:
-        "Para un trabajador con 1 SMMLV durante los 360 días de 2026, el valor a consignar al fondo antes del 14 de febrero es exactamente $2.000.000 COP.",
+        "Para un trabajador con 1 SMMLV durante los 360 días de 2026, el valor a consignar al fondo antes del 14 de febrero de 2027 es exactamente $2.000.000 COP.",
     },
   ],
   erroresComunes: [
@@ -189,19 +189,19 @@ export const guia: GuiaPasoAPaso = {
       error: "Confundir el plazo del 31 de enero con el del 14 de febrero",
       causa: "Mezclar fechas de intereses y de cesantías.",
       solucion:
-        "El 31 de enero vencen los intereses (al trabajador) y el 14 de febrero vence la consignación de cesantías (al fondo).",
+        "El 31 de enero de 2027 vencen los intereses (al trabajador) y el 14 de febrero de 2027 vence la consignación de cesantías (al fondo).",
     },
   ],
   plantilla: {
     titulo: "Plantilla Excel: Cesantías Colombia 2026 (.xlsx)",
     descripcion:
-      "Descarga la plantilla con hoja Parametros 2026, cálculo automático de días con DIAS360, cesantías e intereses listos para control de consignación antes del 14 de febrero.",
+      "Descarga la plantilla con hoja Parametros 2026, cálculo automático de días con DIAS360, cesantías e intereses listos para control de consignación antes del 14 de febrero de 2027.",
   },
   plantillaArchivo: PLANTILLAS_COLOMBIA_2026.cesantias,
   faqs: [
     {
       q: "¿Hasta cuándo hay plazo para consignar las cesantías de 2026?",
-      a: "El plazo legal para consignar las cesantías causadas al 31 de diciembre vence el 14 de febrero del año siguiente.",
+      a: "El plazo legal para consignar las cesantías causadas al 31 de diciembre vence el 14 de febrero del año siguiente. Para las cesantías de 2026, la fecha es el 14 de febrero de 2027 (conviene consignar a más tardar el viernes 12 de febrero de 2027 porque el 14 cae domingo).",
     },
     {
       q: "¿Qué sanción existe por consignar las cesantías después del 14 de febrero?",
@@ -228,7 +228,7 @@ export const guia: GuiaPasoAPaso = {
       fuente: "MinTrabajo",
     },
     {
-      label: "Ley 50 de 1990 — Régimen de cesantías",
+      label: "Ley 50 de 1990: Régimen de cesantías",
       url: "https://www.suin-juriscol.gov.co",
       fuente: "SUIN-Juriscol",
     },
@@ -240,9 +240,9 @@ export const guia: GuiaPasoAPaso = {
       descripcion: "Aprende Excel laboral y automatización de reportes en vivo.",
     },
     {
-      label: "Salario mínimo Colombia 2026",
+      label: "Salario mínimo Colombia",
       href: "/co/datos/salario-minimo",
-      descripcion: "Valores vigentes de SMMLV y auxilio de transporte 2026.",
+      descripcion: "Valores de 2026 ($1.750.905 y $249.095) y acuerdo para 2027.",
     },
     {
       label: "Indicadores y datos de Colombia",

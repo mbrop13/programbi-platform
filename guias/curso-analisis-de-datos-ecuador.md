@@ -118,6 +118,7 @@ Prepárate con cuatro pasos sencillos. Primero, repasa lo básico de Excel —fi
 - Solo tableros: [guía para aprender Power BI en Ecuador](/ec/guias/como-aprender-power-bi-en-ecuador) y [curso de Power BI](https://www.programbi.com/ec/cursos/power-bi).
 - Bases de datos: [curso de SQL Server](https://www.programbi.com/ec/cursos/sql-server).
 - Programación: [curso de Python](https://www.programbi.com/ec/cursos/python).
+- Nómina en Excel: [décimo cuarto sueldo 2027 en Excel](/ec/guias/decimo-cuarto-sueldo-excel), [rol de pagos en Excel para Ecuador](/ec/guias/rol-de-pagos-excel) y [utilidades 2027 en Excel](/ec/guias/utilidades-excel).
 
 ## Datos del curso
 

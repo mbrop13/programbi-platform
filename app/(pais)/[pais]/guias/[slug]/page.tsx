@@ -14,6 +14,7 @@ import { GUIAS_PASO_A_PASO_CO, guiaPasoAPasoCoPorSlug } from "@/lib/guias/paso-a
 import { GUIAS_PASO_A_PASO_MX, guiaPasoAPasoMxPorSlug } from "@/lib/guias/paso-a-paso-mx";
 import { GUIAS_PASO_A_PASO_AR, guiaPasoAPasoArPorSlug } from "@/lib/guias/paso-a-paso-ar";
 import { GUIAS_PASO_A_PASO_UY, guiaPasoAPasoUyPorSlug } from "@/lib/guias/paso-a-paso-uy";
+import { GUIAS_PASO_A_PASO_EC, guiaPasoAPasoEcPorSlug } from "@/lib/guias/paso-a-paso-ec";
 import { metadataDeGuiaPasoAPaso } from "@/lib/guias/paso-a-paso-seo";
 import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
@@ -28,6 +29,7 @@ function buscarGuiaPasoAPasoPais(pais: string, slug: string): GuiaPasoAPaso | un
   if (pais === "mx") return guiaPasoAPasoMxPorSlug(slug);
   if (pais === "ar") return guiaPasoAPasoArPorSlug(slug);
   if (pais === "uy") return guiaPasoAPasoUyPorSlug(slug);
+  if (pais === "ec") return guiaPasoAPasoEcPorSlug(slug);
   return undefined;
 }
 
@@ -48,6 +50,15 @@ function mapaRelacionadasPais(pais: string, slugs: readonly string[]): Record<st
     const local = buscarGuiaPasoAPasoPais(pais, slug);
     if (local) {
       mapa[slug] = resumenDeGuiaPasoAPaso(local, `/${pais}/guias/${local.slug}`);
+      continue;
+    }
+    const localMd = guiaDePais(pais, slug);
+    if (localMd) {
+      mapa[slug] = {
+        slug: localMd.slug,
+        path: localMd.path,
+        h1: localMd.h1,
+      };
       continue;
     }
     const pasoCl = guiaPasoAPasoPorSlug(slug);
@@ -80,6 +91,7 @@ export function generateStaticParams(): Params[] {
   const pasoMxParams = GUIAS_PASO_A_PASO_MX.map((g) => ({ pais: "mx", slug: g.slug }));
   const pasoArParams = GUIAS_PASO_A_PASO_AR.map((g) => ({ pais: "ar", slug: g.slug }));
   const pasoUyParams = GUIAS_PASO_A_PASO_UY.map((g) => ({ pais: "uy", slug: g.slug }));
+  const pasoEcParams = GUIAS_PASO_A_PASO_EC.map((g) => ({ pais: "ec", slug: g.slug }));
   return [
     ...mdParams,
     ...pasoPeParams,
@@ -87,6 +99,7 @@ export function generateStaticParams(): Params[] {
     ...pasoMxParams,
     ...pasoArParams,
     ...pasoUyParams,
+    ...pasoEcParams,
   ];
 }
 

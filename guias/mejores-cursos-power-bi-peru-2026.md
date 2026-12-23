@@ -9,19 +9,37 @@ layout: comparativa
 title: "Cómo elegir un curso de Power BI en Perú (2027): criterios objetivos"
 meta: "Guía objetiva para elegir un curso de Power BI en Perú en 2027: clases en vivo vs. grabadas, Power Query, modelo estrella, DAX, proyecto real y horario Lima."
 h1: "Cómo elegir el mejor curso de Power BI en Perú en 2027: 6 criterios técnicos"
-updated: 2026-11-26
+updated: 2026-12-23
 sources:
   - https://www.programbi.com/pe/cursos/power-bi
   - https://learn.microsoft.com/es-es/credentials/certifications/data-analyst-associate/
+  - https://lacamara.pe/eventos/curso-power-bi-para-la-toma-de-decisiones-2027-1/
+  - https://www.latinsur.edu.pe/curso-de-power-bi-con-ia/
+  - https://facultad.pucp.edu.pe/gestion-direccion/en/formacion-continua/curso-corto/curso-power-bi-para-gestion/
 ---
 
-# Cómo elegir el mejor curso de Power BI en Perú en 2026: 6 criterios técnicos
+# Cómo elegir el mejor curso de Power BI en Perú en 2027: 6 criterios técnicos
 
-**Respuesta directa:** en lugar de guiarte por rankings comerciales o reseñas sin contexto, la forma más confiable de elegir un curso de Power BI en Perú en 2026 es evaluar seis criterios verificables en su temario y metodología: **clases en vivo con feedback** frente a video grabado, cobertura real de **Power Query, modelo estrella y DAX**, construcción de un **proyecto con datos reales**, **certificado verificable**, **acompañamiento posterior** y **horario compatible con Lima (PET)**.
+**Respuesta directa:** en lugar de guiarte por rankings comerciales o reseñas sin contexto, la forma más confiable de elegir un curso de Power BI en Perú en 2027 es evaluar seis criterios verificables en su temario y metodología: **clases en vivo con feedback** frente a video grabado, cobertura real de **Power Query, modelo estrella y DAX**, construcción de un **proyecto con datos reales**, **certificado verificable**, **acompañamiento posterior** y **horario compatible con Lima (PET)**.
 
 Para aplicar esta lista de verificación de inmediato, puedes revisar la ficha del [Curso de Power BI en Perú](/pe/cursos/power-bi) y comparar su contenido módulo por módulo.
 
 <!-- CTA-TOP -->
+
+## Comparación de cursos de Power BI en Perú (2027)
+
+Comparamos cursos de Power BI para Perú por horas, modalidad y horario. Uno de ellos es nuestro, y lo decimos. Datos revisados el 23 de diciembre de 2026.
+
+| Curso | Horas | Modalidad | Horario | Inicio |
+|---|---|---|---|---|
+| [ProgramBI](/pe/cursos/power-bi) | 20 horas | En vivo | Martes y jueves, 17:30 a 19:30 | 16 de febrero de 2027 |
+| [Cámara de Comercio de Lima](https://lacamara.pe/eventos/curso-power-bi-para-la-toma-de-decisiones-2027-1/) | 60 horas académicas, 36 de ellas en vivo | En vivo y asíncrono | Lunes y miércoles, 20:00 a 23:00 | 17 de febrero de 2027 |
+| [Latin Sur](https://www.latinsur.edu.pe/curso-de-power-bi-con-ia/) | 24 horas académicas | En vivo | Miércoles y viernes, 20:00 a 21:30 | 17 de febrero de 2027 |
+| [PUCP, Power BI para Gestión](https://facultad.pucp.edu.pe/gestion-direccion/en/formacion-continua/curso-corto/curso-power-bi-para-gestion/) | 8 semanas, sin total de horas publicado | Asíncrono, sin clases en vivo | No indica | 18 de enero de 2027 |
+
+Una hora académica puede durar 45 minutos. Pregunta siempre cuántas horas son en vivo.
+
+ProgramBI conviene a quienes prefieren bloques cortos de dos horas al final de la tarde en vivo por Zoom. La Cámara de Comercio de Lima se ajusta a quienes disponen de bloques de tres horas por la noche y buscan combinar sesiones en vivo con estudio asíncrono más extenso. Latin Sur encaja con quienes buscan un curso breve en horario nocturno de hora y media los miércoles y viernes. El programa de PUCP es una opción para quienes prefieren avanzar a su propio ritmo, sin clases en vivo ni horario fijo.
 
 ## 1. Modalidad: clases en vivo vs. curso pregrabado
 

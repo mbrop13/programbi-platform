@@ -16,7 +16,7 @@ export const BLOQUES_CLAUDE: readonly BloqueSeoFicha[] = [
     eyebrow: "Qué se ve en cada módulo",
     titulo: "Temario completo de 20 horas para profesionales",
     parrafos: [
-      "El curso de Claude tiene un único nivel Completo de 20 horas en vivo por Zoom, organizado en 18 módulos prácticos. Parte desde los primeros pasos con Claude Desktop y el Chat Multimodal hasta automatización con Claude Cowork, complementos en Excel y PowerPoint, Conectores, MCP, Plugins, Artefactos, Claude Dispatch y aplicaciones en producción con Claude Code.",
+      "El curso de Claude tiene un programa de nivel único de 20 horas en vivo por Zoom, organizado en 18 módulos prácticos. Parte desde los primeros pasos con Claude Desktop y el Chat Multimodal hasta automatización con Claude Cowork, complementos en Excel y PowerPoint, Conectores, MCP, Plugins, Artefactos, Claude Dispatch y aplicaciones en producción con Claude Code.",
     ],
     bullets: [
       "Módulos 1 al 4 · Primeros pasos, Chat Multimodal, Cowork y Navegador: evolución de Anthropic, planes e instalación de Claude Desktop, dashboards e hiperpersonalización, creación de informes y traducción de carpetas con Cowork, formularios, RPA, scraping web y Google Chrome.",
@@ -30,10 +30,10 @@ export const BLOQUES_CLAUDE: readonly BloqueSeoFicha[] = [
     eyebrow: "Aplicación en oficina y logística",
     titulo: "Privacidad empresarial, casos en LATAM y cómo se cursa",
     parrafos: [
-      "El mismo programa de 20 horas se dicta para alumnos particulares y equipos corporativos en Chile y Latinoamérica. Cada módulo aplica casos reales de oficina —contabilidad de tickets, clasificación de documentos, planillas Excel, reportes Word, presentaciones y flujos conectados— con foco en verificación humana y resguardo de datos confidenciales.",
+      "El mismo programa de 20 horas se dicta para alumnos particulares y equipos corporativos en Chile y Latinoamérica. Cada módulo aplica casos reales de oficina (contabilidad de tickets, clasificación de documentos, planillas Excel, reportes Word, presentaciones y flujos conectados) con foco en verificación humana y resguardo de datos confidenciales.",
     ],
     bullets: [
-      "Nivel único Completo (20 horas): no necesitas conocimientos previos de programación ni niveles anteriores.",
+      "Programa de nivel único (20 horas): no necesitas conocimientos previos de programación ni niveles anteriores.",
       "Privacidad y criterio: revisas cómo funcionan los planes empresariales, qué datos no conviene exponer y cómo validar cifras antes de enviar un informe.",
       `Horario: dos veces por semana, de ${HORARIO}, hora de Chile (ajustado en vivo a la hora local de cada país de Latinoamérica).`,
       "Campus virtual y certificado: acceso al campus con las clases y material usado para practicar durante el curso, más certificado digital de ProgramBI al completar.",

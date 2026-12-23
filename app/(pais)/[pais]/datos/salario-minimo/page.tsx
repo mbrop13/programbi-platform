@@ -44,31 +44,53 @@ export function generateStaticParams(): Params[] {
 
 const PATH = "/co/datos/salario-minimo";
 
+const FUENTE_ACUERDO_2027_URL =
+  "https://actualicese.com/gobierno-empresarios-y-sindicatos-acuerdan-alza-del-101-en-el-salario-minimo-para-2027/";
+
+const SMMLV_2027 = {
+  anio: 2027,
+  smmlv_cop: 1_927_746,
+  auxilio_transporte_cop: 294_254,
+  total_smmlv_mas_auxilio_cop: 2_222_000,
+  tope_auxilio_transporte_smmlv: 2,
+  tope_auxilio_transporte_cop: 3_855_492,
+  salud_empleado_pct: 4,
+  pension_empleado_pct: 4,
+  fsp_desde_smmlv: 4,
+  intereses_cesantias_pct_anual: 12,
+  salud_1_smmlv: 77_110,
+  pension_1_smmlv: 77_110,
+  descuento_8_pct: 154_220,
+  neto_aprox: 2_067_780,
+  intereses_cesantias_1_smmlv: 266_640,
+  vacaciones_15_dias: 963_873,
+} as const;
+
 const MIGAS = [
   ...MIGAS_BASE_CO,
-  { label: "Salario mínimo 2026", path: PATH },
+  { label: "Salario mínimo 2027", path: PATH },
 ] as const;
 
 const FAQS = [
   {
-    pregunta: "¿Cuál es el salario mínimo en Colombia para 2026?",
+    pregunta: "¿Cuál es el salario mínimo 2027 en Colombia?",
     respuesta:
-      "El Salario Mínimo Mensual Legal Vigente (SMMLV) para 2026 en Colombia es de $1.750.905 COP, conforme al Decreto 1469 de 2025 mantenido por el Decreto transitorio 0159 de 2026 del Ministerio del Trabajo.",
+      "El salario mínimo de 2027 en Colombia será de $1.927.746 al mes, un 10,1 % más que en 2026. El auxilio de transporte sube a $294.254. Gobierno, empresarios y sindicatos lo acordaron el 15 de diciembre de 2026, y falta que se publique el decreto que lo oficializa. Rige desde el 1 de enero de 2027.",
   },
   {
-    pregunta: "¿Cuánto es el auxilio de transporte en 2026 y quién lo recibe?",
+    pregunta: "¿Cuánto es el auxilio de transporte en 2027 y quién lo recibe?",
     respuesta:
-      "El auxilio de transporte para 2026 es de $249.095 COP (Decreto 1470 de 2025). Lo reciben los trabajadores que devengan hasta 2 SMMLV ($3.501.810 COP). Sumado al SMMLV, el total mensual asciende a $2.000.000 COP.",
+      "Según el acuerdo del 15 de diciembre de 2026 (pendiente de decreto oficial), el auxilio de transporte de 2027 será de $294.254 al mes. Lo reciben quienes ganan hasta 2 salarios mínimos ($3.855.492). Sumado al salario mínimo, el total mensual es de $2.222.000.",
   },
   {
-    pregunta: "¿Qué descuentos de ley se aplican al salario del trabajador?",
+    pregunta: "¿Qué descuentos de ley se aplican al salario mínimo de 2027?",
     respuesta:
-      "Al trabajador se le descuenta el 4 % para salud y el 4 % para pensión sobre su Ingreso Base de Cotización (sobre 1 SMMLV equivale a $70.036 cada uno). Quienes devengan 4 SMMLV o más ($7.003.620) aportan adicionalmente al Fondo de Solidaridad Pensional (FSP).",
+      "Al trabajador se le descuenta el 4 % para salud ($77.110) y el 4 % para pensión ($77.110), para un total de $154.220. El neto aproximado con auxilio de transporte es de $2.067.780. Quienes ganan 4 salarios mínimos o más ($7.710.984) aportan además al Fondo de Solidaridad Pensional (FSP).",
   },
   {
-    pregunta: "¿Ya existe cifra oficial para el salario mínimo 2027 en Colombia?",
+    pregunta: "¿Cuándo se siguen usando los valores de 2026?",
     respuesta:
-      "No. A noviembre de 2026 el decreto del salario mínimo para 2027 aún no ha sido publicado por el Gobierno Nacional. Esta página solo reporta cifras oficiales vigentes.",
+      "Los valores de 2026 (SMMLV de $1.750.905 y auxilio de transporte de $249.095) se siguen usando para liquidar lo causado en 2026, como las cesantías y los intereses de cesantías que se pagan en enero y febrero de 2027.",
   },
 ] as const;
 
@@ -80,15 +102,16 @@ export async function generateMetadata({
   const { pais } = await params;
   if (pais !== "co") return {};
   return metadataDatosCo({
-    title: "SMMLV 2026 Colombia: $1.750.905 y auxilio $249.095",
+    title: "Salario mínimo 2027 Colombia: $1.927.746 y auxilio $294.254",
     description:
-      "SMMLV 2026: $1.750.905 + auxilio de transporte $249.095. Tabla de 1 a 10 salarios mínimos en pesos, aportes, cesantías y prima.",
+      "Salario mínimo 2027 en Colombia: $1.927.746, auxilio de transporte de $294.254 y total de $2.222.000. Descuentos, topes y comparación con 2026.",
     path: PATH,
     keywords: [
+      "salario minimo 2027 colombia",
+      "smmlv 2027",
+      "auxilio de transporte 2027 colombia",
+      "prestaciones sociales colombia 2027",
       "salario minimo 2026 colombia",
-      "smmlv 2026",
-      "auxilio de transporte 2026 colombia",
-      "prestaciones sociales colombia 2026",
     ],
   });
 }
@@ -102,14 +125,34 @@ export default async function SalarioMinimoColombiaPage({
   if (pais !== "co") notFound();
 
   const sm = getSalarioMinimoCo();
-  const descuentoSalud = Math.round((sm.smmlv_cop * sm.salud_empleado_pct) / 100);
-  const descuentoPension = Math.round((sm.smmlv_cop * sm.pension_empleado_pct) / 100);
-  const netoSmmlvSinAux = sm.smmlv_cop - descuentoSalud - descuentoPension;
-  const netoSmmlvConAux = netoSmmlvSinAux + sm.auxilio_transporte_cop;
-  const topeFspCop = sm.smmlv_cop * sm.fsp_desde_smmlv;
+  const descuentoSalud2026 = Math.round((sm.smmlv_cop * sm.salud_empleado_pct) / 100);
+  const descuentoPension2026 = Math.round((sm.smmlv_cop * sm.pension_empleado_pct) / 100);
+  const descuentoTotal2026 = descuentoSalud2026 + descuentoPension2026;
+  const netoSmmlvConAux2026 = sm.total_smmlv_mas_auxilio_cop - descuentoTotal2026;
+  const topeFspCop2026 = sm.smmlv_cop * sm.fsp_desde_smmlv;
+
+  const topeFspCop2027 = SMMLV_2027.smmlv_cop * SMMLV_2027.fsp_desde_smmlv;
 
   const multiplosSmmlv = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 50, 100] as const;
-  const tablaSmmlv = multiplosSmmlv.map((n) => {
+
+  const tablaSmmlv2027 = multiplosSmmlv.map((n) => {
+    const valorCop = n * SMMLV_2027.smmlv_cop;
+    const tieneAux = n <= SMMLV_2027.tope_auxilio_transporte_smmlv;
+    const tieneFsp = n >= SMMLV_2027.fsp_desde_smmlv;
+    const detalle = tieneAux
+      ? `Con auxilio: ${pesosCo(valorCop + SMMLV_2027.auxilio_transporte_cop)}`
+      : tieneFsp
+        ? `Aplica FSP (≥ ${SMMLV_2027.fsp_desde_smmlv} SMMLV)`
+        : "Sin auxilio de transporte";
+    return {
+      n,
+      etiqueta: n === 1 ? "1 salario mínimo (1 SMMLV)" : `${n} salarios mínimos (${n} SMMLV)`,
+      valor: pesosCo(valorCop),
+      detalle,
+    };
+  });
+
+  const tablaSmmlv2026 = multiplosSmmlv.map((n) => {
     const valorCop = n * sm.smmlv_cop;
     const tieneAux = n <= sm.tope_auxilio_transporte_smmlv;
     const tieneFsp = n >= sm.fsp_desde_smmlv;
@@ -126,22 +169,106 @@ export default async function SalarioMinimoColombiaPage({
     };
   });
 
-  const filasAportes = [
+  const tablaComparativa = [
+    {
+      concepto: "Salario mínimo mensual",
+      v2026: pesosCo(sm.smmlv_cop),
+      v2027: pesosCo(SMMLV_2027.smmlv_cop),
+    },
+    {
+      concepto: "Auxilio de transporte",
+      v2026: pesosCo(sm.auxilio_transporte_cop),
+      v2027: pesosCo(SMMLV_2027.auxilio_transporte_cop),
+    },
+    {
+      concepto: "Total con auxilio",
+      v2026: pesosCo(sm.total_smmlv_mas_auxilio_cop),
+      v2027: pesosCo(SMMLV_2027.total_smmlv_mas_auxilio_cop),
+    },
+    {
+      concepto: "Descuento de salud y pensión (8 %)",
+      v2026: pesosCo(descuentoTotal2026),
+      v2027: pesosCo(SMMLV_2027.descuento_8_pct),
+    },
+    {
+      concepto: "Neto aproximado",
+      v2026: pesosCo(netoSmmlvConAux2026),
+      v2027: pesosCo(SMMLV_2027.neto_aprox),
+    },
+    {
+      concepto: "Tope para recibir auxilio (2 salarios)",
+      v2026: pesosCo(sm.tope_auxilio_transporte_cop),
+      v2027: pesosCo(SMMLV_2027.tope_auxilio_transporte_cop),
+    },
+  ] as const;
+
+  const filasAportes2027 = [
+    {
+      concepto: "Salud del trabajador (4 %)",
+      regla: "4 % sobre el salario base",
+      valor1Smmlv: pesosCo(SMMLV_2027.salud_1_smmlv),
+      nota: "Se descuenta en nómina mensual.",
+    },
+    {
+      concepto: "Pensión del trabajador (4 %)",
+      regla: "4 % sobre el salario base",
+      valor1Smmlv: pesosCo(SMMLV_2027.pension_1_smmlv),
+      nota: "Se descuenta en nómina mensual.",
+    },
+    {
+      concepto: "Fondo de Solidaridad Pensional (FSP)",
+      regla: `Desde ${SMMLV_2027.fsp_desde_smmlv} SMMLV (${pesosCo(topeFspCop2027)})`,
+      valor1Smmlv: "$0 (no aplica a 1 SMMLV)",
+      nota: "Aporte adicional progresivo a partir de 4 SMMLV.",
+    },
+    {
+      concepto: "Auxilio de transporte",
+      regla: `Hasta ${SMMLV_2027.tope_auxilio_transporte_smmlv} SMMLV (${pesosCo(SMMLV_2027.tope_auxilio_transporte_cop)})`,
+      valor1Smmlv: pesosCo(SMMLV_2027.auxilio_transporte_cop),
+      nota: "Acuerdo del 15 de diciembre de 2026 (pendiente de decreto). Entra en prima y cesantías.",
+    },
+    {
+      concepto: "Prima de servicios, año completo",
+      regla: "1 mes de salario por año trabajado (2 pagos: jun y dic)",
+      valor1Smmlv: pesosCo(SMMLV_2027.total_smmlv_mas_auxilio_cop),
+      nota: "Incluye auxilio de transporte si el trabajador tiene derecho a él.",
+    },
+    {
+      concepto: "Cesantías, año completo",
+      regla: "1 mes de salario por año trabajado",
+      valor1Smmlv: pesosCo(SMMLV_2027.total_smmlv_mas_auxilio_cop),
+      nota: "Se consignan en el fondo de cesantías antes del 14 de febrero del año siguiente.",
+    },
+    {
+      concepto: "Intereses de cesantías (12 %)",
+      regla: "12 % anual sobre el saldo de cesantías",
+      valor1Smmlv: pesosCo(SMMLV_2027.intereses_cesantias_1_smmlv),
+      nota: "Se pagan directamente al trabajador a más tardar el 31 de enero del año siguiente.",
+    },
+    {
+      concepto: "Vacaciones, 15 días",
+      regla: "15 días hábiles por año trabajado",
+      valor1Smmlv: pesosCo(SMMLV_2027.vacaciones_15_dias),
+      nota: "Se liquidan sobre el salario básico, sin incluir auxilio de transporte.",
+    },
+  ] as const;
+
+  const filasAportes2026 = [
     {
       concepto: "Salud (aporte del trabajador)",
       regla: `${sm.salud_empleado_pct} % sobre el salario base`,
-      valor1Smmlv: pesosCo(descuentoSalud),
+      valor1Smmlv: pesosCo(descuentoSalud2026),
       nota: "Se descuenta en nómina mensual.",
     },
     {
       concepto: "Pensión (aporte del trabajador)",
       regla: `${sm.pension_empleado_pct} % sobre el salario base`,
-      valor1Smmlv: pesosCo(descuentoPension),
+      valor1Smmlv: pesosCo(descuentoPension2026),
       nota: "Se descuenta en nómina mensual.",
     },
     {
       concepto: "Fondo de Solidaridad Pensional (FSP)",
-      regla: `Desde ${sm.fsp_desde_smmlv} SMMLV (${pesosCo(topeFspCop)})`,
+      regla: `Desde ${sm.fsp_desde_smmlv} SMMLV (${pesosCo(topeFspCop2026)})`,
       valor1Smmlv: "$0 (no aplica a 1 SMMLV)",
       nota: "Aporte adicional progresivo a partir de 4 SMMLV.",
     },
@@ -161,13 +288,13 @@ export default async function SalarioMinimoColombiaPage({
       concepto: "Cesantías",
       regla: "1 mes de salario por año trabajado",
       valor1Smmlv: `${pesosCo(sm.total_smmlv_mas_auxilio_cop)} / año`,
-      nota: "Se consignan en el fondo de cesantías antes del 14 de febrero.",
+      nota: "Se consignan en el fondo de cesantías antes del 14 de febrero de 2027.",
     },
     {
       concepto: "Intereses a las cesantías",
       regla: `${sm.intereses_cesantias_pct_anual} % anual sobre el saldo de cesantías`,
       valor1Smmlv: pesosCo((sm.total_smmlv_mas_auxilio_cop * sm.intereses_cesantias_pct_anual) / 100),
-      nota: "Se pagan directamente al trabajador a más tardar en enero.",
+      nota: "Se pagan directamente al trabajador a más tardar el 31 de enero de 2027.",
     },
     {
       concepto: "Vacaciones remuneradas",
@@ -178,9 +305,9 @@ export default async function SalarioMinimoColombiaPage({
   ] as const;
 
   const resumenFrases = [
-    `El SMMLV 2026 en Colombia es de ${pesosCo(sm.smmlv_cop)} y el auxilio de transporte es de ${pesosCo(sm.auxilio_transporte_cop)}, para un total de ${pesosCo(sm.total_smmlv_mas_auxilio_cop)}.`,
-    `Sobre 1 SMMLV, los descuentos obligatorios del trabajador (${tasaCo(sm.salud_empleado_pct, 1).replace(",0", "")} salud + ${tasaCo(sm.pension_empleado_pct, 1).replace(",0", "")} pensión) suman ${pesosCo(descuentoSalud + descuentoPension)}, dejando un neto estimado de ${pesosCo(netoSmmlvConAux)} con auxilio de transporte.`,
-    "El decreto correspondiente al salario mínimo de 2027 aún no ha sido expedido; no se publican proyecciones no oficiales.",
+    `El salario mínimo acordado para 2027 es de ${pesosCo(SMMLV_2027.smmlv_cop)} y el auxilio de transporte es de ${pesosCo(SMMLV_2027.auxilio_transporte_cop)}, para un total de ${pesosCo(SMMLV_2027.total_smmlv_mas_auxilio_cop)}. Falta el decreto que oficializa el acuerdo del 15 de diciembre de 2026.`,
+    `Sobre 1 salario mínimo de 2027, salud (${tasaCo(SMMLV_2027.salud_empleado_pct, 1).replace(",0", "")}) y pensión (${tasaCo(SMMLV_2027.pension_empleado_pct, 1).replace(",0", "")}) suman ${pesosCo(SMMLV_2027.descuento_8_pct)}, con un neto aproximado de ${pesosCo(SMMLV_2027.neto_aprox)} con auxilio.`,
+    `Para liquidar lo trabajado en 2026 (como cesantías e intereses que se pagan en enero y febrero de 2027) siguen aplicando los valores de 2026: ${pesosCo(sm.smmlv_cop)} y auxilio de ${pesosCo(sm.auxilio_transporte_cop)}.`,
   ];
 
   const jsonLd = [breadcrumbJsonLdCo(MIGAS), faqJsonLdCo(FAQS)];
@@ -197,50 +324,83 @@ export default async function SalarioMinimoColombiaPage({
 
         <header className="space-y-2.5">
           <p className="text-sm font-semibold text-emerald-700">
-            Ministerio del Trabajo · Parámetros laborales vigentes {sm.anio}
+            Colombia · Acuerdo salarial 2027 (pendiente de decreto)
           </p>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Salario mínimo en Colombia 2026: valor, auxilio y prestaciones
+            Salario mínimo en Colombia 2027: valor, auxilio y descuentos
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
-            Cifras oficiales vigentes en Colombia para {sm.anio}: SMMLV de{" "}
-            <strong className="font-semibold text-foreground">{pesosCo(sm.smmlv_cop)}</strong> y
-            auxilio de transporte de{" "}
+            El salario mínimo de 2027 en Colombia será de{" "}
             <strong className="font-semibold text-foreground">
-              {pesosCo(sm.auxilio_transporte_cop)}
+              {pesosCo(SMMLV_2027.smmlv_cop)}
             </strong>{" "}
-            ({pesosCo(sm.total_smmlv_mas_auxilio_cop)} en total), con deducciones de nómina y
-            liquidación de prestaciones sociales.
+            al mes, un 10,1 % más que en 2026. El auxilio de transporte sube a{" "}
+            <strong className="font-semibold text-foreground">
+              {pesosCo(SMMLV_2027.auxilio_transporte_cop)}
+            </strong>
+            . Gobierno, empresarios y sindicatos lo acordaron el 15 de diciembre de 2026, y falta
+            que se publique el decreto que lo oficializa. Rige desde el 1 de enero de 2027.
           </p>
         </header>
       </div>
 
-      <section aria-label="Valores oficiales 2026" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-label="Valores acordados para 2027" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <KpiCard
-          valor={pesosCo(sm.smmlv_cop)}
-          etiqueta="SMMLV 2026"
-          subtitulo="Decreto 1469 de 2025, mantenido por Decreto transitorio 0159/2026."
-          fuente="MinTrabajo"
+          valor={pesosCo(SMMLV_2027.smmlv_cop)}
+          etiqueta="Salario mínimo 2027"
+          delta="+10,1 % vs. 2026"
+          subtitulo="Acuerdo del 15 de diciembre de 2026. Pendiente de decreto oficial."
+          fuente="Actualícese"
           icono={<Briefcase className="size-4" aria-hidden="true" />}
           variante="primary"
         />
         <KpiCard
-          valor={pesosCo(sm.auxilio_transporte_cop)}
-          etiqueta="Auxilio de transporte 2026"
-          delta={`Tope ${pesosCo(sm.tope_auxilio_transporte_cop)}`}
-          subtitulo={`Aplica para salarios de hasta ${sm.tope_auxilio_transporte_smmlv} SMMLV.`}
-          fuente="Decreto 1470 de 2025"
+          valor={pesosCo(SMMLV_2027.auxilio_transporte_cop)}
+          etiqueta="Auxilio de transporte 2027"
+          delta={`Tope ${pesosCo(SMMLV_2027.tope_auxilio_transporte_cop)}`}
+          subtitulo={`Aplica para salarios de hasta ${SMMLV_2027.tope_auxilio_transporte_smmlv} SMMLV.`}
+          fuente="Acuerdo 2027"
           icono={<Bus className="size-4" aria-hidden="true" />}
         />
         <KpiCard
-          valor={pesosCo(sm.total_smmlv_mas_auxilio_cop)}
-          etiqueta="Total SMMLV + auxilio"
-          delta={`Neto aprox. ${pesosCo(netoSmmlvConAux)}`}
-          subtitulo={`Tras descontar ${pesosCo(descuentoSalud + descuentoPension)} de salud (4 %) y pensión (4 %).`}
-          fuente="Cálculo nómina 2026"
+          valor={pesosCo(SMMLV_2027.total_smmlv_mas_auxilio_cop)}
+          etiqueta="Total con auxilio 2027"
+          delta={`Neto aprox. ${pesosCo(SMMLV_2027.neto_aprox)}`}
+          subtitulo={`Tras descontar ${pesosCo(SMMLV_2027.descuento_8_pct)} de salud (4 %) y pensión (4 %).`}
+          fuente="Cálculo nómina 2027"
           icono={<Wallet className="size-4" aria-hidden="true" />}
         />
       </section>
+
+      <Card className="rounded-xl border border-border bg-card shadow-xs ring-0">
+        <CardHeader className="border-b border-border/60 pb-4">
+          <CardTitle id="comparativa-2026-2027" className="text-lg font-semibold text-foreground">
+            Comparación entre 2026 y 2027
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="overflow-x-auto p-0">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-muted/70 text-xs text-muted-foreground">
+              <tr>
+                <th className="px-5 py-3 font-medium">Concepto</th>
+                <th className="px-4 py-3 font-medium">2026</th>
+                <th className="px-5 py-3 font-medium">2027</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/70">
+              {tablaComparativa.map((fila) => (
+                <tr key={fila.concepto} className="hover:bg-muted/30">
+                  <td className="px-5 py-3 font-medium text-foreground">{fila.concepto}</td>
+                  <td className="px-4 py-3 tabular-nums text-muted-foreground">{fila.v2026}</td>
+                  <td className="px-5 py-3 font-semibold tabular-nums text-foreground">
+                    {fila.v2027}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </CardContent>
+      </Card>
 
       <section
         aria-labelledby="tabla-smmlv-titulo"
@@ -249,7 +409,7 @@ export default async function SalarioMinimoColombiaPage({
         <Card className="rounded-xl border border-border bg-card shadow-xs ring-0">
           <CardHeader className="border-b border-border/60 pb-4">
             <CardTitle id="tabla-smmlv-titulo" className="text-lg font-semibold text-foreground">
-              Tabla de 1 a 100 SMMLV en pesos colombianos (2026)
+              Tabla de 1 a 100 SMMLV en pesos colombianos (2027)
             </CardTitle>
           </CardHeader>
           <CardContent className="overflow-x-auto p-0">
@@ -262,7 +422,7 @@ export default async function SalarioMinimoColombiaPage({
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/70">
-                {tablaSmmlv.map((fila) => (
+                {tablaSmmlv2027.map((fila) => (
                   <tr key={fila.n} className="hover:bg-muted/30">
                     <td className="px-4 py-2.5 font-medium text-foreground">{fila.etiqueta}</td>
                     <td className="px-4 py-2.5 font-semibold tabular-nums text-foreground">
@@ -281,13 +441,19 @@ export default async function SalarioMinimoColombiaPage({
           auxilioTransporte={sm.auxilio_transporte_cop}
           topeAuxilioSmmlv={sm.tope_auxilio_transporte_smmlv}
           fspDesdeSmmlv={sm.fsp_desde_smmlv}
+          datos2027={{
+            smmlv: SMMLV_2027.smmlv_cop,
+            auxilioTransporte: SMMLV_2027.auxilio_transporte_cop,
+            topeAuxilioSmmlv: SMMLV_2027.tope_auxilio_transporte_smmlv,
+            fspDesdeSmmlv: SMMLV_2027.fsp_desde_smmlv,
+          }}
         />
       </section>
 
       <Card className="rounded-xl border border-border bg-card shadow-xs ring-0">
         <CardHeader className="border-b border-border/60 pb-4">
           <CardTitle className="text-lg font-semibold text-foreground">
-            Aportes, descuentos y prestaciones sociales en 2026
+            Aportes, descuentos y prestaciones sociales en 2027 (1 SMMLV)
           </CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto p-0">
@@ -301,7 +467,7 @@ export default async function SalarioMinimoColombiaPage({
               </tr>
             </thead>
             <tbody className="divide-y divide-border/70">
-              {filasAportes.map((fila) => (
+              {filasAportes2027.map((fila) => (
                 <tr key={fila.concepto} className="align-top hover:bg-muted/30">
                   <td className="px-5 py-3.5 font-medium text-foreground">{fila.concepto}</td>
                   <td className="px-4 py-3.5 text-muted-foreground">{fila.regla}</td>
@@ -324,10 +490,12 @@ export default async function SalarioMinimoColombiaPage({
       >
         <Info className="mt-0.5 size-4 shrink-0 text-slate-600" aria-hidden="true" />
         <p className="leading-relaxed">
-          <strong>Sobre el salario mínimo 2027:</strong> el decreto oficial para 2027 aún no se
-          publica. No inventamos ni proyectamos cifras antes de la publicación normativa del
-          Ministerio del Trabajo. Si liquidas salarios superiores a 95 UVT gravables, revisa
-          también nuestra guía de{" "}
+          <strong>Sobre el salario mínimo 2027:</strong> el 15 de diciembre de 2026, Gobierno,
+          empresarios y sindicatos acordaron un aumento del 10,1 %: salario mínimo de{" "}
+          {pesosCo(SMMLV_2027.smmlv_cop)} y auxilio de transporte de{" "}
+          {pesosCo(SMMLV_2027.auxilio_transporte_cop)}. Falta que se publique el decreto que lo
+          oficializa. Rige desde el 1 de enero de 2027. Si liquidas salarios superiores a 95 UVT
+          gravables, revisa también nuestra guía de{" "}
           <Link
             href="/co/guias/retencion-en-la-fuente-salarios-excel"
             className="font-semibold text-slate-900 underline underline-offset-4"
@@ -338,13 +506,91 @@ export default async function SalarioMinimoColombiaPage({
         </p>
       </div>
 
+      <section aria-labelledby="valores-2026" className="space-y-6">
+        <div className="space-y-1.5">
+          <h2 id="valores-2026" className="text-xl font-semibold tracking-tight text-foreground">
+            Valores de 2026
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            Los valores de 2026 (SMMLV de {pesosCo(sm.smmlv_cop)} y auxilio de transporte de{" "}
+            {pesosCo(sm.auxilio_transporte_cop)}) todavía se usan para liquidar lo trabajado en
+            2026, como las cesantías y sus intereses que se pagan en enero y febrero de 2027.
+          </p>
+        </div>
+
+        <Card className="rounded-xl border border-border bg-card shadow-xs ring-0">
+          <CardHeader className="border-b border-border/60 pb-4">
+            <CardTitle className="text-lg font-semibold text-foreground">
+              Tabla de 1 a 100 SMMLV en pesos colombianos (2026)
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="overflow-x-auto p-0">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-muted/70 text-xs text-muted-foreground">
+                <tr>
+                  <th className="px-4 py-2.5 font-medium">Salarios mínimos</th>
+                  <th className="px-4 py-2.5 font-medium">Valor mensual (COP)</th>
+                  <th className="px-4 py-2.5 font-medium">Referencia legal</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/70">
+                {tablaSmmlv2026.map((fila) => (
+                  <tr key={fila.n} className="hover:bg-muted/30">
+                    <td className="px-4 py-2.5 font-medium text-foreground">{fila.etiqueta}</td>
+                    <td className="px-4 py-2.5 font-semibold tabular-nums text-foreground">
+                      {fila.valor}
+                    </td>
+                    <td className="px-4 py-2.5 text-xs text-muted-foreground">{fila.detalle}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </CardContent>
+        </Card>
+
+        <Card className="rounded-xl border border-border bg-card shadow-xs ring-0">
+          <CardHeader className="border-b border-border/60 pb-4">
+            <CardTitle className="text-lg font-semibold text-foreground">
+              Aportes, descuentos y prestaciones sociales en 2026
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="overflow-x-auto p-0">
+            <table className="w-full min-w-[680px] text-left text-sm">
+              <thead className="bg-muted/70 text-xs text-muted-foreground">
+                <tr>
+                  <th className="px-5 py-3 font-medium">Concepto</th>
+                  <th className="px-4 py-3 font-medium">Regla legal</th>
+                  <th className="px-4 py-3 font-medium">Referencia 1 SMMLV</th>
+                  <th className="px-5 py-3 font-medium">Detalle</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/70">
+                {filasAportes2026.map((fila) => (
+                  <tr key={fila.concepto} className="align-top hover:bg-muted/30">
+                    <td className="px-5 py-3.5 font-medium text-foreground">{fila.concepto}</td>
+                    <td className="px-4 py-3.5 text-muted-foreground">{fila.regla}</td>
+                    <td className="px-4 py-3.5 font-semibold tabular-nums text-foreground">
+                      {fila.valor1Smmlv}
+                    </td>
+                    <td className="px-5 py-3.5 text-xs leading-relaxed text-muted-foreground">
+                      {fila.nota}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </CardContent>
+        </Card>
+      </section>
+
       <section aria-labelledby="guias-nomina-titulo" className="space-y-4">
         <div>
           <h2 id="guias-nomina-titulo" className="text-xl font-semibold tracking-tight text-foreground">
-            Calcula tu nómina y prestaciones con nuestras 5 guías en Excel
+            Calcula tu nómina y prestaciones con nuestras guías en Excel
           </h2>
           <p className="text-sm text-muted-foreground">
-            Incluyen fórmulas listas y plantillas descargables configuradas con el SMMLV 2026.
+            Incluyen fórmulas listas y plantillas descargables configuradas con el SMMLV 2026 para
+            liquidar el cierre del año.
           </p>
         </div>
 
@@ -376,7 +622,7 @@ export default async function SalarioMinimoColombiaPage({
 
       <EnResumen
         frases={resumenFrases}
-        fuente={`Fuentes: ${sm.fuentes.smmlv} | ${sm.fuentes.auxilio_transporte}`}
+        fuente={`Fuentes: Acuerdo salarial 2027 (Actualícese, 15 de diciembre de 2026) | Decretos 2026: ${sm.fuentes.smmlv} | ${sm.fuentes.auxilio_transporte}`}
       />
 
       <Card className="rounded-xl border border-border bg-card shadow-xs ring-0">
@@ -475,18 +721,27 @@ export default async function SalarioMinimoColombiaPage({
         >
           horas extras y recargos en Excel (Colombia)
         </Link>{" "}
-        con el SMMLV vigente.
+        con el SMMLV de 2026.
       </p>
 
       <p className="text-xs text-muted-foreground">
-        Referencia normativa:{" "}
+        Fuentes:{" "}
+        <a
+          href={FUENTE_ACUERDO_2027_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-foreground"
+        >
+          Acuerdo del salario mínimo 2027 (Actualícese)
+        </a>{" "}
+        y{" "}
         <a
           href={sm.fuentes.mintrabajo_url}
           target="_blank"
           rel="noopener noreferrer"
           className="underline hover:text-foreground"
         >
-          Ministerio del Trabajo de Colombia
+          Ministerio del Trabajo de Colombia (decretos 2026)
         </a>
         .
       </p>

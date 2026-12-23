@@ -24,6 +24,7 @@ import { GUIAS_PASO_A_PASO_CO } from "@/lib/guias/paso-a-paso-co";
 import { GUIAS_PASO_A_PASO_MX } from "@/lib/guias/paso-a-paso-mx";
 import { GUIAS_PASO_A_PASO_AR } from "@/lib/guias/paso-a-paso-ar";
 import { GUIAS_PASO_A_PASO_UY } from "@/lib/guias/paso-a-paso-uy";
+import { GUIAS_PASO_A_PASO_EC } from "@/lib/guias/paso-a-paso-ec";
 import { tiempoLecturaPasoAPaso } from "@/lib/guias/paso-a-paso-seo";
 import type { GuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 import { fechaActualizado, metaDescripcionGuia } from "@/lib/guias/precio";
@@ -356,7 +357,9 @@ export default async function GuiasPaisPage({ params }: { params: Promise<Params
           ? GUIAS_PASO_A_PASO_AR
           : pais === "uy"
             ? GUIAS_PASO_A_PASO_UY
-            : null;
+            : pais === "ec"
+              ? GUIAS_PASO_A_PASO_EC
+              : null;
 
   if (pasoLocalesPorPais) {
     const tarjetasLocales = tarjetasLocalesPasoAPaso(pasoLocalesPorPais, pais, nombre);

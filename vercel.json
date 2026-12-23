@@ -1066,6 +1066,10 @@
     {
       "source": "/ar/(.*\\.(?:csv|xlsx))",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/ec/(.*\\.(?:csv|xlsx))",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ],
   "crons": [

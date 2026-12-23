@@ -92,6 +92,7 @@ const MONEDA_POR_PAIS: Record<PaisGuiaPasoAPaso, string> = {
   mx: "MXN",
   ar: "ARS",
   uy: "UYU",
+  ec: "USD",
 };
 
 const LOCALE_POR_PAIS: Record<PaisGuiaPasoAPaso, { og: string; lang: string; tag: string }> = {
@@ -101,6 +102,7 @@ const LOCALE_POR_PAIS: Record<PaisGuiaPasoAPaso, { og: string; lang: string; tag
   mx: { og: "es_MX", lang: "es-MX", tag: "México" },
   ar: { og: "es_AR", lang: "es-AR", tag: "Argentina" },
   uy: { og: "es_UY", lang: "es-UY", tag: "Uruguay" },
+  ec: { og: "es_EC", lang: "es-EC", tag: "Ecuador" },
 };
 
 export function rutaGuiaPasoAPaso(guia: Pick<GuiaPasoAPaso, "slug" | "pais">): string {

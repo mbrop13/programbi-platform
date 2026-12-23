@@ -134,6 +134,147 @@ export function getAllActiveSchedules(schedules: CourseSchedule[]): CourseSchedu
     .sort((a, b) => new Date(a.start_date).getTime() - new Date(b.start_date).getTime());
 }
 
+export interface UpcomingStartItem {
+  key: string;
+  courseLabel: string;
+  startDateIso: string;
+  parte: string;
+  dias: string;
+  time: string;
+  href: string;
+}
+
+function formatParteSinAnio(dateStr: string, scheduleTime: string, scheduleDays: string, timeZone: string): string {
+  const conv = convertSchedule(dateStr, scheduleTime, scheduleDays, timeZone);
+  const sinComaNiAnio = conv.dateFormatted
+    .replace(",", "")
+    .replace(/\s+de\s+\d{4}$/, "")
+    .trim();
+  return sinComaNiAnio.charAt(0).toUpperCase() + sinComaNiAnio.slice(1);
+}
+
+function formatDiasFrase(days: string): string {
+  const lower = days.trim().toLowerCase();
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
+}
+
+/**
+ * Construye la tabla ordenada de "Próximos inicios" para la portada a partir
+ * de las mismas cohortes activas que usan las fichas. Las fechas pasadas se
+ * descartan solas.
+ */
+export function buildUpcomingStarts(
+  schedules: CourseSchedule[],
+  timeZone: string,
+  catalogTitles?: Record<string, string>,
+  referenceNow: Date = new Date()
+): UpcomingStartItem[] {
+  const todayStart = new Date(referenceNow);
+  todayStart.setHours(0, 0, 0, 0);
+
+  const futureActive = schedules
+    .filter(
+      (s) =>
+        s.is_active !== false &&
+        new Date(`${s.start_date}T12:00:00`) >= todayStart
+    )
+    .sort(
+      (a, b) =>
+        new Date(`${a.start_date}T12:00:00`).getTime() -
+        new Date(`${b.start_date}T12:00:00`).getTime()
+    );
+
+  const itemsByKey = new Map<string, UpcomingStartItem>();
+
+  for (const s of futureActive) {
+    const isAvanzado = /avanzado/i.test(s.level_name);
+    let key: string;
+    let courseLabel: string;
+    let href: string;
+
+    if (s.course_slug === "power-bi") {
+      if (isAvanzado) {
+        key = "power-bi-avanzado";
+        courseLabel = "Power BI Avanzado";
+        href = "/cursos/power-bi#nivel-avanzado";
+      } else {
+        key = "power-bi-basico";
+        courseLabel = "Power BI Básico-Intermedio";
+        href = "/cursos/power-bi";
+      }
+    } else if (s.course_slug === "claude") {
+      key = "claude";
+      courseLabel = "Claude";
+      href = "/cursos/claude";
+    } else if (s.course_slug === "python") {
+      key = isAvanzado ? "python-avanzado" : "python";
+      courseLabel = isAvanzado ? "Python para Datos Avanzado" : "Python para Datos";
+      href = isAvanzado ? "/cursos/python#nivel-avanzado" : "/cursos/python";
+    } else if (s.course_slug === "sql-server") {
+      key = isAvanzado ? "sql-server-avanzado" : "sql-server";
+      courseLabel = isAvanzado ? "SQL Server Avanzado" : "SQL Server";
+      href = isAvanzado ? "/cursos/sql-server#nivel-avanzado" : "/cursos/sql-server";
+    } else {
+      const baseTitle = catalogTitles?.[s.course_slug] ?? s.course_slug;
+      key = isAvanzado ? `${s.course_slug}-avanzado` : s.course_slug;
+      courseLabel = isAvanzado ? `${baseTitle} Avanzado` : baseTitle;
+      href = isAvanzado
+        ? `/cursos/${s.course_slug}#nivel-avanzado`
+        : `/cursos/${s.course_slug}`;
+    }
+
+    if (itemsByKey.has(key)) continue;
+
+    const conv = convertSchedule(s.start_date, s.schedule_time, s.schedule_days, timeZone);
+    itemsByKey.set(key, {
+      key,
+      courseLabel,
+      startDateIso: s.start_date,
+      parte: formatParteSinAnio(s.start_date, s.schedule_time, s.schedule_days, timeZone),
+      dias: formatDiasFrase(conv.days),
+      time: conv.time,
+      href,
+    });
+  }
+
+  // Síntesis del programa Análisis de Datos desde las cohortes de entrada de SQL, Power BI y Python.
+  const analisisBase = futureActive.find(
+    (s) =>
+      analisisDeDatosSlugs.includes(s.course_slug) &&
+      (s.level_name === "Básico" || s.level_name === "Intermedio")
+  );
+  if (analisisBase) {
+    const conv = convertSchedule(
+      analisisBase.start_date,
+      analisisBase.schedule_time,
+      analisisBase.schedule_days,
+      timeZone
+    );
+    itemsByKey.set("analisis-de-datos", {
+      key: "analisis-de-datos",
+      courseLabel: "Análisis de Datos: SQL, Power BI y Python",
+      startDateIso: analisisBase.start_date,
+      parte: formatParteSinAnio(
+        analisisBase.start_date,
+        analisisBase.schedule_time,
+        analisisBase.schedule_days,
+        timeZone
+      ),
+      dias: formatDiasFrase(conv.days),
+      time: conv.time,
+      href: "/cursos/analisis-de-datos",
+    });
+  }
+
+  return [...itemsByKey.values()].sort((a, b) => {
+    const cmp = a.startDateIso.localeCompare(b.startDateIso);
+    if (cmp !== 0) return cmp;
+    if (a.key === "analisis-de-datos") return -1;
+    if (b.key === "analisis-de-datos") return 1;
+    return a.courseLabel.localeCompare(b.courseLabel, "es");
+  });
+}
+
 export interface CountryConfig {
   code: string; // ISO 2-letter code in lowercase
   name: string;

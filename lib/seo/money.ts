@@ -384,8 +384,11 @@ export const COURSE_SEO: Record<
   },
   claude: {
     title: "Curso de Claude en Chile: en vivo y con certificado",
+    titleCl: "Curso de Claude en Chile, en vivo: 20 horas y certificado",
     description:
       "Curso de Claude en Chile, 20 h en vivo: Chat Multimodal, Cowork, Excel, PowerPoint, Proyectos, Skills, Conectores, MCP, Plugins, Artefactos, Dispatch y Claude Code.",
+    descriptionCl:
+      "Aprende Claude desde cero en clases en vivo por Zoom. Excel, PowerPoint, proyectos, conectores y Claude Code. Clases en vivo con certificado.",
     h1: "Curso de Claude en vivo en Chile",
     audience:
       "Para profesionales, analistas y equipos que quieren dominar Claude AI en Chat Multimodal, Cowork, Excel, PowerPoint, Proyectos, Skills, Conectores, MCP, Plugins, Artefactos, Dispatch y Claude Code.",

@@ -4,11 +4,11 @@ import { PLANTILLAS_COLOMBIA_2026 } from "@/lib/leads-magnet";
 export const guia: GuiaPasoAPaso = {
   slug: "intereses-de-cesantias-excel",
   pais: "co",
-  title: "Intereses de cesantías 2026 en Excel: fórmula y guía",
-  meta: "Calcula los intereses de cesantías 2026 en Excel para Colombia: fórmula (Cesantias * Dias * 0,12) / 360, hoja Parametros y plazo 31 de enero.",
-  h1: "Cómo calcular los intereses de cesantías en Excel (Colombia 2026)",
+  title: "Intereses de cesantías 2027 en Excel: fórmula y fecha",
+  meta: "Calcula en Excel los intereses de cesantías que se pagan en enero de 2027: fórmula del 12 %, ejemplo, plantilla gratis y fecha límite.",
+  h1: "Cómo calcular en Excel los intereses de cesantías que se pagan en 2027",
   subtitle:
-    "Construye en Excel la liquidación de intereses sobre cesantías al 12 % anual proporcional con hoja Parametros, cálculo exacto de días con DIAS360 y pago directo al trabajador antes del 31 de enero.",
+    "En enero y febrero de 2027 se pagan las cesantías de 2026. Los intereses vencen el 31 de enero y la consignación en el fondo, el 14 de febrero. Los dos días caen domingo, así que conviene pagar a más tardar el viernes 29 de enero y el viernes 12 de febrero. El cálculo se hace con el salario y el auxilio de 2026, no con los de 2027.",
   keywordPrincipal: "intereses de cesantias en excel",
   keywords: [
     "intereses de cesantias en excel",
@@ -20,18 +20,18 @@ export const guia: GuiaPasoAPaso = {
   cursoSecundario: "power-bi",
   herramienta: "Excel",
   nivel: "Básico",
-  updated: "2026-12-03",
+  updated: "2026-12-23",
   published: "2026-11-25",
   totalTimeIso: "PT15M",
   en30Segundos: {
     queLogras:
-      "Una plantilla en Excel que calcula las cesantías acumuladas del año y aplica la fórmula legal (Cesantias * Dias * 0,12) / 360 para pagar los intereses antes del 31 de enero.",
+      "Una plantilla en Excel que calcula las cesantías acumuladas del año y aplica la fórmula legal (Cesantias * Dias * 0,12) / 360 para pagar los intereses antes del 31 de enero de 2027.",
     herramienta: "Microsoft Excel (365, 2021, 2019 o Excel Web)",
     tiempo: "15 minutos",
     bullets: [
       "Hoja Parametros con tasa del 12 % anual (0,12), SMMLV 2026 ($1.750.905) y auxilio de transporte ($249.095).",
       "Fórmula exacta (Cesantias * Dias * 0,12) / 360 en español (;) e inglés (,).",
-      "Diferencia clara entre fecha de pago al trabajador (31 de enero) y consignación de cesantías al fondo (14 de febrero).",
+      "Diferencia clara entre fecha de pago al trabajador (31 de enero de 2027) y consignación de cesantías al fondo (14 de febrero de 2027).",
       "Plantilla descargable en .xlsx lista para nómina.",
     ],
   },
@@ -91,10 +91,10 @@ export const guia: GuiaPasoAPaso = {
       titulo: "Qué son los intereses de cesantías y cuándo vencen en Colombia",
       esPasoHowTo: true,
       resumenHowTo:
-        "Confirma la tasa del 12 % anual proporcional sobre el saldo de cesantías y la fecha límite de pago directo al trabajador: 31 de enero.",
+        "Confirma la tasa del 12 % anual proporcional sobre el saldo de cesantías y la fecha límite de pago directo al trabajador: 31 de enero de 2027.",
       parrafos: [
         "Todo empleador en Colombia debe pagar al trabajador intereses legales del 12 % anual (o proporcional por fracción de año) sobre el valor de las cesantías acumuladas al 31 de diciembre de cada año (Ley 52 de 1975).",
-        "A diferencia de las cesantías —que se consignan en el fondo hasta el 14 de febrero, como explicamos en la guía de [cálculo de cesantías 2026](/co/guias/cesantias-2026)—, los intereses de cesantías se pagan directamente al trabajador en su nómina a más tardar el 31 de enero del año siguiente.",
+        "A diferencia de las cesantías (que se consignan en el fondo hasta el 14 de febrero de 2027, como explicamos en la guía de [cálculo de cesantías 2026](/co/guias/cesantias-2026)), los intereses de cesantías se pagan directamente al trabajador en su nómina a más tardar el 31 de enero del año siguiente.",
       ],
       tabla: {
         caption: "Diferencias clave entre cesantías e intereses de cesantías",
@@ -113,7 +113,7 @@ export const guia: GuiaPasoAPaso = {
       resumenHowTo:
         "Centraliza la tasa del 12 %, los 360 días del año comercial y los valores de SMMLV y auxilio de transporte 2026.",
       parrafos: [
-        "En la hoja Parametros, registra la tasa de interés legal (0,12) en la celda B4 y la base de 360 días en B5, junto con el SMMLV 2026 ($1.750.905) y el auxilio de transporte ($249.095) definidos por MinTrabajo.",
+        "En la hoja Parametros, registra la tasa de interés legal (0,12) en la celda B4 y la base de 360 días en B5, junto con el SMMLV 2026 ($1.750.905) y el auxilio de transporte ($249.095) definidos por MinTrabajo. Puedes verificar esos valores en nuestra página de [salario mínimo en Colombia](/co/datos/salario-minimo).",
       ],
       tabla: {
         caption: "Celdas de la hoja Parametros para intereses de cesantías 2026",
@@ -177,7 +177,7 @@ export const guia: GuiaPasoAPaso = {
       error: "Consignar los intereses al fondo junto con las cesantías",
       causa: "Confundir el destinatario de ambas prestaciones.",
       solucion:
-        "Separa en tu planilla el pago de intereses (nómina del trabajador antes del 31 de enero) y la consignación de cesantías (fondo antes del 14 de febrero).",
+        "Separa en tu planilla el pago de intereses (nómina del trabajador antes del 31 de enero de 2027) y la consignación de cesantías (fondo antes del 14 de febrero de 2027).",
     },
     {
       error: "Usar 12 en lugar de 0,12 en la celda de tasa",
@@ -222,7 +222,7 @@ export const guia: GuiaPasoAPaso = {
       fuente: "MinTrabajo",
     },
     {
-      label: "Ley 52 de 1975 — Intereses sobre cesantías",
+      label: "Ley 52 de 1975: Intereses sobre cesantías",
       url: "https://www.suin-juriscol.gov.co",
       fuente: "SUIN-Juriscol",
     },
@@ -234,9 +234,9 @@ export const guia: GuiaPasoAPaso = {
       descripcion: "Domina fórmulas condicionales y plantillas laborales paso a paso.",
     },
     {
-      label: "Salario mínimo Colombia 2026",
+      label: "Salario mínimo Colombia",
       href: "/co/datos/salario-minimo",
-      descripcion: "Consulta SMMLV ($1.750.905) y auxilio de transporte ($249.095).",
+      descripcion: "Consulta los valores de 2026 ($1.750.905 y $249.095) y el acuerdo para 2027.",
     },
     {
       label: "Indicadores y datos de Colombia",

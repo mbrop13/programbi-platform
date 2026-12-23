@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { courses, getCourseBySlug, type Course } from "@/lib/data/courses";
 import { getCourseSyllabus } from "@/lib/data/syllabuses";
 import { getActivePromotions, getActiveSchedules, getMarketingDescription } from "@/lib/supabase/comunidad-ai";
-import type { CourseSchedule } from "@/lib/data/course-schedules";
+import { getNearestSchedule, type CourseSchedule } from "@/lib/data/course-schedules";
 import CourseDetailClient, { type RelatedCourseSummary } from "@/app/(marketing)/cursos/[slug]/CourseDetailClient";
 import CertificadoEjemploFicha from "@/components/marketing/CertificadoEjemploFicha";
 import BloquePaisFicha from "@/components/paises/BloquePaisFicha";
@@ -118,10 +118,23 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const dbDescription = await getMarketingDescription(slug);
   // Chile puede declarar el precio en la meta; los demás mercados usan la
   // versión sin monto porque su precio va en otra moneda.
-  const descripcionBase =
+  let descripcionBase =
     pais === ISO_CHILE && seo?.descriptionCl
       ? seo.descriptionCl
       : seo?.description || dbDescription || course.description;
+  if (slug === "claude" && pais === ISO_CHILE) {
+    const schedulesRaw = (await getActiveSchedules()) as CourseSchedule[];
+    const proximaClaude = getNearestSchedule(
+      schedulesRaw.filter((s) => s.course_slug === "claude" && s.is_active !== false)
+    );
+    if (proximaClaude) {
+      const fechaDiaMes = new Date(`${proximaClaude.start_date}T12:00:00`).toLocaleDateString(
+        "es-CL",
+        { day: "numeric", month: "long", timeZone: "America/Santiago" }
+      );
+      descripcionBase = `Aprende Claude desde cero en clases en vivo por Zoom. Excel, PowerPoint, proyectos, conectores y Claude Code. Parte el ${fechaDiaMes}, con certificado.`;
+    }
+  }
   const rawDescription = seoLocal ? seoLocal.description : localizarMercado(descripcionBase, pais);
   const description =
     pais === "do" && rawDescription.length > 155

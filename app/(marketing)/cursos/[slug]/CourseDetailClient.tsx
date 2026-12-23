@@ -621,6 +621,11 @@ export default function CourseDetailClient({
               <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl lg:leading-[1.12]">
                 {heading}
               </h1>
+              {course.slug === "claude" && pais === ISO_CHILE && view === "publico" ? (
+                <p className="mt-3 max-w-2xl text-base leading-relaxed text-mute">
+                  20 horas para usar Claude en tu trabajo de verdad: planillas, presentaciones, correos y tareas repetidas. Sin saber programar.
+                </p>
+              ) : null}
 
               <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-mute lg:mt-6">
                 <li className="inline-flex items-center gap-1.5">
@@ -628,7 +633,15 @@ export default function CourseDetailClient({
                 </li>
                 <li>En vivo por Zoom</li>
                 <li>Certificado</li>
-                {activeLevel ? <li>{activeLevel.name}</li> : null}
+                {activeLevel ? (
+                  <li>
+                    {course.slug === "claude" &&
+                    pais === ISO_CHILE &&
+                    activeLevel.name === "Completo"
+                      ? "Programa de nivel único"
+                      : activeLevel.name}
+                  </li>
+                ) : null}
               </ul>
 
               {!isEmpresa && (descuentoLocalCliente > 0 || giftCampaignActive) ? (

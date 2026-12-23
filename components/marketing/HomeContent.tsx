@@ -1,5 +1,6 @@
 import { Projects } from "./public/Projects";
 import HeroSection from "@/components/marketing/HeroSection";
+import ProximosInicios from "@/components/marketing/ProximosInicios";
 import LogoSlider from "@/components/marketing/LogoSlider";
 import Programs from "@/components/marketing/Programs";
 import Team from "@/components/marketing/Team";
@@ -17,10 +18,11 @@ import { courses } from "@/lib/data/courses";
 import { catalogHours, publicLevelCount } from "@/lib/data/course-views";
 import { getActivePromotions, getActiveSchedules } from "@/lib/supabase/comunidad-ai";
 import {
+  buildUpcomingStarts,
   formatShortDate,
-  getNearestSchedule,
   type CourseSchedule,
 } from "@/lib/data/course-schedules";
+import { zonaDe } from "@/lib/paises/horarios";
 import {
   ORG_ID,
   WEBSITE_ID,
@@ -95,28 +97,23 @@ export default async function HomeContent({
     getActivePromotions(),
   ]);
   const schedules = schedulesData as CourseSchedule[];
-  // Comparamos el primer nivel de cada ficha, incluido «Completo» en cursos como Claude.
-  const catalogo = new Map(courses.map((curso) => [curso.slug, curso]));
-  const activas = schedules
-    .filter((s) => catalogo.has(s.course_slug))
-    .map((s) => ({ ...s, is_active: s.is_active !== false }));
-  const deEntrada = activas.filter(
-    (s) => s.level_name === catalogo.get(s.course_slug)?.levels?.[0]?.name,
+  const titulosCatalogo = Object.fromEntries(
+    courses.map((curso) => [curso.slug, localizarMercado(curso.title, pais)])
   );
-  const cohorte = getNearestSchedule(deEntrada) ?? getNearestSchedule(activas);
-  const cursoCohorte = cohorte ? catalogo.get(cohorte.course_slug) : undefined;
-  const proximo =
-    cohorte && cursoCohorte
-      ? {
-          fecha: formatShortDate(cohorte.start_date),
-          curso: localizarMercado(cursoCohorte.title, pais),
-          href: rutaLocal(pais, `/cursos/${cursoCohorte.slug}`),
-        }
-      : null;
+  const proximosInicios = buildUpcomingStarts(schedules, zonaDe(pais), titulosCatalogo);
+  const primero = proximosInicios[0];
+  const proximo = primero
+    ? {
+        fecha: formatShortDate(primero.startDateIso),
+        curso: primero.courseLabel,
+        href: rutaLocal(pais, primero.href),
+      }
+    : null;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(homeJsonLd) }} />
       <HeroSection pais={pais} contenido={contenido} proximo={proximo} />
+      <ProximosInicios items={proximosInicios} pais={pais} />
       <LogoSlider />
       <Projects pais={pais} />
       <Programs
