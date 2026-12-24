@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
 import { GiftPromoPopover } from "@/components/regalos/GiftPromoPopover";
+import { NavidadBanner, NavidadDialog } from "@/components/campanas/Navidad2x1";
+import { useNavidad2x1 } from "@/components/campanas/useNavidad2x1";
 import { NAV_COURSE_GROUPS } from "@/lib/data/course-nav";
 import { trackNavRegistro } from "@/lib/analytics/marketing";
 import { ISO_CHILE } from "@/config/paises";
@@ -117,6 +119,8 @@ export default function Navbar() {
   const path = quitarPais(pathname);
   const useHomeHeader = path === "/" || /^\/(cursos|guias|empresas|datos)(?:\/|$)/.test(path);
   const paisNav = paisDesdeRuta(pathname) ?? ISO_CHILE;
+  const navidad = useNavidad2x1(paisNav === ISO_CHILE && !/^\/(pago|checkout|regalo\/)/.test(path));
+  const [navidadOpen, setNavidadOpen] = useState(false);
   const recursosLinks = RECURSOS_LINKS.flatMap((item) => {
     if (item.href === "/sueldos-analista-datos-chile") {
       if (paisNav === "pe" || paisNav === "mx" || paisNav === "ar") return [];
@@ -510,7 +514,7 @@ export default function Navbar() {
                               className="inline-flex items-center gap-1.5 rounded-full bg-[#F0F9FF] px-3 py-1 text-xs font-semibold text-[#0B63C5] no-underline hover:bg-[#E0F2FE]"
                             >
                               <Gift size={13} aria-hidden />
-                              Regala un curso (+{CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra)
+                              {navidad ? "Navidad 2×1 en cursos" : `Regala un curso (+${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra)`}
                             </Link>
                           ) : null}
                         </div>
@@ -569,19 +573,21 @@ export default function Navbar() {
               <>
                 <button
                   type="button"
-                  onClick={() => setIsGiftPopoverOpen((v) => !v)}
-                  aria-expanded={isGiftPopoverOpen}
-                  aria-label="Regalar un curso en Navidad"
+                  onClick={() => navidad ? setNavidadOpen(true) : setIsGiftPopoverOpen((v) => !v)}
+                  aria-expanded={navidad ? navidadOpen : isGiftPopoverOpen}
+                  aria-label={navidad ? "Regalar un curso con el 2×1 de Navidad" : "Regalar un curso en Navidad"}
+                  style={navidad ? { background: "#ffede9", color: "#981125" } : undefined}
                   className="relative inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-full bg-[#0B63C5]/10 text-[13.5px] font-semibold text-[#0B63C5] transition-colors hover:bg-[#0B63C5]/15 xl:w-auto xl:px-3.5"
                 >
                   <span className="relative inline-flex items-center justify-center">
                     <Gift size={17} aria-hidden />
                     <span
                       aria-hidden
+                      style={navidad ? { background: "#ac1729" } : undefined}
                       className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-[#38BDF8] ring-2 ring-canvas"
                     />
                   </span>
-                  <span className="hidden xl:inline">Regalar</span>
+                  <span className="hidden xl:inline">{navidad ? "Navidad 2×1" : "Regalar"}</span>
                 </button>
                 <GiftPromoPopover
                   open={isGiftPopoverOpen}
@@ -859,10 +865,10 @@ export default function Navbar() {
                   >
                     <span className="inline-flex items-center gap-2">
                       <Gift size={16} aria-hidden />
-                      Regala un curso en Navidad
+                      {navidad ? "Navidad para ti o un amigo" : "Regala un curso en Navidad"}
                     </span>
                     <span className="rounded-full bg-[#0B63C5] px-2 py-0.5 text-[11px] font-bold text-white">
-                      +{CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra
+                      {navidad ? "2×1" : `+${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra`}
                     </span>
                   </Link>
                 ) : null}
@@ -934,6 +940,12 @@ export default function Navbar() {
       </header>
 
       <div className={isNewsletter ? "h-[112px]" : "h-[72px]"} />
+      {navidad && (path === "/" || path === "/cursos") && (
+        <NavidadBanner onClick={() => setNavidadOpen(true)} />
+      )}
+      {navidad && navidadOpen && (
+        <NavidadDialog onClose={() => setNavidadOpen(false)} location="navbar" />
+      )}
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { esPago2x1 } from "@/lib/pago/regalo-2x1";
 import { createAdminClient } from "@/lib/supabase/server";
 import { getMPPayment } from "@/lib/mercadopago/client";
 import { tokenPorCuenta } from "@/lib/paises/cobro";
@@ -128,7 +129,18 @@ export async function GET(req: NextRequest) {
         paymentId: collectionId,
       });
 
+    const entregarRegalo = async () => {
+      if (!esPago2x1(payment.payment_method)) return;
+      try {
+        const { finalizeGiftPayment } = await import("@/lib/regalos/service");
+        const result = await finalizeGiftPayment({ commerceOrder: externalReference, paymentId: payment.id });
+        if (!result.ok) console.error("Regalo 2×1 pendiente de reintento", externalReference);
+      } catch (error) {
+        console.error("Regalo 2×1 pendiente de reintento por webhook", error);
+      }
+    };
     if (payment.status === "paid") {
+      await entregarRegalo();
       return destino("success");
     }
 
@@ -167,7 +179,7 @@ export async function GET(req: NextRequest) {
     }
 
     // Mark as paid conditionally (idempotent — webhook may have already done this)
-    const { data: claimedPayment } = await supabase
+    const { data: claimedPayment, error: claimError } = await supabase
       .from("payments")
       .update({
         status: "paid",
@@ -183,7 +195,9 @@ export async function GET(req: NextRequest) {
       .select("id")
       .maybeSingle();
 
+    if (claimError) return destino("pending");
     if (!claimedPayment) {
+      await entregarRegalo();
       return destino("success");
     }
 
@@ -330,6 +344,7 @@ export async function GET(req: NextRequest) {
       }
     }
 
+    await entregarRegalo();
     return destino("success");
 
   } catch (error: any) {

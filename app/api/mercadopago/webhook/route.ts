@@ -5,6 +5,7 @@ import { cuentaFirmaMercadoPago } from "@/lib/security/webhook-signature";
 import { tokenPorCuenta } from "@/lib/paises/cobro";
 import { mergePaymentMethodMetadata } from "@/lib/pago/confirmacion-token";
 import { pagoCorrespondeAOrden } from "@/lib/pago/verificar-pago";
+import { esPago2x1 } from "@/lib/pago/regalo-2x1";
 
 export async function POST(req: NextRequest) {
   try {
@@ -113,12 +114,20 @@ export async function POST(req: NextRequest) {
                const adminDb = createAdminClient();
 
                // Find the payment record by commerce order
-               const { data: paymentRecord } = await adminDb
+               const { data: paymentRecord, error: orderError } = await adminDb
                  .from("payments")
                  .select("id, user_id, course_id, status, amount, flow_order, payment_method")
                  .eq("flow_order", commerceOrder)
                  .maybeSingle();
 
+               if (orderError) throw orderError;
+               const entregarRegalo = async () => {
+                 if (!paymentRecord || !esPago2x1(paymentRecord.payment_method) ||
+                     !pagoCorrespondeAOrden(payment, commerceOrder, paymentRecord)) return;
+                 const { finalizeGiftPayment } = await import("@/lib/regalos/service");
+                 const result = await finalizeGiftPayment({ commerceOrder, paymentId: paymentRecord.id });
+                 if (!result.ok) throw new Error("Error al entregar el regalo 2×1");
+               };
                if (paymentRecord && paymentRecord.status !== "paid") {
                  if (!pagoCorrespondeAOrden(payment, commerceOrder, paymentRecord)) {
                    console.error(`❌ MP Webhook: el pago ${paymentId} no cuadra con la orden ${commerceOrder} (monto o moneda). Revisar a mano.`);
@@ -148,7 +157,7 @@ export async function POST(req: NextRequest) {
                  }
 
                  // Actualización condicional atómica para evitar doble procesamiento con /api/mp/return
-                 const { data: claimedPayment } = await adminDb
+                 const { data: claimedPayment, error: claimError } = await adminDb
                    .from("payments")
                    .update({
                      status: "paid",
@@ -164,7 +173,9 @@ export async function POST(req: NextRequest) {
                    .select("id")
                    .maybeSingle();
 
+                 if (claimError) throw claimError;
                  if (!claimedPayment) {
+                   await entregarRegalo();
                    console.log(`ℹ️ MP Webhook: Order ${commerceOrder} already claimed/processed, skipping.`);
                    return NextResponse.json({ success: true });
                  }
@@ -277,6 +288,8 @@ export async function POST(req: NextRequest) {
                } else if (paymentRecord?.status === "paid") {
                  console.log(`ℹ️ MP Webhook: Order ${commerceOrder} already processed, skipping.`);
                }
+               // Una entrega reintentada no debe repetir la inscripción ni la confirmación de compra.
+               await entregarRegalo();
              }
            }
            // ── Subscription One-Time Payment handling (existing logic) ──
@@ -334,6 +347,10 @@ export async function POST(req: NextRequest) {
                .eq("flow_order", commerceOrder)
                .maybeSingle();
              if (record?.payment_method?.startsWith("{")) {
+               if (esPago2x1(record.payment_method)) {
+                 const { handleGiftRefundOrChargeback } = await import("@/lib/regalos/service");
+                 await handleGiftRefundOrChargeback({ commerceOrder, reason: String(payment.status) });
+               }
                try {
                  await adminDb
                    .from("payments")

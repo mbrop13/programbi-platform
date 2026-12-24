@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { codigoNavidad2x1 } from "@/lib/campanas/navidad-2x1";
 import { headers } from "next/headers";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { courses } from "@/lib/data/courses";
@@ -47,6 +48,7 @@ interface StoredPaymentItem {
 }
 
 interface StoredPaymentMeta {
+  bonusTitle?: string;
   items: StoredPaymentItem[];
   pais?: string;
   currency?: string;
@@ -77,6 +79,7 @@ function parsePaymentMeta(raw: unknown): StoredPaymentMeta {
       const obj = data as Record<string, unknown>;
       return {
         items: Array.isArray(obj.items) ? (obj.items as StoredPaymentItem[]) : [],
+        bonusTitle: obj.campaign === codigoNavidad2x1 && typeof obj.bonusTitle === "string" ? obj.bonusTitle : undefined,
         pais: typeof obj.pais === "string" ? obj.pais : undefined,
         currency: typeof obj.currency === "string" ? obj.currency : undefined,
         method: typeof obj.method === "string" ? obj.method : undefined,
@@ -268,6 +271,7 @@ export default async function PagoConfirmacionPage({
   let buyerEmail = user?.email ?? "";
   let storedItems: StoredPaymentItem[] = [];
   let paymentMethodLabel: string | null = null;
+  let bonusTitle: string | undefined;
 
   const hasValidSig = Boolean(orderId && sig && verifyOrderConfirmationToken(orderId, sig));
 
@@ -277,13 +281,14 @@ export default async function PagoConfirmacionPage({
       const adminDb = createAdminClient();
       const { data: payment } = await adminDb
         .from("payments")
-        .select("user_id, course_id, amount, currency, payment_method")
+        .select("user_id, course_id, amount, currency, payment_method, status")
         .eq("flow_order", orderId)
         .maybeSingle();
 
       if (payment && (hasValidSig || (user && payment.user_id === user.id))) {
         const meta = parsePaymentMeta(payment.payment_method);
         storedItems = meta.items;
+        if (payment.status === "paid") bonusTitle = meta.bonusTitle;
         if (meta.pais) pais = normalizarPais(meta.pais);
         if (meta.currency || payment.currency) moneda = meta.currency || payment.currency || moneda;
         if (typeof payment.amount === "number" && payment.amount > 0) valor = payment.amount;
@@ -358,6 +363,7 @@ export default async function PagoConfirmacionPage({
       moneda={moneda}
       valor={valor}
       paymentMethod={paymentMethodLabel}
+      bonusTitle={bonusTitle}
       cursos={cursos}
       isAuthenticated={Boolean(user)}
       buyerEmail={buyerEmail}

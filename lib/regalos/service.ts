@@ -2,6 +2,7 @@ import "server-only";
 
 import { createAdminClient } from "@/lib/supabase/server";
 import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
+import { codigoNavidad2x1 } from "@/lib/campanas/navidad-2x1";
 import { SITE_URL } from "@/lib/seo";
 import {
   decryptGiftToken,
@@ -108,7 +109,8 @@ export async function finalizeGiftPayment(params: {
     .select("*")
     .maybeSingle();
 
-  if (updateErr || !updated) {
+  if (updateErr) return { ok: false };
+  if (!updated) {
     return { ok: true, giftId: existing.id, alreadyProcessed: true };
   }
 
@@ -129,7 +131,7 @@ export async function finalizeGiftPayment(params: {
   let buyerCouponDiscountPct: number | null = null;
   let buyerCouponExpiresAtIso: string | null = null;
 
-  if (campanaRegalosActiva(now.getTime()) && CAMPANA_REGALOS_CONFIG.cuponCompradorPct > 0) {
+  if (updated.campaign_code !== codigoNavidad2x1 && campanaRegalosActiva(now.getTime()) && CAMPANA_REGALOS_CONFIG.cuponCompradorPct > 0) {
     const couponExp = new Date(now.getTime() + CAMPANA_REGALOS_CONFIG.cuponCompradorVigenciaDias * 24 * 60 * 60 * 1000);
     const couponExpIso = couponExp.toISOString();
     const candidateCode = generateBuyerCouponCode();

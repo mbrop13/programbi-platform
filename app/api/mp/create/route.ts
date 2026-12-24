@@ -10,6 +10,8 @@ import { bloqueoPorMercado } from "@/lib/paises/arbitraje";
 import { resolveOrCreateGuestUser } from "@/lib/pago/guest-user";
 import { filtrarHorariosAsesoria, validarLineasCarrito } from "@/lib/pago/carrito";
 import { rateLimit } from "@/lib/rate-limit";
+import { inicioNavidad2x1, cierreNavidad2x1, navidad2x1Activa } from "@/lib/campanas/navidad-2x1";
+import { prepararRegalo2x1 } from "@/lib/pago/regalo-2x1";
 import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
 import { calcularPrecioRegalo } from "@/lib/regalos/pricing";
 import {
@@ -29,6 +31,10 @@ export async function POST(req: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser();
 
     const body = await req.json();
+    const conRegalo = body?.navidad2x1 != null;
+    if (conRegalo && (body.gift || body.pais !== "cl" || !navidad2x1Activa())) {
+      return NextResponse.json({ error: "El 2×1 no está disponible para esta compra. Revisa tu inscripción." }, { status: 409 });
+    }
 
     // ── Modo Regalo (compra de 1 curso como regalo) ──
     if (body?.gift && typeof body.gift === "object") {
@@ -620,6 +626,23 @@ export async function POST(req: NextRequest) {
     const { createMPPreference } = await import("@/lib/mercadopago/client");
     const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
+    const adminDb = createAdminClient();
+    let regalo = null;
+    if (conRegalo) {
+      const { cursos2x1 } = await import("@/lib/campanas/cursos-2x1");
+      const { data: schedules, error } = await adminDb.from("course_schedules").select("*").eq("is_active", true);
+      if (error) return NextResponse.json({ error: "No pudimos verificar las fechas del regalo. Vuelve a intentar." }, { status: 503 });
+      const name = user ? user.user_metadata?.full_name || user.user_metadata?.name : body.guestName;
+      const result = prepararRegalo2x1({
+        choice: body.navidad2x1, pais, commerceOrder,
+        buyer: { id: userId, email, name: String(name || "Estudiante ProgramBI").slice(0, 120) },
+        paid: validatedItems, amount: chargeAmount, currency: chargeCurrency,
+        catalog: cursos2x1({ schedules: schedules ?? [], promotions: activePromos, priceOverrides }),
+      });
+      if (!result.row) return NextResponse.json({ error: result.error }, { status: 409 });
+      regalo = result.row;
+    }
+
     const subjectStr = validatedItems.length === 1 
       ? `ProgramBI - ${validatedItems[0].title}`
       : `ProgramBI - ${validatedItems.length} cursos seleccionados`;
@@ -628,7 +651,7 @@ export async function POST(req: NextRequest) {
     // MP requires unit_price > 0 for each item. For multi-item carts,
     // we create a single consolidated item to ensure coupon math is exact.
     const mpItems = [{
-      title: subjectStr,
+      title: regalo ? `${subjectStr} · Navidad 2×1` : subjectStr,
       quantity: 1,
       unitPrice: chargeAmount,
       currencyId: chargeCurrency,
@@ -636,6 +659,10 @@ export async function POST(req: NextRequest) {
 
     const preference = await createMPPreference({
       items: mpItems,
+      ...(regalo && { validity: {
+        from: new Date(inicioNavidad2x1).toISOString(),
+        to: new Date(cierreNavidad2x1 - 1).toISOString(),
+      } }),
       accessToken: chargeToken,
       payerEmail: email,
       externalReference: commerceOrder,
@@ -647,6 +674,7 @@ export async function POST(req: NextRequest) {
       notificationUrl: `${APP_URL}/api/mercadopago/webhook`,
       metadata: {
         type: "course_purchase",
+        ...(regalo && { campaign: regalo.campaign_code }),
         user_id: userId,
         commerce_order: commerceOrder,
         pais,
@@ -656,7 +684,13 @@ export async function POST(req: NextRequest) {
     });
 
     // Save payment record
-    const adminDb = createAdminClient();
+    if (regalo) {
+      const { error } = await adminDb.from("course_gifts").insert(regalo);
+      if (error) {
+        console.error("No se pudo reservar el regalo de Navidad", error.code);
+        return NextResponse.json({ error: "No pudimos reservar el regalo. Inténtalo nuevamente." }, { status: 503 });
+      }
+    }
     
     // We try to get the id of the first course for relational data backwards compatibility
     const { data: firstCourseId } = await adminDb.from("courses").select("id").eq("slug", validatedItems[0].slug).maybeSingle();
@@ -666,6 +700,7 @@ export async function POST(req: NextRequest) {
     // Store cart data temporarily in payment_method so the webhook can retrieve it
     const tempMetadata = JSON.stringify({
       items: validatedItems,
+      ...(regalo && { campaign: regalo.campaign_code, bonusTitle: regalo.course_title }),
       slots: horarios,
       couponCode: couponCode || null,
       couponType,
@@ -690,10 +725,14 @@ export async function POST(req: NextRequest) {
     if (pricingVariant) paymentRow.pricing_variant = pricingVariant;
     const savePayment = () =>
       insertAttributed(req, paymentRow, row => adminDb.from("payments").insert(row as never));
-    const paymentInsert = await savePayment();
+    let paymentInsert = await savePayment();
     if (paymentInsert.error && paymentRow.pricing_variant) {
       delete paymentRow.pricing_variant;
-      await savePayment();
+      paymentInsert = await savePayment();
+    }
+    if (paymentInsert.error) {
+      console.error("No se pudo guardar la orden de pago", paymentInsert.error.code);
+      return NextResponse.json({ error: "No pudimos registrar la compra. Inténtalo nuevamente." }, { status: 503 });
     }
 
     // Save scheduling_slots as pending_payment

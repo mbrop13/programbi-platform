@@ -12,6 +12,7 @@ async function main() {
   await jiti.import("./tokens.test.ts");
   await jiti.import("./validation.test.ts");
   await jiti.import("./pricing.test.ts");
+  await jiti.import("./navidad-2x1.test.ts");
   await jiti.import("./qr-pdf.test.ts");
   await jiti.import("./cron-idempotency.test.ts");
   console.log("\n✅ Todas las pruebas de Regalos pasaron.");

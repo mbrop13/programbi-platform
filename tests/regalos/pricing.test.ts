@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { navidad2x1Activa } from "@/lib/campanas/navidad-2x1";
 import {
   CAMPANA_REGALOS_CONFIG,
   campanaRegalosActiva,
@@ -12,6 +13,13 @@ assert.equal(campanaRegalosActiva(localSantiagoToUtcMs("2026-12-15T23:59:59")), 
 assert.equal(campanaRegalosActiva(localSantiagoToUtcMs("2026-12-16T00:00:00")), true);
 assert.equal(campanaRegalosActiva(localSantiagoToUtcMs("2026-12-31T23:59:59")), true);
 assert.equal(campanaRegalosActiva(localSantiagoToUtcMs("2027-01-01T00:00:00")), false);
+
+// El 2×1 cierra a medianoche en Chile, independientemente del descuento habitual.
+assert.equal(navidad2x1Activa(Date.parse("2026-12-24T02:59:59.999Z")), false);
+assert.equal(navidad2x1Activa(Date.parse("2026-12-24T03:00:00Z")), true);
+assert.equal(navidad2x1Activa(Date.parse("2026-12-26T02:59:59.999Z")), true);
+assert.equal(navidad2x1Activa(Date.parse("2026-12-26T03:00:00Z")), false);
+assert.equal(campanaRegalosActiva(Date.parse("2026-12-26T03:00:00Z")), true);
 
 // 2. Mensaje de último minuto (22 a 24 dic America/Santiago)
 assert.equal(mensajeUltimoMinutoActivo(localSantiagoToUtcMs("2026-12-21T23:59:59")), false);

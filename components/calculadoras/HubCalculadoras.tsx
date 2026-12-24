@@ -19,6 +19,7 @@ const NOMBRE_PAIS: Record<PaisGuiaPasoAPaso, string> = {
   pe: "Perú",
   ar: "Argentina",
   uy: "Uruguay",
+  ec: "Ecuador",
 };
 
 export interface HubCalculadorasConfig {

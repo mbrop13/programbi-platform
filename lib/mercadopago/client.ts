@@ -169,6 +169,7 @@ export interface MPPreference {
 }
 
 export async function createMPPreference(data: {
+  validity?: { from: string; to: string };
   items: Array<{
     title: string;
     quantity: number;
@@ -202,6 +203,11 @@ export async function createMPPreference(data: {
       },
       external_reference: data.externalReference,
       metadata: data.metadata || {},
+      ...(data.validity && {
+        expires: true,
+        expiration_date_from: data.validity.from,
+        expiration_date_to: data.validity.to,
+      }),
       back_urls: data.backUrls,
       auto_return: data.autoReturn || "approved",
       ...(payload.notificationUrl ? { notification_url: payload.notificationUrl } : {}),

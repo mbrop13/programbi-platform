@@ -27,6 +27,7 @@ interface PagoConfirmacionProps {
   moneda: string;
   valor: number | null;
   paymentMethod: string | null;
+  bonusTitle?: string;
   cursos: ConfirmacionCurso[];
   isAuthenticated: boolean;
   buyerEmail: string;
@@ -122,6 +123,7 @@ export default function PagoConfirmacionClient({
   moneda,
   valor,
   paymentMethod,
+  bonusTitle,
   cursos,
   isAuthenticated,
   buyerEmail,
@@ -512,6 +514,12 @@ export default function PagoConfirmacionClient({
               </span>
             </div>
 
+            {bonusTitle && (
+              <div className="mb-4 rounded-2xl bg-rose-50 p-4 text-sm text-rose-950">
+                <strong>Navidad 2×1 · {bonusTitle} · $0</strong>
+                <p>Enviaremos al correo elegido el enlace para activar el regalo.</p>
+              </div>
+            )}
             {fullName || buyerEmail ? (
               <dl className="mt-4 space-y-2 border-b border-line pb-4 text-sm">
                 {fullName ? (
