@@ -1,6 +1,5 @@
 import { Projects } from "./public/Projects";
 import HeroSection from "@/components/marketing/HeroSection";
-import ProximosInicios from "@/components/marketing/ProximosInicios";
 import LogoSlider from "@/components/marketing/LogoSlider";
 import Programs from "@/components/marketing/Programs";
 import Team from "@/components/marketing/Team";
@@ -100,8 +99,7 @@ export default async function HomeContent({
   const titulosCatalogo = Object.fromEntries(
     courses.map((curso) => [curso.slug, localizarMercado(curso.title, pais)])
   );
-  const proximosInicios = buildUpcomingStarts(schedules, zonaDe(pais), titulosCatalogo);
-  const primero = proximosInicios[0];
+  const [primero] = buildUpcomingStarts(schedules, zonaDe(pais), titulosCatalogo);
   const proximo = primero
     ? {
         fecha: formatShortDate(primero.startDateIso),
@@ -113,7 +111,6 @@ export default async function HomeContent({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(homeJsonLd) }} />
       <HeroSection pais={pais} contenido={contenido} proximo={proximo} />
-      <ProximosInicios items={proximosInicios} pais={pais} />
       <LogoSlider />
       <Projects pais={pais} />
       <Programs
