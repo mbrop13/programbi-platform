@@ -8,8 +8,6 @@ import dynamic from "next/dynamic";
 import {
   Menu,
   X,
-  ChevronDown,
-  ArrowRight,
   LogOut,
   LayoutDashboard,
   UserCircle,
@@ -23,52 +21,38 @@ import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/reg
 import { GiftPromoPopover } from "@/components/regalos/GiftPromoPopover";
 import { NavidadBanner, NavidadDialog } from "@/components/campanas/Navidad2x1";
 import { useNavidad2x1 } from "@/components/campanas/useNavidad2x1";
-import { NAV_COURSE_GROUPS } from "@/lib/data/course-nav";
+import { DesktopLinks, MobileLinks } from "./NavDiscovery";
 import { trackNavRegistro } from "@/lib/analytics/marketing";
 import { ISO_CHILE } from "@/config/paises";
 import { etiquetaBoton } from "@/config/textos";
 import { esRutaLocalizable, paisDesdeRuta, quitarPais, rutaLocal } from "@/lib/paises/rutas";
 import header from "@/components/marketing/public/Header.module.css";
 import { esRutaIndexablePais } from "@/lib/seo/indexabilidad";
-import { COMUNIDAD_PUBLICA } from "@/lib/comunidad/visibilidad";
 import { paisesConHubCalculadoras } from "@/config/recursos";
 const AuthModal = dynamic(() => import("./AuthModal"), { ssr: false });
 const SupportModal = dynamic(() => import("./SupportModal"), { ssr: false });
 const ProfileSettingsModal = dynamic(() => import("./ProfileSettingsModal"), { ssr: false });
 
-const navLinks: Array<{
-  href: string;
-  label: string;
-  hasMega?: boolean;
-  hasRecursos?: boolean;
-}> = [
-  { href: "/cursos", label: "Ver Cursos", hasMega: true },
-  { href: "/plantillas", label: "Recursos", hasRecursos: true },
-  { href: "/empresas", label: "Empresas" },
-  ...(COMUNIDAD_PUBLICA ? [{ href: "/comunidad", label: "Comunidad" }] : []),
-  { href: "/guias", label: "Guías" },
-];
-
 const RECURSOS_LINKS = [
   {
     href: "/plantillas",
-    label: "Plantillas Power BI y SQL",
-    desc: "8 datasets, medidas DAX, SQL y Python gratis",
+    label: "Plantillas y datasets",
+    desc: "Archivos para Power BI, SQL y Python",
   },
   {
     href: "/simulador-pl-300",
     label: "Simulador PL-300",
-    desc: "40 preguntas tipo examen Microsoft en español",
+    desc: "40 preguntas de práctica en español",
   },
   {
     href: "/herramientas/excel-a-dax",
     label: "Conversor Excel a DAX",
-    desc: "Traduce 28 fórmulas de Excel a Power BI",
+    desc: "Convierte fórmulas para Power BI",
   },
   {
     href: "/sueldos-analista-datos-chile",
-    label: "Sueldos analista de datos Chile",
-    desc: "Benchmark salarial y calculadora Bruto ↔ Líquido",
+    label: "Sueldos en Chile",
+    desc: "Sueldo bruto y líquido de analistas",
   },
   {
     href: "/guias",
@@ -78,20 +62,14 @@ const RECURSOS_LINKS = [
   {
     href: "/datos",
     label: "Datos de Chile",
-    desc: "Desempleo, carreras, capacitación e IPC de Chile",
+    desc: "Empleo, carreras, capacitación e IPC",
   },
 ] as const;
-
-const courseGroups = NAV_COURSE_GROUPS;
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [isMobileCoursesOpen, setIsMobileCoursesOpen] = useState(false);
-  const [isMobileRecursosOpen, setIsMobileRecursosOpen] = useState(false);
-  const [isMegaOpen, setIsMegaOpen] = useState(false);
-  const [isRecursosOpen, setIsRecursosOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isGiftPopoverOpen, setIsGiftPopoverOpen] = useState(false);
   const giftCampaignActive = campanaRegalosActiva();
@@ -112,8 +90,6 @@ export default function Navbar() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  const megaTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const recursosTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const userMenuTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
   const path = quitarPais(pathname);
@@ -128,7 +104,7 @@ export default function Navbar() {
         return [
           {
             href: "/co/datos/carreras/cuanto-gana-un-analista-de-datos",
-            label: "Sueldo analista de datos Colombia",
+            label: "Sueldos en Colombia",
             desc: "Referencia salarial y salida laboral en Colombia",
           },
         ];
@@ -181,7 +157,7 @@ export default function Navbar() {
         {
           href: paisNav === ISO_CHILE ? "/calculadoras" : `/${paisNav}/calculadoras`,
           label: "Calculadoras",
-          desc: "Calculadoras laborales y de impuestos con plantilla Excel",
+          desc: "Sueldos e impuestos en Excel",
         },
         ...recursosLinks.slice(2),
       ]
@@ -192,6 +168,15 @@ export default function Navbar() {
     const base = href.split("?")[0]?.split("#")[0] || "/";
     if (!esRutaLocalizable(base)) return href;
     return esRutaIndexablePais(paisNav, base) ? hrefLocal(href) : href;
+  };
+  const menuProps = {
+    pais: paisNav,
+    hrefNav,
+    guidesHref: hrefNav("/guias"),
+    resources: recursosLinksConCalculadoras.map(item => ({ ...item, href: hrefNav(item.href) })),
+    giftLabel: giftCampaignActive
+      ? navidad ? "Navidad 2×1 en cursos" : `Regala un curso (+${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra)`
+      : undefined,
   };
   const isNewsletter = pathname?.startsWith("/blog");
 
@@ -231,8 +216,6 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!isHidden) return;
-    setIsMegaOpen(false);
-    setIsRecursosOpen(false);
     setIsUserMenuOpen(false);
   }, [isHidden]);
 
@@ -334,13 +317,6 @@ export default function Navbar() {
   }, [user]);
 
   useEffect(() => {
-    if (!isMobileOpen) {
-      setIsMobileCoursesOpen(false);
-      setIsMobileRecursosOpen(false);
-    }
-  }, [isMobileOpen]);
-
-  useEffect(() => {
     document.body.style.overflow = isMobileOpen || authModal.isOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -349,30 +325,21 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!isMobileOpen) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const close = () => setIsMobileOpen(false);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsMobileOpen(false);
+      if (e.key === "Escape") {
+        close();
+        document.querySelector<HTMLButtonElement>('[aria-controls="mobile-nav"]')?.focus();
+      }
     };
+    desktop.addEventListener("change", close);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      desktop.removeEventListener("change", close);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [isMobileOpen]);
-
-  const handleMegaEnter = () => {
-    if (megaTimeout.current) clearTimeout(megaTimeout.current);
-    setIsMegaOpen(true);
-  };
-
-  const handleMegaLeave = () => {
-    megaTimeout.current = setTimeout(() => setIsMegaOpen(false), 150);
-  };
-
-  const handleRecursosEnter = () => {
-    if (recursosTimeout.current) clearTimeout(recursosTimeout.current);
-    setIsRecursosOpen(true);
-  };
-
-  const handleRecursosLeave = () => {
-    recursosTimeout.current = setTimeout(() => setIsRecursosOpen(false), 150);
-  };
 
   const handleUserMenuEnter = () => {
     if (userMenuTimeout.current) clearTimeout(userMenuTimeout.current);
@@ -446,127 +413,7 @@ export default function Navbar() {
             />
           </Link>
 
-          <nav className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-5 text-[14.5px] font-medium text-mute lg:flex xl:gap-7" aria-label="Principal">
-            {navLinks.map((link) =>
-              link.hasMega ? (
-                <div
-                  key={link.href}
-                  className="relative"
-                  onMouseEnter={handleMegaEnter}
-                  onMouseLeave={handleMegaLeave}
-                >
-                  <Link href={hrefNav(link.href)} className="inline-flex items-center gap-1 transition-colors hover:text-ink no-underline">
-                    {link.label}
-                    <ChevronDown size={14} className={isMegaOpen ? "rotate-180" : ""} />
-                  </Link>
-
-                  {isMegaOpen ? (
-                      <div
-                        className="absolute top-[calc(100%+14px)] left-1/2 w-[680px] -translate-x-1/2 overflow-hidden rounded-[22px] border border-line bg-paper shadow-[0_25px_80px_rgba(23,23,22,0.10)]"
-                        onMouseEnter={handleMegaEnter}
-                        onMouseLeave={handleMegaLeave}
-                      >
-                        <div className="grid grid-cols-3 gap-6 px-5 py-5">
-                          {courseGroups.map((group) => (
-                            <div key={group.id}>
-                              <p className="text-xs font-semibold text-mute">{group.label}</p>
-                              <ul className="mt-2">
-                                {group.items.map((course) => (
-                                  <li key={course.slug}>
-                                    <Link
-                                      href={hrefLocal(`/cursos/${course.slug}`)}
-                                      onClick={() => setIsMegaOpen(false)}
-                                      className="flex items-center gap-2.5 rounded-md px-1.5 py-2 no-underline transition-colors hover:bg-wash"
-                                    >
-                                      <span className="relative aspect-video w-14 shrink-0 overflow-hidden rounded-md border border-line bg-wash">
-                                        <Image
-                                          src={course.imageUrl}
-                                          alt={course.title}
-                                          fill
-                                          sizes="56px"
-                                          className="object-cover"
-                                        />
-                                      </span>
-                                      <span className="min-w-0 flex-1">
-                                        <span className="block line-clamp-2 text-sm font-semibold leading-tight text-ink">
-                                          {course.title}
-                                        </span>
-                                      </span>
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          ))}
-                        </div>
-                        <div className="flex items-center justify-between border-t border-line px-5 py-3">
-                          <Link
-                            href={hrefLocal("/cursos")}
-                            onClick={() => setIsMegaOpen(false)}
-                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink no-underline"
-                          >
-                            Ver todos los cursos <ArrowRight size={14} />
-                          </Link>
-                          {giftCampaignActive ? (
-                            <Link
-                              href="/regalo"
-                              onClick={() => setIsMegaOpen(false)}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-[#F0F9FF] px-3 py-1 text-xs font-semibold text-[#0B63C5] no-underline hover:bg-[#E0F2FE]"
-                            >
-                              <Gift size={13} aria-hidden />
-                              {navidad ? "Navidad 2×1 en cursos" : `Regala un curso (+${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra)`}
-                            </Link>
-                          ) : null}
-                        </div>
-                      </div>
-                  ) : null}
-                </div>
-              ) : link.hasRecursos ? (
-                <div
-                  key={link.href}
-                  className="relative"
-                  onMouseEnter={handleRecursosEnter}
-                  onMouseLeave={handleRecursosLeave}
-                >
-                  <Link href={hrefNav(link.href)} className="inline-flex items-center gap-1 transition-colors hover:text-ink no-underline">
-                    {link.label}
-                    <ChevronDown size={14} className={isRecursosOpen ? "rotate-180" : ""} />
-                  </Link>
-
-                  {isRecursosOpen ? (
-                    <div
-                      className="absolute top-[calc(100%+14px)] left-1/2 w-[340px] -translate-x-1/2 overflow-hidden rounded-[22px] border border-line bg-paper p-2.5 shadow-[0_25px_80px_rgba(23,23,22,0.10)]"
-                      onMouseEnter={handleRecursosEnter}
-                      onMouseLeave={handleRecursosLeave}
-                    >
-                      <ul className="space-y-0.5">
-                        {recursosLinksConCalculadoras.map((item) => (
-                          <li key={item.href}>
-                            <Link
-                              href={hrefNav(item.href)}
-                              onClick={() => setIsRecursosOpen(false)}
-                              className="block rounded-xl px-3 py-2.5 no-underline transition-colors hover:bg-wash"
-                            >
-                              <span className="block text-sm font-semibold leading-tight text-ink">
-                                {item.label}
-                              </span>
-                              <span className="mt-0.5 block text-xs leading-snug text-mute">
-                                {item.desc}
-                              </span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : null}
-                </div>
-              ) : (
-                <Link key={link.href} href={hrefNav(link.href)} className="transition-colors hover:text-ink no-underline">
-                  {link.label}
-                </Link>
-              )
-            )}
-          </nav>
+          <DesktopLinks key={pathname + String(isHidden)} {...menuProps} />
 
           <div className="relative z-10 ml-auto flex items-center justify-end gap-2.5 lg:min-w-[17.5rem]">
             {giftCampaignActive ? (
@@ -760,114 +607,29 @@ export default function Navbar() {
           </div>
         )}
 
+        {isMobileOpen && (
+          <div aria-hidden className={header.veil} onClick={() => setIsMobileOpen(false)} />
+        )}
         {isMobileOpen ? (
           <div
             id="mobile-nav"
-            className="absolute inset-x-0 top-[72px] max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-b border-line bg-canvas px-4 py-5 lg:hidden"
+            className={header.mobilePanel}
           >
             <nav className="flex flex-col" aria-label="Móvil">
-              {navLinks.map((link) =>
-                link.hasMega ? (
-                  <div key={link.href} className="border-b border-line py-1">
-                    <button
-                      type="button"
-                      onClick={() => setIsMobileCoursesOpen((v) => !v)}
-                      aria-expanded={isMobileCoursesOpen}
-                      className="flex w-full items-center justify-between py-3 text-left"
-                    >
-                      <span className="text-lg font-medium text-ink">Cursos</span>
-                      <ChevronDown
-                        size={18}
-                        className={`text-mute transition-transform ${isMobileCoursesOpen ? "rotate-180" : ""}`}
-                      />
-                    </button>
-                    {isMobileCoursesOpen ? (
-                      <div className="pb-3">
-                        {courseGroups.map((group) => (
-                          <div key={group.id} className="mt-3 first:mt-0">
-                            <p className="px-1 text-xs font-semibold text-faint">{group.label}</p>
-                            <ul className="mt-1">
-                              {group.items.map((course) => (
-                                <li key={course.slug}>
-                                  <Link
-                                    href={hrefLocal(`/cursos/${course.slug}`)}
-                                    onClick={() => setIsMobileOpen(false)}
-                                    className="block rounded-md px-1 py-2.5 no-underline"
-                                  >
-                                    <span className="text-[15px] font-medium text-ink">{course.title}</span>
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                        <Link
-                          href={hrefLocal("/cursos")}
-                          onClick={() => setIsMobileOpen(false)}
-                          className="mt-2 inline-flex items-center gap-1.5 px-1 py-2 text-sm font-semibold text-ink no-underline"
-                        >
-                          Ver todos los cursos <ArrowRight size={14} />
-                        </Link>
-                      </div>
-                    ) : null}
-                  </div>
-                ) : link.hasRecursos ? (
-                  <div key={link.href} className="border-b border-line py-1">
-                    <button
-                      type="button"
-                      onClick={() => setIsMobileRecursosOpen((v) => !v)}
-                      aria-expanded={isMobileRecursosOpen}
-                      className="flex w-full items-center justify-between py-3 text-left"
-                    >
-                      <span className="text-lg font-medium text-ink">{link.label}</span>
-                      <ChevronDown
-                        size={18}
-                        className={`text-mute transition-transform ${isMobileRecursosOpen ? "rotate-180" : ""}`}
-                      />
-                    </button>
-                    {isMobileRecursosOpen ? (
-                      <div className="pb-3">
-                        <ul className="space-y-1">
-                          {recursosLinksConCalculadoras.map((item) => (
-                            <li key={item.href}>
-                              <Link
-                                href={hrefNav(item.href)}
-                                onClick={() => setIsMobileOpen(false)}
-                                className="block rounded-md px-1 py-2 no-underline"
-                              >
-                                <span className="block text-[15px] font-medium text-ink">{item.label}</span>
-                                <span className="block text-xs text-mute">{item.desc}</span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ) : null}
-                  </div>
-                ) : (
-                  <Link
-                    key={link.href}
-                    href={hrefNav(link.href)}
-                    onClick={() => setIsMobileOpen(false)}
-                    className="border-b border-line py-3 text-lg font-medium text-ink no-underline"
-                  >
-                    {link.label}
-                  </Link>
-                )
-              )}
+              <MobileLinks {...menuProps} onNavigate={() => setIsMobileOpen(false)} />
 
               <div className="flex flex-col gap-1 pt-4">
                 {giftCampaignActive ? (
                   <Link
                     href="/regalo"
                     onClick={() => setIsMobileOpen(false)}
-                    className="mb-2 inline-flex min-h-[44px] items-center justify-between rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-2.5 text-sm font-semibold text-[#0B63C5] no-underline"
+                    className={header.mobileGift}
                   >
                     <span className="inline-flex items-center gap-2">
                       <Gift size={16} aria-hidden />
                       {navidad ? "Navidad para ti o un amigo" : "Regala un curso en Navidad"}
                     </span>
-                    <span className="rounded-full bg-[#0B63C5] px-2 py-0.5 text-[11px] font-bold text-white">
+                    <span className={header.bonus}>
                       {navidad ? "2×1" : `+${CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra`}
                     </span>
                   </Link>

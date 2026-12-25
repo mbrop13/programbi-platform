@@ -1,5 +1,50 @@
 .brand { display: none; }
 
+.veil {
+  position:absolute;
+  inset:72px 0 auto;
+  height:calc(100dvh - 72px);
+  background:rgba(29,32,40,.12);
+  backdrop-filter:blur(5px);
+}
+
+.mobilePanel {
+  position:absolute;
+  inset:72px 0 auto;
+  max-height:calc(100dvh - 72px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:4px max(18px, calc((100% - 620px) / 2)) calc(22px + env(safe-area-inset-bottom));
+  border-radius:0 0 24px 24px;
+  background:#fff;
+  box-shadow:0 20px 40px #0001;
+}
+.mobileGift {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:50px;
+  padding:8px 12px;
+  border-radius:14px;
+  background:#f6f6f7;
+  color:#242427;
+  font-size:14px;
+  font-weight:560;
+  text-decoration:none;
+}
+.bonus {
+  background:#fff;
+  box-shadow:0 1px 3px #0001;
+  padding:5px 10px;
+  border-radius:22px;
+  font-size:12px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .mobilePanel {animation:slide .22s ease-out}
+}
+@keyframes slide {from{opacity:0;transform:translateY(-8px)}}
+@media (min-width:1024px){.mobilePanel,.veil{display:none}}
+
 /* La barra conserva el blanco de la portada incluso sobre un lienzo gris. */
 .navigation {
   --color-canvas: #fff;
