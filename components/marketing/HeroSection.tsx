@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, Gift } from "lucide-react";
-import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
+import { ArrowRight, Check } from "lucide-react";
 import { stats } from "./Metrics";
 import { SymbolMark } from "./public/SymbolMark";
 import desktop from "./public/Desktop.module.css";
@@ -92,17 +91,6 @@ export default function HeroSection({ pais, contenido, proximo }: {
             </div>
           </div>
           {contenido && <p className="text-xs font-medium text-text-muted">{contenido.hero.nota}</p>}
-          {campanaRegalosActiva() ? (
-            <Link
-              href="/regalo"
-              className="mt-3.5 inline-flex min-h-[40px] max-w-full items-center gap-2 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-2 text-xs font-semibold text-[#0B63C5] no-underline transition-colors hover:bg-[#E0F2FE]"
-            >
-              <Gift size={14} className="shrink-0" aria-hidden />
-              <span>
-                Especial Navidad: +{CAMPANA_REGALOS_CONFIG.descuentoRegaloPct}% extra al regalar un curso + cupón {CAMPANA_REGALOS_CONFIG.cuponCompradorPct}% para ti · {CAMPANA_REGALOS_CONFIG.finTextoCorto} →
-              </span>
-            </Link>
-          ) : null}
         </div>
 
         <div className={s.proof}>

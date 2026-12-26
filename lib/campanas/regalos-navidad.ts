@@ -13,7 +13,7 @@ export type TemporadaRegalos =
   | "egreso";
 
 export const CAMPANA_REGALOS_CONFIG = {
-  activa: true,
+  activa: false,
   codigo: "regalo_navidad_2026",
   temporada: "navidad" as TemporadaRegalos,
   zona: "America/Santiago",

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   availableDeliveryOptions,
+  buildGiftShareUrl,
   emailsMatchStrict,
   maskEmailForLog,
   normalizeGiftEmail,
@@ -49,5 +50,9 @@ if (pastResolved.ok) {
 // 6. Fecha personalizada en el pasado rechazada
 const customPast = resolveScheduledDeliveryUtc("custom", "2026-12-10T10:00", beforeChristmas);
 assert.equal(customPast.ok, false);
+
+const share = new URL(buildGiftShareUrl("token-prueba", "whatsapp"));
+assert.equal(share.searchParams.get("utm_campaign"), "regalo");
+assert.equal(share.searchParams.get("utm_medium"), "whatsapp");
 
 console.log("✔ validation.test.ts");

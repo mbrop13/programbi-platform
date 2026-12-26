@@ -1,8 +1,7 @@
 import "server-only";
 
 import { createAdminClient } from "@/lib/supabase/server";
-import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
-import { codigoNavidad2x1 } from "@/lib/campanas/navidad-2x1";
+import { CAMPANA_REGALOS_CONFIG } from "@/lib/campanas/regalos-navidad";
 import { SITE_URL } from "@/lib/seo";
 import {
   decryptGiftToken,
@@ -126,12 +125,12 @@ export async function finalizeGiftPayment(params: {
     },
   });
 
-  // Emitir cupón personal al comprador si la campaña está activa (un solo cupón por regalo).
+  // Respetar el beneficio reservado al crear la orden aunque el pago se confirme después del cierre.
   let buyerCouponCode: string | null = null;
   let buyerCouponDiscountPct: number | null = null;
   let buyerCouponExpiresAtIso: string | null = null;
 
-  if (updated.campaign_code !== codigoNavidad2x1 && campanaRegalosActiva(now.getTime()) && CAMPANA_REGALOS_CONFIG.cuponCompradorPct > 0) {
+  if (updated.campaign_code === CAMPANA_REGALOS_CONFIG.codigo && CAMPANA_REGALOS_CONFIG.cuponCompradorPct > 0) {
     const couponExp = new Date(now.getTime() + CAMPANA_REGALOS_CONFIG.cuponCompradorVigenciaDias * 24 * 60 * 60 * 1000);
     const couponExpIso = couponExp.toISOString();
     const candidateCode = generateBuyerCouponCode();

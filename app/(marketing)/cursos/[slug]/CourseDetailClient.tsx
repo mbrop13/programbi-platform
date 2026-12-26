@@ -81,8 +81,6 @@ import { BrochureGateForm } from "@/components/marketing/BrochureGateForm";
 import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
 import { calcularDescuentoTotalRegalo } from "@/lib/regalos/pricing";
 import { GiftPromoPopover } from "@/components/regalos/GiftPromoPopover";
-import { NavidadBanner, NavidadDialog } from "@/components/campanas/Navidad2x1";
-import { useNavidad2x1 } from "@/components/campanas/useNavidad2x1";
 
 const AuthModal = dynamic(() => import("@/components/shared/AuthModal"), { ssr: false });
 
@@ -321,8 +319,6 @@ export default function CourseDetailClient({
   const brochureUrl = courseBrochureUrl(course.slug, pais);
   const numCuotas = cuotasSinInteres(pais);
   const giftCampaignActive = campanaRegalosActiva();
-  const navidad = useNavidad2x1(pais === ISO_CHILE && !isEmpresa);
-  const [navidadOpen, setNavidadOpen] = useState(false);
   const [giftDetailsOpen, setGiftDetailsOpen] = useState(false);
   const totalGiftDiscountPct = calcularDescuentoTotalRegalo({
     existingDiscountPct: descuentoLocalCliente,
@@ -612,10 +608,6 @@ export default function CourseDetailClient({
 
   return (
     <>
-      {navidad && <NavidadBanner onClick={() => setNavidadOpen(true)} />}
-      {navidad && navidadOpen && (
-        <NavidadDialog courseSlug={course.slug} courseTitle={course.title} location="ficha" onClose={() => setNavidadOpen(false)} />
-      )}
       <section data-course-content="" className="bg-canvas px-4 pt-3 sm:px-6 sm:pt-8 lg:px-8 lg:pt-14">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="contents lg:col-span-7 lg:block lg:min-w-0">
@@ -657,15 +649,10 @@ export default function CourseDetailClient({
                   {descuentoLocalCliente > 0 ? (
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#15803D]/10 px-3 py-1 text-xs font-semibold text-[#126c34]">
                       {descuentoLocalCliente}% off
-                      {giftCampaignActive && !navidad ? ` · vigente ${CAMPANA_REGALOS_CONFIG.finTextoCorto}` : " vigente"}
+                      {giftCampaignActive ? ` · vigente ${CAMPANA_REGALOS_CONFIG.finTextoCorto}` : " vigente"}
                     </span>
                   ) : null}
-                  {navidad ? (
-                    <button type="button" onClick={() => setNavidadOpen(true)} aria-haspopup="dialog"
-                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#ffede9] px-3 text-[13px] font-semibold text-[#981125]">
-                      <Gift size={15} aria-hidden /> Navidad 2×1
-                    </button>
-                  ) : giftCampaignActive ? (
+                  {giftCampaignActive ? (
                     <Link
                       href={giftCourseHref}
                       onClick={() =>
@@ -923,15 +910,7 @@ export default function CourseDetailClient({
                         </WhatsAppCta>
                       </div>
                     ) : null}
-                    {navidad ? (
-                      <div className="mb-4 text-center">
-                        <button type="button" onClick={() => setNavidadOpen(true)} aria-haspopup="dialog"
-                          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#a31125] px-4 py-2 text-[15px] font-semibold text-white hover:bg-[#780b1b]">
-                          <Gift size={18} aria-hidden /> Quiero mi 2×1 de Navidad
-                        </button>
-                        <p className="mt-2 text-[13px] text-mute">Elige tu segundo curso gratis al pagar.</p>
-                      </div>
-                    ) : precioLocalCliente != null ? (
+                    {precioLocalCliente != null ? (
                       <div className="mb-4 text-center">
                         <Link
                           href={giftCourseHref}
@@ -1187,7 +1166,6 @@ export default function CourseDetailClient({
           giftHref={giftCourseHref}
           existingDiscountPct={descuentoLocalCliente}
           totalGiftDiscountPct={totalGiftDiscountPct}
-          onNavidad={navidad ? () => setNavidadOpen(true) : undefined}
           giftCampaignActive={giftCampaignActive}
         />
       ) : null}
@@ -1245,7 +1223,6 @@ function BarraFijaFicha({
   giftHref,
   existingDiscountPct,
   totalGiftDiscountPct,
-  onNavidad,
   giftCampaignActive,
 }: {
   curso: string;
@@ -1258,7 +1235,6 @@ function BarraFijaFicha({
   giftHref: string;
   existingDiscountPct: number;
   totalGiftDiscountPct: number;
-  onNavidad?: () => void;
   giftCampaignActive: boolean;
 }) {
   const [footerVisible, setFooterVisible] = useState(false);
@@ -1320,7 +1296,7 @@ function BarraFijaFicha({
     >
       <div className="relative mx-auto max-w-xl">
         {/* Regalo flotante arriba a la derecha de la barra inferior */}
-        {giftCampaignActive && !onNavidad ? (
+        {giftCampaignActive ? (
           <div className="absolute -top-8 right-0 z-10">
             <div className="relative">
               <button
@@ -1382,12 +1358,11 @@ function BarraFijaFicha({
           {giftCampaignActive ? (
             <button
               type="button"
-              onClick={onNavidad ?? (() => setGiftPopoverOpen((v) => !v))}
-              aria-label={onNavidad ? "Ver 2×1 de Navidad" : "Regalar"}
+              onClick={() => setGiftPopoverOpen((v) => !v)}
               className={regalarBtn}
             >
               <Gift size={16} aria-hidden />
-              <span>{onNavidad ? "2×1" : "Regalar"}</span>
+              <span>Regalar</span>
             </button>
           ) : (
             <Link

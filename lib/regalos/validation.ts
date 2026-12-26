@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   CAMPANA_REGALOS_CONFIG,
+  campanaRegalosActiva,
   localSantiagoToUtcMs,
 } from "@/lib/campanas/regalos-navidad";
 
@@ -168,7 +169,7 @@ export function buildGiftShareUrl(token: string, medium?: GiftShareMedium): stri
   const params = new URLSearchParams({
     utm_source: "regalo",
     utm_medium: medium,
-    utm_campaign: CAMPANA_REGALOS_CONFIG.codigo,
+    utm_campaign: campanaRegalosActiva() ? CAMPANA_REGALOS_CONFIG.codigo : "regalo",
   });
   return `${base}?${params.toString()}`;
 }

@@ -1,6 +1,5 @@
 .intro, .projects, .reel, .stop, .wrap, .subject { display: none; }
 .live { white-space: nowrap; }
-body:has([data-navidad]) .intro ~ a[href="/regalo"] { display: none; }
 
 @media screen and (width < 768px) {
   body:has(.intro) {
@@ -24,9 +23,6 @@ body:has([data-navidad]) .intro ~ a[href="/regalo"] { display: none; }
   :global(#inicio) [data-hero-copy]:has(.intro) { display: contents; }
   :global(#inicio) [data-hero-copy]:has(.intro) > :first-child { display: none; }
   .intro + p { margin: 20px 20px 0; color: #666; text-wrap: balance; }
-  body:has([data-navidad]) :global(#inicio):has(.intro) h1 {
-    margin-top: clamp(24px, 9svh - 28px, 84px);
-  }
   :global(#inicio):has(.intro) h1 {
     width: calc(100% - 32px);
     max-width: 530px;

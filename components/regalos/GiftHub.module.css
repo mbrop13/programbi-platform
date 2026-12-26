@@ -250,16 +250,6 @@
 .links { margin-top: 17px; gap: 20px; }
 .links .primary::after { content: ""; position: absolute; inset: 0; border-radius: 26px; }
 .links .textLink { position: relative; }
-.navidad .letter[data-note=porque-si] { --tone: 351; }
-.navidad .offer { background:#ffede9; color:#941426; }
-.navidad .copy em { color:#a31125; white-space:normal; }
-.navidad .actions { width:min(100%,390px); }
-.navidad .actions > * { flex:1; white-space:nowrap; }
-.navidad .actions > button { flex:1.35; }
-.hub:has(.navidad) .links { flex-wrap:wrap; gap:8px; }
-.hub:has(.navidad) .links a { flex:1; min-height:42px; padding:7px; font-size:14px; }
-.hub:has(.navidad) .links .primary { background:#f2f2f2; color:#222; }
-.hub:has(.navidad) .links .primary::after { content:none; }
 .grid a { min-height: 44px; font-size: 15px; }
 .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 32%,#fff7,transparent 68%); transform: translateX(-100%); }
 .price { display: flex; gap: 10px; align-items: baseline; margin-top: 10px; font-size: 21px; font-weight: 580; }
