@@ -13,6 +13,8 @@ import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import { SymbolMark } from "@/components/marketing/public/SymbolMark";
 import desktop from "@/components/marketing/public/Desktop.module.css";
 import { GiftLetter } from "./GiftLetter";
+import { FinAnoRegalo } from "@/components/campanas/FinAno2x1";
+import { useFinAno2x1 } from "@/components/campanas/useFinAno2x1";
 import s from "./GiftHub.module.css";
 
 export interface GiftHubCourseItem {
@@ -51,6 +53,7 @@ export function GiftHubClient({ courses, campaignActive, faqs }: {
   faqs: GiftFaqItem[];
 }) {
   const { unlocked } = usePriceUnlock();
+  const finAno = useFinAno2x1();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [note, setNote] = useState<(typeof dedicatorias)[number]>(dedicatorias[0]);
 
@@ -64,6 +67,20 @@ export function GiftHubClient({ courses, campaignActive, faqs }: {
   const canSeePrice = isLoggedIn || unlocked;
   return (
     <div className={`${s.hub} ${desktop.surface}`}>
+      {finAno ? (
+        <section className={`${s.hero} ${s.finAno}`} aria-labelledby="titulo-regalos">
+          <div className={s.copy}>
+            <span className={s.offer}><Gift size={16} aria-hidden /> Fin de Año 2×1 · Hasta el 31 dic. · 23:59 Chile</span>
+            <h1 id="titulo-regalos">Compra un curso y recibe <em>otro de regalo.</em></h1>
+            <p>Para ti o para un amigo. Elige un segundo curso de igual o menor precio y enviaremos el regalo por correo al confirmar el pago.</p>
+          </div>
+          <GiftLetter note={note} onChoose={setNote} caption="Las dedicatorias están disponibles en las tarjetas individuales." />
+          <div className={s.actions}>
+            <FinAnoRegalo location="regalo" />
+            <a className={s.secondary} href="#cursos-regalo">Ver cursos <ArrowDown size={17} aria-hidden /></a>
+          </div>
+        </section>
+      ) : (
       <section className={s.hero} aria-labelledby="titulo-regalos">
         <div className={s.copy}>
           {campaignActive && (
@@ -82,11 +99,17 @@ export function GiftHubClient({ courses, campaignActive, faqs }: {
           <a className={s.secondary} href="#como-funciona">Cómo funciona</a>
         </div>
       </section>
+      )}
 
       <section id="cursos-regalo" className={s.catalog}>
         <h2>¿Qué le gustaría aprender?</h2>
         <p>Clases en vivo por Zoom. Tú eliges el curso y esa persona elige cuándo empezar.</p>
-        {campaignActive && (
+        {finAno ? (
+          <p id="beneficios" className={s.deal}>
+            <Gift size={18} aria-hidden />
+            <span><strong>Elige «Quiero el 2×1» para incluir tu segundo curso gratis.</strong> Los precios y el botón «Regalar» corresponden a una tarjeta individual.</span>
+          </p>
+        ) : campaignActive && (
           <p id="beneficios" className={s.deal}>
             <Gift size={18} aria-hidden />
             <span><strong>{config.descuentoRegaloPct}% de descuento extra</strong> al regalar {config.finTextoCorto}. Recibe un cupón del {config.cuponCompradorPct}% para tu próxima compra, válido por {config.cuponCompradorVigenciaDias} días.</span>
@@ -122,6 +145,7 @@ export function GiftHubClient({ courses, campaignActive, faqs }: {
                     </div>
                   )}
                   <div className={s.links}>
+                    {finAno && <FinAnoRegalo courseSlug={slug} courseTitle={title} location="tarjeta" />}
                     <Link href={`/regalo/comprar?${params}`} aria-label={`Regalar ${title}`}
                       onClick={() => trackGiftStart({ course_slug: slug, location: `hub_group_${guide[slug]?.group ?? "especialidades"}` })}
                       className={s.primary}>
@@ -148,7 +172,7 @@ export function GiftHubClient({ courses, campaignActive, faqs }: {
       </section>
 
       <section id="como-funciona" className={s.steps}>
-        <h2>Cómo funciona</h2>
+        <h2>{finAno ? "Cómo regalar una tarjeta individual" : "Cómo funciona"}</h2>
         <ol>{steps.map(({ icon: Icon, title, text }) => (
           <li key={title}><Icon size={26} strokeWidth={1.7} aria-hidden /><h3>{title}</h3><p>{text}</p></li>
         ))}</ol>

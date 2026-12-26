@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { esPago2x1, prepararRegalo2x1 } from "@/lib/pago/regalo-2x1";
-import { codigoNavidad2x1, cierreNavidad2x1 } from "@/lib/campanas/navidad-2x1";
+import { codigoFinAno2x1, cierreFinAno2x1 } from "@/lib/campanas/fin-ano-2x1";
+import { codigoNavidad2x1 } from "@/lib/campanas/navidad-2x1";
 import { opcionesRegalo } from "@/lib/campanas/cursos-2x1";
 
-const now = cierreNavidad2x1 - 1;
+const now = cierreFinAno2x1 - 1;
 const choice = { slug: "python", levelName: "Básico", friend: false };
 const catalog = [
   { slug: "claude", levelName: "Completo", title: "Claude", price: 169000, start: "2027-01-12" },
@@ -39,12 +40,12 @@ assert.equal(gift?.amount, 0);
 assert.equal(gift?.base_amount, 169000);
 assert.equal(gift?.status, "pendiente_pago");
 assert.equal(gift?.is_self_gift, true);
-assert.equal(gift?.campaign_code, codigoNavidad2x1);
+assert.equal(gift?.campaign_code, codigoFinAno2x1);
 assert.equal(
   prepararRegalo2x1({ ...order, choice: friend }, now).row?.recipient_email,
   "ana@example.com"
 );
-assert.ok(prepararRegalo2x1(order, cierreNavidad2x1).error);
+assert.ok(prepararRegalo2x1(order, cierreFinAno2x1).error);
 for (const invalid of [
   { pais: "mx" },
   { currency: "USD" },
@@ -66,13 +67,14 @@ for (const invalid of [
   { choice: { ...choice, levelName: "Avanzado" } },
 ])
   assert.ok(prepararRegalo2x1({ ...order, ...invalid }, now).error);
+assert.ok(esPago2x1(JSON.stringify({ campaign: codigoFinAno2x1 })));
 assert.ok(esPago2x1(JSON.stringify({ campaign: codigoNavidad2x1 })));
 for (const other of [
   "MP",
   "{",
   null,
-  JSON.stringify({ campaign: codigoNavidad2x1, refund: true }),
+  JSON.stringify({ campaign: codigoFinAno2x1, refund: true }),
   JSON.stringify({ gift: true }),
 ])
   assert.equal(esPago2x1(other), false);
-console.log("✓ Navidad 2×1 · precios, destinatarios, vigencia y medios de pago");
+console.log("✓ Fin de Año 2×1 · precios, destinatarios, vigencia y medios de pago");

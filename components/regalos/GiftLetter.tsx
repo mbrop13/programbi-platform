@@ -41,7 +41,7 @@ function Stamp({ id }: { id: Note["id"] }) {
   );
 }
 
-export function GiftLetter({ note, onChoose }: { note: Note; onChoose: (item: Note) => void }) {
+export function GiftLetter({ note, onChoose, caption }: { note: Note; onChoose: (item: Note) => void; caption?: string }) {
   const next = dedicatorias[(dedicatorias.indexOf(note) + 1) % dedicatorias.length];
 
   return (
@@ -74,7 +74,7 @@ export function GiftLetter({ note, onChoose }: { note: Note; onChoose: (item: No
           </button>
         ))}
       </div>
-      <p className={s.caption}>Puedes editar la dedicatoria antes de pagar.</p>
+      <p className={s.caption}>{caption ?? "Puedes editar la dedicatoria antes de pagar."}</p>
     </div>
   );
 }

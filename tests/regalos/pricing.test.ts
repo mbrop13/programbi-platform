@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { navidad2x1Activa } from "@/lib/campanas/navidad-2x1";
+import { finAno2x1Activa } from "@/lib/campanas/fin-ano-2x1";
 import {
   CAMPANA_REGALOS_CONFIG,
   campanaRegalosActiva,
@@ -19,6 +20,10 @@ assert.equal(navidad2x1Activa(Date.parse("2026-12-24T02:59:59.999Z")), false);
 assert.equal(navidad2x1Activa(Date.parse("2026-12-24T03:00:00Z")), true);
 assert.equal(navidad2x1Activa(Date.parse("2026-12-26T02:59:59.999Z")), true);
 assert.equal(navidad2x1Activa(Date.parse("2026-12-26T03:00:00Z")), false);
+assert.equal(finAno2x1Activa(Date.parse("2026-12-26T02:59:59.999Z")), false);
+assert.equal(finAno2x1Activa(Date.parse("2026-12-26T03:00:00Z")), true);
+assert.equal(finAno2x1Activa(Date.parse("2027-01-01T02:59:59.999Z")), true);
+assert.equal(finAno2x1Activa(Date.parse("2027-01-01T03:00:00Z")), false);
 const postNavidad = campanaRegalosActiva(Date.parse("2026-12-26T03:00:00Z"));
 assert.equal(postNavidad, false);
 const precioNormal = calcularPrecioRegalo({

@@ -44,6 +44,11 @@ import { montoConCodigo } from "@/lib/paises/detalle-curso";
 import { formatCLP, formatMoneda, muestraPrecioLocal, notaCobroClp, porcentajeDescuento, precioCurso, precioLista, totalLocal, totalLocalConCupon } from "@/lib/paises/precios";
 import { NOTA_CUOTAS_MEDIOS } from "@/config/cuotas";
 import { resolverPrecioClp } from "@/lib/pago/precio-clp";
+import { Checkout2x1, key2x1, type GiftChoice } from "@/components/campanas/Checkout2x1";
+import { useFinAno2x1, useFinAno2x1Cerrada } from "@/components/campanas/useFinAno2x1";
+import { cursos2x1, opcionesRegalo } from "@/lib/campanas/cursos-2x1";
+import { finAno2x1Activa } from "@/lib/campanas/fin-ano-2x1";
+import promoStyles from "@/components/campanas/FinAno2x1.module.css";
 import { whatsappHref } from "@/lib/whatsapp";
 import type { CheckoutCatalog, CheckoutPriceOverride, CheckoutPromotion } from "@/lib/pago/catalogo";
 
@@ -570,6 +575,31 @@ export default function PagoClient({
   }
 
   const cartItems = Object.values(cart);
+  const finAno = useFinAno2x1(paisPago === "cl" && mode === "individual" && initialServicio !== "asesoria");
+  const opciones = useMemo(() => finAno ? cursos2x1(catalog) : [], [catalog, finAno]);
+  const [choice, setChoice] = useState<GiftChoice>({
+    key: "", friend: searchParams.get("para") === "amigo",
+    recipientName: "", recipientEmail: "", recipientEmailConfirm: "",
+  });
+  const [giftError, setGiftError] = useState("");
+  const promoLink = ["fin-ano-2x1", "navidad-2x1"].includes(searchParams.get("promo") ?? "");
+  const ended = useFinAno2x1Cerrada(promoLink || Boolean(choice.key));
+  const available = opcionesRegalo(opciones, cartItems, choice.friend);
+  const gift = available.find((c) => key2x1(c) === choice.key);
+  const hasOffer = finAno && opciones.length > 0 && (!cartItems.length ||
+    opcionesRegalo(opciones, cartItems, true).length > 0);
+  const editGift = () => {
+    setIsMobileCartOpen(false);
+    const panel = document.getElementById("fin-ano-2x1");
+    panel?.focus({preventScroll:true});
+    panel?.scrollIntoView({block:"start"});
+  };
+  const giftSummary = hasOffer && cartItems.length > 0 ? (
+    <button type="button" className={promoStyles.summary} onClick={editGift}>
+      <span>{gift ? `Regalo · ${gift.title} · ${gift.levelName}` : choice.key === "skip" ? "Sin regalo · Cambiar" : "Elige tu curso de regalo"}</span>
+      <strong>{gift ? "$0 · Editar" : "2×1 →"}</strong>
+    </button>
+  ) : null;
   const cartItemCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
   const totalPrice = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
   const couponDiscountAmount = (() => {
@@ -612,6 +642,27 @@ export default function PagoClient({
 
   const handleCheckout = async () => {
     if (cartItems.length === 0) return;
+    if (!hasOffer && choice.key !== "skip" && (choice.key || promoLink)) {
+      if (!window.confirm("El 2×1 ya no está disponible para esta selección. ¿Quieres pagar sin el regalo?")) return;
+      setChoice({ ...choice, key: "skip" });
+    }
+    if (hasOffer && choice.key !== "skip") {
+      let error = "";
+      if (!finAno2x1Activa()) error = "La promoción acaba de terminar. Revisa tu carrito.";
+      else if (!gift) error = "Selecciona el segundo curso antes de pagar o elige continuar sin regalo.";
+      else if (choice.friend) {
+        const recipient = choice.recipientEmail.trim().toLowerCase();
+        if (choice.recipientName.trim().length < 2) error = "Indica el nombre de tu amigo.";
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) error = "Indica un correo válido para recibir el regalo.";
+        else if (recipient !== choice.recipientEmailConfirm.trim().toLowerCase()) error = "Los correos de tu amigo no coinciden.";
+        else if (recipient === (isAuthenticated ? userEmail : guestEmail).trim().toLowerCase()) error = "Para recibirlo en tu propio correo elige «Para mí».";
+      }
+      if (error) {
+        setGiftError(error);
+        editGift();
+        return;
+      }
+    }
     if (!validateGuestFields()) {
       setIsMobileCartOpen(true);
       return;
@@ -639,6 +690,14 @@ export default function PagoClient({
         body: JSON.stringify({
           couponCode: appliedCoupon?.code || null,
           pais: paisPago,
+          ...(gift && { finAno2x1: {
+            slug: gift.slug, levelName: gift.levelName, friend: choice.friend,
+            ...(choice.friend && {
+              recipientName: choice.recipientName.trim(),
+              recipientEmail: choice.recipientEmail.trim(),
+              recipientEmailConfirm: choice.recipientEmailConfirm.trim(),
+            }),
+          } }),
           ...(!isAuthenticated
             ? {
                 guestName: guestName.trim(),
@@ -779,7 +838,7 @@ export default function PagoClient({
               Inscripción
             </h1>
             <p className="mt-4 text-base leading-relaxed text-mute">
-              Elige programas y niveles. Puedes añadir cupos extra para tu equipo.
+              {hasOffer ? "Compra un curso y recibe otro de regalo para ti o para un amigo." : "Elige programas y niveles. Puedes añadir cupos extra para tu equipo."}
             </p>
           </div>
         </FadeIn>
@@ -801,13 +860,28 @@ export default function PagoClient({
           </button>
         </div>
 
-        {searchParams.get("promo") === "navidad-2x1" && (
-          <p role="status" className="mb-6 rounded-2xl bg-wash p-4 text-ink">
-            La oferta de este enlace terminó. La inscripción incluye solo los cursos de tu carrito.
-          </p>
+        {ended && <p role="status" className="mb-6 rounded-2xl bg-wash p-4 text-ink">El 2×1 de Fin de Año terminó el 31 de diciembre de 2026. Puedes continuar con la inscripción habitual.</p>}
+        {hasOffer && (
+          <Checkout2x1
+            catalog={opciones}
+            paid={cartItems}
+            available={available}
+            gift={gift}
+            choice={choice}
+            error={giftError}
+            setChoice={next => { setChoice(next); setGiftError(""); }}
+            pick={course => {
+              const next = selectionFromQuery(course.slug, course.levelName, "", promotions, priceOverrides);
+              setSelectedLevels(next.levels);
+              setCart(next.cart);
+              setChoice({ ...choice, key: "" });
+              setGiftError("");
+            }}
+          />
         )}
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="space-y-8 lg:col-span-7">
+            {hasOffer && <p className="text-sm text-mute"><strong>Cursos de pago.</strong> Los cursos que agregues aquí se cobran aparte. Elige tu regalo en el selector de arriba.</p>}
             <div className="flex flex-wrap gap-2">
               {CATALOG_FILTERS.map((f) => (
                 <button
@@ -1210,6 +1284,7 @@ export default function PagoClient({
                     >
                       <div className="p-6">
                         <p className="mb-5 text-sm font-semibold text-ink">Tu inscripción</p>
+                        {giftSummary}
                         {cartItems.length === 0 ? (
                            <div className="py-8">
                              <ShoppingCart className="mb-3 h-8 w-8 text-faint" />
@@ -1764,6 +1839,7 @@ export default function PagoClient({
                       </button>
                     </div>
                     
+                    {giftSummary}
                     <div className="flex flex-col gap-2.5">
                       {cartItems.map(item => (
                         <div key={`mob-${item.slug}-${item.levelName}`} className="flex items-start justify-between gap-3 rounded-md border border-line bg-paper p-3.5">

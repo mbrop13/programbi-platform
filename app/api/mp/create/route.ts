@@ -10,7 +10,7 @@ import { bloqueoPorMercado } from "@/lib/paises/arbitraje";
 import { resolveOrCreateGuestUser } from "@/lib/pago/guest-user";
 import { filtrarHorariosAsesoria, validarLineasCarrito } from "@/lib/pago/carrito";
 import { rateLimit } from "@/lib/rate-limit";
-import { inicioNavidad2x1, cierreNavidad2x1, navidad2x1Activa } from "@/lib/campanas/navidad-2x1";
+import { inicioFinAno2x1, cierreFinAno2x1, finAno2x1Activa } from "@/lib/campanas/fin-ano-2x1";
 import { prepararRegalo2x1 } from "@/lib/pago/regalo-2x1";
 import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
 import { calcularPrecioRegalo } from "@/lib/regalos/pricing";
@@ -31,8 +31,8 @@ export async function POST(req: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser();
 
     const body = await req.json();
-    const conRegalo = body?.navidad2x1 != null;
-    if (conRegalo && (body.gift || body.pais !== "cl" || !navidad2x1Activa())) {
+    const conRegalo = body?.finAno2x1 != null;
+    if (body?.navidad2x1 != null || (conRegalo && (body.gift || body.pais !== "cl" || !finAno2x1Activa()))) {
       return NextResponse.json({ error: "El 2×1 no está disponible para esta compra. Revisa tu inscripción." }, { status: 409 });
     }
 
@@ -634,7 +634,7 @@ export async function POST(req: NextRequest) {
       if (error) return NextResponse.json({ error: "No pudimos verificar las fechas del regalo. Vuelve a intentar." }, { status: 503 });
       const name = user ? user.user_metadata?.full_name || user.user_metadata?.name : body.guestName;
       const result = prepararRegalo2x1({
-        choice: body.navidad2x1, pais, commerceOrder,
+        choice: body.finAno2x1, pais, commerceOrder,
         buyer: { id: userId, email, name: String(name || "Estudiante ProgramBI").slice(0, 120) },
         paid: validatedItems, amount: chargeAmount, currency: chargeCurrency,
         catalog: cursos2x1({ schedules: schedules ?? [], promotions: activePromos, priceOverrides }),
@@ -651,7 +651,7 @@ export async function POST(req: NextRequest) {
     // MP requires unit_price > 0 for each item. For multi-item carts,
     // we create a single consolidated item to ensure coupon math is exact.
     const mpItems = [{
-      title: regalo ? `${subjectStr} · Navidad 2×1` : subjectStr,
+      title: regalo ? `${subjectStr} · Fin de Año 2×1` : subjectStr,
       quantity: 1,
       unitPrice: chargeAmount,
       currencyId: chargeCurrency,
@@ -660,8 +660,8 @@ export async function POST(req: NextRequest) {
     const preference = await createMPPreference({
       items: mpItems,
       ...(regalo && { validity: {
-        from: new Date(inicioNavidad2x1).toISOString(),
-        to: new Date(cierreNavidad2x1 - 1).toISOString(),
+        from: new Date(inicioFinAno2x1).toISOString(),
+        to: new Date(cierreFinAno2x1 - 1).toISOString(),
       } }),
       accessToken: chargeToken,
       payerEmail: email,
@@ -687,7 +687,7 @@ export async function POST(req: NextRequest) {
     if (regalo) {
       const { error } = await adminDb.from("course_gifts").insert(regalo);
       if (error) {
-        console.error("No se pudo reservar el regalo de Navidad", error.code);
+        console.error("No se pudo reservar el regalo de Fin de Año", error.code);
         return NextResponse.json({ error: "No pudimos reservar el regalo. Inténtalo nuevamente." }, { status: 503 });
       }
     }

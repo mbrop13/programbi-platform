@@ -18,6 +18,8 @@ import {
   Gift,
 } from "lucide-react";
 import { DesktopLinks, MobileLinks } from "./NavDiscovery";
+import { FinAnoBanner, FinAnoDialog } from "@/components/campanas/FinAno2x1";
+import { useFinAno2x1 } from "@/components/campanas/useFinAno2x1";
 import { trackNavRegistro } from "@/lib/analytics/marketing";
 import { ISO_CHILE } from "@/config/paises";
 import { etiquetaBoton } from "@/config/textos";
@@ -89,6 +91,8 @@ export default function Navbar() {
   const path = quitarPais(pathname);
   const useHomeHeader = path === "/" || /^\/(cursos|guias|empresas|datos)(?:\/|$)/.test(path);
   const paisNav = paisDesdeRuta(pathname) ?? ISO_CHILE;
+  const finAno = useFinAno2x1(paisNav === ISO_CHILE && !/^\/(pago|checkout|regalo\/)/.test(path));
+  const [finAnoOpen, setFinAnoOpen] = useState(false);
   const recursosLinks = RECURSOS_LINKS.flatMap((item) => {
     if (item.href === "/sueldos-analista-datos-chile") {
       if (paisNav === "pe" || paisNav === "mx" || paisNav === "ar") return [];
@@ -166,7 +170,7 @@ export default function Navbar() {
     hrefNav,
     guidesHref: hrefNav("/guias"),
     resources: recursosLinksConCalculadoras.map(item => ({ ...item, href: hrefNav(item.href) })),
-    giftLabel: "Regala un curso",
+    giftLabel: finAno ? "Fin de Año 2×1" : "Regala un curso",
   };
   const isNewsletter = pathname?.startsWith("/blog");
 
@@ -406,6 +410,14 @@ export default function Navbar() {
           <DesktopLinks key={pathname + String(isHidden)} {...menuProps} />
 
           <div className="relative z-10 ml-auto flex items-center justify-end gap-2.5 lg:min-w-[17.5rem]">
+            {finAno && (
+              <button type="button" onClick={() => setFinAnoOpen(true)} aria-haspopup="dialog"
+                aria-label="Ver 2×1 de Fin de Año"
+                className="hidden h-10 items-center gap-1.5 rounded-full bg-[#edf2ff] px-3 text-sm font-semibold text-[#1b379e] hover:bg-[#dbe4ff] lg:inline-flex">
+                <Gift size={16} aria-hidden />
+                <span className="hidden xl:inline">Fin de Año</span> 2×1
+              </button>
+            )}
             {loading ? (
               <div className="hidden h-10 w-28 rounded-full bg-surface sm:block" />
             ) : user ? (
@@ -587,7 +599,7 @@ export default function Navbar() {
                   className={header.mobileGift}
                 >
                   <Gift size={16} aria-hidden />
-                  Regala un curso
+                  {finAno ? "Fin de Año 2×1" : "Regala un curso"}
                 </Link>
                 {user ? (
                   <>
@@ -657,6 +669,12 @@ export default function Navbar() {
       </header>
 
       <div className={isNewsletter ? "h-[112px]" : "h-[72px]"} />
+      {finAno && (path === "/" || path === "/cursos") && (
+        <FinAnoBanner onClick={() => setFinAnoOpen(true)} />
+      )}
+      {finAno && finAnoOpen && (
+        <FinAnoDialog onClose={() => setFinAnoOpen(false)} location="navbar" />
+      )}
     </>
   );
 }

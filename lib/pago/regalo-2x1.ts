@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { codigoNavidad2x1, navidad2x1Activa } from "@/lib/campanas/navidad-2x1";
+import { codigoFinAno2x1, esCampana2x1, finAno2x1Activa } from "@/lib/campanas/fin-ano-2x1";
 import { opcionesRegalo, type Curso2x1 } from "@/lib/campanas/cursos-2x1";
 import {
   createGiftSchema,
@@ -29,8 +29,8 @@ export function prepararRegalo2x1(
   },
   now = Date.now()
 ) {
-  if (!navidad2x1Activa(now))
-    return { error: "El 2×1 de Navidad ya no está disponible. Revisa tu inscripción." };
+  if (!finAno2x1Activa(now))
+    return { error: "El 2×1 de Fin de Año ya no está disponible. Revisa tu inscripción." };
   if (input.pais !== "cl" || input.currency !== "CLP" || !(input.amount > 0)) {
     return { error: "El 2×1 requiere una compra de cursos en Chile." };
   }
@@ -63,7 +63,7 @@ export function prepararRegalo2x1(
   return {
     row: {
       commerce_order: input.commerceOrder,
-      campaign_code: codigoNavidad2x1,
+      campaign_code: codigoFinAno2x1,
       status: "pendiente_pago",
       course_slug: course.slug,
       course_title: course.title,
@@ -89,7 +89,7 @@ export function esPago2x1(raw: unknown) {
   if (typeof raw !== "string" || !raw.startsWith("{")) return false;
   try {
     const meta = JSON.parse(raw);
-    return meta?.campaign === codigoNavidad2x1 && !meta.gift && !meta.refund;
+    return esCampana2x1(meta?.campaign) && !meta.gift && !meta.refund;
   } catch {
     return false;
   }

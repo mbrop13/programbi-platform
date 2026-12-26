@@ -516,7 +516,7 @@ export default function PagoConfirmacionClient({
 
             {bonusTitle && (
               <div className="mb-4 rounded-2xl bg-rose-50 p-4 text-sm text-rose-950">
-                <strong>Navidad 2×1 · {bonusTitle} · $0</strong>
+                <strong>Regalo 2×1 · {bonusTitle} · $0</strong>
                 <p>Enviaremos al correo elegido el enlace para activar el regalo.</p>
               </div>
             )}

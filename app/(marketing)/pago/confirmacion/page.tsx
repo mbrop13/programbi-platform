@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { codigoNavidad2x1 } from "@/lib/campanas/navidad-2x1";
+import { esCampana2x1 } from "@/lib/campanas/fin-ano-2x1";
 import { headers } from "next/headers";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { courses } from "@/lib/data/courses";
@@ -79,7 +79,7 @@ function parsePaymentMeta(raw: unknown): StoredPaymentMeta {
       const obj = data as Record<string, unknown>;
       return {
         items: Array.isArray(obj.items) ? (obj.items as StoredPaymentItem[]) : [],
-        bonusTitle: obj.campaign === codigoNavidad2x1 && typeof obj.bonusTitle === "string" ? obj.bonusTitle : undefined,
+        bonusTitle: esCampana2x1(obj.campaign) && typeof obj.bonusTitle === "string" ? obj.bonusTitle : undefined,
         pais: typeof obj.pais === "string" ? obj.pais : undefined,
         currency: typeof obj.currency === "string" ? obj.currency : undefined,
         method: typeof obj.method === "string" ? obj.method : undefined,

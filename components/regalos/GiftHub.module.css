@@ -250,6 +250,16 @@
 .links { margin-top: 17px; gap: 20px; }
 .links .primary::after { content: ""; position: absolute; inset: 0; border-radius: 26px; }
 .links .textLink { position: relative; }
+.finAno .letter[data-note=porque-si] { --tone: 226; }
+.finAno .offer { background:#edf2ff; color:#21388d; }
+.finAno .copy em { color:#254ac9; white-space:normal; }
+.finAno .actions { width:min(100%,390px); }
+.finAno .actions > * { flex:1; white-space:nowrap; }
+.finAno .actions > button { flex:1.35; }
+.hub:has(.finAno) .links { flex-wrap:wrap; gap:8px; }
+.hub:has(.finAno) .links a { flex:1; min-height:42px; padding:7px; font-size:14px; }
+.hub:has(.finAno) .links .primary { background:#f2f2f2; color:#222; }
+.hub:has(.finAno) .links .primary::after { content:none; }
 .grid a { min-height: 44px; font-size: 15px; }
 .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 32%,#fff7,transparent 68%); transform: translateX(-100%); }
 .price { display: flex; gap: 10px; align-items: baseline; margin-top: 10px; font-size: 21px; font-weight: 580; }
