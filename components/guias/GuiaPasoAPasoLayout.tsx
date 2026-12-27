@@ -18,7 +18,7 @@ import CalculadoraAguinaldoMx from "@/components/guias/calculadoras/CalculadoraA
 import CalculadoraGuia from "@/components/guias/calculadoras/CalculadoraGuia";
 import { tieneHubCalculadoras } from "@/config/recursos";
 import GuiaPasoAPasoFaq from "@/components/guias/GuiaPasoAPasoFaq";
-import GuiaPasoAPasoStickyWa from "@/components/guias/GuiaPasoAPasoStickyWa";
+import GuiaStickyCta from "@/components/guias/GuiaStickyCta";
 import { GuiaCursoCierre, GuiaCursoLateral } from "@/components/guias/GuiaCursoCompacto";
 import { GuiaCursoLink } from "@/components/guias/GuiaCursoLink";
 import {
@@ -425,6 +425,8 @@ export default function GuiaPasoAPasoLayout({
         nombreArchivo={guia.plantillaArchivo.nombreArchivo}
         course={curso.nombre}
         courseSlug={guia.curso}
+        guideSlug={guia.slug}
+        guideTitle={guia.h1}
         mostrarWhatsappAlternativo
         whatsappLabel={descarga === "Descargar plantilla" ? "Pedir plantilla por WhatsApp" : "Pedir archivo por WhatsApp"}
         className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[var(--g-ink)] px-6 text-sm font-semibold text-[var(--g-surface)] transition-opacity hover:opacity-90 disabled:opacity-60"
@@ -505,9 +507,9 @@ export default function GuiaPasoAPasoLayout({
         </header>
 
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[220px_minmax(0,1fr)_272px]">
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_272px] lg:gap-10 xl:grid-cols-[220px_minmax(0,1fr)_272px]">
             {/* Índice con progreso */}
-            <div className="hidden lg:block">
+            <div className="hidden xl:block">
               <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pt-10 pb-6">
                 <IndiceEscritorio slug={guia.slug} items={indice} />
               </div>
@@ -516,7 +518,7 @@ export default function GuiaPasoAPasoLayout({
             {/* Contenido */}
             <div className="min-w-0 pt-8 lg:pt-10">
               <div className="mx-auto max-w-[720px]">
-                <div className="lg:hidden">
+                <div className="xl:hidden">
                   <IndiceMovil slug={guia.slug} items={indice} />
                 </div>
 
@@ -945,8 +947,8 @@ export default function GuiaPasoAPasoLayout({
               </div>
             </div>
 
-            {/* Curso en la columna derecha (pantallas anchas) */}
-            <div className="hidden xl:block">
+            {/* Curso en la columna derecha (escritorio) */}
+            <div className="hidden lg:block">
               <div className="sticky top-24 pt-10">
                 <GuiaCursoLateral {...propsCurso} ctaPosition="guia_sidebar" />
               </div>
@@ -955,14 +957,11 @@ export default function GuiaPasoAPasoLayout({
         </div>
       </article>
 
-      <GuiaPasoAPasoStickyWa
-        descarga={descarga}
-        modo={conPlantilla ? "plantilla" : "lectura"}
-        slug={guia.slug}
-        h1={guia.h1}
-        cursoSlug={guia.curso}
-        cursoNombre={curso.nombre}
-        pais={pais}
+      <GuiaStickyCta
+        iso={pais}
+        course={guia.curso}
+        guiaSlug={guia.slug}
+        guiaTitulo={guia.h1}
       />
     </GuiaScope>
   );

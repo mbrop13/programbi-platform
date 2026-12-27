@@ -1,14 +1,23 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { CheckCircle2, FileText, MessageCircle } from "lucide-react";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import { getAntiBotFields, honeypotStyle } from "@/lib/antibot";
-import { trackFormStart, trackLeadSubmit, trackPlantillaDownload } from "@/lib/analytics/marketing";
+import {
+  trackClickCtaGuiaCurso,
+  trackFormStart,
+  trackLeadSubmit,
+  trackPlantillaDownload,
+} from "@/lib/analytics/marketing";
+import { resolverCursoRelacionadoGuia } from "@/lib/guias/curso-relacionado";
 import {
   ARCHIVO_PLANTILLA_VENTAS,
   NOMBRE_PLANTILLA_VENTAS,
   RECURSO_PLANTILLA_VENTAS,
 } from "@/lib/leads-magnet";
+import { captureAndReadAttribution } from "@/lib/utm";
 
 type Status = "idle" | "error" | "success";
 
@@ -24,11 +33,14 @@ export interface PlantillaDescargaProps {
   descripcion?: string;
   course?: string;
   courseSlug?: string;
+  guideSlug?: string;
+  guideTitle?: string;
   country?: string;
   page?: string;
   leadType?: "template" | "datos_lead";
   mostrarWhatsappAlternativo?: boolean;
   mostrarWhatsAppAlternativo?: boolean;
+  mostrarOfertaPostDescarga?: boolean;
   whatsappLabel?: string;
   whatsappText?: string;
   whatsappTexto?: string;
@@ -45,12 +57,15 @@ export default function PlantillaDescarga({
   titulo,
   descripcion,
   course = "Excel",
-  courseSlug = "power-bi",
+  courseSlug,
+  guideSlug,
+  guideTitle,
   country,
   page,
   leadType = "template",
   mostrarWhatsappAlternativo = false,
   mostrarWhatsAppAlternativo = false,
+  mostrarOfertaPostDescarga = true,
   whatsappLabel,
   whatsappText,
   whatsappTexto,
@@ -60,11 +75,24 @@ export default function PlantillaDescarga({
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
-  const formLoadedAt = useRef(Date.now());
+  const formLoadedAt = useRef<number>(0);
   const startedRef = useRef(false);
   const inputId = useId();
   const honeypotId = useId();
+
+  useEffect(() => {
+    formLoadedAt.current = Date.now();
+  }, []);
   const resolvedCountry = country?.trim() || pais;
+  const resolvedGuideSlug =
+    guideSlug?.trim() || (location.startsWith("guia:") ? location.slice(5) : recurso);
+  const resolvedGuideTitle = guideTitle?.trim() || nombreArchivo;
+  const cursoRelacionado = resolverCursoRelacionadoGuia({
+    courseSlug,
+    slug: resolvedGuideSlug,
+    title: guideTitle || course || nombreArchivo,
+    pais: resolvedCountry,
+  });
 
   const notifyFormStart = () => {
     if (startedRef.current) return;
@@ -73,7 +101,7 @@ export default function PlantillaDescarga({
       trackFormStart({
         form_name: "plantilla_descarga",
         lead_type: leadType,
-        course_interest: courseSlug,
+        course_interest: cursoRelacionado.slug,
         page_country: resolvedCountry,
         resource: recurso,
       });
@@ -96,7 +124,12 @@ export default function PlantillaDescarga({
   const resolvedWaText =
     whatsappText ??
     whatsappTexto ??
-    `Hola, quiero la plantilla ${nombreArchivo} y consultar por el curso de ${course} [${recurso}]`;
+    `Hola, quiero la plantilla ${nombreArchivo} y consultar por el curso de ${cursoRelacionado.nombre} [${recurso}]`;
+  const postDownloadWaText = cursoRelacionado.buildWhatsAppText(
+    resolvedGuideTitle,
+    resolvedGuideSlug,
+    "post_descarga",
+  );
   const buttonClassName =
     className ||
     "inline-flex h-12 items-center justify-center rounded-full bg-ink px-6 text-sm font-semibold text-paper transition-opacity hover:opacity-90 disabled:opacity-60";
@@ -109,6 +142,15 @@ export default function PlantillaDescarga({
     document.body.appendChild(link);
     link.click();
     link.remove();
+  };
+
+  const trackPostDownloadCta = () => {
+    trackClickCtaGuiaCurso({
+      course_slug: cursoRelacionado.slug,
+      guide_slug: resolvedGuideSlug,
+      country: resolvedCountry,
+      placement: "post_download",
+    });
   };
 
   const onSubmit = async (event: React.FormEvent) => {
@@ -134,7 +176,8 @@ export default function PlantillaDescarga({
           email: emailLimpio,
           pais: resolvedCountry,
           recurso,
-          ...getAntiBotFields(formLoadedAt.current, honeypot),
+          ...captureAndReadAttribution(),
+          ...getAntiBotFields(formLoadedAt.current || Date.now(), honeypot),
         }),
       });
 
@@ -160,7 +203,7 @@ export default function PlantillaDescarga({
           pais: resolvedCountry,
           location,
         });
-        trackLeadSubmit(leadType, location, courseSlug, {
+        trackLeadSubmit(leadType, location, cursoRelacionado.slug, {
           form_name: "plantilla_descarga",
           country: resolvedCountry,
           resource: recurso,
@@ -182,14 +225,77 @@ export default function PlantillaDescarga({
       {descripcion ? <p className="text-xs leading-relaxed text-mute">{descripcion}</p> : null}
 
       {status === "success" ? (
-        <>
-          <p role="status" className="text-xs text-mute">
-            Listo. La descarga comenzó.
-          </p>
-          <button type="button" onClick={descargarArchivo} className={buttonClassName}>
-            Descargar de nuevo
-          </button>
-        </>
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p
+              role="status"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800"
+            >
+              <CheckCircle2 size={16} aria-hidden className="shrink-0 text-emerald-600" />
+              Listo. La descarga comenzó.
+            </p>
+            <button
+              type="button"
+              onClick={descargarArchivo}
+              className="inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-full border border-[var(--g-border-strong,var(--line-strong))] bg-[var(--g-surface,var(--paper))] px-4 text-xs font-semibold text-[var(--g-ink,var(--ink))] transition-colors hover:bg-[var(--g-wash,var(--wash))]"
+            >
+              Descargar de nuevo
+            </button>
+          </div>
+
+          {mostrarOfertaPostDescarga ? (
+            <div
+              data-testid="post-download-course-offer"
+              className="rounded-2xl border border-[var(--g-border-strong,var(--line-strong))] bg-[var(--g-surface,var(--paper))] p-4 text-left sm:p-5"
+            >
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--g-subtle,var(--faint))]">
+                Siguiente paso · Curso en vivo por Zoom
+              </p>
+              <p className="mt-1 text-base font-bold leading-snug text-[var(--g-ink,var(--ink))]">
+                ¿Quieres dominar {cursoRelacionado.nombre} en vivo?
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--g-muted,var(--mute))]">
+                {cursoRelacionado.descripcionCorta}
+              </p>
+
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                <span className="inline-flex items-center rounded-full border border-[var(--g-border-strong,var(--line-strong))] bg-[var(--g-wash,var(--wash))] px-2.5 py-1 text-[11px] font-semibold text-[var(--g-ink,var(--ink))]">
+                  Clase gratis
+                </span>
+                {cursoRelacionado.cuotasTexto ? (
+                  <span className="inline-flex items-center rounded-full border border-[var(--g-border,var(--line))] bg-[var(--g-surface,var(--paper))] px-2.5 py-1 text-[11px] font-medium text-[var(--g-muted,var(--mute))]">
+                    {cursoRelacionado.cuotasTexto}
+                  </span>
+                ) : null}
+              </div>
+
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                <Link
+                  href={cursoRelacionado.href}
+                  onClick={trackPostDownloadCta}
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--g-ink,var(--ink))] px-4 text-xs font-semibold text-[var(--g-surface,var(--canvas))] no-underline transition-opacity hover:opacity-90"
+                >
+                  <FileText size={14} aria-hidden />
+                  Temario y precios
+                </Link>
+                <WhatsAppCta
+                  page={page ?? location}
+                  intent="curso"
+                  course={cursoRelacionado.nombre}
+                  courseSlug={cursoRelacionado.slug}
+                  country={resolvedCountry}
+                  ctaPosition="post_download"
+                  customText={postDownloadWaText}
+                  onClick={trackPostDownloadCta}
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[var(--g-border-strong,var(--line-strong))] bg-[var(--g-bg,var(--paper))] px-4 text-xs font-semibold text-[var(--g-ink,var(--ink))] no-underline transition-colors hover:border-[var(--g-ink,var(--ink))]"
+                >
+                  <MessageCircle size={14} aria-hidden />
+                  WhatsApp
+                </WhatsAppCta>
+              </div>
+            </div>
+          ) : null}
+        </div>
       ) : (
         <form
           onSubmit={onSubmit}
@@ -221,7 +327,7 @@ export default function PlantillaDescarga({
         </form>
       )}
 
-      {mostrarWa ? (
+      {mostrarWa && status !== "success" ? (
         <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-mute">
           {resolvedCountry === "pe" ? (
             <span>¿Prefieres recibirla o resolver dudas por WhatsApp?</span>
@@ -229,8 +335,8 @@ export default function PlantillaDescarga({
           <WhatsAppCta
             page={page ?? location}
             intent="curso"
-            course={course}
-            courseSlug={courseSlug}
+            course={cursoRelacionado.nombre}
+            courseSlug={cursoRelacionado.slug}
             country={resolvedCountry}
             ctaPosition={`${location}_whatsapp_alt`}
             customText={resolvedWaText}

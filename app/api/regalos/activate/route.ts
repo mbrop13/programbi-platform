@@ -10,6 +10,10 @@ import { activateGiftSchema, emailsMatchStrict } from "@/lib/regalos/validation"
 import { logGiftAudit } from "@/lib/regalos/service";
 import { sendGiftActivatedBuyerEmail } from "@/lib/regalos/emails";
 import { formatScheduleDate } from "@/lib/data/course-schedules";
+import {
+  readPaymentAttribution,
+  runWithAttributionFallback,
+} from "@/lib/supabase/attribution";
 
 export async function POST(req: NextRequest) {
   try {
@@ -151,18 +155,22 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    const paymentAttr = await readPaymentAttribution(adminDb, {
+      id: gift.payment_id,
+      flowOrder: gift.commerce_order,
+    });
+
     // Inscribir exclusivamente en el curso comprado (nunca otro curso)
-    const { error: enrollErr } = await adminDb
-      .from("enrollments")
-      .upsert(
-        {
-          user_id: user.id,
-          course_slug: gift.course_slug,
-          status: "active",
-          access_type: "full",
-        },
-        { onConflict: "user_id,course_slug" }
-      );
+    const enrollmentRow: Record<string, unknown> = {
+      user_id: user.id,
+      course_slug: gift.course_slug,
+      status: "active",
+      access_type: "full",
+      ...paymentAttr,
+    };
+    const { error: enrollErr } = await runWithAttributionFallback(enrollmentRow, (payload) =>
+      adminDb.from("enrollments").upsert(payload, { onConflict: "user_id,course_slug" }),
+    );
 
     if (enrollErr) {
       console.error("Gift enrollment error:", enrollErr);
@@ -175,14 +183,18 @@ export async function POST(req: NextRequest) {
     // Si no había cohorte seleccionada, registrar en course_leads para aviso de próxima fecha
     if (awaitingNextCohort) {
       try {
-        await insertAttributed(req, {
+        const leadRow: Record<string, unknown> = {
           name: gift.recipient_name,
           email: gift.recipient_email,
           source_course: gift.course_slug,
           selected_courses: [gift.course_slug],
           lead_type: "avisame_proxima_fecha",
           message: `Regalo activado (${gift.commerce_order}) sin fecha próxima publicada`,
-        }, row => adminDb.from("course_leads").insert(row));
+          ...paymentAttr,
+        };
+        await insertAttributed(req, leadRow, (row) =>
+          runWithAttributionFallback(row, (payload) => adminDb.from("course_leads").insert(payload)),
+        );
       } catch (leadErr) {
         console.error("Gift next-date lead insert error:", leadErr);
       }

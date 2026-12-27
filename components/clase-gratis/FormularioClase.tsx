@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Loader2 } from "lucide-react";
 import { getAntiBotFields, honeypotStyle } from "@/lib/antibot";
+import { captureAndReadAttribution } from "@/lib/utm";
 import { trackWebinarSignup } from "@/lib/analytics/marketing";
 
 type Props = {
@@ -41,6 +42,7 @@ export default function FormularioClase({ pais, fechaTexto, curso, classId }: Pr
           leadType: "clase-gratis",
           sourceCourse: "clase-gratis",
           pais,
+          ...captureAndReadAttribution(),
           ...getAntiBotFields(cargadoEn.current, honeypot),
         }),
       });

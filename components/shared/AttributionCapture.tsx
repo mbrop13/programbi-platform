@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { captureAndReadAttribution } from "@/lib/utm";
 import { normalizeReferralCode, writeBrowserReferralCode } from "@/lib/referrals/cookie";
 
-/** Persiste UTM first-touch y cookie/localStorage ?ref= (90 días) en páginas públicas. */
+/** Persiste atribución UTM (primer y último toque, 30 días) y ?ref= (90 días) en páginas públicas. */
 export default function AttributionCapture() {
+  const pathname = usePathname();
+
   useEffect(() => {
     captureAndReadAttribution();
     const params = new URLSearchParams(window.location.search);
@@ -26,6 +29,7 @@ export default function AttributionCapture() {
       keepalive: true,
       body: JSON.stringify({ code, path: window.location.pathname }),
     }).catch(() => {});
-  }, []);
+  }, [pathname]);
+
   return null;
 }

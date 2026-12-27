@@ -260,6 +260,7 @@ export const GA_LEAD_EVENTS = {
   VIEW_EMPRESAS: "view_empresas",
   CLICK_CTA_PRIMARY: "click_cta_primary",
   CLICK_CTA_DATOS: "click_cta_datos",
+  CLICK_CTA_GUIA_CURSO: "click_cta_guia_curso",
   CLICK_COURSE_CARD: "click_course_card",
   CLICK_B2B_CTA: "click_b2b_cta",
   FORM_START: "form_start",
@@ -1756,6 +1757,25 @@ export function trackCalculadoraUso(opts: {
     pais: country,
     country,
     ...(opts.page_path ? { page_path: opts.page_path } : {}),
+  });
+}
+
+export type GuiaCursoCtaPlacement =
+  | "sidebar_desktop"
+  | "sticky_mobile"
+  | "post_download";
+
+export function trackClickCtaGuiaCurso(opts: {
+  course_slug: string;
+  guide_slug: string;
+  country: string;
+  placement: GuiaCursoCtaPlacement;
+}): void {
+  trackEvent(GA_LEAD_EVENTS.CLICK_CTA_GUIA_CURSO, {
+    course_slug: opts.course_slug,
+    guide_slug: opts.guide_slug,
+    country: opts.country,
+    placement: opts.placement,
   });
 }
 

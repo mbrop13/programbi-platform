@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { companyLogos } from "@/lib/data/images";
 import { getAntiBotFields, honeypotStyle } from "@/lib/antibot";
+import { captureAndReadAttribution } from "@/lib/utm";
 import { useCountry } from "@/lib/context/CountryContext";
 import { trackWebinarSignup } from "@/lib/analytics/marketing";
 import { FadeIn } from "@/components/shared/AnimatedComponents";
@@ -173,6 +174,7 @@ export default function WebinarClient() {
           selectedCourses: ["Webinar Agosto 2026"], 
           leadType: "webinar",
           sourceCourse: "webinar",
+          ...captureAndReadAttribution(),
           ...getAntiBotFields(formLoadedAt.current, honeypot),
         }),
       });

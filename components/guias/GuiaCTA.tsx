@@ -34,6 +34,7 @@ export default function GuiaCTA({
   iso,
   course,
   guiaSlug,
+  guiaTitulo,
   inicio = null,
   ctaPosition,
 }: {
@@ -41,6 +42,7 @@ export default function GuiaCTA({
   iso: string;
   course: string;
   guiaSlug: string;
+  guiaTitulo?: string;
   /** Próxima cohorte real del curso, fijada al construir el sitio. */
   inicio?: InicioGuia | null;
   ctaPosition?: string;
@@ -107,7 +109,16 @@ export default function GuiaCTA({
                 Descarga nuestro dataset comercial de ejemplo para probar estos cálculos y armar tu tablero paso a paso.
               </p>
               <div className="mt-4">
-                <PlantillaDescarga pais={iso} location={`guia:${guiaSlug}`} label="Descargar la plantilla CSV" />
+                <PlantillaDescarga
+                  pais={iso}
+                  location={`guia:${guiaSlug}`}
+                  guideSlug={guiaSlug}
+                  guideTitle={guiaTitulo}
+                  courseSlug={course}
+                  course={nombreCurso}
+                  page={rutaGuia}
+                  label="Descargar la plantilla CSV"
+                />
               </div>
             </div>
           </div>

@@ -61,6 +61,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import { textoCuotas } from "@/config/cuotas";
 import { trackEvent, trackGenerateLead } from "@/lib/analytics/marketing";
+import { captureAndReadAttribution } from "@/lib/utm";
 import { SYNTAX_TOKEN_COLOR, tokenizeCode } from "@/lib/guias/syntax";
 import { RECURSO_PRUEBA_TECNICA_DATOS } from "@/lib/leads-magnet";
 import {
@@ -383,6 +384,7 @@ export default function PruebaTecnicaClient() {
           email: trimmed,
           pais: "cl",
           recurso: RECURSO_PRUEBA_TECNICA_DATOS,
+          ...captureAndReadAttribution(),
           _website: honeypot,
           _t: mountedAt,
         }),

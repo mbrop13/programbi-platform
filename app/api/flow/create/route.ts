@@ -8,6 +8,11 @@ import { bloqueoPorMercado } from "@/lib/paises/arbitraje";
 import { resolveOrCreateGuestUser } from "@/lib/pago/guest-user";
 import { filtrarHorariosAsesoria, validarLineasCarrito } from "@/lib/pago/carrito";
 import { resolveCheckoutReferralCode } from "@/lib/referrals/purchase";
+import {
+  extractAttributionColumns,
+  isMissingAttributionColumnError,
+  stripAttributionColumns,
+} from "@/lib/attribution";
 
 /**
  * POST /api/flow/create
@@ -19,6 +24,7 @@ export async function POST(req: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser();
 
     const body = await req.json();
+    const attributionCols = extractAttributionColumns(body);
     const { couponCode } = body;
     let { items } = body;
 
@@ -260,7 +266,7 @@ export async function POST(req: NextRequest) {
     });
 
     const pricingVariant = await getPricingVariantForUser(adminDb, userId);
-    const paymentRow: Record<string, unknown> = {
+    let paymentRow: Record<string, unknown> = {
       user_id: userId,
       course_id: firstCourseId?.id || null,
       flow_order: commerceOrder,
@@ -269,11 +275,17 @@ export async function POST(req: NextRequest) {
       currency: "CLP",
       status: "pending",
       payment_method: tempMetadata,
+      ...attributionCols,
     };
     if (pricingVariant) paymentRow.pricing_variant = pricingVariant;
     const savePayment = () =>
       insertAttributed(req, paymentRow, row => adminDb.from("payments").insert(row as never));
-    const paymentInsert = await savePayment();
+    let paymentInsert = await savePayment();
+    if (paymentInsert.error && isMissingAttributionColumnError(paymentInsert.error)) {
+      console.warn("[attribution] Columnas UTM no disponibles aún en payments; se guarda sin ellas.");
+      paymentRow = stripAttributionColumns(paymentRow);
+      paymentInsert = await savePayment();
+    }
     if (paymentInsert.error && paymentRow.pricing_variant) {
       delete paymentRow.pricing_variant;
       await savePayment();

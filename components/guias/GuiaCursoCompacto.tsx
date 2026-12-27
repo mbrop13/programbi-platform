@@ -1,8 +1,11 @@
+import { MessageCircle } from "lucide-react";
 import { GuiaCursoLink } from "@/components/guias/GuiaCursoLink";
+import { GuiaWhatsAppCta } from "@/components/guias/GuiaWhatsAppCta";
 import { ClaseGratisFechaTexto } from "@/components/marketing/ClaseGratisFechaTexto";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import { OFERTA_CLASE_GRATIS_WHATSAPP } from "@/config/flags";
 import { PRUEBA_SOCIAL } from "@/config/prueba-social";
+import { resolverCursoRelacionadoGuia } from "@/lib/guias/curso-relacionado";
 import type { DatosCursoGuia } from "@/lib/guias/paso-a-paso-curso";
 import type { PaisGuiaPasoAPaso } from "@/lib/guias/paso-a-paso-tipos";
 
@@ -21,62 +24,88 @@ function textoWhatsApp({ h1, slugGuia, curso }: Pick<Props, "h1" | "slugGuia" | 
     : `Hola, vengo de la guía ${h1} y quiero información del curso de ${curso.nombre} [${slugGuia}]`;
 }
 
-/** Tarjeta lateral del curso: una sola acción principal y el temario como secundaria. */
+/** Tarjeta lateral del curso: sticky en escritorio, sin mostrar precio directo. */
 export function GuiaCursoLateral(props: Props) {
-  const { curso, pais, cursoSlug, ctaPosition } = props;
+  const { curso, pais, cursoSlug, ctaPosition, slugGuia, h1 } = props;
   const prefijo = pais === "cl" ? "" : `/${pais}`;
-  const ruta = `${prefijo}/guias/${props.slugGuia}`;
+  const ruta = `${prefijo}/guias/${slugGuia}`;
+  const resuelto = resolverCursoRelacionadoGuia({
+    courseSlug: cursoSlug,
+    slug: slugGuia,
+    title: h1,
+    pais,
+  });
+  const waText = resuelto.buildWhatsAppText(h1, slugGuia, "guia");
 
   return (
     <aside
-      aria-label={`Curso de ${curso.nombre}`}
-      className="rounded-2xl border border-[var(--g-border)] bg-[var(--g-surface)] p-5"
+      data-testid="guia-curso-lateral"
+      aria-label={`Curso de ${resuelto.nombre}`}
+      className="rounded-2xl border border-[var(--g-border-strong)] bg-[var(--g-surface)] p-5 shadow-[var(--g-card-shadow)]"
     >
-      <p className="text-sm font-medium text-[var(--g-muted)]">Curso en vivo</p>
-      <p className="mt-1 text-lg leading-snug font-bold tracking-[-0.015em] text-[var(--g-ink)]">
-        {curso.nombre}
+      <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--g-subtle)]">
+        Curso en vivo por Zoom
       </p>
-      {curso.descripcionCorta ? (
-        <p className="mt-2 text-sm leading-relaxed text-[var(--g-muted)]">{curso.descripcionCorta}</p>
+      <h3 className="mt-1.5 text-base font-bold leading-snug tracking-[-0.015em] text-[var(--g-ink)]">
+        ¿Te gustaría dominar esto en vivo y mucho más?
+      </h3>
+      <p className="mt-2.5 text-[15px] font-bold leading-snug text-[var(--g-ink)]">
+        {resuelto.nombre}
+      </p>
+      {resuelto.descripcionCorta ? (
+        <p className="mt-1 text-xs leading-relaxed text-[var(--g-muted)]">
+          {resuelto.descripcionCorta}
+        </p>
       ) : null}
-      <p className="mt-3 text-sm text-[var(--g-ink)] tabular-nums">
-        {curso.horas} horas en vivo
-        {curso.textoCuotas ? <span className="text-[var(--g-muted)]"> · {curso.textoCuotas}</span> : null}
-      </p>
-      <p className="mt-1 text-xs font-medium text-[var(--g-muted)]">
-        Temario y precios en la ficha
+
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        <span className="inline-flex items-center rounded-full border border-[var(--g-border-strong)] bg-[var(--g-wash)] px-2.5 py-1 text-[11px] font-semibold text-[var(--g-ink)]">
+          Clase gratis
+        </span>
+        {resuelto.cuotasTexto ? (
+          <span className="inline-flex items-center rounded-full border border-[var(--g-border)] bg-[var(--g-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--g-muted)]">
+            {resuelto.cuotasTexto}
+          </span>
+        ) : null}
+      </div>
+
+      <p className="mt-2.5 text-xs text-[var(--g-muted)] tabular-nums">
+        {curso.horas} horas en vivo · Temario y precios en la ficha
       </p>
 
       <div className="mt-4 flex flex-col gap-2">
-        <WhatsAppCta
-          page={ruta}
-          intent="curso"
-          course={curso.nombre}
-          courseSlug={cursoSlug}
-          country={pais}
-          ctaPosition={ctaPosition}
-          customText={textoWhatsApp(props)}
+        <GuiaCursoLink
+          href={resuelto.href}
+          guiaSlug={slugGuia}
+          courseSlug={resuelto.slug}
+          ctaLocation={`${ctaPosition}_temario`}
+          pais={resuelto.country}
+          placement="sidebar_desktop"
           className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--g-ink)] px-4 text-center text-sm font-semibold text-[var(--g-surface)] no-underline transition-opacity hover:opacity-90"
         >
-          {OFERTA_CLASE_GRATIS_WHATSAPP ? "Pedir clase gratis" : "Consultar por WhatsApp"}
-        </WhatsAppCta>
+          Temario y precios
+        </GuiaCursoLink>
+        <GuiaWhatsAppCta
+          page={ruta}
+          course={resuelto.nombre}
+          courseSlug={resuelto.slug}
+          guideSlug={slugGuia}
+          country={resuelto.country}
+          ctaPosition={ctaPosition}
+          placement="sidebar_desktop"
+          customText={waText}
+          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[var(--g-border-strong)] bg-[var(--g-bg)] px-4 text-sm font-semibold text-[var(--g-ink)] no-underline transition-colors hover:border-[var(--g-ink)]"
+        >
+          <MessageCircle size={15} aria-hidden />
+          WhatsApp
+        </GuiaWhatsAppCta>
         <p className="text-center text-xs text-[var(--g-muted)]">{PRUEBA_SOCIAL.leyendaCorta}</p>
         <ClaseGratisFechaTexto
-          curso={cursoSlug}
-          nombreCurso={curso.nombre}
-          pais={pais}
+          curso={resuelto.slug}
+          nombreCurso={resuelto.nombre}
+          pais={resuelto.country}
           className="text-center text-xs font-medium text-[var(--g-accent)]"
         />
-        <GuiaCursoLink
-          href={`${prefijo}/cursos/${cursoSlug}`}
-          guiaSlug={props.slugGuia}
-          courseSlug={cursoSlug}
-          ctaLocation={`${ctaPosition}_temario`}
-          pais={pais}
-          className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--g-border-strong)] px-4 text-sm font-semibold text-[var(--g-ink)] no-underline transition-colors hover:border-[var(--g-ink)]"
-        >
-          Ver temario y precios
-        </GuiaCursoLink>
       </div>
     </aside>
   );

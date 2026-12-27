@@ -1,49 +1,70 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { MessageCircle, X } from "lucide-react";
 import WhatsAppCta from "@/components/marketing/WhatsAppCta";
 import { ISO_CHILE } from "@/config/paises";
-import { courses } from "@/lib/data/courses";
-import { rutaFichaCurso } from "@/lib/guias/curso";
+import { trackClickCtaGuiaCurso } from "@/lib/analytics/marketing";
+import { resolverCursoRelacionadoGuia } from "@/lib/guias/curso-relacionado";
 
 /** Se cierra por sesión, para no perseguir al usuario por todo el sitio. */
 const CLAVE_CIERRE = "programbi:guia-sticky:cerrado";
+const emptySubscribe = () => () => {};
 
 /**
- * Barra fija inferior para mobile. Aparece recién cuando el usuario avanzó en
- * la guía y desaparece cuando entra el footer, para no taparlo.
+ * Barra fija inferior discreta para móvil y tablet (< lg, donde no se ve la
+ * sidebar derecha). Aparece al superar ~25% de scroll, se oculta al llegar al
+ * footer y no provoca CLS (usa `fixed` + `transform`).
  */
 export default function GuiaStickyCta({
   iso,
   course,
   guiaSlug,
+  guiaTitulo,
 }: {
   iso: string;
   course: string;
   guiaSlug?: string;
+  guiaTitulo?: string;
 }) {
   const [pasoUmbral, setPasoUmbral] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
-  const [cerrada, setCerrada] = useState(false);
+  const [cerradaEnVista, setCerradaEnVista] = useState(false);
   const frame = useRef<number | null>(null);
-  const clave = `${CLAVE_CIERRE}:${course}`;
 
-  useEffect(() => {
-    try {
-      if (window.sessionStorage.getItem(clave) === "1") setCerrada(true);
-    } catch {
-      /* sessionStorage puede estar bloqueado: la barra simplemente vuelve a salir. */
-    }
-  }, [clave]);
+  const resuelto = resolverCursoRelacionadoGuia({
+    courseSlug: course,
+    slug: guiaSlug,
+    title: guiaTitulo,
+    pais: iso,
+  });
+  const resolvedGuideSlug = guiaSlug || resuelto.slug;
+  const resolvedGuideTitle = guiaTitulo || resolvedGuideSlug;
+  const clave = `${CLAVE_CIERRE}:${resuelto.slug}`;
+
+  const cerradaEnSesion = useSyncExternalStore(
+    emptySubscribe,
+    () => {
+      try {
+        return window.sessionStorage.getItem(clave) === "1";
+      } catch {
+        /* sessionStorage puede estar bloqueado: la barra simplemente vuelve a salir. */
+        return false;
+      }
+    },
+    () => false,
+  );
+  const cerrada = cerradaEnVista || cerradaEnSesion;
 
   useEffect(() => {
     if (cerrada) return;
 
     const actualizar = () => {
       frame.current = null;
-      setPasoUmbral(window.scrollY > Math.max(360, window.innerHeight * 0.55));
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const threshold = Math.max(240, maxScroll * 0.25);
+      setPasoUmbral(window.scrollY >= threshold);
     };
     const onScroll = () => {
       if (frame.current == null) frame.current = window.requestAnimationFrame(actualizar);
@@ -71,13 +92,18 @@ export default function GuiaStickyCta({
   }, [cerrada]);
 
   const visible = !cerrada && pasoUmbral && !footerVisible;
-  const curso = courses.find((item) => item.slug === course);
-  const ruta = rutaFichaCurso(iso, course);
-  const rutaGuia = guiaSlug ? (iso === ISO_CHILE ? `/guias/${guiaSlug}` : `/${iso}/guias/${guiaSlug}`) : ruta;
+  const rutaGuia = guiaSlug
+    ? resuelto.country === ISO_CHILE
+      ? `/guias/${guiaSlug}`
+      : `/${resuelto.country}/guias/${guiaSlug}`
+    : resuelto.href;
   const esVsExcel = guiaSlug === "power-bi-vs-excel";
+  const waText = esVsExcel
+    ? "Hola, vengo de la guía Power BI vs Excel y quiero la clase gratis del curso de Power BI [power-bi-vs-excel]"
+    : resuelto.buildWhatsAppText(resolvedGuideTitle, resolvedGuideSlug, "guia");
 
   const cerrar = () => {
-    setCerrada(true);
+    setCerradaEnVista(true);
     try {
       window.sessionStorage.setItem(clave, "1");
     } catch {
@@ -85,45 +111,61 @@ export default function GuiaStickyCta({
     }
   };
 
+  const trackClick = () => {
+    trackClickCtaGuiaCurso({
+      course_slug: resuelto.slug,
+      guide_slug: resolvedGuideSlug,
+      country: resuelto.country,
+      placement: "sticky_mobile",
+    });
+  };
+
   return (
     <div
       role="region"
-      aria-label="Inscripción al curso"
+      aria-label={`Curso relacionado: ${resuelto.nombre}`}
       data-testid="guia-sticky-cta"
       aria-hidden={!visible}
       inert={!visible}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[var(--g-border-strong)] bg-[var(--g-surface)] px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 transition-transform duration-200 ease-out motion-reduce:transition-none md:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[var(--g-border-strong)] bg-[var(--g-surface)] px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 shadow-[var(--g-card-shadow)] transition-transform duration-200 ease-out motion-reduce:transition-none lg:hidden ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >
-      <div className="flex items-stretch gap-2">
+      <div className="mx-auto flex max-w-xl items-center gap-2">
+        <div className="min-w-0 flex-1 pr-1">
+          <p className="truncate text-xs font-bold leading-tight text-[var(--g-ink)]">
+            {resuelto.nombre}
+          </p>
+          <p className="truncate text-[11px] leading-tight text-[var(--g-muted)]">
+            Clase gratis{resuelto.cuotasTexto ? ` · ${resuelto.cuotasTexto}` : ""}
+          </p>
+        </div>
         <Link
-          href={ruta}
-          className="inline-flex h-12 flex-1 items-center justify-center rounded-lg bg-[var(--g-accent)] text-sm font-semibold text-[var(--g-accent-ink)] no-underline transition-opacity hover:opacity-95"
+          href={resuelto.href}
+          onClick={trackClick}
+          className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-[var(--g-ink)] px-3.5 text-xs font-semibold text-[var(--g-surface)] no-underline transition-opacity hover:opacity-90"
         >
-          Inscribirme
+          Temario y precios
         </Link>
         <WhatsAppCta
           page={rutaGuia}
           intent="curso"
-          course={curso?.title || "Power BI"}
-          courseSlug={course}
-          country={iso}
-          customText={
-            esVsExcel
-              ? "Hola, vengo de la guía Power BI vs Excel y quiero la clase gratis del curso de Power BI [power-bi-vs-excel]"
-              : undefined
-          }
-          className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-[var(--g-border-strong)] bg-[var(--g-bg)] text-sm font-semibold text-[var(--g-ink)] no-underline transition-colors hover:bg-[var(--g-wash)]"
+          course={resuelto.nombre}
+          courseSlug={resuelto.slug}
+          country={resuelto.country}
+          ctaPosition="guia_sticky_mobile"
+          customText={waText}
+          onClick={trackClick}
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--g-border-strong)] bg-[var(--g-bg)] text-[var(--g-ink)] no-underline transition-colors hover:bg-[var(--g-wash)]"
         >
-          <MessageCircle size={16} aria-hidden />
-          {esVsExcel ? "Clase gratis" : "WhatsApp"}
+          <MessageCircle size={17} aria-hidden />
+          <span className="sr-only">Consultar por WhatsApp sobre {resuelto.nombre}</span>
         </WhatsAppCta>
         <button
           type="button"
           onClick={cerrar}
-          aria-label="Cerrar la barra de inscripción"
-          className="inline-flex h-12 w-11 shrink-0 items-center justify-center rounded-lg text-[var(--g-muted)] transition-colors hover:bg-[var(--g-wash)] hover:text-[var(--g-ink)] motion-reduce:transition-none"
+          aria-label="Cerrar la barra del curso"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--g-muted)] transition-colors hover:bg-[var(--g-wash)] hover:text-[var(--g-ink)] motion-reduce:transition-none"
         >
           <X size={18} aria-hidden />
         </button>

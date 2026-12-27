@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { trackWhatsAppClick } from "@/lib/analytics/marketing";
 import { whatsappHref, withPageUtms, type WhatsAppIntent } from "@/lib/whatsapp";
 import { usePaisRuta } from "@/lib/paises/cliente";
+
+const emptySubscribe = () => () => {};
 
 /**
  * Botón/link reutilizable de WhatsApp con mensaje precargado.
@@ -18,6 +20,7 @@ export default function WhatsAppCta({
   country,
   ctaPosition = "course_detail_inline",
   customText,
+  onClick,
   children,
   className,
 }: {
@@ -33,6 +36,8 @@ export default function WhatsAppCta({
   ctaPosition?: string;
   /** Mensaje personalizado prellenado en WhatsApp. */
   customText?: string;
+  /** Callback opcional tras registrar el clic de WhatsApp. */
+  onClick?: () => void;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -45,11 +50,11 @@ export default function WhatsAppCta({
     country: resolvedCountry,
     customText,
   });
-  const [href, setHref] = useState(base);
-
-  useEffect(() => {
-    setHref(withPageUtms(base));
-  }, [base]);
+  const href = useSyncExternalStore(
+    emptySubscribe,
+    () => withPageUtms(base),
+    () => base,
+  );
 
   const handleClick = () => {
     const currentPath =
@@ -67,6 +72,7 @@ export default function WhatsAppCta({
       cta_position: ctaPosition,
       href,
     });
+    onClick?.();
   };
 
   return (

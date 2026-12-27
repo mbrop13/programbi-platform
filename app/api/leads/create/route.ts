@@ -15,6 +15,11 @@ import {
 import { paisDeCotizacion } from "@/lib/email/quote-data";
 import { courseBrochurePath } from "@/lib/pricing-gate";
 import { getPais } from "@/config/paises";
+import {
+  extractAttributionColumns,
+  isMissingAttributionColumnError,
+  stripAttributionColumns,
+} from "@/lib/attribution";
 
 // ─── Input Validation Schema ───
 const leadSchema = z.object({
@@ -32,14 +37,14 @@ const leadSchema = z.object({
   area: z.string().max(120).optional().nullable(),
   landing_path: z.string().max(256).optional().nullable(),
   pais: z.string().max(8).optional().nullable(),
-  utm_source: z.string().max(120).optional().nullable(),
-  utm_medium: z.string().max(120).optional().nullable(),
-  utm_campaign: z.string().max(120).optional().nullable(),
-  utm_content: z.string().max(120).optional().nullable(),
-  utm_term: z.string().max(120).optional().nullable(),
-  gclid: z.string().max(200).optional().nullable(),
-  fbclid: z.string().max(200).optional().nullable(),
-  ttclid: z.string().max(200).optional().nullable(),
+  utm_source: z.unknown().optional(),
+  utm_medium: z.unknown().optional(),
+  utm_campaign: z.unknown().optional(),
+  utm_content: z.unknown().optional(),
+  utm_term: z.unknown().optional(),
+  gclid: z.unknown().optional(),
+  fbclid: z.unknown().optional(),
+  ttclid: z.unknown().optional(),
   referral_code: z.string().max(16).optional().nullable(),
   // Variante de precio del gate (gate/direct). La columna puede no existir aún
   // en algunos entornos: el insert reintenta sin ella si Supabase la rechaza.
@@ -194,9 +199,12 @@ export async function POST(req: NextRequest) {
     const whatsappClean = data.whatsapp || data.phone;
     const {
       name, email, message, selectedCourses, sourceCourse, leadType: leadTypeRaw, company, position,
-      employeeCount, area, landing_path, utm_source, utm_medium, utm_campaign, utm_content, utm_term,
-      gclid, fbclid, ttclid, referral_code, pricingVariant,
+      employeeCount, area, landing_path, referral_code, pricingVariant,
     } = data;
+    const attributionCols = extractAttributionColumns(body);
+    const {
+      utm_source, utm_medium, utm_campaign, utm_content, utm_term, gclid, fbclid, ttclid,
+    } = attributionCols;
     const leadType = normalizeLeadType(leadTypeRaw);
     const paisNombre = getPais(pais).nombre;
     const whatsapp = whatsappClean;
@@ -246,16 +254,23 @@ export async function POST(req: NextRequest) {
       insertData.message = extraInfo + (message ? ` — ${message}` : "");
     }
 
-    // `pricing_variant` solo viaja si el formulario lo envía. Si la columna aún
-    // no existe en este entorno, Supabase rechaza el insert y se reintenta sin ella.
-    const insertPayload: Record<string, unknown> = { ...insertData };
+    // `pricing_variant` y columnas UTM solo se conservan si existen en este entorno.
+    let insertPayload: Record<string, unknown> = { ...insertData, ...attributionCols };
     if (pricingVariant) insertPayload.pricing_variant = pricingVariant;
 
     let { error } = await adminDb.from("course_leads").insert(insertPayload);
 
+    if (error && isMissingAttributionColumnError(error)) {
+      console.warn("[attribution] Columnas UTM no disponibles aún en course_leads; se guarda sin ellas.");
+      insertPayload = stripAttributionColumns(insertPayload);
+      ({ error } = await adminDb.from("course_leads").insert(insertPayload));
+    }
+
     if (error && pricingVariant && isMissingPricingVariantError(error)) {
       console.warn("[leads] pricing_variant no disponible en course_leads; se guarda sin la columna.");
-      ({ error } = await adminDb.from("course_leads").insert(insertData));
+      const withoutPricing = { ...insertPayload };
+      delete withoutPricing.pricing_variant;
+      ({ error } = await adminDb.from("course_leads").insert(withoutPricing));
     }
 
     if (error) {

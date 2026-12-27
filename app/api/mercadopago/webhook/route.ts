@@ -11,6 +11,10 @@ import {
   handleReferralRefund,
   recordReferralPurchase,
 } from "@/lib/referrals/purchase";
+import {
+  readPaymentAttribution,
+  runRowsWithAttributionFallback,
+} from "@/lib/supabase/attribution";
 
 export async function POST(req: NextRequest) {
   try {
@@ -286,21 +290,24 @@ export async function POST(req: NextRequest) {
                      console.error("❌ Error sending course purchase email via webhook:", emailErr);
                    }
 
-                   // Auto-enroll user in all courses
+                   // Auto-enroll user in all courses (copia atribución del pago si existe)
                    if (cartItems.length > 0) {
+                     const paymentAttr = await readPaymentAttribution(adminDb, { id: paymentRecord.id });
                      const enrollmentsToCreate = cartItems
                        .filter((item: any) => item.slug)
                        .map((item: any) => ({
                          user_id: uid,
                          course_slug: item.slug,
                          status: "active",
-                         access_type: "full"
+                         access_type: "full",
+                         ...paymentAttr,
                        }));
 
                      if (enrollmentsToCreate.length > 0) {
-                       const { error: enrollErr } = await adminDb
-                         .from("enrollments")
-                         .upsert(enrollmentsToCreate, { onConflict: "user_id,course_slug" });
+                       const { error: enrollErr } = await runRowsWithAttributionFallback(
+                         enrollmentsToCreate,
+                         (payload) => adminDb.from("enrollments").upsert(payload, { onConflict: "user_id,course_slug" }),
+                       );
                        if (enrollErr) {
                          console.error("❌ Course enrollment error via webhook:", enrollErr);
                        } else {

@@ -21,6 +21,12 @@ import {
   resolveScheduledDeliveryUtc,
   sanitizeGiftMessage,
 } from "@/lib/regalos/validation";
+import {
+  extractAttributionColumns,
+  isMissingAttributionColumnError,
+  stripAttributionColumns,
+} from "@/lib/attribution";
+import { runWithAttributionFallback } from "@/lib/supabase/attribution";
 
 /**
  * POST /api/mp/create
@@ -32,6 +38,7 @@ export async function POST(req: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser();
 
     const body = await req.json();
+    const attributionCols = extractAttributionColumns(body);
     const conRegalo = body?.finAno2x1 != null;
     if (body?.navidad2x1 != null || (conRegalo && (body.gift || body.pais !== "cl" || !finAno2x1Activa()))) {
       return NextResponse.json({ error: "El 2×1 no está disponible para esta compra. Revisa tu inscripción." }, { status: 409 });
@@ -351,7 +358,12 @@ export async function POST(req: NextRequest) {
         currency: chargeCurrency,
         status: "pending",
         payment_method: tempMetadata,
-      }, row => adminDb.from("payments").insert(row as never));
+        ...attributionCols,
+      }, (row) =>
+        runWithAttributionFallback(row, (payload) =>
+          adminDb.from("payments").insert(payload as never),
+        ),
+      );
 
       return NextResponse.json({
         url: preference.init_point,
@@ -729,7 +741,7 @@ export async function POST(req: NextRequest) {
     });
 
     const pricingVariant = await getPricingVariantForUser(adminDb, userId);
-    const paymentRow: Record<string, unknown> = {
+    let paymentRow: Record<string, unknown> = {
       user_id: userId,
       course_id: firstCourseId?.id || null,
       flow_order: commerceOrder, // Reusing column for commerce order ID
@@ -738,11 +750,17 @@ export async function POST(req: NextRequest) {
       currency: chargeCurrency,
       status: "pending",
       payment_method: tempMetadata,
+      ...attributionCols,
     };
     if (pricingVariant) paymentRow.pricing_variant = pricingVariant;
     const savePayment = () =>
       insertAttributed(req, paymentRow, row => adminDb.from("payments").insert(row as never));
     let paymentInsert = await savePayment();
+    if (paymentInsert.error && isMissingAttributionColumnError(paymentInsert.error)) {
+      console.warn("[attribution] Columnas UTM no disponibles aún en payments; se guarda sin ellas.");
+      paymentRow = stripAttributionColumns(paymentRow);
+      paymentInsert = await savePayment();
+    }
     if (paymentInsert.error && paymentRow.pricing_variant) {
       delete paymentRow.pricing_variant;
       paymentInsert = await savePayment();

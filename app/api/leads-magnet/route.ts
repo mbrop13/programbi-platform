@@ -7,6 +7,8 @@ import {
   RECURSO_PLANTILLA_VENTAS,
   esRecursoLeadMagnet,
 } from "@/lib/leads-magnet";
+import { extractAttributionColumns } from "@/lib/attribution";
+import { runWithAttributionFallback } from "@/lib/supabase/attribution";
 
 const leadMagnetSchema = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
@@ -77,12 +79,17 @@ export async function POST(req: NextRequest) {
 
     // La tabla no acepta INSERT anónimo: solo el backend (service_role) escribe.
     // Así el rate limit y el antibot no se pueden saltar llamando a Supabase.
+    // INSERT (no UPSERT) preserva la atribución original si el par email+recurso ya existe.
     const supabase = createAdminClient();
-    const { error } = await supabase.from("leads_magnet").insert({
+    const row: Record<string, unknown> = {
       email: data.email,
       pais,
       recurso,
-    });
+      ...extractAttributionColumns(body),
+    };
+    const { error } = await runWithAttributionFallback(row, (payload) =>
+      supabase.from("leads_magnet").insert(payload),
+    );
 
     if (error) {
       // Duplicado email + recurso: el lead ya estaba guardado, así que la

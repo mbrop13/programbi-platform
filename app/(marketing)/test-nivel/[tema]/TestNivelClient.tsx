@@ -12,6 +12,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { trackLeadSubmit, trackQuizComplete } from "@/lib/analytics/marketing";
+import { captureAndReadAttribution } from "@/lib/utm";
 import { calcularResultado, type TestNivel } from "@/lib/data/test-nivel";
 
 type OtroTest = { tema: string; nombre: string; href: string };
@@ -110,6 +111,7 @@ export default function TestNivelClient({
           email: limpio,
           pais,
           recurso: `test-${test.tema}`,
+          ...captureAndReadAttribution(),
           _t: Date.now(),
         }),
       });

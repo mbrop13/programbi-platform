@@ -6,6 +6,8 @@ import { canEmailRecipient, isFormIpLimited } from "@/lib/security/email-limits"
 import { stripLinks } from "@/lib/security/email-input";
 import { getCourseBySlug } from "@/lib/data/courses";
 import { normalizarPais } from "@/config/paises";
+import { extractAttributionColumns } from "@/lib/attribution";
+import { runWithAttributionFallback } from "@/lib/supabase/attribution";
 
 const notifySchema = z
   .object({
@@ -59,7 +61,7 @@ export async function POST(req: NextRequest) {
 
     const adminDb = createAdminClient();
 
-    const baseRow = {
+    const baseRow: Record<string, unknown> = {
       name: name?.trim() || "Sin nombre",
       email: cleanEmail,
       whatsapp: cleanWhatsapp,
@@ -67,17 +69,23 @@ export async function POST(req: NextRequest) {
       selected_courses: [courseSlug],
       source_course: courseSlug,
       lead_type: "avisame_proxima_fecha",
+      ...extractAttributionColumns(body),
     };
 
-    let { error } = await adminDb.from("course_leads").insert(baseRow);
+    let { error } = await runWithAttributionFallback(baseRow, (payload) =>
+      adminDb.from("course_leads").insert(payload),
+    );
 
     // Si `course_leads.email` tiene restricción NOT NULL en este entorno, reintenta
     // con un placeholder determinístico basado en el número de WhatsApp.
     if (error && !cleanEmail && isEmailNotNullError(error)) {
-      ({ error } = await adminDb.from("course_leads").insert({
+      const retryRow: Record<string, unknown> = {
         ...baseRow,
         email: `wa-${waDigits}@whatsapp.programbi.local`,
-      }));
+      };
+      ({ error } = await runWithAttributionFallback(retryRow, (payload) =>
+        adminDb.from("course_leads").insert(payload),
+      ));
     }
 
     if (error) {

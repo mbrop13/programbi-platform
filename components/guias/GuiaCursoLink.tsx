@@ -2,7 +2,11 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { trackGuiaCursoClick } from "@/lib/analytics/marketing";
+import {
+  trackClickCtaGuiaCurso,
+  trackGuiaCursoClick,
+  type GuiaCursoCtaPlacement,
+} from "@/lib/analytics/marketing";
 
 export function GuiaCursoLink({
   href,
@@ -10,6 +14,7 @@ export function GuiaCursoLink({
   courseSlug,
   ctaLocation,
   pais,
+  placement,
   className,
   children,
 }: {
@@ -18,20 +23,29 @@ export function GuiaCursoLink({
   courseSlug: string;
   ctaLocation: string;
   pais: string;
+  placement?: GuiaCursoCtaPlacement;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <Link
       href={href}
-      onClick={() =>
+      onClick={() => {
         trackGuiaCursoClick({
           guia_slug: guiaSlug,
           course_slug: courseSlug,
           cta_location: ctaLocation,
           pais,
-        })
-      }
+        });
+        if (placement) {
+          trackClickCtaGuiaCurso({
+            course_slug: courseSlug,
+            guide_slug: guiaSlug,
+            country: pais,
+            placement,
+          });
+        }
+      }}
       className={className}
     >
       {children}

@@ -773,6 +773,7 @@ export default function PagoClient({
         body: JSON.stringify({
           couponCode: appliedCoupon?.code || null,
           referralCode: activeReferral?.code || readBrowserReferralCode() || null,
+          attribution: captureAndReadAttribution(),
           pais: paisPago,
           ...(gift && { finAno2x1: {
             slug: gift.slug, levelName: gift.levelName, friend: choice.friend,

@@ -12,6 +12,7 @@ import type { GiftCheckoutCourse } from "@/lib/regalos/catalogo";
 import s from "./GiftCheckout.module.css";
 import { usePriceUnlock } from "@/hooks/usePriceUnlock";
 import { getAntiBotFields, honeypotStyle } from "@/lib/antibot";
+import { captureAndReadAttribution } from "@/lib/utm";
 import { getPais, muestraPrecioDirecto, normalizarPais, TIPO_CAMBIO_USD } from "@/config/paises";
 import { textoCuotas } from "@/config/cuotas";
 import { formatMoneda, precioCurso } from "@/lib/paises/precios";
@@ -270,6 +271,7 @@ function GiftOrder({
           selectedCourses: [selectedCourse.slug],
           leadType: "regalo",
           pais,
+          ...captureAndReadAttribution(),
           landing_path: "/regalo/comprar",
           ...getAntiBotFields(formLoadedAt.current, honeypot),
         }),
@@ -336,6 +338,7 @@ function GiftOrder({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           referralCode: readBrowserReferralCode() || null,
+          attribution: captureAndReadAttribution(),
           gift: {
             courseSlug: selectedCourse.slug,
             levelName,

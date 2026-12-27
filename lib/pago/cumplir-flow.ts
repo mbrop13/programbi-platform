@@ -4,6 +4,10 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { mergePaymentMethodMetadata } from "@/lib/pago/confirmacion-token";
 import { sendPaymentConfirmation, sendNewPurchaseNotificationToAdmin } from "@/lib/email/mailersend";
 import { extractReferralFromPaymentMethod, recordReferralPurchase } from "@/lib/referrals/purchase";
+import {
+  readPaymentAttribution,
+  runRowsWithAttributionFallback,
+} from "@/lib/supabase/attribution";
 
 export type PagoFlow = {
   id: string;
@@ -77,14 +81,16 @@ export async function cumplirOrdenFlow(payment: PagoFlow, flowStatus: any): Prom
   else if (slugs.size === 0 && optional?.courseSlug) slugs.add(optional.courseSlug);
 
   if (slugs.size > 0) {
-    const { error: enrollErr } = await supabase.from("enrollments").upsert(
-      Array.from(slugs).map((slug) => ({
-        user_id: payment.user_id,
-        course_slug: slug,
-        status: "active",
-        access_type: "full",
-      })),
-      { onConflict: "user_id,course_slug" }
+    const paymentAttr = await readPaymentAttribution(supabase, { id: payment.id });
+    const rows = Array.from(slugs).map((slug) => ({
+      user_id: payment.user_id,
+      course_slug: slug,
+      status: "active",
+      access_type: "full",
+      ...paymentAttr,
+    }));
+    const { error: enrollErr } = await runRowsWithAttributionFallback(rows, (payload) =>
+      supabase.from("enrollments").upsert(payload, { onConflict: "user_id,course_slug" }),
     );
     if (enrollErr) console.error("❌ Enrollment error:", enrollErr);
   }

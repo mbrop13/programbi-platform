@@ -6,6 +6,7 @@ import { Check, Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { trackEvent } from "@/lib/analytics/marketing";
+import { captureAndReadAttribution } from "@/lib/utm";
 
 interface LeadMagnetInlineProps {
   recurso: string;
@@ -55,6 +56,7 @@ export function LeadMagnetInline({
           email: limpio,
           pais,
           recurso,
+          ...captureAndReadAttribution(),
           _website: website,
           _t: mountedAt.current,
         }),

@@ -1112,6 +1112,7 @@ body.footer-revealed [class*="z-[9998]"] {
    en el HTML del servidor, por eso la burbuja no alcanza a parpadear. */
 @media (max-width: 1023px) {
   body:has([data-testid="ficha-barra-fija"]) .wa-flotante,
+  body:has([data-testid="guia-sticky-cta"][aria-hidden="false"]) .wa-flotante,
   body:has([data-barra-wa-guia]) .wa-flotante {
     display: none;
   }

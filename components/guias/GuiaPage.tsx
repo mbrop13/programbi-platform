@@ -27,6 +27,7 @@ import { encabezadosVisibles } from "@/components/guias/indice";
 import { ISO_CHILE } from "@/config/paises";
 import { miembroPorCurso, rutaPerfil } from "@/lib/data/equipo";
 import { fichaCurso } from "@/lib/guias/curso";
+import { resolverCursoRelacionadoGuia } from "@/lib/guias/curso-relacionado";
 import { ilustracionDeGuia, tiempoLecturaMinutos } from "@/lib/guias/ilustraciones";
 import { proximoInicioDeCurso } from "@/lib/guias/inicio";
 import { buildGuiaJsonLd } from "@/lib/guias/jsonld";
@@ -93,9 +94,14 @@ export default async function GuiaPage({ guia, rutaIndice, nombreMercado, relaci
     </figure>
   ) : null;
   const lecturaMin = tiempoLecturaMinutos(body);
-  const instructor = miembroPorCurso(guia.course === "general" ? "power-bi" : guia.course);
+  const cursoResuelto = resolverCursoRelacionadoGuia({
+    courseSlug: guia.course,
+    slug: guia.slug,
+    title: guia.h1,
+    pais: iso,
+  });
+  const instructor = miembroPorCurso(guia.course === "general" ? cursoResuelto.slug : guia.course);
   const cursoEtiqueta = guia.course === "general" ? "Guía práctica" : nombreCurso(guia.course);
-  const conLateral = guia.course !== "general";
 
   const partes = body.split(/<!--\s*CTA-(TOP|MID|END)\s*-->/g);
   const jsonLd = buildGuiaJsonLd(guia, rutaIndice, nombreMercado, body, promotions);
@@ -189,6 +195,7 @@ export default async function GuiaPage({ guia, rutaIndice, nombreMercado, relaci
                         iso={iso}
                         course={guia.course}
                         guiaSlug={guia.slug}
+                        guiaTitulo={guia.h1}
                         inicio={inicio}
                         ctaPosition={parte === "TOP" ? "guia_top" : parte === "MID" ? "guia_mid" : "guia_end"}
                       />
@@ -272,18 +279,17 @@ export default async function GuiaPage({ guia, rutaIndice, nombreMercado, relaci
             </div>
 
             <div className="hidden lg:sticky lg:top-24 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:gap-6 lg:overflow-y-auto lg:pr-1">
-              {conLateral ? (
-                <GuiaCursoLateral
-                  iso={iso}
-                  course={guia.course}
-                  inicio={inicio}
-                  promotions={promotions}
-                  guiaSlug={guia.slug}
-                  sticky={false}
-                />
-              ) : null}
+              <GuiaCursoLateral
+                iso={iso}
+                course={cursoResuelto.slug}
+                inicio={inicio}
+                promotions={promotions}
+                guiaSlug={guia.slug}
+                guiaTitulo={guia.h1}
+                sticky={false}
+              />
               {encabezados.length >= 3 ? (
-                <div className={conLateral ? "border-t border-[var(--g-border)] pt-5" : undefined}>
+                <div className="border-t border-[var(--g-border)] pt-5">
                   <IndiceGuiaNav items={encabezados} sticky={false} />
                 </div>
               ) : null}
@@ -291,7 +297,12 @@ export default async function GuiaPage({ guia, rutaIndice, nombreMercado, relaci
           </div>
         </div>
       </article>
-      <GuiaStickyCta iso={iso} course={guia.course} guiaSlug={guia.slug} />
+      <GuiaStickyCta
+        iso={iso}
+        course={cursoResuelto.slug}
+        guiaSlug={guia.slug}
+        guiaTitulo={guia.h1}
+      />
     </GuiaScope>
   );
 }

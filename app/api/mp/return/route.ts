@@ -7,6 +7,11 @@ import { mergePaymentMethodMetadata, signOrderConfirmationToken } from "@/lib/pa
 import { pagoCorrespondeAOrden } from "@/lib/pago/verificar-pago";
 import { sendPaymentConfirmation, sendNewPurchaseNotificationToAdmin } from "@/lib/email/mailersend";
 import { extractReferralFromPaymentMethod, recordReferralPurchase } from "@/lib/referrals/purchase";
+import {
+  readPaymentAttribution,
+  runRowsWithAttributionFallback,
+  runWithAttributionFallback,
+} from "@/lib/supabase/attribution";
 
 /**
  * GET /api/mp/return
@@ -336,7 +341,8 @@ export async function GET(req: NextRequest) {
         console.error("❌ Error sending confirmation email in MP return:", emailErr);
       }
 
-      // Auto-enroll in all cart items
+      // Auto-enroll in all cart items (copia atribución del pago si existe)
+      const paymentAttr = await readPaymentAttribution(supabase, { id: payment.id });
       if (cartItems.length > 0) {
         const enrollmentsToCreate = cartItems
           .filter((item: any) => item.slug)
@@ -344,13 +350,15 @@ export async function GET(req: NextRequest) {
             user_id: userId,
             course_slug: item.slug,
             status: "active",
-            access_type: "full"
+            access_type: "full",
+            ...paymentAttr,
           }));
 
         if (enrollmentsToCreate.length > 0) {
-          const { error: enrollErr } = await supabase
-            .from("enrollments")
-            .upsert(enrollmentsToCreate, { onConflict: "user_id,course_slug" });
+          const { error: enrollErr } = await runRowsWithAttributionFallback(
+            enrollmentsToCreate,
+            (payload) => supabase.from("enrollments").upsert(payload, { onConflict: "user_id,course_slug" }),
+          );
           if (enrollErr) {
             console.error("❌ Enrollment error:", enrollErr);
           }
@@ -359,12 +367,16 @@ export async function GET(req: NextRequest) {
         // Legacy fallback
         const { data: course } = await supabase.from("courses").select("slug").eq("id", payment.course_id).single();
         if (course?.slug) {
-          await supabase.from("enrollments").upsert({
-            user_id: userId,
-            course_slug: course.slug,
-            status: "active",
-            access_type: "full",
-          }, { onConflict: "user_id,course_slug" });
+          await runWithAttributionFallback(
+            {
+              user_id: userId,
+              course_slug: course.slug,
+              status: "active",
+              access_type: "full",
+              ...paymentAttr,
+            },
+            (payload) => supabase.from("enrollments").upsert(payload, { onConflict: "user_id,course_slug" }),
+          );
         }
       }
 

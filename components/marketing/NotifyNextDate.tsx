@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Bell, CheckCircle2, Loader2, Mail, MessageCircle, X } from "lucide-react";
+import { captureAndReadAttribution } from "@/lib/utm";
 import { trackLeadSubmit } from "@/lib/analytics/marketing";
 
 export type NotifyNextDateProps = {
@@ -84,6 +85,7 @@ export default function NotifyNextDate({
           email: channel === "email" ? value : undefined,
           whatsapp: channel === "whatsapp" ? value : undefined,
           pais,
+          ...captureAndReadAttribution(),
         }),
       });
 
