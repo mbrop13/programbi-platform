@@ -22,6 +22,7 @@ import { availableDeliveryOptions, type GiftDeliveryMode } from "@/lib/regalos/v
 import { CAMPANA_REGALOS_CONFIG } from "@/lib/campanas/regalos-navidad";
 import { CLASE_GRATIS_HABILITADA } from "@/config/flags";
 import { trackGiftLead, trackLeadSubmit } from "@/lib/analytics/marketing";
+import { readBrowserReferralCode } from "@/lib/referrals/cookie";
 
 interface GiftCheckoutClientProps {
   courses: GiftCheckoutCourse[];
@@ -334,6 +335,7 @@ function GiftOrder({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          referralCode: readBrowserReferralCode() || null,
           gift: {
             courseSlug: selectedCourse.slug,
             levelName,

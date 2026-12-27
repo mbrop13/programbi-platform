@@ -82,8 +82,8 @@ function Hero() {
             Invita a amigos o empresas.
           </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-mute sm:text-lg">
-            Comparte tu link. Si se registran y después se cobra un curso o una capacitación, ganas
-            el 15%.
+            Comparte tu link corto. No tienen que registrarse antes: si compran un curso o contratan
+            una capacitación, ganas el 15%.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -108,30 +108,30 @@ function How() {
   const steps = [
     {
       n: "01",
-      title: "Copias tu link",
-      text: "Entras al panel con tu cuenta ProgramBI y copias el link único.",
+      title: "Copias tu link corto",
+      text: "Entras con tu cuenta ProgramBI y eliges si mandarlos a Cursos, a un curso puntual o a Empresas.",
     },
     {
       n: "02",
       title: "Lo compartes",
-      text: "Se lo mandas a un amigo o a alguien de una empresa. WhatsApp, mail, lo que uses.",
+      text: "Se lo mandas a un amigo o a alguien de una empresa por WhatsApp, LinkedIn o correo. También tienes un código corto.",
     },
     {
       n: "03",
-      title: "Se registran",
-      text: "Crean una cuenta en ProgramBI. Aparecen en tu panel como referidos.",
+      title: "Compran directo",
+      text: "No necesitan crearse cuenta antes. La atribución dura 90 días, aunque compren como invitados.",
     },
     {
       n: "04",
-      title: "Cobras el 15%",
-      text: "Cuando se cobra, lo confirmamos en el panel. Puede demorar hasta 24 horas. Después va a tu cuenta.",
+      title: "Ganas el 15%",
+      text: "En cursos online tu comisión se registra automáticamente al confirmarse el pago. En empresas, al liquidar la factura.",
     },
   ];
   return (
     <section className="mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-8">
       <p className="text-[11px] font-semibold tracking-[0.16em] text-faint uppercase">Cómo funciona</p>
       <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-tight sm:text-4xl">
-        Un link. Ellos se registran. Tú ganas el 15%.
+        Un link. Compran sin registrarse. Tú ganas el 15%.
       </h2>
       <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((s) => (
@@ -166,7 +166,7 @@ function OfferStrip() {
               {[
                 "Cursos en vivo, online y presencial",
                 "Niveles básico, intermedio y avanzado",
-                "Misma cuenta de ProgramBI para el referido",
+                "Compra directa sin crear cuenta antes (o regalo)",
               ].map((t) => (
                 <li key={t} className="flex items-start gap-2">
                   <Check className="mt-0.5 size-4 shrink-0 text-mute" strokeWidth={2.2} />
@@ -260,10 +260,10 @@ function Who() {
 
 function Rules() {
   const rules = [
-    "Pago solo al cobro (transferencia / OC liquidada).",
+    "Pago al cobro confirmado (online automático o factura liquidada).",
     "Clawback 60 días si hay nota de crédito o devolución.",
-    "El link atribuye a la persona. Confirmamos el cobro en el panel, en hasta 24 horas.",
-    "Una venta atribuida = una comisión. Curso o capacitación a empresas.",
+    "Link corto (/r/CODIGO) con 90 días de atribución, sin registro obligatorio.",
+    "Una venta atribuida = una comisión. Curso, regalo o capacitación a empresas.",
   ];
   return (
     <section className="border-y border-line bg-paper">
@@ -325,7 +325,8 @@ function FinalCta() {
           Si conoces a alguien que debería aprender datos, invítalo.
         </h2>
         <p className="relative mt-4 max-w-lg text-sm leading-relaxed text-canvas/65 sm:text-base">
-          Comparte tu link. Si se registran y se cobra, ganas el 15%. Usa tu cuenta de ProgramBI.
+          Comparte tu link corto. Si compran directo o contratan para su equipo, ganas el 15%. Usa
+          tu cuenta de ProgramBI.
         </p>
         <div className="relative mt-8 flex flex-wrap gap-3">
           <PlatformAuthCtas variant="final" />

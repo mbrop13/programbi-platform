@@ -1,7 +1,40 @@
 import { SITE_URL } from "@/lib/seo";
 
+const CONTROL_CHAR_RE = /[\u0000-\u001F\u007F]/;
+
+/** Solo permite rutas internas seguras para evitar open redirects en /r/[code]. */
+export function safeReferralDestination(raw: string | null | undefined): string {
+  if (!raw) return "/cursos";
+  const value = raw.trim();
+  if (!value || value.length > 200) return "/cursos";
+  if (CONTROL_CHAR_RE.test(value)) return "/cursos";
+  if (!value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) {
+    return "/cursos";
+  }
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value)) return "/cursos";
+  if (value.includes("\\")) return "/cursos";
+  return value;
+}
+
+/** Link corto de referido sin exigir registro previo. */
+export function referralShortUrl(code: string, to?: string | null): string {
+  const base = `${SITE_URL}/r/${encodeURIComponent(code.toUpperCase())}`;
+  const cleanTo = safeReferralDestination(to);
+  if (!to || cleanTo === "/cursos") return base;
+  return `${base}?to=${encodeURIComponent(cleanTo)}`;
+}
+
+/** Alias retrocompatible: devuelve el link corto /r/CODIGO en vez de /registro. */
 export function referralSignupUrl(code: string): string {
-  return `${SITE_URL}/registro?ref=${encodeURIComponent(code)}`;
+  return referralShortUrl(code);
+}
+
+export function whatsappShareHref(text: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+export function linkedinShareHref(url: string): string {
+  return `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
 }
 
 const GENERIC_COMPANIES = new Set(["persona", "cuenta programbi"]);
@@ -31,9 +64,9 @@ export function formatClpCompact(amount: number): string {
 }
 
 export function formatDateCl(iso: string | null | undefined): string {
-  if (!iso) return "—";
+  if (!iso) return "-";
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "—";
+  if (Number.isNaN(d.getTime())) return "-";
   return d.toLocaleDateString("es-CL", {
     day: "numeric",
     month: "short",
@@ -42,9 +75,9 @@ export function formatDateCl(iso: string | null | undefined): string {
 }
 
 export function formatDateTimeCl(iso: string | null | undefined): string {
-  if (!iso) return "—";
+  if (!iso) return "-";
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "—";
+  if (Number.isNaN(d.getTime())) return "-";
   return d.toLocaleString("es-CL", {
     day: "numeric",
     month: "short",
@@ -88,7 +121,7 @@ export function generateReferralCode(seed?: string): string {
     for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
     for (let i = 0; i < 6; i++) {
       out += alphabet[h % alphabet.length];
-      h = Math.imul(h, 1664525) + 1013904223;
+      h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
     }
   } else {
     const bytes = new Uint8Array(6);

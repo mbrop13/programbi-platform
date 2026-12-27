@@ -1,12 +1,12 @@
-import type { ReferralStatus } from "./types";
+import type { Referral, ReferralStatus } from "./types";
 
 export const STATUS_LABELS: Record<ReferralStatus, string> = {
-  submitted: "Por confirmar",
+  submitted: "Interesado",
   in_review: "En revisión",
   qualified: "En revisión",
   diagnosis_scheduled: "En revisión",
   proposal_sent: "En revisión",
-  won: "Cobro confirmado",
+  won: "Compra confirmada",
   lost: "No avanzó",
   paid: "Comisión pagada",
   clawback: "Clawback",
@@ -14,14 +14,14 @@ export const STATUS_LABELS: Record<ReferralStatus, string> = {
 
 export const STATUS_HELP: Record<ReferralStatus, string> = {
   submitted:
-    "Llegó con tu link. ProgramBI confirma en el panel si el curso o la capacitación se cobró. Esa confirmación puede demorar hasta 24 horas.",
-  in_review: "ProgramBI está revisando el caso.",
-  qualified: "ProgramBI está revisando el caso.",
-  diagnosis_scheduled: "ProgramBI está revisando el caso.",
-  proposal_sent: "ProgramBI está revisando el caso.",
-  won: "Confirmamos que se cobró. Tu comisión del 15% quedó generada.",
+    "Llegó con tu link o dejó sus datos. Si compra online dentro de 90 días, tu 15% se genera solo.",
+  in_review: "ProgramBI está revisando el caso o gestionando la cotización.",
+  qualified: "ProgramBI está revisando el caso o gestionando la cotización.",
+  diagnosis_scheduled: "ProgramBI está revisando el caso o gestionando la cotización.",
+  proposal_sent: "Hay una propuesta enviada a la empresa.",
+  won: "Pago confirmado. Tu comisión del 15% quedó lista para transferencia.",
   lost: "No avanzó.",
-  paid: "Transferimos tu comisión.",
+  paid: "Ya transferimos tu comisión a tu cuenta registrada.",
   clawback: "Nota de crédito o devolución dentro de 60 días.",
 };
 
@@ -39,7 +39,28 @@ export function referralSignedUp(userId: string | null | undefined): boolean {
 }
 
 export function referralSignedUpLabel(userId: string | null | undefined): string {
-  return referralSignedUp(userId) ? "Se inscribió" : "No se ha inscrito";
+  return referralSignedUp(userId) ? "Con cuenta" : "Sin cuenta (invitado)";
+}
+
+/** Describe en palabras claras qué hizo el referido (prioriza compra directa). */
+export function referralOriginSummary(
+  referral: Pick<Referral, "source" | "status" | "prospect_user_id" | "course_slugs" | "auto_confirmed">
+): string {
+  const courses =
+    Array.isArray(referral.course_slugs) && referral.course_slugs.length > 0
+      ? ` (${referral.course_slugs.join(", ")})`
+      : "";
+  if (referral.source === "purchase") return `Compró online${courses}`;
+  if (referral.source === "gift") return `Compró regalo${courses}`;
+  if (referral.auto_confirmed && (referral.status === "won" || referral.status === "paid")) {
+    return `Compra online confirmada${courses}`;
+  }
+  if (referral.source === "lead" || referral.source === "form") return "Dejó sus datos";
+  if (referral.source === "signup" || referral.prospect_user_id) return "Creó cuenta";
+  if (referral.source === "whatsapp" || referral.source === "linkedin" || referral.source === "email" || referral.source === "in_person") {
+    return "Intro directa";
+  }
+  return referralSignedUpLabel(referral.prospect_user_id);
 }
 
 export const STATUS_TONE: Record<
@@ -78,11 +99,15 @@ export const REFERRER_STATUS_LABELS = {
 } as const;
 
 export const SOURCE_LABELS = {
+  purchase: "Compra online",
+  gift: "Regalo online",
+  lead: "Cotización",
+  code: "Código en checkout",
   whatsapp: "WhatsApp",
   linkedin: "LinkedIn",
   email: "Email",
   in_person: "Presencial",
-  signup: "Link",
+  signup: "Cuenta",
   form: "Formulario",
   other: "Otro",
 } as const;
@@ -106,12 +131,12 @@ export function canTransition(from: ReferralStatus, to: ReferralStatus): boolean
 }
 
 export const KANBAN_COLUMNS: { id: ReferralStatus; label: string }[] = [
-  { id: "submitted", label: "Registrados" },
+  { id: "submitted", label: "Interesados" },
   { id: "in_review", label: "En revisión" },
   { id: "qualified", label: "Calificadas" },
   { id: "diagnosis_scheduled", label: "Diagnóstico" },
   { id: "proposal_sent", label: "Propuesta" },
-  { id: "won", label: "Ganadas" },
+  { id: "won", label: "Confirmadas" },
   { id: "lost", label: "Perdidas" },
   { id: "paid", label: "Pagadas" },
   { id: "clawback", label: "Clawback" },

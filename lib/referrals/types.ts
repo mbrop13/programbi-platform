@@ -49,6 +49,14 @@ export type Referral = {
   lost_reason: string | null;
   suggested_from_cookie: boolean;
   prospect_user_id: string | null;
+  payment_id?: string | null;
+  order_id?: string | null;
+  course_slugs?: string[];
+  amount_clp?: number | null;
+  currency?: string | null;
+  paid_amount?: number | null;
+  attributed_via?: string | null;
+  auto_confirmed?: boolean;
   created_at: string;
   updated_at: string;
 };
@@ -64,6 +72,7 @@ export type Commission = {
   payment_ref: string | null;
   clawback_at: string | null;
   clawback_reason: string | null;
+  order_id?: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -85,6 +94,7 @@ export type ReferralWithCommission = Referral & {
 };
 
 export type ReferrerStats = {
+  clicksCount: number;
   introsSent: number;
   inPipeline: number;
   won: number;

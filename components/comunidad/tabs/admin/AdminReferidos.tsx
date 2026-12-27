@@ -20,16 +20,17 @@ import {
   REFERRER_STATUS_LABELS,
   REFERRER_TYPE_LABELS,
   STATUS_LABELS,
-  referralSignedUpLabel,
+  referralOriginSummary,
 } from "@/lib/referrals/status";
 import type {
+  BankDetails,
   CommissionStatus,
   LeadHint,
   ReferralStatus,
   ReferralWithCommission,
   Referrer,
 } from "@/lib/referrals/types";
-type ReferrerRow = Referrer & { intros: number };
+type ReferrerRow = Referrer & { intros: number; clicks?: number };
 type View = "referidores" | "intros";
 
 function referralLink(code: string) {
@@ -71,6 +72,9 @@ export default function AdminReferidos() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [deal, setDeal] = useState("");
+  const [schemaV2Ready, setSchemaV2Ready] = useState(true);
+  const [payRefById, setPayRefById] = useState<Record<string, string>>({});
+  const [bankByReferrer, setBankByReferrer] = useState<Record<string, BankDetails | null>>({});
   const [view, setView] = useState<View>("intros");
 
   const load = useCallback(async () => {
@@ -87,6 +91,7 @@ export default function AdminReferidos() {
       }
       setIntros(introJson.referrals || []);
       setHints(introJson.hints || []);
+      setSchemaV2Ready(introJson.schemaV2Ready !== false);
       setReferrers(referrerJson.referrers || []);
     } catch (err) {
       setError(err instanceof Error ? err.message : "No se pudo cargar referidos.");
@@ -167,6 +172,52 @@ export default function AdminReferidos() {
       await load();
     } catch (err) {
       setActionError(err instanceof Error ? err.message : "No se pudo confirmar el cobro.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const revealBank = async (referrerId: string) => {
+    if (referrerId in bankByReferrer) {
+      const next = { ...bankByReferrer };
+      delete next[referrerId];
+      setBankByReferrer(next);
+      return;
+    }
+    try {
+      const res = await fetch(`/api/referrals/admin/referidores/${referrerId}/bank`);
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || "No se pudieron cargar los datos bancarios.");
+      setBankByReferrer((prev) => ({ ...prev, [referrerId]: json.bank || null }));
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "No se pudieron cargar los datos bancarios.");
+    }
+  };
+
+  const markPaid = async (referralId: string) => {
+    const paymentRef = (payRefById[referralId] || "").trim();
+    if (paymentRef.length < 2) {
+      setActionError("Ingresa la referencia de transferencia.");
+      return;
+    }
+    setBusyId(referralId);
+    setActionError(null);
+    try {
+      const res = await fetch(`/api/referrals/admin/intros/${referralId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "pay", paymentRef }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || "No se pudo marcar pagada.");
+      setPayRefById((prev) => {
+        const next = { ...prev };
+        delete next[referralId];
+        return next;
+      });
+      await load();
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "No se pudo marcar pagada.");
     } finally {
       setBusyId(null);
     }
@@ -304,6 +355,18 @@ export default function AdminReferidos() {
         </div>
       </div>
 
+      {!schemaV2Ready ? (
+        <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950">
+          <p className="font-bold">Falta aplicar la migración v2 en Supabase</p>
+          <p className="mt-1">
+            Las compras online siguen funcionando, pero para activar el conteo de visitas y los
+            campos de orden en el panel ejecuta{" "}
+            <span className="font-mono font-semibold">supabase/migrations/20261227000000_referrals_v2.sql</span>{" "}
+            en Supabase SQL Editor.
+          </p>
+        </div>
+      ) : null}
+
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {[
           { label: "Referidores", value: String(kpis.total), hint: `${kpis.active} activos` },
@@ -342,7 +405,7 @@ export default function AdminReferidos() {
                   {row.referrer?.name || "Referidor"} refirió a {row.prospect_name}
                 </p>
                 <p className="mt-0.5 text-[11px] text-neutral-500">
-                  {referralSignedUpLabel(row.prospect_user_id)}
+                  {referralOriginSummary(row)}
                   {row.prospect_email ? ` · ${row.prospect_email}` : ""}
                   {referralCompanyLabel(row.prospect_company)
                     ? ` · ${referralCompanyLabel(row.prospect_company)}`
@@ -523,29 +586,82 @@ export default function AdminReferidos() {
                   <td className="px-4 py-3">
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                        intro.prospect_user_id
+                        intro.source === "purchase" || intro.source === "gift" || intro.auto_confirmed
                           ? "bg-emerald-50 text-emerald-700"
-                          : "bg-amber-50 text-amber-700"
+                          : intro.prospect_user_id
+                            ? "bg-sky-50 text-sky-700"
+                            : "bg-amber-50 text-amber-700"
                       }`}
                     >
-                      {referralSignedUpLabel(intro.prospect_user_id)}
+                      {referralOriginSummary(intro)}
                     </span>
+                    {intro.order_id ? (
+                      <p className="mt-1 font-mono text-[10px] text-neutral-400">{intro.order_id}</p>
+                    ) : null}
                   </td>
                   <td className="px-4 py-3">
                     <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${statusClass(intro.status)}`}>
                       {STATUS_LABELS[intro.status]}
                     </span>
+                    {intro.auto_confirmed ? (
+                      <span className="ml-1 rounded-full bg-neutral-900 px-1.5 py-0.5 text-[9px] font-bold text-white">
+                        Auto
+                      </span>
+                    ) : null}
                   </td>
                   <td className="hidden px-4 py-3 text-xs font-semibold text-neutral-600 md:table-cell">
                     {intro.commission ? (
-                      <span>
-                        {formatClp(intro.commission.commission_amount_clp)}
-                        <span className="ml-1 text-[10px] text-neutral-400">
-                          {COMMISSION_LABELS[intro.commission.status as CommissionStatus]}
-                        </span>
-                      </span>
+                      <div className="space-y-1.5">
+                        <div>
+                          {formatClp(intro.commission.commission_amount_clp)}
+                          <span className="ml-1 text-[10px] text-neutral-400">
+                            {COMMISSION_LABELS[intro.commission.status as CommissionStatus]}
+                          </span>
+                        </div>
+                        {intro.referrer?.id && (intro.commission.status === "payable" || intro.commission.status === "accrued") ? (
+                          <div className="space-y-1">
+                            <button
+                              type="button"
+                              onClick={() => void revealBank(intro.referrer!.id)}
+                              className="text-[11px] font-semibold text-brand-blue hover:underline"
+                            >
+                              {intro.referrer.id in bankByReferrer ? "Ocultar banco" : "Ver datos bancarios"}
+                            </button>
+                            {intro.referrer.id in bankByReferrer ? (
+                              bankByReferrer[intro.referrer.id] ? (
+                                <p className="text-[10px] text-neutral-500">
+                                  {bankByReferrer[intro.referrer.id]!.bank} ·{" "}
+                                  {bankByReferrer[intro.referrer.id]!.accountType} ·{" "}
+                                  {bankByReferrer[intro.referrer.id]!.accountNumber} ·{" "}
+                                  {bankByReferrer[intro.referrer.id]!.rut}
+                                </p>
+                              ) : (
+                                <p className="text-[10px] text-amber-700">Sin cuenta registrada.</p>
+                              )
+                            ) : null}
+                            <div className="flex items-center gap-1">
+                              <input
+                                value={payRefById[intro.id] || ""}
+                                onChange={(e) =>
+                                  setPayRefById((prev) => ({ ...prev, [intro.id]: e.target.value }))
+                                }
+                                placeholder="Ref. transf."
+                                className="h-7 w-24 rounded-full border border-neutral-200 px-2 text-[10px] outline-none"
+                              />
+                              <button
+                                type="button"
+                                disabled={busyId === intro.id}
+                                onClick={() => void markPaid(intro.id)}
+                                className="h-7 rounded-full bg-neutral-900 px-2.5 text-[10px] font-semibold text-white disabled:opacity-50"
+                              >
+                                Pagada
+                              </button>
+                            </div>
+                          </div>
+                        ) : null}
+                      </div>
                     ) : (
-                      "—"
+                      "-"
                     )}
                   </td>
                   <td className="hidden px-4 py-3 text-xs text-neutral-500 sm:table-cell">
@@ -613,7 +729,9 @@ function FragmentRow({
         </td>
         <td className="px-4 py-3 text-sm font-black tabular-nums text-neutral-900">
           {referrer.intros}
-          <span className="ml-1 text-[11px] font-semibold text-neutral-400">{won} confirmadas</span>
+          <span className="ml-1 text-[11px] font-semibold text-neutral-400">
+            {won} confirmadas · {referrer.clicks ?? 0} visitas
+          </span>
         </td>
         <td className="hidden px-4 py-3 md:table-cell">
           <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${referrerStatusClass(referrer.status)}`}>
@@ -658,7 +776,7 @@ function FragmentRow({
                     <div>
                       <p className="text-sm font-bold text-neutral-900">{intro.prospect_name}</p>
                       <p className="text-[11px] text-neutral-500">
-                        {referralSignedUpLabel(intro.prospect_user_id)}
+                        {referralOriginSummary(intro)}
                         {partyLine(intro.prospect_company, intro.prospect_role, intro.prospect_email)
                           ? ` · ${partyLine(intro.prospect_company, intro.prospect_role, intro.prospect_email)}`
                           : ""}

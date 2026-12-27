@@ -50,17 +50,18 @@ export default function TerminosReferidosPage() {
         </Section>
         <Section title="5. Cómo se atribuye">
           <p>
-            El referidor comparte un link con <code>?ref=CODIGO</code>. Si esa persona crea una
-            cuenta ProgramBI (cookie 90 días), queda atribuida. La comisión se paga solo cuando se
-            cobra un curso o una capacitación de esa persona o de su empresa. ProgramBI puede
-            rechazar spam, auto-referidos o abuso.
+            El referidor comparte un link corto (<code>/r/CODIGO</code>) o su código de referido.
+            La persona no necesita crearse cuenta antes: si compra un curso online como invitado,
+            deja sus datos en una cotización, o usa el código en <code>/pago</code> dentro de 90 días,
+            la venta queda atribuida. ProgramBI puede rechazar spam, auto-referidos o abuso.
           </p>
         </Section>
         <Section title="6. Tracking">
           <p>
-            El parámetro <code>?ref=CODIGO</code> en /registro, /cursos o /empresas guarda una cookie
-            de 90 días. Si la persona crea una cuenta o deja sus datos, queda atribuida. El equipo
-            confirma el cobro en el panel. Esa confirmación puede demorar hasta 24 horas.
+            Al entrar por <code>/r/CODIGO</code> o con <code>?ref=CODIGO</code> en /cursos, /pago o
+            /empresas se guarda una atribución de 90 días (cookie y almacenamiento local). En compras
+            online de cursos la comisión del 15% se registra automáticamente al confirmarse el pago.
+            En capacitaciones a empresas se confirma en el panel al liquidar el cobro.
           </p>
         </Section>
         <Section title="7. Cuenta">

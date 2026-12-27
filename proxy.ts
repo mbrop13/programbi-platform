@@ -25,6 +25,7 @@ function attachRobotsHeader(pathname: string, response: NextResponse) {
     /^\/[a-z]{2}\/pago$/i.test(pathname) ||
     pathname.startsWith('/regalo/') ||
     pathname.startsWith('/admin') ||
+    pathname.startsWith('/r/') ||
     pathname.startsWith('/referidos/app') ||
     pathname.startsWith('/referidos/admin')
   ) {
@@ -43,6 +44,11 @@ export async function proxy(request: NextRequest) {
     attachRobotsHeader(pathname, attachReferralCookie(request, response))
 
   // Apex → www is the single 301 in vercel.json. Do not redirect here too.
+
+  // Short referral links (/r/CODIGO) handle cookie & click tracking in route handler.
+  if (pathname.startsWith('/r/')) {
+    return attachRobotsHeader(pathname, NextResponse.next())
+  }
 
   // /cl no es una carpeta: Chile vive en la raíz. Evita una copia indexable.
   if (pathname === "/cl" || pathname.startsWith("/cl/")) {

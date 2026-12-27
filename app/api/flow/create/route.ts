@@ -7,6 +7,7 @@ import { getPricingVariantForUser } from "@/lib/experiments/user-variant";
 import { bloqueoPorMercado } from "@/lib/paises/arbitraje";
 import { resolveOrCreateGuestUser } from "@/lib/pago/guest-user";
 import { filtrarHorariosAsesoria, validarLineasCarrito } from "@/lib/pago/carrito";
+import { resolveCheckoutReferralCode } from "@/lib/referrals/purchase";
 
 /**
  * POST /api/flow/create
@@ -241,11 +242,19 @@ export async function POST(req: NextRequest) {
 
     const horarios = filtrarHorariosAsesoria(body.scheduling_slots, validatedItems);
 
+    const checkoutReferral = await resolveCheckoutReferralCode({
+      req,
+      bodyCode: body.referralCode,
+      userId,
+      buyerEmail: email,
+    });
+
     // Store cart data temporarily in payment_method so the webhook can retrieve it
     const tempMetadata = JSON.stringify({
       items: validatedItems,
       slots: horarios,
       couponCode: couponCode || null,
+      ...(checkoutReferral ? { referral: checkoutReferral } : {}),
       // Lo que escribió el invitado: la confirmación no muestra el perfil de la cuenta.
       ...(!user ? { guest: { name: String(body.guestName || "").trim(), email } } : {}),
     });

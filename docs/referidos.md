@@ -1,107 +1,45 @@
-# Programa de referidos — ProgramBI
+# Programa de referidos v2 — ProgramBI
 
-Plataforma v1 integrada en www.programbi.com. Comisión: **15% del neto cobrado** de un **curso abierto** o de una **capacitación a empresas** atribuida. El referidor comparte un **link**. Si la persona se registra, aparece en el panel. Pago al cobro. Clawback 60 días.
+Comisión: **15% del neto cobrado** de un curso abierto, curso de regalo o capacitación a empresas atribuida al link corto o código del referidor. Clawback 60 días.
 
-No toca capacitaciones.programbi.cl.
+## Qué cambió en v2
 
-## Para que el panel funcione en producción
+1. **No se exige registro previo**: el link corto (`/r/CODIGO`) redirige a `/cursos` (o a `/cursos/<slug>`, `/pago?curso=<slug>`, `/empresas`), guarda la atribución por **90 días** en cookie + `localStorage` y registra visitas deduplicadas por día en `referral_clicks`.
+2. **Atribución automática al comprar**: `app/api/mp/create`, `app/api/flow/create`, `app/api/mercadopago/webhook`, `app/api/mp/return` y `lib/pago/cumplir-flow.ts` leen cookie/código/referido previo y generan automáticamente la fila `won` + comisión `payable` del 15% al confirmarse el pago (incluyendo compras como invitado y regalos).
+3. **Código manual en checkout**: en `/pago` se muestra `Recomendado por <Nombre>` cuando hay cookie/código, y permite ingresar un código `PBXXXXXX` (incluso si lo pegan en el campo de cupón).
+4. **Reembolsos y chargebacks**: MercadoPago llama a `handleReferralRefund()` automáticamente.
+5. **Panel del referidor**: `LinkStudio` (destino Cursos / curso puntual / checkout directo / Empresas + WhatsApp + LinkedIn + copiar código), visitas reales, banner de cuenta bancaria pendiente, intros B2B en `/referidos/app/nueva` y plantillas personalizadas en `/referidos/app/recursos`.
+6. **Panel Admin**: endpoint auditado `GET /api/referrals/admin/referidores/[id]/bank` para ver y copiar datos bancarios, marcar pagada desde `/admin/referidos` o `/referidos/admin/comisiones`, e indicador de migración v2.
 
-Hay que hacer **dos cosas** en Supabase / Vercel. El código ya está en `main`.
+## Paso pendiente en Supabase
 
-### 1. SQL (obligatorio)
+En [Supabase](https://supabase.com/dashboard) → proyecto de ProgramBI → **SQL Editor** → New query, ejecuta:
 
-En [Supabase](https://supabase.com/dashboard) → proyecto de ProgramBI → **SQL Editor** → New query.
+`supabase/migrations/20261227000000_referrals_v2.sql`
 
-Pega y ejecuta, en este orden:
+Es 100% idempotente e incluye la columna `prospect_user_id` que faltaba de `20260907000000_referrals_signup.sql`, los campos de orden/compra directa y la tabla `referral_clicks`.
 
-1. `supabase/migrations/20260906000000_referrals.sql`
-2. `supabase/migrations/20260907000000_referrals_signup.sql`
-
-El primero crea las tablas. El segundo liga el registro (`prospect_user_id`) al referidor.
-
-El seed `supabase/seeds/referrals_seed.sql` es **opcional** (solo usuarios de prueba). No lo corras en producción.
-
-### 2. Variable de entorno (recomendado)
-
-En Vercel → Project → Settings → Environment Variables:
+## Variable de entorno recomendada en Vercel
 
 ```
 REFERRAL_BANK_KEY=<secreto de 32+ caracteres>
 ```
 
-Sirve para cifrar datos bancarios del referidor. Si no está, el panel igual arranca (cae al service role / plaintext wrap).
+Cifra con AES-256-GCM los datos bancarios del referidor.
 
-Confirma que ya existen `SUPABASE_SECRET_KEY` o `SUPABASE_SERVICE_ROLE_KEY`.
+## Rutas principales
 
-Después: hard-refresh de `/referidos/app` con una cuenta normal de ProgramBI. El perfil de referidor se crea solo.
-
-## Cómo correr
-
-1. Variables de entorno (además de las de Supabase / SES ya usadas):
-
-```
-REFERRAL_BANK_KEY=   # secreto ≥16 chars para cifrar datos bancarios (AES-256-GCM)
-REFERRAL_AUTO_ACTIVE_DOMAINS=   # opcional; vacío = auto-activar a todos
-```
-
-El resto reutiliza `NEXT_PUBLIC_SUPABASE_*`, `SUPABASE_SECRET_KEY`, `SES_SMTP_*`, `UPSTASH_REDIS_*`.
-
-2. Migración + seed (Supabase SQL editor o CLI):
-
-```
-supabase/migrations/20260906000000_referrals.sql
-supabase/seeds/referrals_seed.sql
-```
-
-El seed espera usuarios auth:
-
-- `leo.a@example.org` (admin: `profiles.role = admin`)
-- `tom.h@example.org`
-- `paula.r@example.org`
-
-3. `npm run dev` → [http://localhost:3000/referidos](http://localhost:3000/referidos)
-
-## Flujo
-
-1. El referidor copia su link (`/registro?ref=CODIGO`) desde `/referidos/app`.
-2. La persona entra, se registra (cookie `pb_ref` 90 días). Queda en el panel como **Registrado**.
-3. Si compra un curso o se cobra una capacitación, el admin marca **won** con el monto neto. Comisión = `floor(monto * 15 / 100)`.
-4. Admin marca **pagada**. El referidor la ve en `/referidos/app/comisiones`.
-5. Si hay NC/devolución ≤ 60 días: **clawback**.
-
-Una venta atribuida = una comisión. El link también funciona en `/cursos` y `/empresas`.
-
-## Rutas
-
-| Ruta | Quién |
+| Ruta | Propósito |
 | --- | --- |
-| `/referidos` | Landing pública (navbar/footer del sitio; no está en el menú público) |
-| `/referidos/terminos` | Público |
-| `/login?next=/referidos/app` `/registro?from=/referidos` | Misma cuenta de la plataforma |
-| `/referidos/app/*` | App exclusiva del referidor (sesión ProgramBI; sin navbar del sitio) |
-| `/referidos/admin/*` | App exclusiva de admin (sin navbar del sitio) |
-
-`/referidos/login` y `/referidos/registro` redirigen al login/registro normal.
-
-## QA checklist
-
-### Desktop
-- [ ] `/referidos` hero de puntos, cursos + empresas, calculadora 15%, FAQ
-- [ ] Login/registro de la plataforma → panel (sin cuenta aparte)
-- [ ] Registro con `?ref=CODIGO` aparece en la lista del referidor
-- [ ] Admin won + monto → comisión 15%
-- [ ] Admin pagada → referidor ve “Pagada”
-- [ ] Export CSV
-- [ ] Focus rings / labels en forms
-
-### Mobile
-- [ ] Landing apilada, CTAs táctiles
-- [ ] Calculadora usable
-- [ ] Panel: menú hamburguesa + copiar link visible
-- [ ] Admin: tabla scrollea / kanban horizontal
-
-### Seguridad
-- [ ] Sin sesión, `/referidos/app` redirige a `/login?next=/referidos/app`
-- [ ] No-admin no entra a `/referidos/admin`
-- [ ] Datos bancarios no salen en logs
-- [ ] Rate limit 5 intros/día
+| `/r/[code]` | Link corto con tracking de click + cookie 90 días (soporta `?to=`, `?curso=`, `?pago=`) |
+| `/referidos` | Landing pública |
+| `/referidos/terminos` | Términos del programa |
+| `/referidos/app` | Panel del referidor (LinkStudio, KPIs reales, actividad reciente) |
+| `/referidos/app/nueva` | Formulario para presentar una empresa (intro B2B) |
+| `/referidos/app/recursos` | Plantillas de WhatsApp y LinkedIn con link real |
+| `/referidos/app/comisiones` | Historial de comisiones |
+| `/referidos/app/perfil` | Datos bancarios cifrados |
+| `/admin/referidos` | Panel admin unificado (confirmar, ver banco, marcar pagada) |
+| `/referidos/admin/comisiones` | Gestión de pagos y clawbacks |
+| `/api/referrals/resolve` | Valida código público (solo devuelve primer nombre) |
+| `/api/referrals/click` | Registra visita deduplicada |

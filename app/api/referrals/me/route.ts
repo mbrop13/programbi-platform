@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { ensureReferrer, requireReferralUser } from "@/lib/referrals/auth";
+import { countClicksForReferrer } from "@/lib/referrals/clicks";
 import { computeStats, listReferralsForReferrer } from "@/lib/referrals/queries";
 
 export async function GET() {
@@ -21,8 +22,11 @@ export async function GET() {
       phone: profile?.phone,
     });
 
-    const referrals = await listReferralsForReferrer(referrer.id);
-    const stats = computeStats(referrals);
+    const [referrals, clicksCount] = await Promise.all([
+      listReferralsForReferrer(referrer.id),
+      countClicksForReferrer(referrer.id),
+    ]);
+    const stats = computeStats(referrals, clicksCount);
 
     return NextResponse.json({ referrer, stats, referrals });
   } catch (err) {

@@ -10,7 +10,7 @@ import {
 import type { ReferralWithCommission } from "@/lib/referrals/types";
 import { StatusBadge } from "../status-badge";
 import { formatClp, formatDateCl } from "@/lib/referrals/format";
-import { SOURCE_LABELS, referralSignedUpLabel } from "@/lib/referrals/status";
+import { SOURCE_LABELS, referralOriginSummary } from "@/lib/referrals/status";
 import {
   Table,
   TableBody,
@@ -34,7 +34,7 @@ const columns = helper.columns([
       <div>
         <div className="font-medium">{c.getValue()}</div>
         <div className="text-xs text-mute">
-          {referralSignedUpLabel(c.row.original.prospect_user_id)}
+          {referralOriginSummary(c.row.original)}
           {c.row.original.prospect_email ? ` · ${c.row.original.prospect_email}` : ""}
         </div>
       </div>
@@ -49,7 +49,7 @@ const columns = helper.columns([
     cell: (c) => SOURCE_LABELS[c.getValue() as keyof typeof SOURCE_LABELS] || c.getValue(),
   }),
   helper.accessor("created_at", {
-    header: "Desde",
+    header: "Fecha",
     cell: (c) => formatDateCl(c.getValue()),
   }),
   helper.display({
@@ -57,9 +57,9 @@ const columns = helper.columns([
     header: "Comisión",
     cell: (c) => {
       const comm = c.row.original.commission;
-      if (!comm) return <span className="text-muted-foreground">—</span>;
+      if (!comm) return <span className="text-muted-foreground">-</span>;
       return (
-        <span className="tabular-nums text-emerald-800 dark:text-emerald-300">
+        <span className="tabular-nums font-medium text-emerald-800 dark:text-emerald-300">
           {formatClp(comm.commission_amount_clp)}
         </span>
       );
@@ -86,7 +86,7 @@ export function ReferralTable({
   const bodyRows = table.getRowModel().rows;
 
   return (
-    <div className="rounded-2xl border border-line bg-paper">
+    <div className="overflow-x-auto rounded-2xl border border-line bg-paper">
       <Table>
         <TableHeader>
           {headerGroups.map((hg) => (

@@ -28,7 +28,7 @@ async function sendHtml(params: {
     const FROM_EMAIL = process.env.SES_FROM_EMAIL || "noreply@programbi.com";
     const FROM_NAME = process.env.SES_FROM_NAME || "ProgramBI";
     if (!SMTP_USER || !SMTP_PASS) {
-      console.warn("[referrals/email] SMTP no configurado — skip", params.subject);
+      console.warn("[referrals/email] SMTP no configurado, skip:", params.subject);
       return;
     }
     const transporter = nodemailer.createTransport({
@@ -85,7 +85,7 @@ export async function notifyStatusChange(params: {
   });
   const subject =
     params.status === "won"
-      ? `Cobro confirmado: ${params.prospectName} — comisión 15% generada`
+      ? `Cobro confirmado: ${params.prospectName} (comisión 15% generada)`
       : `Referido en revisión: ${params.prospectName}`;
   await sendHtml({
     to: params.referrerEmail,
@@ -113,6 +113,97 @@ export async function notifyCommissionPaid(params: {
   });
 }
 
+export async function notifyReferralPurchaseToReferrer(params: {
+  referrerName: string;
+  referrerEmail: string;
+  prospectName: string;
+  courseLabel: string;
+  commissionClp: number;
+  hasBank: boolean;
+}): Promise<void> {
+  const amountText = formatClp(params.commissionClp);
+  const bankNote = params.hasBank
+    ? "Ya tenemos tu cuenta bancaria registrada. Te avisaremos en cuanto hagamos la transferencia."
+    : `Falta registrar tu cuenta bancaria para transferirte los ${amountText}. Agrégala en tu perfil del panel.`;
+  const ctaUrl = params.hasBank ? `${SITE_URL}/referidos/app/comisiones` : `${SITE_URL}/referidos/app/perfil`;
+  const ctaLabel = params.hasBank ? "Ver mis comisiones" : "Agregar cuenta bancaria";
+
+  const html = `<!DOCTYPE html><html lang="es"><body style="margin:0;padding:0;background:#f3f3f0;font-family:Inter,Segoe UI,Arial,sans-serif;color:#171716;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px;"><tr><td align="center">
+      <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:16px;max-width:560px;width:100%;border:1px solid rgba(23,23,22,0.08);">
+        <tr><td style="padding:28px 36px 12px;border-bottom:1px solid rgba(23,23,22,0.08);">
+          <div style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#8c8b85;font-weight:600;">ProgramBI · Referidos</div>
+          <div style="font-size:22px;font-weight:700;margin-top:8px;">Ganaste ${escapeHtml(amountText)}</div>
+        </td></tr>
+        <tr><td style="padding:28px 36px 32px;font-size:15px;line-height:1.65;color:#5f5e59;">
+          <p>Hola ${escapeHtml(params.referrerName)},</p>
+          <p><strong style="color:#171716;">${escapeHtml(params.prospectName)}</strong> compró <strong style="color:#171716;">${escapeHtml(params.courseLabel)}</strong> con tu link de referido.</p>
+          <p>Tu comisión del 15% quedó registrada automáticamente: <strong style="color:#0f7a4d;font-size:18px;">${escapeHtml(amountText)}</strong>.</p>
+          <p>${escapeHtml(bankNote)}</p>
+          <p style="margin:24px 0 0;"><a href="${ctaUrl}" style="display:inline-block;background:#171716;color:#f7f7f4;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:600;font-size:14px;">${escapeHtml(ctaLabel)}</a></p>
+        </td></tr>
+      </table>
+    </td></tr></table>
+  </body></html>`;
+
+  await sendHtml({
+    to: params.referrerEmail,
+    toName: params.referrerName,
+    subject: `Ganaste ${amountText} por tu referido`,
+    html,
+    text: `Hola ${params.referrerName}, ${params.prospectName} compró ${params.courseLabel} con tu link. Tu comisión del 15% es ${amountText}. ${bankNote} ${ctaUrl}`,
+  });
+}
+
+export async function notifyAdminReferralPurchase(params: {
+  referrerName: string;
+  referrerCode: string;
+  prospectName: string;
+  prospectEmail: string;
+  courseLabel: string;
+  orderId: string;
+  dealAmountClp: number;
+  commissionClp: number;
+  isGift?: boolean;
+}): Promise<void> {
+  const kind = params.isGift ? "Compra de regalo" : "Compra online";
+  const subject = `[Referidos] ${kind}: ${params.referrerName} ganó ${formatClp(params.commissionClp)}`;
+  const html = `<p><strong>${escapeHtml(kind)} atribuida automáticamente</strong></p>
+    <ul>
+      <li><strong>Referidor:</strong> ${escapeHtml(params.referrerName)} (${escapeHtml(params.referrerCode)})</li>
+      <li><strong>Comprador:</strong> ${escapeHtml(params.prospectName)} (${escapeHtml(params.prospectEmail)})</li>
+      <li><strong>Curso(s):</strong> ${escapeHtml(params.courseLabel)}</li>
+      <li><strong>Orden:</strong> ${escapeHtml(params.orderId)}</li>
+      <li><strong>Monto neto CLP:</strong> ${escapeHtml(formatClp(params.dealAmountClp))}</li>
+      <li><strong>Comisión 15%:</strong> ${escapeHtml(formatClp(params.commissionClp))} (lista para transferir)</li>
+    </ul>
+    <p><a href="${SITE_URL}/admin/referidos">Abrir panel de referidos</a></p>`;
+
+  await sendHtml({
+    to: ADMIN_EMAIL,
+    subject,
+    html,
+    text: `${kind}: ${params.referrerName} (${params.referrerCode}) refirió a ${params.prospectName} (${params.prospectEmail}). Curso: ${params.courseLabel}. Orden: ${params.orderId}. Monto: ${formatClp(params.dealAmountClp)}. Comisión 15%: ${formatClp(params.commissionClp)}. ${SITE_URL}/admin/referidos`,
+  });
+}
+
+export async function notifyAdminReferralRefundAlert(params: {
+  orderId: string;
+  reason: string;
+  referrerName: string;
+  commissionClp: number;
+}): Promise<void> {
+  const subject = `[Referidos] Revisar clawback: orden ${params.orderId}`;
+  await sendHtml({
+    to: ADMIN_EMAIL,
+    subject,
+    html: `<p>La orden <strong>${escapeHtml(params.orderId)}</strong> tuvo estado <strong>${escapeHtml(params.reason)}</strong>.</p>
+      <p>La comisión de ${escapeHtml(params.referrerName)} por ${escapeHtml(formatClp(params.commissionClp))} ya figuraba como pagada. Revisa si corresponde clawback dentro de la ventana de 60 días.</p>
+      <p><a href="${SITE_URL}/referidos/admin/comisiones">Abrir comisiones</a></p>`,
+    text: `Orden ${params.orderId} (${params.reason}). Comisión de ${params.referrerName} (${formatClp(params.commissionClp)}) ya pagada. Revisar clawback: ${SITE_URL}/referidos/admin/comisiones`,
+  });
+}
+
 export async function notifyAdminReferral(params: {
   referrerName: string;
   referrerCode: string;
@@ -120,18 +211,18 @@ export async function notifyAdminReferral(params: {
   prospectEmail?: string | null;
   signedUp: boolean;
 }): Promise<void> {
-  const account = params.signedUp ? "Se inscribió en ProgramBI." : "Dejó sus datos y todavía no se inscribe.";
+  const account = params.signedUp ? "Se inscribió en ProgramBI." : "Dejó sus datos con el link (puede comprar sin registrarse).";
   const who = params.prospectEmail
     ? `${params.prospectName} (${params.prospectEmail})`
     : params.prospectName;
   const subject = params.signedUp
     ? `Referido inscrito: ${params.prospectName}`
-    : `Referido sin inscripción: ${params.prospectName}`;
-  const text = `${params.referrerName} (${params.referrerCode}) refirió a ${who}. ${account} Confirma el cobro en el panel cuando el proceso esté listo. Puede demorar hasta 24 horas. ${SITE_URL}/admin/referidos`;
+    : `Referido dejó sus datos: ${params.prospectName}`;
+  const text = `${params.referrerName} (${params.referrerCode}) refirió a ${who}. ${account} ${SITE_URL}/admin/referidos`;
   await sendHtml({
     to: ADMIN_EMAIL,
     subject,
-    html: `<p>${escapeHtml(params.referrerName)} (<strong>${escapeHtml(params.referrerCode)}</strong>) refirió a ${escapeHtml(who)}.</p><p>${escapeHtml(account)}</p><p>Confirma el cobro en el panel de admin cuando el curso o la capacitación se haya cobrado. Esa confirmación puede demorar hasta 24 horas.</p><p><a href="${SITE_URL}/admin/referidos">Abrir panel de referidos</a></p>`,
+    html: `<p>${escapeHtml(params.referrerName)} (<strong>${escapeHtml(params.referrerCode)}</strong>) refirió a ${escapeHtml(who)}.</p><p>${escapeHtml(account)}</p><p><a href="${SITE_URL}/admin/referidos">Abrir panel de referidos</a></p>`,
     text,
   });
 }
@@ -153,8 +244,8 @@ export async function notifyWelcomeReferrer(params: {
   await sendHtml({
     to: params.email,
     toName: params.name,
-    subject: "Bienvenido al programa de referidos ProgramBI",
+    subject: "Tu link de referidos ProgramBI está listo",
     html,
-    text: `Hola ${params.name}, tu cuenta de referidor está lista. Código: ${params.code}. ${SITE_URL}/referidos/app`,
+    text: `Hola ${params.name}, tu cuenta de referidor está lista. Comparte tu link: ${SITE_URL}/r/${params.code}. Panel: ${SITE_URL}/referidos/app`,
   });
 }

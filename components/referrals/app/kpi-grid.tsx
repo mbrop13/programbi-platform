@@ -7,20 +7,24 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function KpiGrid({ stats, loading }: { stats: ReferrerStats | null; loading: boolean }) {
   const items = [
-    { label: "Referidos", value: stats?.introsSent ?? 0, money: false },
-    { label: "En pipeline", value: stats?.inPipeline ?? 0, money: false },
-    { label: "Ganadas", value: stats?.won ?? 0, money: false },
+    { label: "Visitas al link", value: stats?.clicksCount ?? 0, money: false },
+    { label: "Interesados", value: stats?.introsSent ?? 0, money: false },
+    { label: "Compras confirmadas", value: stats?.won ?? 0, money: false },
     {
-      label: "Comisión ganada",
-      value: stats?.commissionEarnedClp ?? 0,
+      label: "Por cobrar",
+      value: stats?.commissionPayableClp ?? 0,
       money: true,
     },
     {
-      label: "Comisión pagada",
+      label: "Ya pagado",
       value: stats?.commissionPaidClp ?? 0,
       money: true,
     },
-    { label: "Conversión", value: stats?.conversionRate ?? 0, pct: true },
+    {
+      label: "Total ganado",
+      value: stats?.commissionEarnedClp ?? 0,
+      money: true,
+    },
   ];
 
   return (
@@ -31,11 +35,9 @@ export function KpiGrid({ stats, loading }: { stats: ReferrerStats | null; loadi
           {loading ? (
             <Skeleton className="mt-3 h-8 w-24" />
           ) : (
-            <p className="mt-2 text-2xl font-semibold tracking-tight text-ink">
+            <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums text-ink">
               {it.money ? (
                 <NumberTicker value={it.value} format={(n) => formatClp(n)} />
-              ) : it.pct ? (
-                `${it.value}%`
               ) : (
                 it.value
               )}

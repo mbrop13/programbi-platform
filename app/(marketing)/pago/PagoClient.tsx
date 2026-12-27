@@ -50,6 +50,12 @@ import { cursos2x1, opcionesRegalo } from "@/lib/campanas/cursos-2x1";
 import { finAno2x1Activa } from "@/lib/campanas/fin-ano-2x1";
 import promoStyles from "@/components/campanas/FinAno2x1.module.css";
 import { whatsappHref } from "@/lib/whatsapp";
+import {
+  clearBrowserReferralCode,
+  normalizeReferralCode,
+  readBrowserReferralCode,
+  writeBrowserReferralCode,
+} from "@/lib/referrals/cookie";
 import type { CheckoutCatalog, CheckoutPriceOverride, CheckoutPromotion } from "@/lib/pago/catalogo";
 
 type Mode = "individual" | "enterprise";
@@ -228,15 +234,84 @@ export default function PagoClient({
   const [validatingCoupon, setValidatingCoupon] = useState(false);
   const [showCouponInput, setShowCouponInput] = useState(false);
 
+  // Referral code state (funciona por link /r/CODIGO, cookie o ingreso manual)
+  const [activeReferral, setActiveReferral] = useState<{ code: string; firstName: string; source: "link" | "code" } | null>(null);
+  const [showReferralInput, setShowReferralInput] = useState(false);
+  const [referralInput, setReferralInput] = useState("");
+  const [referralError, setReferralError] = useState<string | null>(null);
+  const [referralNotice, setReferralNotice] = useState<string | null>(null);
+  const [validatingReferral, setValidatingReferral] = useState(false);
+
+  const resolveReferral = async (rawCode: string, source: "link" | "code"): Promise<boolean> => {
+    const clean = normalizeReferralCode(rawCode);
+    if (!clean) return false;
+    try {
+      const res = await fetch(`/api/referrals/resolve?code=${encodeURIComponent(clean)}`);
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.valid && typeof data.code === "string") {
+        writeBrowserReferralCode(data.code);
+        setActiveReferral({
+          code: data.code,
+          firstName: typeof data.firstName === "string" ? data.firstName : "un miembro",
+          source,
+        });
+        setReferralError(null);
+        return true;
+      }
+    } catch {
+      /* noop */
+    }
+    return false;
+  };
+
+  useEffect(() => {
+    const fromUrl = normalizeReferralCode(searchParams.get("ref"));
+    const stored = fromUrl || readBrowserReferralCode();
+    if (!stored) return;
+    if (fromUrl) writeBrowserReferralCode(fromUrl);
+    void resolveReferral(stored, "link");
+    // Solo al montar o si cambia ?ref=
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
+  const handleApplyReferral = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const clean = normalizeReferralCode(referralInput);
+    if (!clean) {
+      setReferralError("Revisa el código de referido (ejemplo: PBXXXXXX).");
+      return;
+    }
+    setValidatingReferral(true);
+    setReferralError(null);
+    const ok = await resolveReferral(clean, "code");
+    setValidatingReferral(false);
+    if (ok) {
+      setReferralInput("");
+      setShowReferralInput(false);
+      setReferralNotice("Código de referido aplicado.");
+    } else {
+      setReferralError("No encontramos ese código de referido activo.");
+    }
+  };
+
+  const handleClearReferral = () => {
+    clearBrowserReferralCode();
+    setActiveReferral(null);
+    setReferralNotice(null);
+    setReferralError(null);
+  };
+
   const handleApplyCoupon = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!couponCodeInput.trim()) return;
-    
+    const rawInput = couponCodeInput.trim();
+    if (!rawInput) return;
+
     setValidatingCoupon(true);
     setCouponError(null);
+    setReferralNotice(null);
     try {
       const res = await validateCouponAction(
-        couponCodeInput,
+        rawInput,
         Object.values(cart).map((item) => item.slug),
         isAuthenticated ? userEmail : guestEmail || null
       );
@@ -255,7 +330,15 @@ export default function PagoClient({
         });
         setCouponCodeInput("");
       } else {
-        setCouponError(res.message || "Cupón inválido");
+        // Si quien compró pegó el código de referido en el campo de cupón, lo reconocemos.
+        const matchedReferral = await resolveReferral(rawInput, "code");
+        if (matchedReferral) {
+          setCouponCodeInput("");
+          setCouponError(null);
+          setReferralNotice("Código de referido aplicado. No aplica descuento extra, pero atribuye tu compra.");
+        } else {
+          setCouponError(res.message || "Cupón inválido");
+        }
       }
     } catch (err) {
       setCouponError("Error al validar el cupón");
@@ -689,6 +772,7 @@ export default function PagoClient({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           couponCode: appliedCoupon?.code || null,
+          referralCode: activeReferral?.code || readBrowserReferralCode() || null,
           pais: paisPago,
           ...(gift && { finAno2x1: {
             slug: gift.slug, levelName: gift.levelName, friend: choice.friend,
@@ -756,6 +840,7 @@ export default function PagoClient({
           leadType: "enterprise",
           pais: paisPago,
           ...captureAndReadAttribution(),
+          ...(activeReferral?.code ? { referral_code: activeReferral.code } : {}),
         }),
       });
       if (!res.ok) throw new Error("lead_create_failed");
@@ -1498,9 +1583,70 @@ export default function PagoClient({
                                               {couponError}
                                             </motion.p>
                                           )}
+                                          {referralNotice && (
+                                            <motion.p initial={{ opacity: 0, y: -2 }} animate={{ opacity: 1, y: 0 }} className="mt-1.5 px-1 text-[11px] font-semibold text-emerald-700">
+                                              {referralNotice}
+                                            </motion.p>
+                                          )}
                                         </motion.div>
                                       )}
                                     </AnimatePresence>
+                                  </div>
+
+                                  <div className="mb-4">
+                                    {activeReferral ? (
+                                      <div className="flex items-center justify-between gap-2 rounded-md border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs text-emerald-900">
+                                        <span>
+                                          Recomendado por <strong>{activeReferral.firstName}</strong>{" "}
+                                          <span className="font-mono text-[11px] text-emerald-800/80">
+                                            ({activeReferral.code})
+                                          </span>
+                                        </span>
+                                        <button
+                                          type="button"
+                                          onClick={handleClearReferral}
+                                          aria-label="Quitar código de referido"
+                                          className="flex cursor-pointer items-center justify-center rounded-md border-none bg-transparent p-1 text-emerald-800 hover:bg-emerald-100"
+                                        >
+                                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                                        </button>
+                                      </div>
+                                    ) : (
+                                      <div>
+                                        <button
+                                          type="button"
+                                          onClick={() => setShowReferralInput((prev) => !prev)}
+                                          className="cursor-pointer border-none bg-transparent p-0 text-[11px] font-semibold text-mute underline-offset-2 hover:text-ink hover:underline"
+                                        >
+                                          ¿Vienes recomendado por alguien?
+                                        </button>
+                                        {showReferralInput && (
+                                          <form onSubmit={handleApplyReferral} className="mt-2 flex gap-2">
+                                            <input
+                                              type="text"
+                                              value={referralInput}
+                                              onChange={(e) => {
+                                                setReferralInput(e.target.value);
+                                                if (referralError) setReferralError(null);
+                                              }}
+                                              placeholder="Código (ej. PBXXXXXX)"
+                                              aria-label="Código de referido"
+                                              className={`${fieldClass} font-mono uppercase tracking-wider placeholder:font-sans placeholder:normal-case placeholder:tracking-normal`}
+                                            />
+                                            <button
+                                              type="submit"
+                                              disabled={validatingReferral || !referralInput.trim()}
+                                              className="cursor-pointer rounded-md border border-line bg-paper px-3 py-2 text-xs font-semibold text-ink hover:bg-wash disabled:opacity-50"
+                                            >
+                                              {validatingReferral ? <Loader2 className="h-3 w-3 animate-spin" /> : "Aplicar"}
+                                            </button>
+                                          </form>
+                                        )}
+                                        {referralError && (
+                                          <p className="mt-1 text-[11px] font-semibold text-danger">{referralError}</p>
+                                        )}
+                                      </div>
+                                    )}
                                   </div>
 
                                   {appliedCoupon && (
@@ -1941,6 +2087,21 @@ export default function PagoClient({
                             Ya tengo cuenta: Iniciar sesión
                           </button>
                         </div>
+                        {activeReferral ? (
+                          <div className="mb-3 flex items-center justify-between gap-2 rounded-md border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs text-emerald-900">
+                            <span>
+                              Recomendado por <strong>{activeReferral.firstName}</strong>
+                            </span>
+                            <button
+                              type="button"
+                              onClick={handleClearReferral}
+                              aria-label="Quitar código de referido"
+                              className="cursor-pointer border-none bg-transparent p-1 text-emerald-800"
+                            >
+                              <X className="h-3.5 w-3.5" aria-hidden="true" />
+                            </button>
+                          </div>
+                        ) : null}
                         <div className="space-y-2">
                           <input
                             id="mobile-guest-name"

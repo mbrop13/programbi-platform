@@ -99,7 +99,8 @@ export async function countIntrosToday(referrerId: string): Promise<number> {
 }
 
 export function computeStats(
-  referrals: ReferralWithCommission[]
+  referrals: ReferralWithCommission[],
+  clicksCount = 0
 ): ReferrerStats {
   const introsSent = referrals.length;
   const inPipeline = referrals.filter((r) =>
@@ -122,6 +123,7 @@ export function computeStats(
     .reduce((s, c) => s + Number(c.commission_amount_clp), 0);
 
   return {
+    clicksCount,
     introsSent,
     inPipeline,
     won,
@@ -131,6 +133,19 @@ export function computeStats(
     commissionPaidClp,
     commissionPayableClp,
   };
+}
+
+export async function isReferralSchemaV2Ready(): Promise<boolean> {
+  try {
+    const admin = createAdminClient();
+    const { error } = await admin
+      .from("referrals")
+      .select("id, prospect_user_id, order_id")
+      .limit(1);
+    return !error;
+  } catch {
+    return false;
+  }
 }
 
 export async function writeAudit(params: {
@@ -255,6 +270,14 @@ function mapReferral(row: Record<string, unknown>): Referral {
     lost_reason: (row.lost_reason as string) ?? null,
     suggested_from_cookie: Boolean(row.suggested_from_cookie),
     prospect_user_id: (row.prospect_user_id as string) ?? null,
+    payment_id: (row.payment_id as string) ?? null,
+    order_id: (row.order_id as string) ?? null,
+    course_slugs: Array.isArray(row.course_slugs) ? (row.course_slugs as string[]) : [],
+    amount_clp: row.amount_clp != null ? Number(row.amount_clp) : null,
+    currency: (row.currency as string) ?? "CLP",
+    paid_amount: row.paid_amount != null ? Number(row.paid_amount) : null,
+    attributed_via: (row.attributed_via as string) ?? null,
+    auto_confirmed: Boolean(row.auto_confirmed),
     created_at: String(row.created_at),
     updated_at: String(row.updated_at),
   };
@@ -272,6 +295,7 @@ function mapCommission(row: Record<string, unknown>): Commission {
     payment_ref: (row.payment_ref as string) ?? null,
     clawback_at: (row.clawback_at as string) ?? null,
     clawback_reason: (row.clawback_reason as string) ?? null,
+    order_id: (row.order_id as string) ?? null,
     created_at: String(row.created_at),
     updated_at: String(row.updated_at),
   };

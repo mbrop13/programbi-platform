@@ -6,6 +6,7 @@ import { tokenPorCuenta } from "@/lib/paises/cobro";
 import { mergePaymentMethodMetadata, signOrderConfirmationToken } from "@/lib/pago/confirmacion-token";
 import { pagoCorrespondeAOrden } from "@/lib/pago/verificar-pago";
 import { sendPaymentConfirmation, sendNewPurchaseNotificationToAdmin } from "@/lib/email/mailersend";
+import { extractReferralFromPaymentMethod, recordReferralPurchase } from "@/lib/referrals/purchase";
 
 /**
  * GET /api/mp/return
@@ -208,6 +209,37 @@ export async function GET(req: NextRequest) {
         paymentId: payment.id,
         paymentMethodLabel: mpPayment?.payment_method_id || "MercadoPago",
       });
+      try {
+        const refMeta = extractReferralFromPaymentMethod(payment.payment_method);
+        const { data: gProfile } = payment.user_id
+          ? await supabase
+              .from("profiles")
+              .select("full_name, email, phone")
+              .eq("id", payment.user_id)
+              .maybeSingle()
+          : { data: null };
+        const parsedGift = payment.payment_method?.startsWith("{")
+          ? (JSON.parse(payment.payment_method) as { items?: Array<{ slug?: string; title?: string }> })
+          : null;
+        await recordReferralPurchase({
+          orderId: externalReference,
+          paymentId: payment.id,
+          userId: payment.user_id,
+          buyerName: gProfile?.full_name || "Comprador",
+          buyerEmail: gProfile?.email || "",
+          buyerPhone: gProfile?.phone || null,
+          amountCharged: Number(payment.amount || 0),
+          currency: metaPago.currency,
+          courseSlugs: (parsedGift?.items || []).map((i) => i.slug || "").filter(Boolean),
+          courseTitles: (parsedGift?.items || []).map((i) => i.title || "").filter(Boolean),
+          referralCode: refMeta?.code ?? null,
+          referralSource: refMeta?.source ?? null,
+          paymentMethodLabel: mpPayment?.payment_method_id || "MercadoPago",
+          isGift: true,
+        });
+      } catch (refErr) {
+        console.error("❌ Referral gift attribution error in MP return:", refErr);
+      }
       return destino("success");
     }
 
@@ -341,6 +373,32 @@ export async function GET(req: NextRequest) {
         await supabase.from("asesoria_slots")
           .update({ status: "booked" })
           .eq("flow_order", externalReference);
+      }
+
+      try {
+        const refMeta = extractReferralFromPaymentMethod(payment.payment_method);
+        const { data: rProfile } = await supabase
+          .from("profiles")
+          .select("full_name, email, phone")
+          .eq("id", userId)
+          .maybeSingle();
+        await recordReferralPurchase({
+          orderId: externalReference,
+          paymentId: payment.id,
+          userId,
+          buyerName: rProfile?.full_name || "Comprador",
+          buyerEmail: rProfile?.email || "",
+          buyerPhone: rProfile?.phone || null,
+          amountCharged: Number(payment.amount || 0),
+          currency: metaPago.currency,
+          courseSlugs: cartItems.map((i: any) => i.slug).filter(Boolean),
+          courseTitles: cartItems.map((i: any) => i.title).filter(Boolean),
+          referralCode: refMeta?.code ?? null,
+          referralSource: refMeta?.source ?? null,
+          paymentMethodLabel: mpPayment?.payment_method_id || "MercadoPago",
+        });
+      } catch (refErr) {
+        console.error("❌ Referral attribution error in MP return:", refErr);
       }
     }
 

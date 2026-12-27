@@ -14,6 +14,7 @@ export type PageAttribution = {
   gclid?: string;
   fbclid?: string;
   ttclid?: string;
+  referral_code?: string;
 };
 
 function pick(params: URLSearchParams, key: string, maxLen = 120): string | undefined {
@@ -55,22 +56,52 @@ export function captureAndReadAttribution(): PageAttribution {
   if (typeof window === "undefined") return { landing_path: "/" };
 
   const current = fromSearch(window.location.search, window.location.pathname);
+  const attachRef = (base: PageAttribution): PageAttribution => {
+    try {
+      const fromUrl = new URLSearchParams(window.location.search).get("ref")?.trim().toUpperCase();
+      if (fromUrl && /^[A-Z0-9_-]{4,16}$/.test(fromUrl)) {
+        return { ...base, referral_code: fromUrl };
+      }
+      const match = document.cookie.match(/(?:^|; )pb_ref=([^;]*)/);
+      if (match) {
+        const fromCookie = decodeURIComponent(match[1]).trim().toUpperCase();
+        if (/^[A-Z0-9_-]{4,16}$/.test(fromCookie)) {
+          return { ...base, referral_code: fromCookie };
+        }
+      }
+      const rawRef = localStorage.getItem("pb_ref_v1");
+      if (rawRef) {
+        const parsed = JSON.parse(rawRef) as { code?: unknown; expiresAt?: unknown };
+        if (
+          typeof parsed.code === "string" &&
+          typeof parsed.expiresAt === "number" &&
+          Date.now() <= parsed.expiresAt &&
+          /^[A-Z0-9_-]{4,16}$/.test(parsed.code)
+        ) {
+          return { ...base, referral_code: parsed.code };
+        }
+      }
+    } catch {
+      /* noop */
+    }
+    return base;
+  };
 
   try {
     if (hasUtm(current)) {
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(current));
-      return current;
+      return attachRef(current);
     }
     const raw = sessionStorage.getItem(STORAGE_KEY);
     if (raw) {
       const stored = JSON.parse(raw) as PageAttribution;
-      return { ...stored, landing_path: current.landing_path };
+      return attachRef({ ...stored, landing_path: current.landing_path });
     }
   } catch {
     /* sessionStorage puede fallar en iframe / modo estricto */
   }
 
-  return current;
+  return attachRef(current);
 }
 
 export function formatAttributionLine(a: PageAttribution): string {

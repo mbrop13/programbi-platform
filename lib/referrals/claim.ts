@@ -1,22 +1,27 @@
 import { cookies } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/server";
-import { REFERRAL_COOKIE_NAME } from "./constants";
+import { REFERRAL_COOKIE_MAX_AGE_SECONDS, REFERRAL_COOKIE_NAME } from "./constants";
 import { normalizeReferralCode } from "./cookie";
 import { notifyAdminReferral } from "./emails";
 import { getReferrerByCode, writeAudit } from "./queries";
 
-const COOKIE_ONLY_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
-const METADATA_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_ATTRIBUTION_AGE_MS = REFERRAL_COOKIE_MAX_AGE_SECONDS * 1000;
 
 function isMissingColumn(error: { message?: string; code?: string } | null): boolean {
   if (!error) return false;
   const msg = (error.message || "").toLowerCase();
-  return msg.includes("prospect_user_id") || msg.includes("schema cache");
+  return (
+    error.code === "42703" ||
+    error.code === "PGRST204" ||
+    msg.includes("prospect_user_id") ||
+    msg.includes("attributed_via") ||
+    msg.includes("schema cache")
+  );
 }
 
 /**
  * Si la persona llegó con ?ref=CODIGO (cookie o metadata de signup) y es una
- * cuenta nueva, la atribuye al referidor. Idempotente.
+ * cuenta nueva dentro de la ventana de 90 días, la atribuye al referidor. Idempotente.
  */
 export async function claimReferralForUser(params: {
   userId: string;
@@ -36,24 +41,26 @@ export async function claimReferralForUser(params: {
 
     const created = params.createdAt ? new Date(params.createdAt).getTime() : Date.now();
     const age = Number.isFinite(created) ? Date.now() - created : 0;
-    const maxAge = fromMeta ? METADATA_MAX_AGE_MS : COOKIE_ONLY_MAX_AGE_MS;
-    if (age > maxAge) return { claimed: false };
+    if (age > MAX_ATTRIBUTION_AGE_MS) return { claimed: false };
 
     const referrer = await getReferrerByCode(code);
-    if (!referrer || referrer.status === "suspended") return { claimed: false };
+    if (!referrer || referrer.status !== "active") return { claimed: false };
+
+    const email = params.email?.trim() || null;
+    const emailKey = email?.toLowerCase() || null;
+
+    // Bloqueo de auto-referido por user_id o email
     if (referrer.user_id === params.userId) return { claimed: false };
+    if (emailKey && referrer.email.trim().toLowerCase() === emailKey) return { claimed: false };
 
     const admin = createAdminClient();
 
-    const { data: byUser } = await admin
+    const { data: byUser, error: byUserErr } = await admin
       .from("referrals")
       .select("id")
       .eq("prospect_user_id", params.userId)
       .maybeSingle();
-    if (byUser) return { claimed: false };
-
-    const email = params.email?.trim() || null;
-    const emailKey = email?.toLowerCase() || null;
+    if (!byUserErr && byUser) return { claimed: false };
 
     if (emailKey) {
       const existing = await findReferralByEmail(admin, emailKey, email);
@@ -95,12 +102,14 @@ export async function claimReferralForUser(params: {
       source: "signup",
       status: "submitted",
       suggested_from_cookie: true,
+      attributed_via: "signup",
       notes: "Creó una cuenta ProgramBI con el link.",
     };
 
     let { error } = await admin.from("referrals").insert(row);
     if (error && isMissingColumn(error)) {
       delete row.prospect_user_id;
+      delete row.attributed_via;
       ({ error } = await admin.from("referrals").insert(row));
     }
     if (error) {
@@ -141,13 +150,23 @@ async function findReferralByEmail(
   emailKey: string,
   raw: string | null
 ) {
-  const columns = "id, prospect_user_id, referrer_id";
-  const first = await admin.from("referrals").select(columns).eq("prospect_email", emailKey).limit(1);
-  if (first.data?.[0]) return first.data[0] as { id: string; prospect_user_id: string | null; referrer_id: string };
-  if (raw && raw !== emailKey) {
-    const second = await admin.from("referrals").select(columns).eq("prospect_email", raw).limit(1);
-    if (second.data?.[0]) {
-      return second.data[0] as { id: string; prospect_user_id: string | null; referrer_id: string };
+  const columnsV2 = "id, prospect_user_id, referrer_id";
+  const first = await admin.from("referrals").select(columnsV2).ilike("prospect_email", emailKey).limit(1);
+  if (!first.error && first.data?.[0]) {
+    return first.data[0] as { id: string; prospect_user_id: string | null; referrer_id: string };
+  }
+  if (first.error && isMissingColumn(first.error)) {
+    const fallback = await admin
+      .from("referrals")
+      .select("id, referrer_id")
+      .ilike("prospect_email", raw || emailKey)
+      .limit(1);
+    if (fallback.data?.[0]) {
+      return {
+        id: String(fallback.data[0].id),
+        prospect_user_id: null,
+        referrer_id: String(fallback.data[0].referrer_id),
+      };
     }
   }
   return null;

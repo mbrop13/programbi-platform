@@ -6,6 +6,11 @@ import { tokenPorCuenta } from "@/lib/paises/cobro";
 import { mergePaymentMethodMetadata } from "@/lib/pago/confirmacion-token";
 import { pagoCorrespondeAOrden } from "@/lib/pago/verificar-pago";
 import { esPago2x1 } from "@/lib/pago/regalo-2x1";
+import {
+  extractReferralFromPaymentMethod,
+  handleReferralRefund,
+  recordReferralPurchase,
+} from "@/lib/referrals/purchase";
 
 export async function POST(req: NextRequest) {
   try {
@@ -188,6 +193,34 @@ export async function POST(req: NextRequest) {
                      paymentId: paymentRecord.id,
                      paymentMethodLabel: payment.payment_method_id || "MercadoPago",
                    });
+                   try {
+                     const refMeta = extractReferralFromPaymentMethod(paymentRecord.payment_method);
+                     const { data: gProfile } = paymentRecord.user_id
+                       ? await adminDb
+                           .from("profiles")
+                           .select("full_name, email, phone")
+                           .eq("id", paymentRecord.user_id)
+                           .maybeSingle()
+                       : { data: null };
+                     await recordReferralPurchase({
+                       orderId: commerceOrder,
+                       paymentId: paymentRecord.id,
+                       userId: courseUserId || paymentRecord.user_id,
+                       buyerName: gProfile?.full_name || "Comprador",
+                       buyerEmail: gProfile?.email || "",
+                       buyerPhone: gProfile?.phone || null,
+                       amountCharged: Number(paymentRecord.amount || 0),
+                       currency: orderCurrency,
+                       courseSlugs: cartItems.map((i: any) => i.slug).filter(Boolean),
+                       courseTitles: cartItems.map((i: any) => i.title).filter(Boolean),
+                       referralCode: refMeta?.code ?? null,
+                       referralSource: refMeta?.source ?? null,
+                       paymentMethodLabel: payment.payment_method_id || "MercadoPago",
+                       isGift: true,
+                     });
+                   } catch (refErr) {
+                     console.error("❌ Referral gift attribution error:", refErr);
+                   }
                    console.log(`🎁 MP Webhook: Gift order processed for ${commerceOrder}`);
                    return NextResponse.json({ success: true });
                  }
@@ -282,6 +315,32 @@ export async function POST(req: NextRequest) {
                        .update({ status: "booked" })
                        .eq("flow_order", commerceOrder);
                    }
+
+                   try {
+                     const refMeta = extractReferralFromPaymentMethod(paymentRecord.payment_method);
+                     const { data: rProfile } = await adminDb
+                       .from("profiles")
+                       .select("full_name, email, phone")
+                       .eq("id", uid)
+                       .maybeSingle();
+                     await recordReferralPurchase({
+                       orderId: commerceOrder,
+                       paymentId: paymentRecord.id,
+                       userId: uid,
+                       buyerName: rProfile?.full_name || "Comprador",
+                       buyerEmail: rProfile?.email || "",
+                       buyerPhone: rProfile?.phone || null,
+                       amountCharged: Number(paymentRecord.amount || 0),
+                       currency: orderCurrency,
+                       courseSlugs: cartItems.map((i: any) => i.slug).filter(Boolean),
+                       courseTitles: cartItems.map((i: any) => i.title).filter(Boolean),
+                       referralCode: refMeta?.code ?? null,
+                       referralSource: refMeta?.source ?? null,
+                       paymentMethodLabel: payment.payment_method_id || "MercadoPago",
+                     });
+                   } catch (refErr) {
+                     console.error("❌ Referral attribution error via MP webhook:", refErr);
+                   }
                  }
 
                  console.log(`✅ MP Webhook: Course purchase processed for order ${commerceOrder}`);
@@ -332,6 +391,7 @@ export async function POST(req: NextRequest) {
                commerceOrder,
                reason: String(payment.status),
              });
+             await handleReferralRefund({ orderId: commerceOrder, reason: String(payment.status) });
            }
          } else if (
            (payment.status === "refunded" || payment.status === "charged_back") &&
@@ -351,6 +411,7 @@ export async function POST(req: NextRequest) {
                  const { handleGiftRefundOrChargeback } = await import("@/lib/regalos/service");
                  await handleGiftRefundOrChargeback({ commerceOrder, reason: String(payment.status) });
                }
+               await handleReferralRefund({ orderId: commerceOrder, reason: String(payment.status) });
                try {
                  await adminDb
                    .from("payments")

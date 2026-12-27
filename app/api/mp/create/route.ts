@@ -10,6 +10,7 @@ import { bloqueoPorMercado } from "@/lib/paises/arbitraje";
 import { resolveOrCreateGuestUser } from "@/lib/pago/guest-user";
 import { filtrarHorariosAsesoria, validarLineasCarrito } from "@/lib/pago/carrito";
 import { rateLimit } from "@/lib/rate-limit";
+import { resolveCheckoutReferralCode } from "@/lib/referrals/purchase";
 import { inicioFinAno2x1, cierreFinAno2x1, finAno2x1Activa } from "@/lib/campanas/fin-ano-2x1";
 import { prepararRegalo2x1 } from "@/lib/pago/regalo-2x1";
 import { CAMPANA_REGALOS_CONFIG, campanaRegalosActiva } from "@/lib/campanas/regalos-navidad";
@@ -311,6 +312,13 @@ export async function POST(req: NextRequest) {
         .eq("slug", masterCourse.slug)
         .maybeSingle();
 
+      const giftReferral = await resolveCheckoutReferralCode({
+        req,
+        bodyCode: body.referralCode ?? rawGift.referralCode,
+        userId,
+        buyerEmail: payerEmail,
+      });
+
       const tempMetadata = JSON.stringify({
         items: [
           {
@@ -330,6 +338,7 @@ export async function POST(req: NextRequest) {
         currency: chargeCurrency,
         gift: true,
         giftId: giftRow.id,
+        ...(giftReferral ? { referral: giftReferral } : {}),
         ...(!user ? { guest: { name: giftInput.buyerName.trim(), email: payerEmail } } : {}),
       });
 
@@ -697,6 +706,13 @@ export async function POST(req: NextRequest) {
 
     const horarios = filtrarHorariosAsesoria(body.scheduling_slots, validatedItems);
 
+    const checkoutReferral = await resolveCheckoutReferralCode({
+      req,
+      bodyCode: body.referralCode,
+      userId,
+      buyerEmail: email,
+    });
+
     // Store cart data temporarily in payment_method so the webhook can retrieve it
     const tempMetadata = JSON.stringify({
       items: validatedItems,
@@ -707,6 +723,7 @@ export async function POST(req: NextRequest) {
       pais,
       mpAccount: chargeCuenta,
       currency: chargeCurrency,
+      ...(checkoutReferral ? { referral: checkoutReferral } : {}),
       // Lo que escribió el invitado: la confirmación no muestra el perfil de la cuenta.
       ...(!user ? { guest: { name: String(body.guestName || "").trim(), email } } : {}),
     });

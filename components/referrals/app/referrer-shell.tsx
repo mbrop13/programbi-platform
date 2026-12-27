@@ -9,6 +9,7 @@ import {
   Wallet,
   UserRound,
   BookOpen,
+  Building2,
   Menu,
   LogOut,
   ExternalLink,
@@ -24,6 +25,7 @@ import { CopyLinkButton } from "./copy-link-button";
 const NAV = [
   { href: "/referidos/app", label: "Inicio", icon: LayoutDashboard },
   { href: "/referidos/app/referidos", label: "Referidos", icon: Users },
+  { href: "/referidos/app/nueva", label: "Referir empresa", icon: Building2 },
   { href: "/referidos/app/comisiones", label: "Comisiones", icon: Wallet },
   { href: "/referidos/app/recursos", label: "Recursos", icon: BookOpen },
   { href: "/referidos/app/perfil", label: "Perfil", icon: UserRound },

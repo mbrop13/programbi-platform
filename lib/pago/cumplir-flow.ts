@@ -3,6 +3,7 @@ import { FLOW_STATUS } from "@/lib/flow/client";
 import { createAdminClient } from "@/lib/supabase/server";
 import { mergePaymentMethodMetadata } from "@/lib/pago/confirmacion-token";
 import { sendPaymentConfirmation, sendNewPurchaseNotificationToAdmin } from "@/lib/email/mailersend";
+import { extractReferralFromPaymentMethod, recordReferralPurchase } from "@/lib/referrals/purchase";
 
 export type PagoFlow = {
   id: string;
@@ -145,6 +146,27 @@ export async function cumplirOrdenFlow(payment: PagoFlow, flowStatus: any): Prom
       });
     } catch (adminEmailErr) {
       console.error("❌ Error sending admin purchase notification:", adminEmailErr);
+    }
+
+    try {
+      const refMeta = extractReferralFromPaymentMethod(payment.payment_method);
+      await recordReferralPurchase({
+        orderId,
+        paymentId: payment.id,
+        userId: payment.user_id,
+        buyerName: name,
+        buyerEmail: email,
+        buyerPhone: profile?.phone || null,
+        amountCharged: Number(totalPaid || 0),
+        currency: "CLP",
+        courseSlugs: courses.map((c) => c.slug).filter(Boolean),
+        courseTitles: courses.map((c) => c.title).filter(Boolean),
+        referralCode: refMeta?.code ?? null,
+        referralSource: refMeta?.source ?? null,
+        paymentMethodLabel: media,
+      });
+    } catch (refErr) {
+      console.error("❌ Referral attribution error (Flow):", refErr);
     }
   } catch (emailErr) {
     console.error("❌ Error sending confirmation email (Flow):", emailErr);
