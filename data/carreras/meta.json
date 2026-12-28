@@ -1,9 +1,9 @@
 {
   "edicion": "2026-2027",
   "pesos_de": "2026-09",
-  "aranceles_edicion": "2025-2026",
+  "aranceles_edicion": "2026-2027",
   "metodologia_pdf_url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Metodologia-Estadisticas-por-Carrera_2026-2027.pdf",
-  "fetched_at": "2026-12-03T01:56:22.413Z",
+  "fetched_at": "2026-12-28T23:36:49.968Z",
   "fuentes": [
     {
       "nombre": "Estadísticas por Carrera (SIES)",
@@ -17,8 +17,8 @@
     },
     {
       "nombre": "Buscador de Carreras (SIES)",
-      "url": "https://www.mifuturo.cl/wp-content/uploads/2026/11/Buscador_de_Carreras_2025_2026_SIES.xlsx",
-      "sha256": "509559c593856cc92fb86e2e13ef58e4adb94ea4f9c1378b857ee6ca1734fe1b"
+      "url": "https://www.mifuturo.cl/wp-content/uploads/2026/12/Buscador_de_Carreras_2026_2027_SIES.xlsx",
+      "sha256": "6e75028076a2de73a224fccdd86038a1f2647bf0adb6592cd70e91e7c638ccc2"
     },
     {
       "nombre": "Buscador de Instituciones (SIES)",
@@ -37,17 +37,17 @@
     }
   ],
   "ipc": {
-    "ultimo_mes": "2026-10",
-    "valor": 114.13,
+    "ultimo_mes": "2026-11",
+    "valor": 114.77,
     "fuente": "committed-fallback (falta BCCH_API_TOKEN)"
   },
   "conteos": {
     "filas_A": 253,
     "genericas_unicas": 166,
     "filas_B": 1715,
-    "filas_C": 9898,
+    "filas_C": 10247,
     "cruce_B_A_pct": 99.3,
-    "cruce_C_A_pct": 93.6
+    "cruce_C_A_pct": 93.2
   },
   "avisos": [
     "BCCH_API_TOKEN no configurado: se usó data/ipc/ipc.json commiteado.",
