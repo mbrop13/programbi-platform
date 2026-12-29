@@ -4,7 +4,7 @@ import { getCourseSyllabus, type SyllabusLevelContent, type SyllabusModule } fro
 /** Ladder sold today as three named levels. Copilot and Power Automate are not in this set. */
 export const TIER_NAMES = ["Básico", "Intermedio", "Avanzado"] as const;
 
-/** Básico-Intermedio and Avanzado, each, when sold to individuals. Empresas keep each level's own hours. */
+/** Básico-Intermedio and Avanzado, each, across both public and empresas views. */
 export const PARTICULAR_COURSE_HOURS = 20;
 
 const MODULE_HOUR_PREFIX = /^(?:\d+\s*horas?|\d+\s*h)\s*[•·]\s*/i;
@@ -98,7 +98,7 @@ export function combinedOpenSyllabus(course: Course): SyllabusLevelContent | nul
   );
 }
 
-/** Temario shown on a particular page. Empresas keeps each level's own hours. */
+/** Temario shown for a tiered course level (publico or avanzado), using the course's per-level hours. */
 export function offerSyllabusLevel(course: Course, view: CourseOfferView): SyllabusLevelContent | null {
   if (!isTieredCourse(course) || view === "empresas") return null;
   if (view === "publico") return combinedOpenSyllabus(course);
@@ -108,7 +108,7 @@ export function offerSyllabusLevel(course: Course, view: CourseOfferView): Sylla
 
 export function levelsForView(course: Course, view: CourseOfferView): CourseLevel[] {
   const levels = course.levels ?? [];
-  if (!isTieredCourse(course) || view === "empresas") return levels;
+  if (!isTieredCourse(course)) return levels;
   if (view === "avanzado") {
     return levels
       .filter((level) => level.name === "Avanzado")
@@ -197,15 +197,24 @@ export function offerSyllabusSections(
   course: Course,
   view: CourseOfferView
 ): { name: string; description: string }[] {
-  if (view !== "empresas") {
-    const offered = offerSyllabusLevel(course, view);
-    if (offered) {
-      return offered.modules.map((mod) => ({
-        name: mod.title,
-        description: mod.topics
-          .map((topic) => (typeof topic === "string" ? topic : topic.title))
-          .join(", "),
-      }));
+  if (isTieredCourse(course)) {
+    const offeredLevels =
+      view === "empresas"
+        ? [offerSyllabusLevel(course, "publico"), offerSyllabusLevel(course, "avanzado")].filter(
+            (level): level is SyllabusLevelContent => Boolean(level)
+          )
+        : [offerSyllabusLevel(course, view)].filter(
+            (level): level is SyllabusLevelContent => Boolean(level)
+          );
+    if (offeredLevels.length > 0) {
+      return offeredLevels.flatMap((offered) =>
+        offered.modules.map((mod) => ({
+          name: mod.title,
+          description: mod.topics
+            .map((topic) => (typeof topic === "string" ? topic : topic.title))
+            .join(", "),
+        }))
+      );
     }
   }
   const data = getCourseSyllabus(course);

@@ -1,11 +1,12 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["reportlab>=4", "fonttools[woff]", "pillow", "qrcode"]
+# dependencies = ["reportlab>=4", "fonttools[woff]", "pillow", "qrcode", "pypdfium2"]
 # ///
 """uv run scripts/folleto-empresas.py (requiere npm install y Poppler para la portada web)."""
 from io import BytesIO
 import json
 from pathlib import Path
+import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -452,7 +453,16 @@ pdf.showPage()
 pdf.save()
 
 # Miniatura optimizada del mismo PDF, sin duplicar la composición en HTML.
-with TemporaryDirectory() as tmp:
-    prefix = str(Path(tmp) / "cover")
-    subprocess.run(["pdftoppm", "-singlefile", "-scale-to", "720", "-png", str(OUT), prefix], check=True)
-    Image.open(prefix+".png").save(OUT.with_suffix(".webp"), quality=88)
+if shutil.which("pdftoppm"):
+    with TemporaryDirectory() as tmp:
+        prefix = str(Path(tmp) / "cover")
+        subprocess.run(["pdftoppm", "-singlefile", "-scale-to", "720", "-png", str(OUT), prefix], check=True)
+        Image.open(prefix+".png").save(OUT.with_suffix(".webp"), quality=88)
+else:
+    import pypdfium2 as pdfium
+    doc = pdfium.PdfDocument(str(OUT))
+    page = doc[0]
+    bitmap = page.render(scale=720 / max(W, H))
+    bitmap.to_pil().save(OUT.with_suffix(".webp"), quality=88)
+    page.close()
+    doc.close()

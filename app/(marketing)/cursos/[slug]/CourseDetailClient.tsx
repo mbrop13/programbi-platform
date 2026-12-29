@@ -450,15 +450,14 @@ export default function CourseDetailClient({
 
   const activeLevel = levels[selectedLevel] || null;
   const syllabusIndex = syllabusIndexForLevel(course, activeLevel?.name);
-  const offerSyllabus =
-    tiered && view !== "empresas"
-      ? offerSyllabusLevel(course, activeLevel?.name === "Avanzado" ? "avanzado" : "publico")
-      : null;
+  const offerSyllabus = tiered
+    ? offerSyllabusLevel(course, activeLevel?.name === "Avanzado" ? "avanzado" : "publico")
+    : null;
 
   const levelSchedules = useMemo(() => {
     if (!activeLevel) return [];
     const storedLevel = activeLevel.name === OPEN_LEVEL_NAME ? "Básico" : activeLevel.name;
-    const openCohorts = view !== "empresas" && activeLevel.name === OPEN_LEVEL_NAME;
+    const openCohorts = activeLevel.name === OPEN_LEVEL_NAME;
     if (course.slug === "analisis-de-datos") {
       const adSchedules = schedules.filter(
         (s) =>
@@ -527,10 +526,10 @@ export default function CourseDetailClient({
     view === "avanzado"
       ? levelIntro(course, "Avanzado") || course.shortDescription
       : view === "empresas"
-        ? tiered
-          ? `Capacitación de ${course.title} para equipos. Básico, intermedio y avanzado, en vivo.`
-          : course.slug === "analisis-de-datos"
-            ? "Capacitación de Análisis de Datos para tu equipo. Dos niveles de 60 horas (básico-intermedio y avanzado) con SQL Server, Power BI y Python, y el tamaño de equipo que necesites."
+        ? course.slug === "analisis-de-datos"
+          ? "Capacitación de Análisis de Datos para tu equipo. Dos niveles de 60 horas (básico-intermedio y avanzado) con SQL Server, Power BI y Python, y el tamaño de equipo que necesites."
+          : tiered
+            ? `Capacitación de ${course.title} para equipos. Dos niveles de ${course.durationHours} horas (básico-intermedio y avanzado), en vivo.`
             : `Capacitación de ${course.title} para equipos. ${course.shortDescription}`
         : (pais === "pe" ? introPais?.[0] : undefined) || course.shortDescription?.trim() || introParagraphs[0] || "";
   const offerMore =
@@ -834,7 +833,7 @@ export default function CourseDetailClient({
                           <span className="block text-sm font-semibold text-ink">{nextStart.date}</span>
                           <span className="mt-0.5 block text-xs text-mute">
                             {nextStart.days} · {nextStart.time}
-                            {view === "publico" && tiered && levelSchedule?.level_name
+                            {tiered && levelSchedule?.level_name
                               ? ` · ${levelSchedule.level_name}`
                               : ""}
                           </span>
@@ -875,7 +874,7 @@ export default function CourseDetailClient({
                               <span className="block font-semibold text-ink">{conv.date}</span>
                               <span className="text-xs text-mute">
                                 {conv.days} · {conv.time}
-                                {view === "publico" && tiered && sch.level_name ? ` · ${sch.level_name}` : ""}
+                                {tiered && sch.level_name ? ` · ${sch.level_name}` : ""}
                               </span>
                             </span>
                           </button>
@@ -898,11 +897,9 @@ export default function CourseDetailClient({
                     aprobado (Paraguay) y venta individual con formulario. */}
                 {isEmpresa ? (
                   <p className="text-sm leading-relaxed text-mute">
-                    {tiered
-                      ? "La cotización incluye básico, intermedio y avanzado. Eliges los niveles y el tamaño del equipo."
-                      : course.slug === "analisis-de-datos"
-                        ? "La cotización incluye los dos niveles de 60 horas. Eliges el nivel y el tamaño del equipo."
-                        : "Armamos la cotización según el equipo y el calendario de tu empresa."}
+                    {tiered || course.slug === "analisis-de-datos"
+                      ? `La cotización incluye los dos niveles de ${course.durationHours} horas (básico-intermedio y avanzado). Eliges el nivel y el tamaño del equipo.`
+                      : "Armamos la cotización según el equipo y el calendario de tu empresa."}
                   </p>
                 ) : (
                   <>
